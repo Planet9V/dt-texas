@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T08:17:31.236Z",
+  "generatedAt": "2026-12-18T08:23:46.968Z",
   "statewideTotals": {
-    "totalGenerationFacilities": 1739,
-    "totalNameplateMw": 372583,
+    "totalGenerationFacilities": 1740,
+    "totalNameplateMw": 374583,
     "operationalMw": 275310.4,
     "underConstructionMw": 34594.1,
-    "plannedMw": 62678.5,
+    "plannedMw": 64678.5,
     "retiredMw": 0,
     "coalLigniteOperationalMw": 18996.7,
     "legacyGasSteamRiskMw": 20865.4,
@@ -37,11 +37,11 @@
     },
     {
       "fuelClass": "wind",
-      "totalFacilitiesCount": 281,
-      "totalNameplateMw": 59273.7,
+      "totalFacilitiesCount": 282,
+      "totalNameplateMw": 61273.7,
       "operationalMw": 54622,
       "underConstructionMw": 1797.8,
-      "plannedMw": 2853.9,
+      "plannedMw": 4853.9,
       "retiredMw": 0,
       "highOrElevatedRetirementRiskMw": 0,
       "brownfield345KvReuseCandidatesMw": 0
@@ -114,15 +114,15 @@
     },
     {
       "zone": "HOUSTON",
-      "totalFacilitiesCount": 293,
+      "totalFacilitiesCount": 294,
       "operationalMw": 55528.8,
-      "proposedPipelineMw": 11902.9,
+      "proposedPipelineMw": 13902.9,
       "retiredMw": 0,
       "mwByFuel": {
         "coal_lignite": 2736.8,
         "natural_gas_ccgt_ct": 36891.5,
         "nuclear": 5268.6,
-        "wind": 959.9,
+        "wind": 2959.9,
         "solar": 11472,
         "bess": 10102.9,
         "hydro_other": 0

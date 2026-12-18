@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T08:17:49.582Z",
+  "generatedAt": "2026-12-18T08:23:51.401Z",
   "kpis": {
-    "totalWords": 41328,
-    "completedBranches": 140,
-    "totalBranches": 144,
-    "canonicalEntities": 21384,
+    "totalWords": 46217,
+    "completedBranches": 152,
+    "totalBranches": 156,
+    "canonicalEntities": 21410,
     "tableCount": 10,
-    "liveWebCitations": 158,
-    "uniqueUrls": 148,
+    "liveWebCitations": 170,
+    "uniqueUrls": 157,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -15,10 +15,10 @@
     "researchDomainsCount": 12,
     "brokenFks": 0,
     "substationsCount": 6218,
-    "generationCount": 1716,
+    "generationCount": 1717,
     "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 66
+    "cascadeArcsCount": 73
   },
   "coverageByDomain": [
     {
@@ -26,10 +26,10 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 4468,
-      "entities": 264,
-      "citations": 15,
-      "completedBranches": 15,
+      "words": 4877,
+      "entities": 265,
+      "citations": 16,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -40,10 +40,10 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 3196,
-      "entities": 784,
-      "citations": 13,
-      "completedBranches": 10,
+      "words": 3609,
+      "entities": 786,
+      "citations": 14,
+      "completedBranches": 11,
       "targetBranches": 4,
       "targetEntities": 45,
       "completionPct": 100,
@@ -54,10 +54,10 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 2790,
-      "entities": 2462,
-      "citations": 11,
-      "completedBranches": 11,
+      "words": 3605,
+      "entities": 2465,
+      "citations": 13,
+      "completedBranches": 13,
       "targetBranches": 4,
       "targetEntities": 60,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 6174,
-      "entities": 17466,
-      "citations": 21,
-      "completedBranches": 19,
+      "words": 6981,
+      "entities": 17468,
+      "citations": 23,
+      "completedBranches": 21,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -82,10 +82,10 @@
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "shortName": "TDSP & AMI",
-      "words": 3787,
-      "entities": 37,
-      "citations": 16,
-      "completedBranches": 14,
+      "words": 4594,
+      "entities": 40,
+      "citations": 18,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 35,
       "completionPct": 100,
@@ -124,10 +124,10 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 4674,
-      "entities": 36,
-      "citations": 18,
-      "completedBranches": 17,
+      "words": 5497,
+      "entities": 38,
+      "citations": 20,
+      "completedBranches": 19,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -138,10 +138,10 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 2428,
+      "words": 2837,
       "entities": 15,
-      "citations": 6,
-      "completedBranches": 7,
+      "citations": 7,
+      "completedBranches": 8,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -152,10 +152,10 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 2652,
-      "entities": 21,
-      "citations": 12,
-      "completedBranches": 9,
+      "words": 3058,
+      "entities": 22,
+      "citations": 13,
+      "completedBranches": 10,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7960
+      "count": 7961
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7960
+      "count": 7961
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 158
+      "count": 170
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 104
+      "count": 106
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 83
+      "count": 86
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 66
+      "count": 73
     },
     {
       "table": "telemetry_streams",
@@ -579,6 +579,33 @@
     {
       "wave": 38,
       "label": "Wave 38",
+      "words": 1615,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 39,
+      "label": "Wave 39",
+      "words": 1640,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 40,
+      "label": "Wave 40",
+      "words": 1634,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 41,
+      "label": "Wave 41",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -590,71 +617,110 @@
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 4,
+      "pct": 3,
       "count": 7,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 36,
-      "count": 69,
+      "pct": 35,
+      "count": 73,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 41,
-      "count": 80,
+      "pct": 42,
+      "count": 88,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 37,
+      "count": 40,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "custom_1797581869370",
-      "code": "C38.12",
-      "title": "Texas ADER Phase 2–3 Pilot Aggregation (PUCT Project 53911 / ADER Task Force) & Residential VPP Telemetry",
-      "domainName": "Distribution, TDSPs & Smart Meters",
-      "wave": 38,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 38 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797581869515",
-      "code": "C38.25",
-      "title": "Lower Rio Grande Valley (LRGV) 345 kV Import Constraint, Brownsville LNG/Industrial Load & AEP Texas Reinforcements",
-      "domainName": "Transmission Lines & Substations",
-      "wave": 38,
-      "targetTable": "transmission_corridors",
-      "reason": "Queued for Wave 38 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797581869274",
-      "code": "C38.70",
-      "title": "ERCOT Dispatchable Reliability Reserve Service (DRRS, HB 1500 / NPRR 1235) & 4-Hour BESS Qualification",
-      "domainName": "Wind, Solar & Grid-Scale BESS",
-      "wave": 38,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 38 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797581869443",
-      "code": "C38.92",
-      "title": "Permian Basin Produced-Water Recycling, Midstream Electrification & Delaware/Midland Basin Load Coupling",
+      "branchId": "custom_1797582231343",
+      "code": "C41.24",
+      "title": "Texas Gulf Coast HyVelocity H2Hub Clean Hydrogen Hubs, Industrial Electrolyzer / Ammonia Coupling & Coastal Desalination Load",
       "domainName": "Gas-Electric, Water & Cooling",
-      "wave": 38,
+      "wave": 41,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 41 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797582231107",
+      "code": "C41.76",
+      "title": "Oncor & LCRA TSC Permian Delaware Basin Reliability Plan (PUCT Project 55718 / Stages 3–5 & 345/765 kV Staging)",
+      "domainName": "Transmission Lines & Substations",
+      "wave": 41,
+      "targetTable": "transmission_corridors",
+      "reason": "Queued for Wave 41 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797582231265",
+      "code": "C41.85",
+      "title": "Texas TDSP vs. MOU vs. Co-op Service Territories, TCOS Postage-Stamp Transmission Cost Recovery & 4CP Peaks",
+      "domainName": "Distribution, TDSPs & Smart Meters",
+      "wave": 41,
       "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 38 automated 2-hour collector"
+      "reason": "Queued for Wave 41 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797582231196",
+      "code": "C41.95",
+      "title": "ERCOT Seasonal Weatherization Compliance (16 TAC §25.55), Winter Heat-Tracing Audits & NPRR 1108 Planned Outage Limits",
+      "domainName": "Thermal & Nuclear Generation",
+      "wave": 41,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 41 automated 2-hour collector"
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w40-1797582215903",
+      "waveNumber": 40,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:33.679Z",
+      "completedAt": "2026-12-18T08:23:35.903Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1634,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 40 Reliability Standard, BTM Microgrids, PMU/SSCI & LDES/BOEM Milestone (152/152 branches): PUCT Project 54584 CONE/VOLL & TxEF ($120k/$80k CBG), Enchanted Rock BTM RaaS microgrids & §25.52 continuity, ERCOT PMU C37.118 / 10–30 Hz SSCI / Odessa NOGRR 245 / IEEE 2800, and Bethel CAES / Form Iron-Air / Sage EGS + BOEM Aug 2026 OCS-G 37334 rescission."
+    },
+    {
+      "id": "run-w39-1797582212631",
+      "waveNumber": 39,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:30.454Z",
+      "completedAt": "2026-12-18T08:23:32.631Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1640,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 39 CREZ/DLR/PSTs, RRC §3.65 Form CI-D, Gulf Coast CHP/QF & All-Texas GIS Reconciliation (148/148 branches): Panhandle/West CREZ 345 kV constraints + DLR/PST/ACCC, RRC 16 TAC §3.65 Form CI-D & PUCT §25.52(h)/§25.55 gas-electric rules, Mont Belvieu/Baytown/Deer Park/Corpus Christi CHP/QF exports (NCLR 2.5–4 GW actual vs 10+ GW), and HIFLD/OSM/EIA-860M 254-county GIS reconciliation."
+    },
+    {
+      "id": "run-w38-1797582209234",
+      "waveNumber": 38,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:26.802Z",
+      "completedAt": "2026-12-18T08:23:29.234Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1615,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 38 DRRS, ADER Phase 2–3, Permian Produced-Water & LRGV Reinforcements (144/144 branches): ERCOT HB 1500 / NPRR 1235 DRRS & 4-hr BESS qualification, PUCT Project 53911 ADER Phase 3.2/3.3 (500 MW energy / 100 MW AS), Permian produced-water & Delaware Basin 4.2->17.2 GW load surge, and LRGV 345 kV / Chalybe 138 kV / STATCOM reinforcements (Dockets 58408/60534)."
+    },
     {
       "id": "run-w37-1797581841769",
       "waveNumber": 37,
@@ -1005,45 +1071,6 @@
       "citationsAdded": 2,
       "brokenFks": 0,
       "summary": "Wave 12 Final Core Certification (40/40 Branches): Statewide 254/254 Texas county bounds, cross-source HIFLD/OSM/EIA dedup & 0-broken-FK QA audit (b12_1), and end-to-end Simulation Readiness Certification across PyPSA, MATPOWER, TAMU ACTIVSg2000, OpenDSS, FTA & N-1/N-2 reliability engines (b12_2)."
-    },
-    {
-      "id": "run-w9-1797564321849",
-      "waveNumber": 9,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:25:21.484Z",
-      "completedAt": "2026-12-18T03:25:21.849Z",
-      "branchesCompleted": 0,
-      "wordsAdded": 0,
-      "entitiesAdded": 9,
-      "citationsAdded": 0,
-      "brokenFks": 0,
-      "summary": "Extended <= 30 km topology enrichment: linked 9/10 residual corridors; 1 border/remote endpoints > 30 km logged for OSINT Wave 9/12."
-    },
-    {
-      "id": "run-w11-1797564320871",
-      "waveNumber": 11,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:25:20.500Z",
-      "completedAt": "2026-12-18T03:25:20.871Z",
-      "branchesCompleted": 2,
-      "wordsAdded": 676,
-      "entitiesAdded": 2,
-      "citationsAdded": 3,
-      "brokenFks": 0,
-      "summary": "Wave 11 Multi-Temporal Change Detection & Cyber-Physical OT/DER Posture: Google Earth construction tracking across Vantage Frontier 1.4 GW, Abilene Stargate, Samson Solar & Brazoria BESS (b11_1) and NERC CIP / IEEE 1547-2018 / IEEE 2030.5 / IEC 61850 DER security posture (b11_2)."
-    },
-    {
-      "id": "run-w10-1797564319837",
-      "waveNumber": 10,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:25:19.417Z",
-      "completedAt": "2026-12-18T03:25:19.837Z",
-      "branchesCompleted": 2,
-      "wordsAdded": 675,
-      "entitiesAdded": 6,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 10 Microgrid & Black-Start Resilience: Commercial microgrids, TECO Texas Medical Center CHP, Enchanted Rock / H-E-B RaaS, and Fort Cavazos/JBSA military islanding (b10_1) plus ERCOT Black-Start Generation Fleet & Cranking Path methodology respecting CEII boundaries (b10_2)."
     }
   ]
 }

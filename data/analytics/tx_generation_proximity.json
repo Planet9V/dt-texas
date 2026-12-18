@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:17:27.633Z",
+  "generatedAt": "2026-12-18T08:23:44.246Z",
   "summary": {
-    "totalGenerationAssets": 1733,
-    "totalGenerationMw": 370535.05,
+    "totalGenerationAssets": 1734,
+    "totalGenerationMw": 372535.05,
     "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 78,
-    "medianDistTo345KvKm": 11.39,
+    "aiLflTargetsCount": 79,
+    "medianDistTo345KvKm": 11.4,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
     "strandedOver50KmCount": 59,
@@ -2160,6 +2160,35 @@
         "loadType": "industrial_load",
         "demandMw": 95,
         "distKm": 2.57
+      },
+      "ehvRemoteOver30Km": false
+    },
+    {
+      "id": "tx-wind-boem-galveston-wea",
+      "name": "BOEM Gulf Offshore Wind Galveston WEAs (OCS-G 37335/37336 & Options C/D — Paused)",
+      "category": "wind",
+      "ercotZone": "HOUSTON",
+      "county": "Galveston",
+      "capacityMw": 2000,
+      "status": "planned",
+      "nearestEhv345Hub": {
+        "id": "hifld-sub-303120",
+        "name": "Cavern",
+        "voltageKv": 345,
+        "distKm": 25.74
+      },
+      "nearestGasInfra": {
+        "id": "corr-gas-matterhorn",
+        "name": "Matterhorn Express 42-Inch Gas Trunkline (Waha–Katy, 2.5 Bcf/d)",
+        "kind": "gas_trunkline",
+        "distKm": 103.2
+      },
+      "nearestAiLfl": {
+        "id": "load-ind-freeport-airliquide-electrolyzer",
+        "name": "Freeport / Brazoria Gulf Coast Electrolyzer & Industrial Cryo Hub",
+        "loadType": "industrial_load",
+        "demandMw": 260,
+        "distKm": 28.07
       },
       "ehvRemoteOver30Km": false
     },
@@ -12131,10 +12160,10 @@
         "distKm": 138.26
       },
       "nearestAiLfl": {
-        "id": "load-ind-delaware-oilfield",
-        "name": "Delaware Basin Oilfield & Compressor Electrification Cluster (Loving / Reeves / Culberson)",
+        "id": "load-ind-delaware-water-midstream",
+        "name": "Delaware Basin Produced-Water Recycling & Midstream Electrification Corridor (Loving/Reeves)",
         "loadType": "industrial_load",
-        "demandMw": 5032,
+        "demandMw": 850,
         "distKm": 79.87
       },
       "ehvRemoteOver30Km": true
@@ -21614,10 +21643,10 @@
         "distKm": 137.63
       },
       "nearestAiLfl": {
-        "id": "load-ind-delaware-oilfield",
-        "name": "Delaware Basin Oilfield & Compressor Electrification Cluster (Loving / Reeves / Culberson)",
+        "id": "load-ind-delaware-water-midstream",
+        "name": "Delaware Basin Produced-Water Recycling & Midstream Electrification Corridor (Loving/Reeves)",
         "loadType": "industrial_load",
-        "demandMw": 5032,
+        "demandMw": 850,
         "distKm": 78.14
       },
       "ehvRemoteOver30Km": true
@@ -22078,10 +22107,10 @@
         "distKm": 138.47
       },
       "nearestAiLfl": {
-        "id": "load-ind-delaware-oilfield",
-        "name": "Delaware Basin Oilfield & Compressor Electrification Cluster (Loving / Reeves / Culberson)",
+        "id": "load-ind-delaware-water-midstream",
+        "name": "Delaware Basin Produced-Water Recycling & Midstream Electrification Corridor (Loving/Reeves)",
         "loadType": "industrial_load",
-        "demandMw": 5032,
+        "demandMw": 850,
         "distKm": 78.81
       },
       "ehvRemoteOver30Km": true
@@ -37825,10 +37854,10 @@
         "distKm": 112.34
       },
       "nearestAiLfl": {
-        "id": "load-ind-delaware-oilfield",
-        "name": "Delaware Basin Oilfield & Compressor Electrification Cluster (Loving / Reeves / Culberson)",
+        "id": "load-ind-delaware-water-midstream",
+        "name": "Delaware Basin Produced-Water Recycling & Midstream Electrification Corridor (Loving/Reeves)",
         "loadType": "industrial_load",
-        "demandMw": 5032,
+        "demandMw": 850,
         "distKm": 44.26
       },
       "ehvRemoteOver30Km": false
@@ -37883,10 +37912,10 @@
         "distKm": 112.21
       },
       "nearestAiLfl": {
-        "id": "load-ind-delaware-oilfield",
-        "name": "Delaware Basin Oilfield & Compressor Electrification Cluster (Loving / Reeves / Culberson)",
+        "id": "load-ind-delaware-water-midstream",
+        "name": "Delaware Basin Produced-Water Recycling & Midstream Electrification Corridor (Loving/Reeves)",
         "loadType": "industrial_load",
-        "demandMw": 5032,
+        "demandMw": 850,
         "distKm": 44.1
       },
       "ehvRemoteOver30Km": false

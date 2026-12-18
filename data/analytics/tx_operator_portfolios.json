@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:17:26.300Z",
+  "generatedAt": "2026-12-18T08:23:42.663Z",
   "totalDistinctCanonicalOperators": 961,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -17,11 +17,11 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 2320,
+      "totalEntities": 2321,
       "generationFacilities": 1,
       "substationAndDcTieCount": 349,
       "corridorCount": 1949,
-      "derAndLflCount": 21,
+      "derAndLflCount": 22,
       "totalGenerationMw": 317,
       "bessEnergyMwh": 16000,
       "mwByFuel": {
@@ -29,8 +29,8 @@
       },
       "corridorTotalMva": 789420,
       "corridorTotalKm": 25101.21,
-      "derAndLflTotalMw": 17025,
-      "flexibleCurtailableMw": 2865,
+      "derAndLflTotalMw": 17875,
+      "flexibleCurtailableMw": 2950,
       "countiesServedCount": 69,
       "countiesServed": [
         "Anderson",
@@ -210,11 +210,11 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 22,
+      "totalEntities": 23,
       "generationFacilities": 16,
       "substationAndDcTieCount": 5,
       "corridorCount": 0,
-      "derAndLflCount": 1,
+      "derAndLflCount": 2,
       "totalGenerationMw": 18976.6,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -224,9 +224,9 @@
       },
       "corridorTotalMva": 0,
       "corridorTotalKm": 0,
-      "derAndLflTotalMw": 1000,
-      "flexibleCurtailableMw": 850,
-      "countiesServedCount": 9,
+      "derAndLflTotalMw": 1500,
+      "flexibleCurtailableMw": 950,
+      "countiesServedCount": 10,
       "countiesServed": [
         "Chambers",
         "Fort Bend",
@@ -236,15 +236,18 @@
         "Nolan",
         "Oldham",
         "Pecos",
-        "Tom Green"
+        "Tom Green",
+        "Travis"
       ],
       "zones": [
         "HOUSTON",
         "NON_ERCOT_SPP",
         "NORTH",
+        "SOUTH",
         "WEST"
       ],
       "rawAliases": [
+        "Base Power / Tesla Electric / Sunrun / NRG Renew Home",
         "NRG Cedar Bayou Development Company LLC",
         "NRG Energy",
         "NRG Energy (Reliant/Vivint) · Renew Home · Google Cloud · ecobee",
@@ -772,6 +775,59 @@
     },
     {
       "rank": 14,
+      "canonicalOperator": "Invenergy",
+      "roles": [
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 27,
+      "generationFacilities": 18,
+      "substationAndDcTieCount": 9,
+      "corridorCount": 0,
+      "derAndLflCount": 0,
+      "totalGenerationMw": 6611,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {
+        "solar": 2620,
+        "wind": 3991
+      },
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 0,
+      "flexibleCurtailableMw": 0,
+      "countiesServedCount": 15,
+      "countiesServed": [
+        "Castro",
+        "Dickens",
+        "Ector",
+        "Franklin",
+        "Galveston",
+        "Glasscock",
+        "Howard",
+        "Irion",
+        "Lamar",
+        "Martin",
+        "Mills",
+        "Nolan",
+        "Red River",
+        "Roberts",
+        "Scurry"
+      ],
+      "zones": [
+        "HOUSTON",
+        "NON_ERCOT_SPP",
+        "NORTH",
+        "PANHANDLE",
+        "WEST"
+      ],
+      "rawAliases": [
+        "BOEM / Hecate Energy Gulf Wind / Invenergy (Proposed)",
+        "Invenergy",
+        "Invenergy Services LLC"
+      ]
+    },
+    {
+      "rank": 15,
       "canonicalOperator": "AEP / SWEPCO (SPP)",
       "roles": [
         "ai_lfl",
@@ -823,7 +879,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 16,
       "canonicalOperator": "El Paso Electric (WECC)",
       "roles": [
         "ai_lfl",
@@ -864,7 +920,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 17,
       "canonicalOperator": "Bluebonnet Electric Coop",
       "roles": [
         "transmission"
@@ -900,7 +956,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 18,
       "canonicalOperator": "Bandera Electric Coop",
       "roles": [
         "transmission"
@@ -929,56 +985,6 @@
       "rawAliases": [
         "Bandera Electric Coop, Inc",
         "Bandera Electric Cooperative"
-      ]
-    },
-    {
-      "rank": 18,
-      "canonicalOperator": "Invenergy",
-      "roles": [
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 26,
-      "generationFacilities": 17,
-      "substationAndDcTieCount": 9,
-      "corridorCount": 0,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 4611,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {
-        "solar": 2620,
-        "wind": 1991
-      },
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 14,
-      "countiesServed": [
-        "Castro",
-        "Dickens",
-        "Ector",
-        "Franklin",
-        "Glasscock",
-        "Howard",
-        "Irion",
-        "Lamar",
-        "Martin",
-        "Mills",
-        "Nolan",
-        "Red River",
-        "Roberts",
-        "Scurry"
-      ],
-      "zones": [
-        "NON_ERCOT_SPP",
-        "NORTH",
-        "PANHANDLE",
-        "WEST"
-      ],
-      "rawAliases": [
-        "Invenergy",
-        "Invenergy Services LLC"
       ]
     },
     {

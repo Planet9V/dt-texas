@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T08:17:28.025Z",
+  "generatedAt": "2026-12-18T08:23:44.714Z",
   "summary": {
     "evaluatedSubstationsGe138Kv": 5005,
-    "avgEstimatedHostingHeadroomMw": 722,
+    "avgEstimatedHostingHeadroomMw": 721,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
         "substationsCount": 867,
-        "avgHeadroomMw": 12,
-        "maxHeadroomMw": 1978,
-        "gtcPenaltyMw": 1570
+        "avgHeadroomMw": 9,
+        "maxHeadroomMw": 1798,
+        "gtcPenaltyMw": 1750
       },
       "NORTH": {
         "substationsCount": 1462,
@@ -19,7 +19,7 @@
       },
       "HOUSTON": {
         "substationsCount": 963,
-        "avgHeadroomMw": 2358,
+        "avgHeadroomMw": 2361,
         "maxHeadroomMw": 8031,
         "gtcPenaltyMw": 110
       },
@@ -49,9 +49,9 @@
       },
       "PANHANDLE": {
         "substationsCount": 63,
-        "avgHeadroomMw": 586,
-        "maxHeadroomMw": 6194,
-        "gtcPenaltyMw": 290
+        "avgHeadroomMw": 531,
+        "maxHeadroomMw": 6084,
+        "gtcPenaltyMw": 400
       }
     }
   },
@@ -198,14 +198,15 @@
       "renewableGen25KmMw": 1797,
       "existingAiLflCount25Km": 2,
       "existingAiLfl25KmMw": 725,
-      "gtcPenaltyMw": 290,
+      "gtcPenaltyMw": 400,
       "activeZoneConstraints": [
         "con-gtc-panhandle",
-        "con-wscr-harmonics-pmu"
+        "con-wscr-harmonics-pmu",
+        "con-crez-panhandle-pst-dlr-2026"
       ],
-      "estimatedHostingHeadroomMw": 6194,
-      "lflHostingScore": 8277,
-      "gfmBessSitingScore": 2834.9
+      "estimatedHostingHeadroomMw": 6084,
+      "lflHostingScore": 8167,
+      "gfmBessSitingScore": 2988.9
     },
     {
       "rank": 7,
@@ -2568,7 +2569,7 @@
       "renewableGen25KmMw": 2009.1,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2577,9 +2578,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 1978,
-      "lflHostingScore": 3793.2,
-      "gfmBessSitingScore": 6201.2
+      "estimatedHostingHeadroomMw": 1798,
+      "lflHostingScore": 3613.2,
+      "gfmBessSitingScore": 6453.2
     },
     {
       "rank": 2,
@@ -2598,7 +2599,7 @@
       "renewableGen25KmMw": 979.8,
       "existingAiLflCount25Km": 3,
       "existingAiLfl25KmMw": 2885,
-      "gtcPenaltyMw": 2883,
+      "gtcPenaltyMw": 3288,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2609,7 +2610,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 383.2,
-      "gfmBessSitingScore": 5804.1
+      "gfmBessSitingScore": 6371.1
     },
     {
       "rank": 3,
@@ -2628,7 +2629,7 @@
       "renewableGen25KmMw": 2196.5,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 2000,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2637,9 +2638,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 501,
-      "lflHostingScore": 1656.2,
-      "gfmBessSitingScore": 5666.8
+      "estimatedHostingHeadroomMw": 321,
+      "lflHostingScore": 1476.2,
+      "gfmBessSitingScore": 5918.8
     },
     {
       "rank": 4,
@@ -2658,7 +2659,7 @@
       "renewableGen25KmMw": 2500,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 800,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2667,9 +2668,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 1026,
-      "lflHostingScore": 2247.6,
-      "gfmBessSitingScore": 5473
+      "estimatedHostingHeadroomMw": 846,
+      "lflHostingScore": 2067.6,
+      "gfmBessSitingScore": 5725
     },
     {
       "rank": 5,
@@ -2688,7 +2689,7 @@
       "renewableGen25KmMw": 1831.12,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2697,9 +2698,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 1173,
-      "lflHostingScore": 2502.6,
-      "gfmBessSitingScore": 5308.9
+      "estimatedHostingHeadroomMw": 993,
+      "lflHostingScore": 2322.6,
+      "gfmBessSitingScore": 5560.9
     },
     {
       "rank": 6,
@@ -2718,7 +2719,7 @@
       "renewableGen25KmMw": 326.1,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 2158,
+      "gtcPenaltyMw": 2338,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2727,9 +2728,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 192,
-      "lflHostingScore": 1365,
-      "gfmBessSitingScore": 5305.3
+      "estimatedHostingHeadroomMw": 12,
+      "lflHostingScore": 1185,
+      "gfmBessSitingScore": 5557.3
     },
     {
       "rank": 7,
@@ -2748,7 +2749,7 @@
       "renewableGen25KmMw": 2975.6,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 800,
-      "gtcPenaltyMw": 2383,
+      "gtcPenaltyMw": 2563,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2759,7 +2760,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 321.6,
-      "gfmBessSitingScore": 5277.7
+      "gfmBessSitingScore": 5529.7
     },
     {
       "rank": 8,
@@ -2778,7 +2779,7 @@
       "renewableGen25KmMw": 4446.2,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 280,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2787,9 +2788,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 508,
-      "lflHostingScore": 1208.1,
-      "gfmBessSitingScore": 5144.2
+      "estimatedHostingHeadroomMw": 328,
+      "lflHostingScore": 1028.1,
+      "gfmBessSitingScore": 5396.2
     },
     {
       "rank": 9,
@@ -2808,7 +2809,7 @@
       "renewableGen25KmMw": 979.8,
       "existingAiLflCount25Km": 2,
       "existingAiLfl25KmMw": 2720,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2817,9 +2818,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 389,
-      "lflHostingScore": 1495.2,
-      "gfmBessSitingScore": 5130.9
+      "estimatedHostingHeadroomMw": 209,
+      "lflHostingScore": 1315.2,
+      "gfmBessSitingScore": 5382.9
     },
     {
       "rank": 10,
@@ -2838,7 +2839,7 @@
       "renewableGen25KmMw": 2294.4,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2847,9 +2848,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 871,
-      "lflHostingScore": 1981.8,
-      "gfmBessSitingScore": 5101
+      "estimatedHostingHeadroomMw": 691,
+      "lflHostingScore": 1801.8,
+      "gfmBessSitingScore": 5353
     },
     {
       "rank": 11,
@@ -2868,7 +2869,7 @@
       "renewableGen25KmMw": 3084.9,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2877,9 +2878,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 560,
-      "lflHostingScore": 1456,
-      "gfmBessSitingScore": 5057.7
+      "estimatedHostingHeadroomMw": 380,
+      "lflHostingScore": 1276,
+      "gfmBessSitingScore": 5309.7
     },
     {
       "rank": 12,
@@ -2898,7 +2899,7 @@
       "renewableGen25KmMw": 3271.3,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2907,9 +2908,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 337,
-      "lflHostingScore": 1074.1,
-      "gfmBessSitingScore": 4843
+      "estimatedHostingHeadroomMw": 157,
+      "lflHostingScore": 894.1,
+      "gfmBessSitingScore": 5095
     },
     {
       "rank": 13,
@@ -2928,7 +2929,7 @@
       "renewableGen25KmMw": 326.1,
       "existingAiLflCount25Km": 0,
       "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2937,9 +2938,9 @@
         "con-ags-esr-nogrr272",
         "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 1130,
-      "lflHostingScore": 2513,
-      "gfmBessSitingScore": 4832.1
+      "estimatedHostingHeadroomMw": 950,
+      "lflHostingScore": 2333,
+      "gfmBessSitingScore": 5084.1
     },
     {
       "rank": 14,
@@ -2958,7 +2959,7 @@
       "renewableGen25KmMw": 3679.1,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 2000,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2969,10 +2970,160 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 298,
-      "gfmBessSitingScore": 4755.7
+      "gfmBessSitingScore": 5007.7
     },
     {
       "rank": 15,
+      "id": "hifld-sub-300641",
+      "name": "San Angelo Red Creek",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Tom Green",
+      "voltageKv": 345,
+      "lat": 31.5291,
+      "lon": -100.32121,
+      "connectedCorridorCount": 10,
+      "connectedCorridorMva": 7400,
+      "nearbyGenCount25Km": 6,
+      "dispatchableGen25KmMw": 100,
+      "renewableGen25KmMw": 837.8,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 481,
+      "lflHostingScore": 1599,
+      "gfmBessSitingScore": 4893.2
+    },
+    {
+      "rank": 16,
+      "id": "hifld-sub-304832",
+      "name": "Rio Pecos",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Crockett",
+      "voltageKv": 138,
+      "lat": 31.08498,
+      "lon": -102.36485,
+      "connectedCorridorCount": 8,
+      "connectedCorridorMva": 2240,
+      "nearbyGenCount25Km": 37,
+      "dispatchableGen25KmMw": 1276,
+      "renewableGen25KmMw": 5056.2,
+      "existingAiLflCount25Km": 1,
+      "existingAiLfl25KmMw": 280,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 396.1,
+      "gfmBessSitingScore": 4879.7
+    },
+    {
+      "rank": 17,
+      "id": "hifld-sub-305803",
+      "name": "Key 345 kV Substation (HIFLD #305803)",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Borden",
+      "voltageKv": 345,
+      "lat": 32.72124,
+      "lon": -101.633,
+      "connectedCorridorCount": 4,
+      "connectedCorridorMva": 4800,
+      "nearbyGenCount25Km": 14,
+      "dispatchableGen25KmMw": 550,
+      "renewableGen25KmMw": 2650.7,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 183,
+      "lflHostingScore": 947,
+      "gfmBessSitingScore": 4877.7
+    },
+    {
+      "rank": 18,
+      "id": "hifld-sub-301401",
+      "name": "Abilene Mulberry Creek",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Jones",
+      "voltageKv": 345,
+      "lat": 32.52406,
+      "lon": -99.82256,
+      "connectedCorridorCount": 8,
+      "connectedCorridorMva": 7760,
+      "nearbyGenCount25Km": 8,
+      "dispatchableGen25KmMw": 322.2,
+      "renewableGen25KmMw": 200,
+      "existingAiLflCount25Km": 2,
+      "existingAiLfl25KmMw": 2100,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 874.8,
+      "gfmBessSitingScore": 4760
+    },
+    {
+      "rank": 19,
+      "id": "hifld-sub-309862",
+      "name": "Bakersfield",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Pecos",
+      "voltageKv": 345,
+      "lat": 30.97625,
+      "lon": -102.28908,
+      "connectedCorridorCount": 3,
+      "connectedCorridorMva": 3600,
+      "nearbyGenCount25Km": 25,
+      "dispatchableGen25KmMw": 778,
+      "renewableGen25KmMw": 3170,
+      "existingAiLflCount25Km": 1,
+      "existingAiLfl25KmMw": 280,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 560.2,
+      "gfmBessSitingScore": 4759.5
+    },
+    {
+      "rank": 20,
       "id": "hifld-sub-304597",
       "name": "Parish",
       "category": "substation",
@@ -2997,7 +3148,67 @@
       "gfmBessSitingScore": 4731.9
     },
     {
-      "rank": 16,
+      "rank": 21,
+      "id": "hifld-sub-308253",
+      "name": "Forsan 345 kV Substation (HIFLD #308253)",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Howard",
+      "voltageKv": 345,
+      "lat": 32.1003,
+      "lon": -101.45233,
+      "connectedCorridorCount": 5,
+      "connectedCorridorMva": 6000,
+      "nearbyGenCount25Km": 12,
+      "dispatchableGen25KmMw": 268.4,
+      "renewableGen25KmMw": 1264.2,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 232,
+      "lflHostingScore": 1153.5,
+      "gfmBessSitingScore": 4692.5
+    },
+    {
+      "rank": 22,
+      "id": "tx-sub-solstice",
+      "name": "AEP Texas Solstice 765/345/138 kV Permian Hub",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Pecos",
+      "voltageKv": 765,
+      "lat": 30.892,
+      "lon": -102.879,
+      "connectedCorridorCount": 1,
+      "connectedCorridorMva": 5500,
+      "nearbyGenCount25Km": 14,
+      "dispatchableGen25KmMw": 751.5,
+      "renewableGen25KmMw": 704,
+      "existingAiLflCount25Km": 1,
+      "existingAiLfl25KmMw": 2000,
+      "gtcPenaltyMw": 1975,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 585.1,
+      "gfmBessSitingScore": 4686.4
+    },
+    {
+      "rank": 23,
       "id": "hifld-sub-306302",
       "name": "Venus",
       "category": "substation",
@@ -3023,216 +3234,6 @@
       "gfmBessSitingScore": 4664
     },
     {
-      "rank": 17,
-      "id": "hifld-sub-300641",
-      "name": "San Angelo Red Creek",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Tom Green",
-      "voltageKv": 345,
-      "lat": 31.5291,
-      "lon": -100.32121,
-      "connectedCorridorCount": 10,
-      "connectedCorridorMva": 7400,
-      "nearbyGenCount25Km": 6,
-      "dispatchableGen25KmMw": 100,
-      "renewableGen25KmMw": 837.8,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 661,
-      "lflHostingScore": 1779,
-      "gfmBessSitingScore": 4641.2
-    },
-    {
-      "rank": 18,
-      "id": "hifld-sub-304832",
-      "name": "Rio Pecos",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Crockett",
-      "voltageKv": 138,
-      "lat": 31.08498,
-      "lon": -102.36485,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 2240,
-      "nearbyGenCount25Km": 37,
-      "dispatchableGen25KmMw": 1276,
-      "renewableGen25KmMw": 5056.2,
-      "existingAiLflCount25Km": 1,
-      "existingAiLfl25KmMw": 280,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 396.1,
-      "gfmBessSitingScore": 4627.7
-    },
-    {
-      "rank": 19,
-      "id": "hifld-sub-305803",
-      "name": "Key 345 kV Substation (HIFLD #305803)",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Borden",
-      "voltageKv": 345,
-      "lat": 32.72124,
-      "lon": -101.633,
-      "connectedCorridorCount": 4,
-      "connectedCorridorMva": 4800,
-      "nearbyGenCount25Km": 14,
-      "dispatchableGen25KmMw": 550,
-      "renewableGen25KmMw": 2650.7,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 363,
-      "lflHostingScore": 1127,
-      "gfmBessSitingScore": 4625.7
-    },
-    {
-      "rank": 20,
-      "id": "hifld-sub-301401",
-      "name": "Abilene Mulberry Creek",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Jones",
-      "voltageKv": 345,
-      "lat": 32.52406,
-      "lon": -99.82256,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 7760,
-      "nearbyGenCount25Km": 8,
-      "dispatchableGen25KmMw": 322.2,
-      "renewableGen25KmMw": 200,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 2100,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 874.8,
-      "gfmBessSitingScore": 4508
-    },
-    {
-      "rank": 21,
-      "id": "hifld-sub-309862",
-      "name": "Bakersfield",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Pecos",
-      "voltageKv": 345,
-      "lat": 30.97625,
-      "lon": -102.28908,
-      "connectedCorridorCount": 3,
-      "connectedCorridorMva": 3600,
-      "nearbyGenCount25Km": 25,
-      "dispatchableGen25KmMw": 778,
-      "renewableGen25KmMw": 3170,
-      "existingAiLflCount25Km": 1,
-      "existingAiLfl25KmMw": 280,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 68,
-      "lflHostingScore": 628.2,
-      "gfmBessSitingScore": 4507.5
-    },
-    {
-      "rank": 22,
-      "id": "hifld-sub-308253",
-      "name": "Forsan 345 kV Substation (HIFLD #308253)",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Howard",
-      "voltageKv": 345,
-      "lat": 32.1003,
-      "lon": -101.45233,
-      "connectedCorridorCount": 5,
-      "connectedCorridorMva": 6000,
-      "nearbyGenCount25Km": 12,
-      "dispatchableGen25KmMw": 268.4,
-      "renewableGen25KmMw": 1264.2,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 1570,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 412,
-      "lflHostingScore": 1333.5,
-      "gfmBessSitingScore": 4440.5
-    },
-    {
-      "rank": 23,
-      "id": "tx-sub-solstice",
-      "name": "AEP Texas Solstice 765/345/138 kV Permian Hub",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Pecos",
-      "voltageKv": 765,
-      "lat": 30.892,
-      "lon": -102.879,
-      "connectedCorridorCount": 1,
-      "connectedCorridorMva": 5500,
-      "nearbyGenCount25Km": 14,
-      "dispatchableGen25KmMw": 751.5,
-      "renewableGen25KmMw": 704,
-      "existingAiLflCount25Km": 1,
-      "existingAiLfl25KmMw": 2000,
-      "gtcPenaltyMw": 1795,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 585.1,
-      "gfmBessSitingScore": 4434.4
-    },
-    {
       "rank": 24,
       "id": "hifld-sub-302726",
       "name": "Woodward-Tap1",
@@ -3249,7 +3250,7 @@
       "renewableGen25KmMw": 5056.2,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 280,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -3260,7 +3261,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 208.1,
-      "gfmBessSitingScore": 4347.7
+      "gfmBessSitingScore": 4599.7
     },
     {
       "rank": 25,
@@ -3279,7 +3280,7 @@
       "renewableGen25KmMw": 979.8,
       "existingAiLflCount25Km": 2,
       "existingAiLfl25KmMw": 2720,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -3290,7 +3291,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 632.2,
-      "gfmBessSitingScore": 4340.9
+      "gfmBessSitingScore": 4592.9
     },
     {
       "rank": 26,
@@ -3309,7 +3310,7 @@
       "renewableGen25KmMw": 3406.2,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 800,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -3320,7 +3321,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 435.6,
-      "gfmBessSitingScore": 4280.2
+      "gfmBessSitingScore": 4532.2
     },
     {
       "rank": 27,
@@ -3339,7 +3340,7 @@
       "renewableGen25KmMw": 4925.2,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 280,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -3350,36 +3351,10 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 172.1,
-      "gfmBessSitingScore": 4231.8
+      "gfmBessSitingScore": 4483.8
     },
     {
       "rank": 28,
-      "id": "hifld-sub-310361",
-      "name": "Royse",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Rockwall",
-      "voltageKv": 345,
-      "lat": 32.96925,
-      "lon": -96.35077,
-      "connectedCorridorCount": 16,
-      "connectedCorridorMva": 13680,
-      "nearbyGenCount25Km": 16,
-      "dispatchableGen25KmMw": 2370,
-      "renewableGen25KmMw": 521,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 220,
-      "activeZoneConstraints": [
-        "con-lfl-ramp",
-        "con-tx-hvdc-vft-async-independence"
-      ],
-      "estimatedHostingHeadroomMw": 4224,
-      "lflHostingScore": 6465.6,
-      "gfmBessSitingScore": 4210.4
-    },
-    {
-      "rank": 29,
       "id": "hifld-sub-307083",
       "name": "Moss Switchyard",
       "category": "substation",
@@ -3395,7 +3370,7 @@
       "renewableGen25KmMw": 1496.2,
       "existingAiLflCount25Km": 3,
       "existingAiLfl25KmMw": 2885,
-      "gtcPenaltyMw": 1570,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -3406,33 +3381,67 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 405.7,
-      "gfmBessSitingScore": 4181.7
+      "gfmBessSitingScore": 4433.7
+    },
+    {
+      "rank": 29,
+      "id": "hifld-sub-302823",
+      "name": "Gail 345 kV Substation (HIFLD #302823)",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Borden",
+      "voltageKv": 345,
+      "lat": 32.64803,
+      "lon": -101.3958,
+      "connectedCorridorCount": 4,
+      "connectedCorridorMva": 4800,
+      "nearbyGenCount25Km": 8,
+      "dispatchableGen25KmMw": 150,
+      "renewableGen25KmMw": 1321,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 1750,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 732,
+      "gfmBessSitingScore": 4412.4
     },
     {
       "rank": 30,
-      "id": "hifld-sub-309190",
-      "name": "Tule Canyon",
+      "id": "hifld-sub-303476",
+      "name": "West Shackelford",
       "category": "substation",
-      "ercotZone": "PANHANDLE",
-      "county": "Briscoe",
+      "ercotZone": "WEST",
+      "county": "Shackelford",
       "voltageKv": 345,
-      "lat": 34.43227,
-      "lon": -101.35964,
-      "connectedCorridorCount": 10,
-      "connectedCorridorMva": 12000,
-      "nearbyGenCount25Km": 4,
-      "dispatchableGen25KmMw": 0,
-      "renewableGen25KmMw": 1350,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 290,
+      "lat": 32.63565,
+      "lon": -99.53773,
+      "connectedCorridorCount": 6,
+      "connectedCorridorMva": 5360,
+      "nearbyGenCount25Km": 6,
+      "dispatchableGen25KmMw": 2.2,
+      "renewableGen25KmMw": 915.6,
+      "existingAiLflCount25Km": 2,
+      "existingAiLfl25KmMw": 2800,
+      "gtcPenaltyMw": 1750,
       "activeZoneConstraints": [
-        "con-gtc-panhandle",
-        "con-wscr-harmonics-pmu"
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
       ],
-      "estimatedHostingHeadroomMw": 3122,
-      "lflHostingScore": 4922,
-      "gfmBessSitingScore": 4178.5
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 384.2,
+      "gfmBessSitingScore": 4410.5
     }
   ],
   "top5ByZone": {
@@ -4064,14 +4073,15 @@
         "renewableGen25KmMw": 1797,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 290,
+        "gtcPenaltyMw": 400,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
-          "con-wscr-harmonics-pmu"
+          "con-wscr-harmonics-pmu",
+          "con-crez-panhandle-pst-dlr-2026"
         ],
-        "estimatedHostingHeadroomMw": 6194,
-        "lflHostingScore": 8277,
-        "gfmBessSitingScore": 2834.9
+        "estimatedHostingHeadroomMw": 6084,
+        "lflHostingScore": 8167,
+        "gfmBessSitingScore": 2988.9
       },
       {
         "rank": 2,
@@ -4090,14 +4100,15 @@
         "renewableGen25KmMw": 902.3,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 290,
+        "gtcPenaltyMw": 538,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
-          "con-wscr-harmonics-pmu"
+          "con-wscr-harmonics-pmu",
+          "con-crez-panhandle-pst-dlr-2026"
         ],
-        "estimatedHostingHeadroomMw": 5090,
-        "lflHostingScore": 6569.9,
-        "gfmBessSitingScore": 1109.3
+        "estimatedHostingHeadroomMw": 4842,
+        "lflHostingScore": 6321.9,
+        "gfmBessSitingScore": 1456.5
       },
       {
         "rank": 3,
@@ -4116,14 +4127,15 @@
         "renewableGen25KmMw": 1797,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 290,
+        "gtcPenaltyMw": 400,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
-          "con-wscr-harmonics-pmu"
+          "con-wscr-harmonics-pmu",
+          "con-crez-panhandle-pst-dlr-2026"
         ],
-        "estimatedHostingHeadroomMw": 4694,
-        "lflHostingScore": 5877,
-        "gfmBessSitingScore": 1334.9
+        "estimatedHostingHeadroomMw": 4584,
+        "lflHostingScore": 5767,
+        "gfmBessSitingScore": 1488.9
       },
       {
         "rank": 4,
@@ -4142,14 +4154,15 @@
         "renewableGen25KmMw": 997.3,
         "existingAiLflCount25Km": 3,
         "existingAiLfl25KmMw": 1325,
-        "gtcPenaltyMw": 290,
+        "gtcPenaltyMw": 400,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
-          "con-wscr-harmonics-pmu"
+          "con-wscr-harmonics-pmu",
+          "con-crez-panhandle-pst-dlr-2026"
         ],
-        "estimatedHostingHeadroomMw": 4328,
-        "lflHostingScore": 5421,
-        "gfmBessSitingScore": 1055.1
+        "estimatedHostingHeadroomMw": 4218,
+        "lflHostingScore": 5311,
+        "gfmBessSitingScore": 1209.1
       },
       {
         "rank": 5,
@@ -4168,14 +4181,15 @@
         "renewableGen25KmMw": 1350,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 290,
+        "gtcPenaltyMw": 400,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
-          "con-wscr-harmonics-pmu"
+          "con-wscr-harmonics-pmu",
+          "con-crez-panhandle-pst-dlr-2026"
         ],
-        "estimatedHostingHeadroomMw": 3122,
-        "lflHostingScore": 4922,
-        "gfmBessSitingScore": 4178.5
+        "estimatedHostingHeadroomMw": 3012,
+        "lflHostingScore": 4812,
+        "gfmBessSitingScore": 4332.5
       }
     ],
     "SOUTH": [
@@ -4328,7 +4342,7 @@
         "renewableGen25KmMw": 2009.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 1570,
+        "gtcPenaltyMw": 1750,
         "activeZoneConstraints": [
           "con-gtc-west-export",
           "con-gtc-mccamey",
@@ -4337,9 +4351,9 @@
           "con-ags-esr-nogrr272",
           "con-ercot-west-lmp-bifurcation"
         ],
-        "estimatedHostingHeadroomMw": 1978,
-        "lflHostingScore": 3793.2,
-        "gfmBessSitingScore": 6201.2
+        "estimatedHostingHeadroomMw": 1798,
+        "lflHostingScore": 3613.2,
+        "gfmBessSitingScore": 6453.2
       },
       {
         "rank": 2,
@@ -4358,7 +4372,7 @@
         "renewableGen25KmMw": 326.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 1570,
+        "gtcPenaltyMw": 1750,
         "activeZoneConstraints": [
           "con-gtc-west-export",
           "con-gtc-mccamey",
@@ -4367,9 +4381,9 @@
           "con-ags-esr-nogrr272",
           "con-ercot-west-lmp-bifurcation"
         ],
-        "estimatedHostingHeadroomMw": 1130,
-        "lflHostingScore": 2513,
-        "gfmBessSitingScore": 4832.1
+        "estimatedHostingHeadroomMw": 950,
+        "lflHostingScore": 2333,
+        "gfmBessSitingScore": 5084.1
       },
       {
         "rank": 3,
@@ -4388,7 +4402,7 @@
         "renewableGen25KmMw": 1831.12,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 1570,
+        "gtcPenaltyMw": 1750,
         "activeZoneConstraints": [
           "con-gtc-west-export",
           "con-gtc-mccamey",
@@ -4397,9 +4411,9 @@
           "con-ags-esr-nogrr272",
           "con-ercot-west-lmp-bifurcation"
         ],
-        "estimatedHostingHeadroomMw": 1173,
-        "lflHostingScore": 2502.6,
-        "gfmBessSitingScore": 5308.9
+        "estimatedHostingHeadroomMw": 993,
+        "lflHostingScore": 2322.6,
+        "gfmBessSitingScore": 5560.9
       },
       {
         "rank": 4,
@@ -4418,7 +4432,7 @@
         "renewableGen25KmMw": 2500,
         "existingAiLflCount25Km": 1,
         "existingAiLfl25KmMw": 800,
-        "gtcPenaltyMw": 1570,
+        "gtcPenaltyMw": 1750,
         "activeZoneConstraints": [
           "con-gtc-west-export",
           "con-gtc-mccamey",
@@ -4427,9 +4441,9 @@
           "con-ags-esr-nogrr272",
           "con-ercot-west-lmp-bifurcation"
         ],
-        "estimatedHostingHeadroomMw": 1026,
-        "lflHostingScore": 2247.6,
-        "gfmBessSitingScore": 5473
+        "estimatedHostingHeadroomMw": 846,
+        "lflHostingScore": 2067.6,
+        "gfmBessSitingScore": 5725
       },
       {
         "rank": 5,
@@ -4448,7 +4462,7 @@
         "renewableGen25KmMw": 2294.4,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 1570,
+        "gtcPenaltyMw": 1750,
         "activeZoneConstraints": [
           "con-gtc-west-export",
           "con-gtc-mccamey",
@@ -4457,9 +4471,9 @@
           "con-ags-esr-nogrr272",
           "con-ercot-west-lmp-bifurcation"
         ],
-        "estimatedHostingHeadroomMw": 871,
-        "lflHostingScore": 1981.8,
-        "gfmBessSitingScore": 5101
+        "estimatedHostingHeadroomMw": 691,
+        "lflHostingScore": 1801.8,
+        "gfmBessSitingScore": 5353
       }
     ]
   }

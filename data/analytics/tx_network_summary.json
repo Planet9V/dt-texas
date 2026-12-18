@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:17:25.813Z",
+  "generatedAt": "2026-12-18T08:23:41.987Z",
   "totals": {
-    "fixedAssets": 7960,
+    "fixedAssets": 7961,
     "corridors": 5033,
-    "derAndLoads": 104,
-    "totalGenerationMw": 372583.05,
+    "derAndLoads": 106,
+    "totalGenerationMw": 374583.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 54898,
+    "totalAiLflMw": 55748,
     "coveredCounties": 254
   },
   "zones": [
@@ -76,12 +76,12 @@
     {
       "zone": "HOUSTON",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1294,
+      "fixedAssetsCount": 1295,
       "substationCount": 1000,
       "dcTieCount": 0,
       "gasHubCount": 1,
-      "generatorFacilitiesCount": 293,
-      "totalNameplateMw": 67431.7,
+      "generatorFacilitiesCount": 294,
+      "totalNameplateMw": 69431.7,
       "operationalMw": 55528.8,
       "underConstructionMw": 6555,
       "plannedQueueMw": 5347.9,
@@ -116,8 +116,8 @@
           "mw": 2736.8
         },
         "wind": {
-          "count": 5,
-          "mw": 959.9
+          "count": 6,
+          "mw": 2959.9
         },
         "gas_power": {
           "count": 1,
@@ -186,10 +186,10 @@
       "corridorCount": 560,
       "corridorTotalMva": 237900,
       "corridorTotalKm": 14514.63,
-      "derAndLflCount": 14,
-      "derAndLflMw": 18202,
-      "aiDatacenterLflMw": 18202,
-      "flexibleCurtailableMw": 2920
+      "derAndLflCount": 15,
+      "derAndLflMw": 19052,
+      "aiDatacenterLflMw": 19052,
+      "flexibleCurtailableMw": 3005
     },
     {
       "zone": "SOUTH",
@@ -261,10 +261,10 @@
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
       "corridorTotalKm": 17255.34,
-      "derAndLflCount": 29,
-      "derAndLflMw": 14267,
+      "derAndLflCount": 30,
+      "derAndLflMw": 14767,
       "aiDatacenterLflMw": 12258,
-      "flexibleCurtailableMw": 2804
+      "flexibleCurtailableMw": 2904
     },
     {
       "zone": "PANHANDLE",
@@ -997,6 +997,25 @@
     },
     {
       "rank": 30,
+      "id": "hifld-sub-302987",
+      "name": "El Mar",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Loving",
+      "voltageKv": 138,
+      "lat": 31.78813,
+      "lon": -103.61984,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 560,
+      "maxConnectedKv": 138,
+      "directLinkedDerLflCount": 2,
+      "directLinkedDerLflMw": 5882,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 5882,
+      "compositeExposureScore": 9383
+    },
+    {
+      "rank": 31,
       "id": "hifld-sub-306801",
       "name": "Northwest Carrollton",
       "category": "substation",
@@ -1015,7 +1034,7 @@
       "compositeExposureScore": 9210
     },
     {
-      "rank": 31,
+      "rank": 32,
       "id": "hifld-sub-303708",
       "name": "Ph Robinson",
       "category": "substation",
@@ -1034,7 +1053,7 @@
       "compositeExposureScore": 9142.5
     },
     {
-      "rank": 32,
+      "rank": 33,
       "id": "hifld-sub-300463",
       "name": "Dow Velasco",
       "category": "substation",
@@ -1053,7 +1072,7 @@
       "compositeExposureScore": 9004.5
     },
     {
-      "rank": 33,
+      "rank": 34,
       "id": "hifld-sub-307106",
       "name": "Arlington 345 kV Substation (HIFLD #307106)",
       "category": "substation",
@@ -1072,7 +1091,7 @@
       "compositeExposureScore": 9000
     },
     {
-      "rank": 34,
+      "rank": 35,
       "id": "hifld-sub-304964",
       "name": "Cagnon Road",
       "category": "substation",
@@ -1091,7 +1110,7 @@
       "compositeExposureScore": 8925
     },
     {
-      "rank": 35,
+      "rank": 36,
       "id": "hifld-sub-300812",
       "name": "Colorado City 345 kV Substation (HIFLD #300812)",
       "category": "substation",
@@ -1110,7 +1129,83 @@
       "compositeExposureScore": 8880
     },
     {
-      "rank": 36,
+      "rank": 37,
+      "id": "osm-sub-w1006401476",
+      "name": "Lindley Ranch Substation",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Reeves",
+      "voltageKv": 138,
+      "lat": 31.79558,
+      "lon": -103.73123,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "maxConnectedKv": 138,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 5882,
+      "compositeExposureScore": 8823
+    },
+    {
+      "rank": 38,
+      "id": "osm-sub-w1006404970",
+      "name": "Quarry Field Switching Station",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Loving",
+      "voltageKv": 345,
+      "lat": 31.78297,
+      "lon": -103.6387,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 5882,
+      "compositeExposureScore": 8823
+    },
+    {
+      "rank": 39,
+      "id": "osm-sub-w460073774",
+      "name": "El Mar Substation",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Loving",
+      "voltageKv": 138,
+      "lat": 31.78809,
+      "lon": -103.61987,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "maxConnectedKv": 138,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 5882,
+      "compositeExposureScore": 8823
+    },
+    {
+      "rank": 40,
+      "id": "osm-sub-w460073775",
+      "name": "Anderson Ranch Point of Interconnection",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Loving",
+      "voltageKv": 138,
+      "lat": 31.77991,
+      "lon": -103.48228,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "maxConnectedKv": 138,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 5882,
+      "compositeExposureScore": 8823
+    },
+    {
+      "rank": 41,
       "id": "hifld-sub-302968",
       "name": "Skyline",
       "category": "substation",
@@ -1129,7 +1224,7 @@
       "compositeExposureScore": 8800
     },
     {
-      "rank": 37,
+      "rank": 42,
       "id": "hifld-sub-307083",
       "name": "Moss Switchyard",
       "category": "substation",
@@ -1148,7 +1243,7 @@
       "compositeExposureScore": 8720
     },
     {
-      "rank": 38,
+      "rank": 43,
       "id": "hifld-sub-301020",
       "name": "Scurry",
       "category": "substation",
@@ -1167,7 +1262,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 39,
+      "rank": 44,
       "id": "hifld-sub-304015",
       "name": "Graham 345 kV Substation (HIFLD #304015)",
       "category": "substation",
@@ -1186,7 +1281,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 40,
+      "rank": 45,
       "id": "hifld-sub-310452",
       "name": "Edith Clark",
       "category": "substation",
@@ -1205,7 +1300,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 41,
+      "rank": 46,
       "id": "tx-sub-solstice",
       "name": "AEP Texas Solstice 765/345/138 kV Permian Hub",
       "category": "substation",
@@ -1224,7 +1319,7 @@
       "compositeExposureScore": 8500
     },
     {
-      "rank": 42,
+      "rank": 47,
       "id": "hifld-sub-300276",
       "name": "Elm Creek",
       "category": "substation",
@@ -1243,7 +1338,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 43,
+      "rank": 48,
       "id": "hifld-sub-301751",
       "name": "Twin Oak",
       "category": "substation",
@@ -1262,7 +1357,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 44,
+      "rank": 49,
       "id": "hifld-sub-304658",
       "name": "Slidell 345 kV Substation (HIFLD #304658)",
       "category": "substation",
@@ -1281,7 +1376,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 45,
+      "rank": 50,
       "id": "hifld-sub-307734",
       "name": "Clear Crossing",
       "category": "substation",
@@ -1298,101 +1393,6 @@
       "nearbyAiLflCount15Km": 0,
       "nearbyAiLflMw15Km": 0,
       "compositeExposureScore": 8400
-    },
-    {
-      "rank": 46,
-      "id": "hifld-sub-302357",
-      "name": "Cedar Bayou Plant",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Chambers",
-      "voltageKv": 345,
-      "lat": 29.74806,
-      "lon": -94.9249,
-      "connectedCorridorCount": 15,
-      "connectedCorridorMva": 7880,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 2,
-      "nearbyAiLflMw15Km": 335,
-      "compositeExposureScore": 8382.5
-    },
-    {
-      "rank": 47,
-      "id": "hifld-sub-306109",
-      "name": "Anna",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Collin",
-      "voltageKv": 345,
-      "lat": 33.31789,
-      "lon": -96.63923,
-      "connectedCorridorCount": 10,
-      "connectedCorridorMva": 8320,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8320
-    },
-    {
-      "rank": 48,
-      "id": "hifld-sub-308746",
-      "name": "Mansfield 345 kV Substation (HIFLD #308746)",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Tarrant",
-      "voltageKv": 345,
-      "lat": 32.55133,
-      "lon": -97.0773,
-      "connectedCorridorCount": 4,
-      "connectedCorridorMva": 4800,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 2,
-      "nearbyAiLflMw15Km": 2285,
-      "compositeExposureScore": 8227.5
-    },
-    {
-      "rank": 49,
-      "id": "hifld-sub-306202",
-      "name": "Brittmoore",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.79439,
-      "lon": -95.57257,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 2240,
-      "maxConnectedKv": 138,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 2,
-      "nearbyAiLflMw15Km": 3980,
-      "compositeExposureScore": 8210
-    },
-    {
-      "rank": 50,
-      "id": "tx-sub-zenith",
-      "name": "Zenith 345 kV Substation",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 345,
-      "lat": 30.0124,
-      "lon": -95.7412,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 5700,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 4,
-      "directLinkedDerLflMw": 1645,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8167.5
     }
   ],
   "next15CountyGapTargets": [

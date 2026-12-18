@@ -1101,6 +1101,7 @@ name,bus,carrier,p_nom,p_min_pu,marginal_cost,ramp_limit_up
 "gen-tx-solar-oberon","bus-osm-sub-w172246733",solar,350,0.000,0,0.1000
 "gen-tx-solar-roadrunner","bus-osm-sub-w499938065",solar,497,0.000,0,0.1000
 "gen-tx-solar-samson","bus-hifld-sub-310656",solar,1310,0.000,0,0.1000
+"gen-tx-wind-boem-galveston-wea","bus-hifld-sub-300174",wind,2000,0.000,0,0.0800
 "gen-tx-wind-halesps","bus-hifld-sub-307402",wind,478,0.000,0,0.0800
 "gen-tx-wind-horsehollow","bus-osm-sub-w142658716",wind,735.5,0.000,0,0.0800
 "gen-tx-wind-losvientos","bus-hifld-sub-302402",wind,912,0.000,0,0.0800

@@ -487,6 +487,18 @@ async function startServer() {
   // 4s. Transmission bottleneck & GTC audit (data/analytics/tx_transmission_gtc_audit.json)
   app.get('/api/analytics/transmission-gtc', serveAnalyticsJson('tx_transmission_gtc_audit.json', 'tx_transmission_gtc_audit.json not generated yet'));
 
+  // 4t. EIA-930 4-BA Seam & Jan 2025 BAT Reconciliation (data/analytics/tx_seam_reconciliation_audit.json)
+  app.get('/api/analytics/seam-reconciliation', serveAnalyticsJson('tx_seam_reconciliation_audit.json', 'tx_seam_reconciliation_audit.json not generated yet'));
+
+  // 4u. Generation Fleet HHI & TDSP Stewardship Audit (data/analytics/tx_ownership_and_supplychain_audit.json)
+  app.get('/api/analytics/ownership', serveAnalyticsJson('tx_ownership_and_supplychain_audit.json', 'tx_ownership_and_supplychain_audit.json not generated yet'));
+
+  // 4v. 254-County Extreme Weather & Hazard Exposure Audit (data/analytics/tx_county_hazard_exposure.json)
+  app.get('/api/analytics/hazard-exposure', serveAnalyticsJson('tx_county_hazard_exposure.json', 'tx_county_hazard_exposure.json not generated yet'));
+
+  // 4w. Generator Vintage, Retirement Risk & 345 kV Brownfield Reuse Audit (data/analytics/tx_generator_vintage_and_retirement_risk.json)
+  app.get('/api/analytics/generator-vintage', serveAnalyticsJson('tx_generator_vintage_and_retirement_risk.json', 'tx_generator_vintage_and_retirement_risk.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

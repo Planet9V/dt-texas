@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T08:17:28.914Z",
+  "generatedAt": "2026-12-18T08:23:45.794Z",
   "corpusTotals": {
     "domainsCount": 12,
     "domainsAt100Pct": 12,
-    "branchesCount": 140,
-    "completedBranchesCount": 140,
-    "totalWords": 41328,
-    "avgWordsPerBranch": 295,
-    "totalBranchEntities": 21226,
-    "totalCitations": 220,
-    "provenanceSourcesCount": 158,
-    "distinctHostnamesCount": 94,
-    "maxWaveNumber": 37
+    "branchesCount": 152,
+    "completedBranchesCount": 152,
+    "totalWords": 46217,
+    "avgWordsPerBranch": 304,
+    "totalBranchEntities": 21240,
+    "totalCitations": 232,
+    "provenanceSourcesCount": 170,
+    "distinctHostnamesCount": 98,
+    "maxWaveNumber": 40
   },
   "domainBalance": [
     {
@@ -19,70 +19,70 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "targetBranches": 4,
-      "actualBranches": 15,
-      "completedBranches": 15,
+      "actualBranches": 16,
+      "completedBranches": 16,
       "branchCompletionPct": 100,
-      "totalWords": 4468,
-      "avgWordsPerBranch": 298,
-      "totalBranchEntities": 264,
-      "totalCitations": 25,
-      "provenanceSourcesCount": 15
+      "totalWords": 4877,
+      "avgWordsPerBranch": 305,
+      "totalBranchEntities": 265,
+      "totalCitations": 26,
+      "provenanceSourcesCount": 16
     },
     {
       "domainId": "dom-thermal",
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "targetBranches": 4,
-      "actualBranches": 10,
-      "completedBranches": 10,
+      "actualBranches": 11,
+      "completedBranches": 11,
       "branchCompletionPct": 100,
-      "totalWords": 3196,
-      "avgWordsPerBranch": 320,
-      "totalBranchEntities": 784,
-      "totalCitations": 20,
-      "provenanceSourcesCount": 13
+      "totalWords": 3609,
+      "avgWordsPerBranch": 328,
+      "totalBranchEntities": 786,
+      "totalCitations": 21,
+      "provenanceSourcesCount": 14
     },
     {
       "domainId": "dom-renewables",
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "targetBranches": 4,
-      "actualBranches": 11,
-      "completedBranches": 11,
+      "actualBranches": 13,
+      "completedBranches": 13,
       "branchCompletionPct": 100,
-      "totalWords": 2790,
-      "avgWordsPerBranch": 254,
-      "totalBranchEntities": 2462,
-      "totalCitations": 20,
-      "provenanceSourcesCount": 11
+      "totalWords": 3605,
+      "avgWordsPerBranch": 277,
+      "totalBranchEntities": 2465,
+      "totalCitations": 23,
+      "provenanceSourcesCount": 13
     },
     {
       "domainId": "dom-transmission",
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "targetBranches": 4,
-      "actualBranches": 19,
-      "completedBranches": 19,
+      "actualBranches": 21,
+      "completedBranches": 21,
       "branchCompletionPct": 100,
-      "totalWords": 6174,
-      "avgWordsPerBranch": 325,
-      "totalBranchEntities": 17466,
-      "totalCitations": 37,
-      "provenanceSourcesCount": 21
+      "totalWords": 6981,
+      "avgWordsPerBranch": 332,
+      "totalBranchEntities": 17468,
+      "totalCitations": 39,
+      "provenanceSourcesCount": 23
     },
     {
       "domainId": "dom-distribution",
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "targetBranches": 4,
-      "actualBranches": 14,
-      "completedBranches": 14,
+      "actualBranches": 16,
+      "completedBranches": 16,
       "branchCompletionPct": 100,
-      "totalWords": 3787,
-      "avgWordsPerBranch": 271,
-      "totalBranchEntities": 37,
-      "totalCitations": 20,
-      "provenanceSourcesCount": 16
+      "totalWords": 4594,
+      "avgWordsPerBranch": 287,
+      "totalBranchEntities": 40,
+      "totalCitations": 22,
+      "provenanceSourcesCount": 18
     },
     {
       "domainId": "dom-der-vpp",
@@ -117,42 +117,42 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "targetBranches": 4,
-      "actualBranches": 17,
-      "completedBranches": 17,
+      "actualBranches": 19,
+      "completedBranches": 19,
       "branchCompletionPct": 100,
-      "totalWords": 4674,
-      "avgWordsPerBranch": 275,
-      "totalBranchEntities": 36,
-      "totalCitations": 21,
-      "provenanceSourcesCount": 18
+      "totalWords": 5497,
+      "avgWordsPerBranch": 289,
+      "totalBranchEntities": 38,
+      "totalCitations": 23,
+      "provenanceSourcesCount": 20
     },
     {
       "domainId": "dom-geospatial",
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "targetBranches": 4,
-      "actualBranches": 7,
-      "completedBranches": 7,
+      "actualBranches": 8,
+      "completedBranches": 8,
       "branchCompletionPct": 100,
-      "totalWords": 2428,
-      "avgWordsPerBranch": 347,
+      "totalWords": 2837,
+      "avgWordsPerBranch": 355,
       "totalBranchEntities": 15,
       "totalCitations": 9,
-      "provenanceSourcesCount": 6
+      "provenanceSourcesCount": 7
     },
     {
       "domainId": "dom-telemetry",
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "targetBranches": 4,
-      "actualBranches": 9,
-      "completedBranches": 9,
+      "actualBranches": 10,
+      "completedBranches": 10,
       "branchCompletionPct": 100,
-      "totalWords": 2652,
-      "avgWordsPerBranch": 295,
-      "totalBranchEntities": 21,
-      "totalCitations": 15,
-      "provenanceSourcesCount": 12
+      "totalWords": 3058,
+      "avgWordsPerBranch": 306,
+      "totalBranchEntities": 22,
+      "totalCitations": 16,
+      "provenanceSourcesCount": 13
     },
     {
       "domainId": "dom-resilience",
@@ -186,13 +186,13 @@
   "provenanceDiversity": {
     "byTier": {
       "live_open_api": 7,
-      "regulatory_filing": 80,
-      "public_portal_gis": 69,
+      "regulatory_filing": 88,
+      "public_portal_gis": 73,
       "proprietary_ceii": 2
     },
     "keyInstitutionalDomains": {
-      "ercot.com": 25,
-      "puc.texas.gov": 7,
+      "ercot.com": 28,
+      "puc.texas.gov": 11,
       "eia.gov": 5,
       "usgs.gov": 2,
       "ferc.gov": 3,
@@ -200,19 +200,29 @@
       "rrc.texas.gov": 4,
       "tceq.texas.gov": 1,
       "sec.gov / investor IR": 6,
-      "energy.gov / regulations.gov / .gov": 43,
+      "energy.gov / regulations.gov / .gov": 49,
       "tamu.edu / utexas.edu / .edu": 6,
       "potomaceconomics / epri / ieee": 2
     },
     "topHostnames": [
       {
         "hostname": "ercot.com",
-        "count": 24,
+        "count": 27,
         "publishers": [
           "ERCOT",
           "ERCOT / PUCT",
           "ERCOT System Planning",
           "ERCOT / PUCT Project No. 55718 & 55999"
+        ]
+      },
+      {
+        "hostname": "puc.texas.gov",
+        "count": 6,
+        "publishers": [
+          "Public Utility Commission of Texas",
+          "Public Utility Commission of Texas (PUCT)",
+          "Public Utility Commission of Texas / Gattis Law / Sierra Club TX (Sept 2026)",
+          "ASCE / IEEE Underground Distribution & Texas TDSP Resiliency Filings"
         ]
       },
       {
@@ -236,6 +246,16 @@
         ]
       },
       {
+        "hostname": "interchange.puc.texas.gov",
+        "count": 5,
+        "publishers": [
+          "ERCOT / PUCT",
+          "PUCT / SPP / Wikipedia Texas Power Stations",
+          "PUCT Interchange / AEP Texas / STEC / ERCOT Approved NPRRs",
+          "PUCT Interchange / AEP Texas / Sharyland / WSP"
+        ]
+      },
+      {
         "hostname": "keentelengineering.com",
         "count": 5,
         "publishers": [
@@ -253,16 +273,6 @@
           "Texas A&M University / NREL / EPRI",
           "dt-texas Reliability & Simulation Lab",
           "Texas A&M Electric Grid Test Case Repository / DOE HELICS / NREL"
-        ]
-      },
-      {
-        "hostname": "puc.texas.gov",
-        "count": 4,
-        "publishers": [
-          "Public Utility Commission of Texas",
-          "Public Utility Commission of Texas (PUCT)",
-          "Public Utility Commission of Texas / Gattis Law / Sierra Club TX (Sept 2026)",
-          "ASCE / IEEE Underground Distribution & Texas TDSP Resiliency Filings"
         ]
       },
       {
@@ -294,12 +304,12 @@
         ]
       },
       {
-        "hostname": "interchange.puc.texas.gov",
+        "hostname": "hifld-geoplatform.opendata.arcgis.com",
         "count": 3,
         "publishers": [
-          "ERCOT / PUCT",
-          "PUCT / SPP / Wikipedia Texas Power Stations",
-          "PUCT Interchange / AEP Texas / STEC / ERCOT Approved NPRRs"
+          "DHS / ORNL HIFLD",
+          "dt-texas Collector Pipeline (tx-county-audit.ts & tx-topology-linker.ts)",
+          "DHS ORNL HIFLD / USGS / OpenStreetMap"
         ]
       },
       {
@@ -356,14 +366,6 @@
         "publishers": [
           "GE Vernova / Siemens Energy / Hitachi Energy / SEL / Schneider Electric",
           "GE Vernova / Energy Solutions"
-        ]
-      },
-      {
-        "hostname": "hifld-geoplatform.opendata.arcgis.com",
-        "count": 2,
-        "publishers": [
-          "DHS / ORNL HIFLD",
-          "dt-texas Collector Pipeline (tx-county-audit.ts & tx-topology-linker.ts)"
         ]
       },
       {
@@ -530,10 +532,10 @@
     ]
   },
   "geospatialAndFkQualityGates": {
-    "fixedAssetsCount": 7960,
+    "fixedAssetsCount": 7961,
     "corridorsCount": 5033,
-    "derAndLoadsCount": 104,
-    "imageryViewsCount": 7960,
+    "derAndLoadsCount": 106,
+    "imageryViewsCount": 7961,
     "nullCoordinatesCount": 0,
     "outOfTexasBoundsCount": 0,
     "brokenAssetSourceOrBranchFk": 0,

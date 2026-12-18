@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:17:29.314Z",
+  "generatedAt": "2026-12-18T08:23:46.242Z",
   "totalLayers": 5,
-  "totalPlacemarksAcrossLayers": 5623,
-  "totalBytesAcrossLayers": 5002013,
+  "totalPlacemarksAcrossLayers": 5627,
+  "totalBytesAcrossLayers": 5006303,
   "allValidKmlEnvelopes": true,
   "layers": [
     {
@@ -30,13 +30,13 @@
       "filename": "layer_02_wind_solar_bess_caes.kml",
       "relativePath": "data/geo/layer_02_wind_solar_bess_caes.kml",
       "documentName": "TX Layer 02 — Wind, Solar, BESS, CAES & Geothermal",
-      "placemarkCount": 1292,
-      "pointCount": 1292,
+      "placemarkCount": 1293,
+      "pointCount": 1293,
       "lineStringCount": 0,
-      "bytes": 1200943,
-      "kilobytes": 1172.8,
+      "bytes": 1202062,
+      "kilobytes": 1173.9,
       "categoriesOrZonesSummary": {
-        "wind": 281,
+        "wind": 282,
         "solar": 585,
         "bess": 424,
         "other_gen": 2
@@ -71,13 +71,13 @@
       "filename": "layer_04_datacenters_ai_lfl_der.kml",
       "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
       "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
-      "placemarkCount": 173,
-      "pointCount": 173,
+      "placemarkCount": 176,
+      "pointCount": 176,
       "lineStringCount": 0,
-      "bytes": 177368,
-      "kilobytes": 173.2,
+      "bytes": 180539,
+      "kilobytes": 176.3,
       "categoriesOrZonesSummary": {
-        "industrial_load": 32,
+        "industrial_load": 33,
         "ai_datacenter": 24,
         "ai_cluster": 6,
         "hyperscale_dc": 10,
@@ -90,9 +90,9 @@
         "commercial_microgrid": 4,
         "microgrid": 1,
         "ev_depot_v2g": 1,
-        "ader_vpp": 6,
+        "ader_vpp": 7,
         "vpp_der": 2,
-        "linked_poi_substation": 69
+        "linked_poi_substation": 70
       },
       "validKmlEnvelope": true
     },

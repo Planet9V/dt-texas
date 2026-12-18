@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T08:17:25.939Z",
+  "generatedAt": "2026-12-18T08:23:42.169Z",
   "thresholdMeters": 250,
-  "totalAssetsScanned": 7960,
+  "totalAssetsScanned": 7961,
   "summary": {
     "totalCrossSourceClusters": 1340,
     "substationHifldOsmClusters": 1295,

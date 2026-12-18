@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T08:17:26.164Z",
+  "generatedAt": "2026-12-18T08:23:42.519Z",
   "rawCorridorGraph": {
-    "totalAssetNodes": 7960,
+    "totalAssetNodes": 7961,
     "substationAndDcTieNodes": 6218,
     "totalCorridors": 5033,
     "fullyLinkedCorridors": 5032,
     "partiallyUnlinkedCorridors": 1,
     "nonSingletonComponentsCount": 69,
-    "isolatedSingletonsCount": 4412,
+    "isolatedSingletonsCount": 4413,
     "largestComponentNodeCount": 3312,
     "largestComponentEdgeCount": 4552,
     "largestComponentShareOfLinkedNodesPct": 93.35,
@@ -691,12 +691,12 @@
     }
   ],
   "derAndLoadLinkage": {
-    "totalDerAndLoads": 104,
-    "linkedCount": 104,
+    "totalDerAndLoads": 106,
+    "linkedCount": 106,
     "unlinkedCount": 0,
     "invalidFkCount": 0,
     "linkCoveragePct": 100,
-    "totalLinkedMw": 63215
+    "totalLinkedMw": 64565
   },
   "residualGaps": {
     "unlinkedCorridors": [

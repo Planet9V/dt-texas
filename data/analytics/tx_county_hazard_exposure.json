@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T08:17:29.875Z",
+  "generatedAt": "2026-12-18T08:23:46.903Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithAssetsCount": 254,
-    "extremeExposureCountiesCount": 12,
-    "highExposureCountiesCount": 47,
+    "extremeExposureCountiesCount": 13,
+    "highExposureCountiesCount": 46,
     "outOfBoundsSkippedCount": 0,
     "statewideAvgHazardScore": 39.9
   },
@@ -25,13 +25,13 @@
       "hazardBand": "gulf_coast_hurricane_surge",
       "displayName": "Gulf Coast Hurricane & Storm Surge",
       "primaryCountiesCount": 29,
-      "totalExposedGenerationMw": 86443,
-      "totalExposedWindMw": 2592.3,
+      "totalExposedGenerationMw": 88443,
+      "totalExposedWindMw": 4592.3,
       "totalExposedSolarMw": 14203.2,
       "totalExposedThermalNuclearMw": 57232.8,
       "totalExposedAiLflMw": 12159,
       "totalEhv345PlusSubs": 93,
-      "avgCompositeHazardScore": 44.8
+      "avgCompositeHazardScore": 45
     },
     {
       "hazardBand": "permian_freeze_and_heat_derate",
@@ -41,7 +41,7 @@
       "totalExposedWindMw": 26400.1,
       "totalExposedSolarMw": 29913.6,
       "totalExposedThermalNuclearMw": 13294.5,
-      "totalExposedAiLflMw": 19702,
+      "totalExposedAiLflMw": 20552,
       "totalEhv345PlusSubs": 198,
       "avgCompositeHazardScore": 41.4
     },
@@ -65,9 +65,9 @@
       "totalExposedWindMw": 0,
       "totalExposedSolarMw": 718.3,
       "totalExposedThermalNuclearMw": 10482.9,
-      "totalExposedAiLflMw": 8869,
+      "totalExposedAiLflMw": 9369,
       "totalEhv345PlusSubs": 46,
-      "avgCompositeHazardScore": 83.4
+      "avgCompositeHazardScore": 84.1
     }
   ],
   "top25HighestRiskCounties": [
@@ -280,6 +280,29 @@
     },
     {
       "rank": 10,
+      "county": "Travis",
+      "primaryZone": "SOUTH",
+      "primaryHazardBand": "urban_flash_flood_vault",
+      "secondaryHazardBand": "central_hail_convective_solar",
+      "fixedAssetsCount": 200,
+      "ehv345PlusSubsCount": 11,
+      "windMw": 0,
+      "solarMw": 361.6,
+      "thermalNuclearMw": 1199.7,
+      "bessMw": 231.5,
+      "aiAndLflMw": 2384,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.1,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.84,
+        "permian_freeze_and_heat_derate": 0.2,
+        "urban_flash_flood_vault": 0.88
+      },
+      "compositeHazardScore": 78.4,
+      "hazardTier": "EXTREME_EXPOSURE"
+    },
+    {
+      "rank": 11,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -302,7 +325,7 @@
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 11,
+      "rank": 12,
       "county": "Milam",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -325,30 +348,30 @@
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 12,
-      "county": "Travis",
-      "primaryZone": "SOUTH",
-      "primaryHazardBand": "urban_flash_flood_vault",
-      "secondaryHazardBand": "central_hail_convective_solar",
-      "fixedAssetsCount": 200,
-      "ehv345PlusSubsCount": 11,
-      "windMw": 0,
-      "solarMw": 361.6,
-      "thermalNuclearMw": 1199.7,
-      "bessMw": 231.5,
-      "aiAndLflMw": 1884,
+      "rank": 13,
+      "county": "Galveston",
+      "primaryZone": "HOUSTON",
+      "primaryHazardBand": "gulf_coast_hurricane_surge",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 103,
+      "ehv345PlusSubsCount": 2,
+      "windMw": 2000,
+      "solarMw": 0,
+      "thermalNuclearMw": 2354,
+      "bessMw": 1159.6,
+      "aiAndLflMw": 620,
       "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.1,
+        "gulf_coast_hurricane_surge": 0.95,
         "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.84,
+        "central_hail_convective_solar": 0.25,
         "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.88
+        "urban_flash_flood_vault": 0.1
       },
-      "compositeHazardScore": 76.2,
+      "compositeHazardScore": 76,
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "county": "Chambers",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -371,7 +394,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "county": "Wharton",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -394,7 +417,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -417,7 +440,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "county": "Taylor",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -440,7 +463,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -463,7 +486,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Somervell",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -486,7 +509,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "county": "Cameron",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -509,7 +532,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 20,
+      "rank": 21,
       "county": "Bell",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -532,7 +555,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 21,
+      "rank": 22,
       "county": "Haskell",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -552,29 +575,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 69.8,
-      "hazardTier": "HIGH_EXPOSURE"
-    },
-    {
-      "rank": 22,
-      "county": "Galveston",
-      "primaryZone": "HOUSTON",
-      "primaryHazardBand": "gulf_coast_hurricane_surge",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 102,
-      "ehv345PlusSubsCount": 2,
-      "windMw": 0,
-      "solarMw": 0,
-      "thermalNuclearMw": 2354,
-      "bessMw": 1159.6,
-      "aiAndLflMw": 620,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.95,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.25,
-        "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 69.4,
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
@@ -857,6 +857,29 @@
     },
     {
       "rank": 10,
+      "county": "Travis",
+      "primaryZone": "SOUTH",
+      "primaryHazardBand": "urban_flash_flood_vault",
+      "secondaryHazardBand": "central_hail_convective_solar",
+      "fixedAssetsCount": 200,
+      "ehv345PlusSubsCount": 11,
+      "windMw": 0,
+      "solarMw": 361.6,
+      "thermalNuclearMw": 1199.7,
+      "bessMw": 231.5,
+      "aiAndLflMw": 2384,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.1,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.84,
+        "permian_freeze_and_heat_derate": 0.2,
+        "urban_flash_flood_vault": 0.88
+      },
+      "compositeHazardScore": 78.4,
+      "hazardTier": "EXTREME_EXPOSURE"
+    },
+    {
+      "rank": 11,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -879,7 +902,7 @@
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 11,
+      "rank": 12,
       "county": "Milam",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -902,30 +925,30 @@
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 12,
-      "county": "Travis",
-      "primaryZone": "SOUTH",
-      "primaryHazardBand": "urban_flash_flood_vault",
-      "secondaryHazardBand": "central_hail_convective_solar",
-      "fixedAssetsCount": 200,
-      "ehv345PlusSubsCount": 11,
-      "windMw": 0,
-      "solarMw": 361.6,
-      "thermalNuclearMw": 1199.7,
-      "bessMw": 231.5,
-      "aiAndLflMw": 1884,
+      "rank": 13,
+      "county": "Galveston",
+      "primaryZone": "HOUSTON",
+      "primaryHazardBand": "gulf_coast_hurricane_surge",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 103,
+      "ehv345PlusSubsCount": 2,
+      "windMw": 2000,
+      "solarMw": 0,
+      "thermalNuclearMw": 2354,
+      "bessMw": 1159.6,
+      "aiAndLflMw": 620,
       "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.1,
+        "gulf_coast_hurricane_surge": 0.95,
         "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.84,
+        "central_hail_convective_solar": 0.25,
         "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.88
+        "urban_flash_flood_vault": 0.1
       },
-      "compositeHazardScore": 76.2,
+      "compositeHazardScore": 76,
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "county": "Chambers",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -948,7 +971,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "county": "Wharton",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -971,7 +994,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -994,7 +1017,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "county": "Taylor",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -1017,7 +1040,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -1040,7 +1063,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Somervell",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -1063,7 +1086,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "county": "Cameron",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -1086,7 +1109,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 20,
+      "rank": 21,
       "county": "Bell",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -1109,7 +1132,7 @@
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
-      "rank": 21,
+      "rank": 22,
       "county": "Haskell",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -1129,29 +1152,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 69.8,
-      "hazardTier": "HIGH_EXPOSURE"
-    },
-    {
-      "rank": 22,
-      "county": "Galveston",
-      "primaryZone": "HOUSTON",
-      "primaryHazardBand": "gulf_coast_hurricane_surge",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 102,
-      "ehv345PlusSubsCount": 2,
-      "windMw": 0,
-      "solarMw": 0,
-      "thermalNuclearMw": 2354,
-      "bessMw": 1159.6,
-      "aiAndLflMw": 620,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.95,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.25,
-        "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 69.4,
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
@@ -2247,7 +2247,7 @@
       "solarMw": 0,
       "thermalNuclearMw": 0,
       "bessMw": 0,
-      "aiAndLflMw": 5032,
+      "aiAndLflMw": 5882,
       "hazardSeverityWeights": {
         "gulf_coast_hurricane_surge": 0.1,
         "panhandle_wildfire_and_icing": 0.15,

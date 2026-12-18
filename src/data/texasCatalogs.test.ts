@@ -121,13 +121,16 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
       '35,000',
       'ASDCs',
       'Winter DoWP',
+      'Freeport LNG',
+      'STPNOC',
+      'Comanche Peak',
     ]) {
-      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–34 keyword '${needle}' in TEXAS_ORG_TREE`);
+      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–37 keyword '${needle}' in TEXAS_ORG_TREE`);
     }
 
     const saltSignals = filterTexasOsintSignals({ query: 'Moss Bluff' });
     assert.ok(saltSignals.length >= 1);
-    const auditSignals = filterTexasOsintSignals({ query: '128/128' });
+    const auditSignals = filterTexasOsintSignals({ query: '140/140' });
     assert.ok(auditSignals.length >= 1);
     const powSignals = filterTexasOsintSignals({ query: '24 Hz' });
     assert.ok(powSignals.length >= 1);
@@ -143,6 +146,12 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave33Stratos.length >= 1);
     const wave34Nogr = filterTexasOsintSignals({ query: 'NOGRR 245' });
     assert.ok(wave34Nogr.length >= 1);
+    const wave35Freeport = filterTexasOsintSignals({ query: 'Freeport 675 MW' });
+    assert.ok(wave35Freeport.length >= 1);
+    const wave36ClassVi = filterTexasOsintSignals({ query: 'Class VI' });
+    assert.ok(wave36ClassVi.length >= 1);
+    const wave37Dnp3 = filterTexasOsintSignals({ query: 'DNP3 SAv5' });
+    assert.ok(wave37Dnp3.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -263,10 +272,14 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'StratMap',
       'Texas7k',
       'EIA-930',
+      'Green Button Connect',
+      'CIP-014-4',
+      'DNP3 SAv5',
+      'Southern Spirit',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–34 tech search match for '${term}'`
+        `Expected Wave 22–37 tech search match for '${term}'`
       );
     }
   });

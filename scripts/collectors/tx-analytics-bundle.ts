@@ -27,6 +27,10 @@ import type { QualityAndProvenanceReport } from './tx-quality-and-provenance-aud
 import type { SeamReconciliationReport } from './tx-eia930-seam-hourly-reconciliation-audit.ts';
 import type { OwnershipAndSupplyChainReport } from './tx-facility-ownership-and-supplychain-audit.ts';
 import type { CountyHazardExposureReport } from './tx-county-weather-and-hazard-exposure-audit.ts';
+import type { GeneratorVintageAndRetirementReport } from './tx-generator-vintage-and-retirement-risk-audit.ts';
+import type { BessDurationAndAncillaryReport } from './tx-bess-duration-and-ancillary-headroom-audit.ts';
+import type { LflLngSubstationProximityReport } from './tx-data-center-and-lng-substation-proximity-audit.ts';
+import type { GasStorageThermalProximityReport } from './tx-gas-storage-and-thermal-fuel-proximity-audit.ts';
 
 const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
 export const MAX_BUNDLE_BYTES = 150 * 1024;
@@ -46,6 +50,10 @@ export interface CompactAnalyticsBundleInput {
   seamReconciliation?: SeamReconciliationReport | null;
   ownershipSupplyChain?: OwnershipAndSupplyChainReport | null;
   countyHazardExposure?: CountyHazardExposureReport | null;
+  generatorVintage?: GeneratorVintageAndRetirementReport | null;
+  bessAncillaryHeadroom?: BessDurationAndAncillaryReport | null;
+  lflLngProximity?: LflLngSubstationProximityReport | null;
+  gasStorageThermal?: GasStorageThermalProximityReport | null;
 }
 
 export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
@@ -64,6 +72,10 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
     seamReconciliation,
     ownershipSupplyChain,
     countyHazardExposure,
+    generatorVintage,
+    bessAncillaryHeadroom,
+    lflLngProximity,
+    gasStorageThermal,
   } = input;
 
   const bundle = {
@@ -282,6 +294,50 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
             })),
         }
       : null,
+    generatorVintageSummary: generatorVintage
+      ? {
+          statewideTotals: generatorVintage.statewideTotals,
+          byFuelClass: generatorVintage.byFuelClass,
+          top5Brownfield345KvCandidates:
+            generatorVintage.top25Brownfield345KvRepowerCandidates.slice(0, 5),
+        }
+      : null,
+    bessAncillaryHeadroomSummary: bessAncillaryHeadroom
+      ? {
+          statewideTotals: bessAncillaryHeadroom.statewideTotals,
+          ercotAncillarySaturation: bessAncillaryHeadroom.ercotAncillarySaturation,
+          byZone: bessAncillaryHeadroom.byZone.map((z) => ({
+            zone: z.zone,
+            operationalMw: z.operationalMw,
+            operationalAvgDurationHr: z.operationalAvgDurationHr,
+            totalPipelineMw: z.totalPipelineMw,
+            drrs4HrQualifiedMw: z.drrs4HrQualifiedMw,
+          })),
+        }
+      : null,
+    lflLngProximitySummary: lflLngProximity
+      ? {
+          statewideTotals: lflLngProximity.statewideTotals,
+          byZone: lflLngProximity.byZone,
+          top5LflAndLngHubs: lflLngProximity.top15LflAndLngHubs.slice(0, 5).map((h) => ({
+            id: h.id,
+            name: h.name,
+            ercotZone: h.ercotZone,
+            demandOrCapacityMw: h.demandOrCapacityMw,
+            redundancyTier: h.redundancyTier,
+            subsGe345KvWithin15Km: h.subsGe345KvWithin15Km,
+            nearest345KvSubDistKm: h.nearest345KvSubDistKm,
+            net50KmGenMinusLoadHeadroomMw: h.net50KmGenMinusLoadHeadroomMw,
+          })),
+        }
+      : null,
+    gasStorageThermalSummary: gasStorageThermal
+      ? {
+          statewideTotals: gasStorageThermal.statewideTotals,
+          byZone: gasStorageThermal.byZone,
+          top5NexusNodes: gasStorageThermal.top15GulfAndPermianNexusNodes.slice(0, 5),
+        }
+      : null,
     eiaTelemetryStatus: eiaTelemetry
       ? {
           status: eiaTelemetry.status,
@@ -330,6 +386,10 @@ export function runAnalyticsBundleBuilder(outPath?: string) {
     seamReconciliation: readJsonOptional<SeamReconciliationReport>('tx_seam_reconciliation_audit.json'),
     ownershipSupplyChain: readJsonOptional<OwnershipAndSupplyChainReport>('tx_ownership_and_supplychain_audit.json'),
     countyHazardExposure: readJsonOptional<CountyHazardExposureReport>('tx_county_hazard_exposure.json'),
+    generatorVintage: readJsonOptional<GeneratorVintageAndRetirementReport>('tx_generator_vintage_and_retirement_risk.json'),
+    bessAncillaryHeadroom: readJsonOptional<BessDurationAndAncillaryReport>('tx_bess_ancillary_headroom.json'),
+    lflLngProximity: readJsonOptional<LflLngSubstationProximityReport>('tx_lfl_lng_substation_proximity.json'),
+    gasStorageThermal: readJsonOptional<GasStorageThermalProximityReport>('tx_gas_storage_thermal_proximity.json'),
   });
 
   const jsonStr = JSON.stringify(bundle, null, 2);

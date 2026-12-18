@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:17:29.825Z",
+  "generatedAt": "2026-12-18T08:23:46.843Z",
   "statewideGenerationHhi": {
     "totalOperationalGenMw": 275310.5,
     "attributedOperationalGenMw": 246389.5,
@@ -140,17 +140,18 @@
       "rank": 9,
       "canonicalParent": "Invenergy",
       "operationalGenMw": 4323,
-      "pipelineGenMw": 288,
-      "totalGenMw": 4611,
+      "pipelineGenMw": 2288,
+      "totalGenMw": 6611,
       "operationalSharePct": 1.75,
       "hhiContributionPoints": 3.08,
-      "facilitiesCount": 17,
+      "facilitiesCount": 18,
       "zones": [
+        "HOUSTON",
         "NORTH",
         "PANHANDLE",
         "WEST"
       ],
-      "primaryCategory": "solar"
+      "primaryCategory": "wind"
     },
     {
       "rank": 10,

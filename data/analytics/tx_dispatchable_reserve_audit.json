@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:17:28.620Z",
+  "generatedAt": "2026-12-18T08:23:45.417Z",
   "statewideTotals": {
-    "totalGenerationFacilities": 1735,
+    "totalGenerationFacilities": 1736,
     "operationalFirmMw": 137621.5,
     "operationalIbrMw": 135905.95,
     "operationalTotalMw": 273527.45,
     "operationalIbrSharePct": 49.7,
     "underConstructionMw": 34594.1,
-    "plannedQueueMw": 62678.5,
-    "totalPipelineMw": 97272.6,
+    "plannedQueueMw": 64678.5,
+    "totalPipelineMw": 99272.6,
     "pipelineFirmMw": 28838.9,
-    "pipelineIbrMw": 68433.7,
+    "pipelineIbrMw": 70433.7,
     "estimatedStatewidePeakLoadMw": 98763,
     "statewideFirmToLoadRatio": 1.39
   },
@@ -46,10 +46,10 @@
       "operationalMw": 54622.05,
       "underConstructionCount": 8,
       "underConstructionMw": 1797.8,
-      "plannedQueueCount": 11,
-      "plannedQueueMw": 2853.9,
-      "totalPipelineMw": 4651.7,
-      "totalAllMw": 59273.75
+      "plannedQueueCount": 12,
+      "plannedQueueMw": 4853.9,
+      "totalPipelineMw": 6651.7,
+      "totalAllMw": 61273.75
     },
     {
       "category": "bess",
@@ -134,7 +134,7 @@
       "zone": "WEST",
       "tdspBaselineLoadMw": 10400,
       "energizedAndActiveLflMw": 5532,
-      "queuedLflMw": 12670,
+      "queuedLflMw": 13520,
       "estimatedPeakLoadMw": 11783,
       "operationalFirmMw": 3518.2,
       "operationalIbrMw": 49301,
@@ -208,8 +208,8 @@
       "operationalIbrMw": 13097.7,
       "operationalTotalMw": 55228.8,
       "pipelineFirmMw": 2465.8,
-      "pipelineIbrMw": 9437.1,
-      "pipelineTotalMw": 11902.9,
+      "pipelineIbrMw": 11437.1,
+      "pipelineTotalMw": 13902.9,
       "ibrShareOfOperationalPct": 23.7,
       "firmToPeakLoadRatio": 1.68,
       "totalGenToPeakLoadRatio": 2.2,
@@ -274,6 +274,19 @@
       "totalPipelineMw": 4544.9,
       "pipelineByFuel": {
         "natural_gas": 4544.9
+      }
+    },
+    {
+      "county": "Galveston",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 2354,
+      "operationalIbrMw": 609.6,
+      "underConstructionMw": 550,
+      "plannedQueueMw": 2000,
+      "totalPipelineMw": 2550,
+      "pipelineByFuel": {
+        "bess": 550,
+        "wind": 2000
       }
     },
     {
@@ -567,20 +580,6 @@
       "pipelineByFuel": {
         "bess": 400,
         "solar": 545.4
-      }
-    },
-    {
-      "county": "Glasscock",
-      "primaryZone": "WEST",
-      "operationalFirmMw": 0,
-      "operationalIbrMw": 1101.8,
-      "underConstructionMw": 470.1,
-      "plannedQueueMw": 450.8,
-      "totalPipelineMw": 920.9,
-      "pipelineByFuel": {
-        "wind": 162.1,
-        "bess": 301.3,
-        "solar": 457.5
       }
     }
   ]

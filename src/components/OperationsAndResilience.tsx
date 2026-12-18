@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -14,7 +14,9 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   BatteryCharging,
+  Building2,
   Clock,
+  CloudCog,
   CloudHail,
   CloudLightning,
   Compass,
@@ -27,6 +29,7 @@ import {
   GitBranch,
   History,
   Network,
+  Radio,
   ShieldAlert,
   Sliders,
   Sun,
@@ -65,6 +68,28 @@ import { BessRtcRevenueAndSocLab } from './BessRtcRevenueAndSocLab.tsx';
 import { GasPipelineAndNuclearH2Lab } from './GasPipelineAndNuclearH2Lab.tsx';
 import { Permian765KvAndBlackStartLab } from './Permian765KvAndBlackStartLab.tsx';
 import { generateTexasStressAuditBundle } from '../utils/texasScenarioStressReportExporter.ts';
+
+const DacAndIndustrialFlexLab = lazy(() =>
+  import('./DacAndIndustrialFlexLab.tsx').then((m) => ({ default: m.DacAndIndustrialFlexLab }))
+);
+const DistributionFeederAndAmiLab = lazy(() =>
+  import('./DistributionFeederAndAmiLab.tsx').then((m) => ({ default: m.DistributionFeederAndAmiLab }))
+);
+const HelicsTdBridgeAndSeamReconLab = lazy(() =>
+  import('./HelicsTdBridgeAndSeamReconLab.tsx').then((m) => ({ default: m.HelicsTdBridgeAndSeamReconLab }))
+);
+const LngAndCryptoClrDispatchLab = lazy(() =>
+  import('./LngAndCryptoClrDispatchLab.tsx').then((m) => ({ default: m.LngAndCryptoClrDispatchLab }))
+);
+const ReactiveVoltageAndCapBankLab = lazy(() =>
+  import('./ReactiveVoltageAndCapBankLab.tsx').then((m) => ({ default: m.ReactiveVoltageAndCapBankLab }))
+);
+const TexasGtcLflAndQueueAnalyticsView = lazy(() =>
+  import('./TexasGtcLflAndQueueAnalyticsView.tsx').then((m) => ({ default: m.TexasGtcLflAndQueueAnalyticsView }))
+);
+const OwnershipAndHazardExposureView = lazy(() =>
+  import('./OwnershipAndHazardExposureView.tsx').then((m) => ({ default: m.OwnershipAndHazardExposureView }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -387,7 +412,14 @@ export type ResilienceLabTab =
   | 'dc-powerflow'
   | 'bess-rtcb'
   | 'gas-nuclear-h2'
-  | 'permian-blackstart';
+  | 'permian-blackstart'
+  | 'dac-ind-flex'
+  | 'feeder-ami'
+  | 'helics-td'
+  | 'lng-crypto-clr'
+  | 'reactive-pv-qv'
+  | 'gtc-lfl-queue'
+  | 'ownership-hazard';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -474,6 +506,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'adequacy', label: 'LOLP / ELCC / 4CP & N-1', icon: Gauge },
         { id: 'horizon', label: '2026–2035 Horizon Benchmarks', icon: Compass },
         { id: 'stress-audit', label: 'Executive Stress Audit', icon: ShieldAlert },
+        { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
       ],
     },
     {
@@ -484,6 +517,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'subhourly-freq', label: '0.1s Sub-Hourly Frequency', icon: Activity },
         { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
         { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
+        { id: 'reactive-pv-qv', label: 'P–V / Q–V & FIDVR', icon: Zap },
       ],
     },
     {
@@ -494,6 +528,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
         { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
+        { id: 'ownership-hazard', label: 'Ownership HHI & Hazards', icon: Building2 },
       ],
     },
     {
@@ -503,6 +538,10 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
         { id: 'bess-rtcb', label: 'BESS & RTC+B Arbitrage', icon: BatteryCharging },
+        { id: 'dac-ind-flex', label: 'DAC & Industrial Flex', icon: CloudCog },
+        { id: 'feeder-ami', label: 'TDSP Feeder & AMI', icon: Zap },
+        { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
+        { id: 'lng-crypto-clr', label: 'E-LNG & Crypto CLR', icon: Cpu },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
       ],
@@ -920,6 +959,22 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
           infraConstraints={infraConstraints}
         />
       )}
+
+      <Suspense
+        fallback={
+          <div className="tx-card p-8 text-center text-xs font-mono text-zinc-400">
+            Loading Texas Grid Simulation Lab module...
+          </div>
+        }
+      >
+        {labTab === 'dac-ind-flex' && <DacAndIndustrialFlexLab />}
+        {labTab === 'feeder-ami' && <DistributionFeederAndAmiLab />}
+        {labTab === 'helics-td' && <HelicsTdBridgeAndSeamReconLab />}
+        {labTab === 'lng-crypto-clr' && <LngAndCryptoClrDispatchLab />}
+        {labTab === 'reactive-pv-qv' && <ReactiveVoltageAndCapBankLab />}
+        {labTab === 'gtc-lfl-queue' && <TexasGtcLflAndQueueAnalyticsView />}
+        {labTab === 'ownership-hazard' && <OwnershipAndHazardExposureView />}
+      </Suspense>
     </div>
   );
 };

@@ -41,6 +41,10 @@ import { runTransmissionBottleneckAndGtcAudit } from './tx-transmission-bottlene
 import { runEia930SeamReconciliationAudit } from './tx-eia930-seam-hourly-reconciliation-audit.ts';
 import { runOwnershipAndSupplyChainAudit } from './tx-facility-ownership-and-supplychain-audit.ts';
 import { runCountyHazardExposureAudit } from './tx-county-weather-and-hazard-exposure-audit.ts';
+import { runGeneratorVintageAndRetirementAudit } from './tx-generator-vintage-and-retirement-risk-audit.ts';
+import { runBessDurationAndAncillaryAudit } from './tx-bess-duration-and-ancillary-headroom-audit.ts';
+import { runLflLngSubstationProximityAudit } from './tx-data-center-and-lng-substation-proximity-audit.ts';
+import { runGasStorageAndThermalProximityAudit } from './tx-gas-storage-and-thermal-fuel-proximity-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -262,6 +266,42 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runCountyHazardExposureAudit();
       return `254/254 counties, EXTREME=${r.summary.extremeExposureCountiesCount}, HIGH=${r.summary.highExposureCountiesCount}, #1=${r.top25HighestRiskCounties[0]?.county} (${r.top25HighestRiskCounties[0]?.compositeHazardScore})`;
+    },
+  },
+  {
+    key: 'generator-vintage',
+    label: 'Generator Vintage & Brownfield 345kV Risk',
+    outputArtifact: 'data/analytics/tx_generator_vintage_and_retirement_risk.json',
+    run: () => {
+      const r = runGeneratorVintageAndRetirementAudit();
+      return `${r.statewideTotals.totalGenerationFacilities} plants, risk=${r.statewideTotals.totalHighAndElevatedRetirementRiskMw.toLocaleString()}MW, 345kV reuse=${r.statewideTotals.brownfield345KvInterconnectReuseMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'bess-ancillary-headroom',
+    label: 'BESS Duration & ERCOT AS Saturation',
+    outputArtifact: 'data/analytics/tx_bess_ancillary_headroom.json',
+    run: () => {
+      const r = runBessDurationAndAncillaryAudit();
+      return `${r.statewideTotals.totalBessProjects} BESS (${r.statewideTotals.operationalAvgDurationHr}h avg), AS ratio=${r.ercotAncillarySaturation.overallBessToAsRatioX}x, 4h DRRS=${r.statewideTotals.drrs4HrQualifiedTotalMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'lfl-lng-proximity',
+    label: 'AI/Data Center & E-LNG 345kV Redundancy',
+    outputArtifact: 'data/analytics/tx_lfl_lng_substation_proximity.json',
+    run: () => {
+      const r = runLflLngSubstationProximityAudit();
+      return `${r.statewideTotals.totalLoadsAudited} loads (${r.statewideTotals.totalDemandMw.toLocaleString()}MW), DUAL_345=${r.statewideTotals.dual345KvMeshedReadyCount}, median345=${r.statewideTotals.medianDistTo345KvSubKm}km`;
+    },
+  },
+  {
+    key: 'gas-storage-thermal',
+    label: 'Gas Storage & Thermal Winter Fuel Security',
+    outputArtifact: 'data/analytics/tx_gas_storage_thermal_proximity.json',
+    run: () => {
+      const r = runGasStorageAndThermalProximityAudit();
+      return `${r.statewideTotals.thermalAndElngFacilitiesAudited} thermal/E-LNG, HUB_BACKED=${r.statewideTotals.hubAdjacentStorageBackedMw.toLocaleString()}MW, ISOLATED=${r.statewideTotals.isolatedRadialFreezeRiskMw.toLocaleString()}MW`;
     },
   },
   {

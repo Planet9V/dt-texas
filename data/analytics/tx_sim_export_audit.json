@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:17:30.079Z",
+  "generatedAt": "2026-12-18T08:23:48.101Z",
   "convention": "TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA",
   "baseMva": 100,
   "slackBusNumber": 7609,
@@ -8,19 +8,19 @@
     "acBranchCount": 4734,
     "dcLinkCount": 1,
     "gasLinkCount": 3,
-    "generatorCount": 1716,
-    "derLoadCount": 104,
-    "totalGenCapacityMw": 369820.3,
+    "generatorCount": 1717,
+    "derLoadCount": 106,
+    "totalGenCapacityMw": 371820.3,
     "totalStorageMwh": 100830,
     "totalBaseLoadMw": 78178,
-    "totalDerAndDcLoadMw": 63215,
-    "totalCurtailableMw": 13703
+    "totalDerAndDcLoadMw": 64565,
+    "totalCurtailableMw": 13888
   },
   "integrityChecks": {
     "slackBusCount": 1,
     "acBusesCount": 6644,
     "gasBusesCount": 3,
-    "pypsaGeneratorsCount": 1292,
+    "pypsaGeneratorsCount": 1293,
     "pypsaStorageUnitsCount": 424,
     "zeroReactanceBranches": 0,
     "selfLoopBranches": 0,
@@ -38,8 +38,8 @@
     },
     "HOUSTON": {
       "buses": 1146,
-      "generators": 292,
-      "genCapacityMw": 67131.7,
+      "generators": 293,
+      "genCapacityMw": 69131.7,
       "storageMwh": 18805.2,
       "basePdMw": 24880,
       "derLoadMw": 9719,
@@ -51,7 +51,7 @@
       "genCapacityMw": 71937.4,
       "storageMwh": 23911.4,
       "basePdMw": 19883,
-      "derLoadMw": 14267,
+      "derLoadMw": 14767,
       "branches": 1051
     },
     "NON_ERCOT_MISO": {
@@ -87,7 +87,7 @@
       "genCapacityMw": 72542.9,
       "storageMwh": 16252.4,
       "basePdMw": 500,
-      "derLoadMw": 18202,
+      "derLoadMw": 19052,
       "branches": 525
     },
     "PANHANDLE": {
@@ -113,13 +113,13 @@
     },
     {
       "file": "data/sim/pypsa/generators.csv",
-      "rowsOrLines": 1293,
-      "bytes": 101772
+      "rowsOrLines": 1294,
+      "bytes": 101853
     },
     {
       "file": "data/sim/pypsa/loads.csv",
-      "rowsOrLines": 105,
-      "bytes": 7594
+      "rowsOrLines": 107,
+      "bytes": 7745
     },
     {
       "file": "data/sim/pypsa/storage_units.csv",
@@ -133,8 +133,8 @@
     },
     {
       "file": "data/sim/case_dt_texas_alltx.m",
-      "rowsOrLines": 13117,
-      "bytes": 1209013
+      "rowsOrLines": 13118,
+      "bytes": 1209184
     }
   ]
 }

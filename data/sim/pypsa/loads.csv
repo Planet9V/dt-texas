@@ -58,6 +58,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-cc-desal-cluster","bus-hifld-sub-300262",45,15,industrial_load
 "load-ind-corpus-lng","bus-tx-sub-lonhill",420,50,industrial_load
 "load-ind-delaware-oilfield","bus-hifld-sub-302987",5032,450,industrial_load
+"load-ind-delaware-water-midstream","bus-hifld-sub-302987",850,85,industrial_load
 "load-ind-dow-freeport-chp","bus-hifld-sub-300463",498,160,industrial_load
 "load-ind-dow-seadrift","bus-hifld-sub-301241",360,40,industrial_load
 "load-ind-encore-altamesa-rosita","bus-hifld-sub-307608",18,3,industrial_load
@@ -95,6 +96,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-mg-teco-tmc","bus-tx-gas-waparish",75,48,commercial_microgrid
 "load-mg-ut-austin-eckhardt-chp","bus-hifld-sub-300028",138,62,microgrid
 "load-v2g-austin-isd-buses","bus-hifld-sub-300028",15,12,ev_depot_v2g
+"load-vpp-ader-phase3-500mw","bus-hifld-sub-300002",500,100,ader_vpp
 "load-vpp-austin-powerpartner","bus-tx-sub-kendall",85,75,ader_vpp
 "load-vpp-basepower","bus-hifld-sub-306096",65,60,ader_vpp
 "load-vpp-basepower-coserv-100mw","bus-hifld-sub-300412",100,100,vpp_der

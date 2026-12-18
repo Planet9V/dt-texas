@@ -1,7 +1,7 @@
 function mpc = case_dt_texas_alltx
 % MATPOWER Case File exported by Planet9V/dt-texas
 % Convention: TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA
-% Generated: 2026-12-18T08:17:30.079Z
+% Generated: 2026-12-18T08:23:48.101Z
 
 mpc.version = '2';
 mpc.baseMVA = 100;
@@ -472,7 +472,7 @@ mpc.bus = [
   1461 1 0.00 0.00 0 0 4 1.000 0.000 138 1 1.06 0.94; % La Salle 138 kV Substation (HIFLD #300163)
   1462 2 0.00 0.00 0 0 1 1.000 0.000 138 1 1.06 0.94; % Kosse 138 kV Substation (HIFLD #300171)
   1463 1 0.00 0.00 0 0 6 1.000 0.000 115 1 1.06 0.94; % Atlantic
-  1464 1 0.00 0.00 0 0 2 1.000 0.000 138 1 1.06 0.94; % Westbay
+  1464 2 0.00 0.00 0 0 2 1.000 0.000 138 1 1.06 0.94; % Westbay
   1465 1 0.00 0.00 0 0 1 1.000 0.000 138 1 1.06 0.94; % Nacogdoches 138 kV Substation (HIFLD #300175)
   1466 1 0.00 0.00 0 0 7 1.000 0.000 138 1 1.06 0.94; % Groveton 138 kV Substation (HIFLD #300177)
   1467 1 180.00 0.00 0 0 1 1.000 0.000 138 1 1.06 0.94; % Garland
@@ -8184,6 +8184,7 @@ mpc.gen = [
   6156 245.00 0 157.50 -122.50 1.000 100 1 350.00 0.00 0 0 0 0 0 0 0 35.00 0 0 0; % Oberon Solar + Storage (West TX)
   7160 347.90 0 223.65 -173.95 1.000 100 1 497.00 0.00 0 0 0 0 0 0 0 49.70 0 0 0; % Roadrunner Solar Project
   5745 917.00 0 589.50 -458.50 1.000 100 1 1310.00 0.00 0 0 0 0 0 0 0 131.00 0 0 0; % Samson Solar Energy Center
+  1464 1400.00 0 900.00 -700.00 1.000 100 1 2000.00 0.00 0 0 0 0 0 0 0 160.00 0 0 0; % BOEM Gulf Offshore Wind Galveston WEAs (OCS-G 37335/37336 & Options C/D — Paused)
   4401 334.60 0 215.10 -167.30 1.000 100 1 478.00 0.00 0 0 0 0 0 0 0 38.24 0 0 0; % Xcel Energy Hale Wind Project (478 MW, SPP Panhandle)
   6014 514.85 0 330.98 -257.43 1.000 100 1 735.50 0.00 0 0 0 0 0 0 0 58.84 0 0 0; % Horse Hollow Wind Energy Center
   2369 638.40 0 410.40 -319.20 1.000 100 1 912.00 0.00 0 0 0 0 0 0 0 72.96 0 0 0; % Los Vientos Wind Power Project (I-V)
