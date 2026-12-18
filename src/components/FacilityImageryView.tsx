@@ -109,6 +109,38 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
   const [serverProxyMapsEnabled, setServerProxyMapsEnabled] = useState(false);
   const [loadingCache, setLoadingCache] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(60);
+  const [showTop100Queue, setShowTop100Queue] = useState(false);
+  const [imageryAudit, setImageryAudit] = useState<{
+    parity?: {
+      fixedAssetsCount: number;
+      imageryViewsCount: number;
+      missingImageryRows: number;
+      cachedPngCount: number;
+    };
+    coverageByZone?: Record<
+      string,
+      { fixedAssets: number; imageryViews: number; cachedPngs: number; validUrlPct: number }
+    >;
+    countyCoverage?: { totalTexasCounties: number; coveredCountiesWithImagery: number };
+    geoArtifactsParity?: {
+      assetsGeojsonTotal: number;
+      corridorsGeojsonTotal: number;
+      kmlPlacemarksTotal: number;
+      matchesKmlTotal: boolean;
+    };
+    top100GoogleCachingQueue?: Array<{
+      rank: number;
+      id: string;
+      name: string;
+      category: string;
+      ercotZone: string;
+      county: string;
+      capacityOrDemandMw: number;
+      priorityScore: number;
+      googleEarthUrl: string;
+      streetViewUrl: string;
+    }>;
+  } | null>(null);
 
   const fetchCacheManifest = useCallback(() => {
     setLoadingCache(true);
@@ -130,6 +162,12 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
       .then((r) => r.json())
       .then((cfg: { serverProxyMapsEnabled?: boolean }) => {
         setServerProxyMapsEnabled(Boolean(cfg.serverProxyMapsEnabled));
+      })
+      .catch(() => {});
+    fetch('/api/analytics/imagery')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) setImageryAudit(d);
       })
       .catch(() => {});
   }, [fetchCacheManifest]);
@@ -282,6 +320,102 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
           </a>
         </div>
       </div>
+
+      {/* Visual Imagery & KML Coverage Scorecard (/api/analytics/imagery) */}
+      {imageryAudit?.parity && (
+        <div className="tx-card p-4 space-y-3" data-testid="imagery-coverage-scorecard">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span className="font-bold text-white">
+                Visual Imagery &amp; KML Coverage Scorecard
+              </span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono text-[10px]">
+                {imageryAudit.parity.imageryViewsCount.toLocaleString()}/
+                {imageryAudit.parity.fixedAssetsCount.toLocaleString()} 1:1 SQLite Parity (
+                {imageryAudit.parity.missingImageryRows} missing)
+              </span>
+              {imageryAudit.countyCoverage && (
+                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/35 text-sky-300 font-mono text-[10px]">
+                  {imageryAudit.countyCoverage.coveredCountiesWithImagery}/
+                  {imageryAudit.countyCoverage.totalTexasCounties} TX Counties
+                </span>
+              )}
+              {imageryAudit.geoArtifactsParity && (
+                <span className="px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/35 text-orange-300 font-mono text-[10px]">
+                  {imageryAudit.geoArtifactsParity.kmlPlacemarksTotal.toLocaleString()} KML Placemarks
+                </span>
+              )}
+            </div>
+            {imageryAudit.top100GoogleCachingQueue && imageryAudit.top100GoogleCachingQueue.length > 0 && (
+              <button
+                type="button"
+                data-testid="toggle-top100-sat-queue"
+                onClick={() => setShowTop100Queue((v) => !v)}
+                className={`px-3 py-1 rounded-md text-[11px] font-mono ${
+                  showTop100Queue ? 'tx-pill-active' : 'tx-pill-idle'
+                }`}
+              >
+                {showTop100Queue ? 'Hide' : 'Show'} Top-100 Flagship Satellite Queue
+              </button>
+            )}
+          </div>
+
+          {imageryAudit.coverageByZone && (
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-[11px] font-mono">
+              {Object.entries(imageryAudit.coverageByZone).map(([zone, st]) => (
+                <div key={zone} className="p-2 rounded-lg bg-zinc-950 border border-white/5">
+                  <div className="text-[10px] text-zinc-400 truncate">{zone}</div>
+                  <div className="text-white font-bold">{st.imageryViews.toLocaleString()}</div>
+                  <div className="text-[9px] text-emerald-400">{st.validUrlPct}% Earth/SV</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {showTop100Queue && imageryAudit.top100GoogleCachingQueue && (
+            <div className="overflow-x-auto max-h-[260px] overflow-y-auto border-t border-white/10 pt-2">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead className="bg-zinc-950 text-zinc-400 font-mono text-[10px]">
+                  <tr>
+                    <th className="p-2">#</th>
+                    <th className="p-2">Flagship Facility</th>
+                    <th className="p-2">Zone / County</th>
+                    <th className="p-2 text-right">MW</th>
+                    <th className="p-2 text-right">Priority</th>
+                    <th className="p-2 text-right">Links</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {imageryAudit.top100GoogleCachingQueue.slice(0, 25).map((q) => (
+                    <tr key={q.id} className="hover:bg-white/[0.02]">
+                      <td className="p-2 font-mono text-orange-400">{q.rank}</td>
+                      <td className="p-2 font-semibold text-white">{q.name}</td>
+                      <td className="p-2 font-mono text-[11px] text-zinc-400">
+                        {q.ercotZone} · {q.county}
+                      </td>
+                      <td className="p-2 text-right font-mono text-emerald-300">
+                        {Math.round(q.capacityOrDemandMw).toLocaleString()}
+                      </td>
+                      <td className="p-2 text-right font-mono text-sky-300">
+                        {q.priorityScore.toFixed(0)}
+                      </td>
+                      <td className="p-2 text-right font-mono text-[11px] space-x-2">
+                        <a href={q.googleEarthUrl} target="_blank" rel="noreferrer" className="text-orange-400 hover:underline">
+                          Earth
+                        </a>
+                        <a href={q.streetViewUrl} target="_blank" rel="noreferrer" className="text-zinc-300 hover:underline">
+                          Street
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Visual Asset Classifier Category Pills */}
       <div className="tx-card p-3.5 space-y-3">

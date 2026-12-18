@@ -20,6 +20,10 @@ import type { GenerationProximityReport } from './tx-generation-proximity.ts';
 import type { SubstationHostingReport } from './tx-substation-hosting-rank.ts';
 import type { EntityResolutionReport } from './tx-cross-source-dedup.ts';
 import type { EiaTelemetryReport } from './eia-api-v2.ts';
+import type { SeamsBoundaryAuditReport } from './tx-seams-boundary-audit.ts';
+import type { DispatchableReserveReport } from './tx-dispatchable-reserve-audit.ts';
+import type { TdspAmiAuditReport } from './tx-tdsp-and-ami-load-audit.ts';
+import type { QualityAndProvenanceReport } from './tx-quality-and-provenance-audit.ts';
 
 const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
 export const MAX_BUNDLE_BYTES = 150 * 1024;
@@ -32,10 +36,26 @@ export interface CompactAnalyticsBundleInput {
   hosting: SubstationHostingReport;
   dedup?: EntityResolutionReport | null;
   eiaTelemetry?: EiaTelemetryReport | null;
+  seamsBoundary?: SeamsBoundaryAuditReport | null;
+  dispatchableReserve?: DispatchableReserveReport | null;
+  tdspAmi?: TdspAmiAuditReport | null;
+  qualityProvenance?: QualityAndProvenanceReport | null;
 }
 
 export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
-  const { network, graph, operators, proximity, hosting, dedup, eiaTelemetry } = input;
+  const {
+    network,
+    graph,
+    operators,
+    proximity,
+    hosting,
+    dedup,
+    eiaTelemetry,
+    seamsBoundary,
+    dispatchableReserve,
+    tdspAmi,
+    qualityProvenance,
+  } = input;
 
   const bundle = {
     generatedAt: new Date().toISOString(),
@@ -141,6 +161,65 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
       })),
     },
     next15CountyGapTargets: network.next15CountyGapTargets,
+    seamsBoundarySummary: seamsBoundary
+      ? {
+          operationalAsyncTiesMw: seamsBoundary.asyncHvdcAndVftTies.operationalCapacityMw,
+          operationalCount: seamsBoundary.asyncHvdcAndVftTies.operationalCount,
+          operationalToSppMw: seamsBoundary.asyncHvdcAndVftTies.operationalToSppMw,
+          operationalToCfeMexicoMw: seamsBoundary.asyncHvdcAndVftTies.operationalToCfeMexicoMw,
+          operationalToMisoMw: seamsBoundary.asyncHvdcAndVftTies.operationalToMisoMw,
+          operationalToWeccMw: seamsBoundary.asyncHvdcAndVftTies.operationalToWeccMw,
+          plannedAsyncTiesMw: seamsBoundary.asyncHvdcAndVftTies.plannedCapacityMw,
+          postExpansionTotalMw: seamsBoundary.asyncHvdcAndVftTies.postExpansionTotalMw,
+          crossSeamCorridorsCount: seamsBoundary.borderOverlapCorridors.totalCrossSeamCorridors,
+          nonErcotSeams: seamsBoundary.nonErcotSeams.map((s) => ({
+            zone: s.zone,
+            interconnection: s.interconnection,
+            substationCount: s.substationCount,
+            subtransSharePctLe115Kv: s.subtransSharePctLe115Kv,
+            totalGenerationMw: s.totalGenerationMw,
+            corridorTotalMva: s.corridorTotalMva,
+            derAndLflMw: s.derAndLflMw,
+          })),
+          resilienceGaps: seamsBoundary.resilienceGaps.map((g) => ({
+            gapId: g.gapId,
+            seam: g.seam,
+            severity: g.severity,
+            title: g.title,
+            quantifiedMetric: g.quantifiedMetric,
+          })),
+        }
+      : null,
+    dispatchableReserveSummary: dispatchableReserve
+      ? {
+          statewideTotals: dispatchableReserve.statewideTotals,
+          byFuelAndStatus: dispatchableReserve.byFuelAndStatus,
+          byZone: dispatchableReserve.byZone,
+        }
+      : null,
+    tdspAmiSummary: tdspAmi
+      ? {
+          totals: tdspAmi.totals,
+          distributionZones: tdspAmi.distributionZones,
+          top10CoopAndMuniExpansions: tdspAmi.coopAndMuniExpansions.slice(0, 10),
+          zonalSelfSufficiencyMatrix: tdspAmi.zonalSelfSufficiencyMatrix,
+        }
+      : null,
+    qualityProvenanceSummary: qualityProvenance
+      ? {
+          corpusTotals: qualityProvenance.corpusTotals,
+          domainBalance: qualityProvenance.domainBalance,
+          provenanceDiversity: {
+            byTier: qualityProvenance.provenanceDiversity.byTier,
+            keyInstitutionalDomains: qualityProvenance.provenanceDiversity.keyInstitutionalDomains,
+            top10Hostnames: qualityProvenance.provenanceDiversity.topHostnames.slice(0, 10),
+          },
+          geospatialAndFkQualityGates: {
+            ...qualityProvenance.geospatialAndFkQualityGates,
+            exactSameCoordSameCategorySamples: undefined,
+          },
+        }
+      : null,
     eiaTelemetryStatus: eiaTelemetry
       ? {
           status: eiaTelemetry.status,
@@ -179,6 +258,10 @@ export function runAnalyticsBundleBuilder(outPath?: string) {
     hosting: readJsonRequired<SubstationHostingReport>('tx_substation_lfl_hosting.json'),
     dedup: readJsonOptional<EntityResolutionReport>('tx_entity_resolution.json'),
     eiaTelemetry: readJsonOptional<EiaTelemetryReport>('eia_live_erco_telemetry.json'),
+    seamsBoundary: readJsonOptional<SeamsBoundaryAuditReport>('tx_seams_boundary_audit.json'),
+    dispatchableReserve: readJsonOptional<DispatchableReserveReport>('tx_dispatchable_reserve_audit.json'),
+    tdspAmi: readJsonOptional<TdspAmiAuditReport>('tx_tdsp_ami_audit.json'),
+    qualityProvenance: readJsonOptional<QualityAndProvenanceReport>('tx_quality_and_provenance_audit.json'),
   });
 
   const jsonStr = JSON.stringify(bundle, null, 2);

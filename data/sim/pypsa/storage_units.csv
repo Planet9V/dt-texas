@@ -419,5 +419,7 @@ name,bus,carrier,p_nom,max_hours,efficiency_store,efficiency_dispatch,marginal_c
 "store-tx-bess-ferdinand","bus-hifld-sub-303873",bess,200,4.00,0.92,0.92,18
 "store-tx-bess-gambit","bus-hifld-sub-306118",bess,100,2.00,0.92,0.92,18
 "store-tx-bess-padua2","bus-hifld-sub-309340",bess,150,4.00,0.92,0.92,18
+"store-tx-bess-reeves-hybrid-pv","bus-hifld-sub-301427",bess,200,4.00,0.92,0.92,18
 "store-tx-bess-rodeo","bus-hifld-sub-310287",bess,300,2.00,0.92,0.92,18
+"store-tx-caes-bethel-anderson-317mw","bus-hifld-sub-300481",bess,317,50.47,0.92,0.92,18
 "store-tx-geo-sage-sanmiguel","bus-eia-6183-coal",bess,3,5.00,0.92,0.92,18

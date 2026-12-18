@@ -44,6 +44,19 @@ import { computeGenerationProximity } from './tx-generation-proximity.ts';
 import { rankSubstationsForLflAndBess } from './tx-substation-hosting-rank.ts';
 import { buildCompactAnalyticsBundle, MAX_BUNDLE_BYTES } from './tx-analytics-bundle.ts';
 import { exportSimulationFiles } from './tx-pypsa-matpower-cli.ts';
+import { auditImageryAndGeoCoverage } from './tx-imagery-coverage-audit.ts';
+import { buildSeamsBoundaryAudit } from './tx-seams-boundary-audit.ts';
+import { computeDispatchableReserveAudit } from './tx-dispatchable-reserve-audit.ts';
+import { buildTdspAndAmiAudit } from './tx-tdsp-and-ami-load-audit.ts';
+import {
+  buildQualityAndProvenanceAudit,
+  extractHostname,
+} from './tx-quality-and-provenance-audit.ts';
+import {
+  ANALYTICS_PIPELINE_STAGES,
+  runAllTexasAnalyticsRefresh,
+} from './refresh-all-analytics.ts';
+import { generateLayeredKmlFiles } from './tx-layered-kml-exporter.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -916,6 +929,410 @@ test('tx-pypsa-matpower-cli exports PyPSA CSV tables, MATPOWER case_dt_texas_all
     assert.ok(fs.readFileSync(path.join(pypsaDir, 'buses.csv'), 'utf8').includes('bus-tx-nuc-comanche'));
     assert.ok(fs.readFileSync(path.join(pypsaDir, 'storage_units.csv'), 'utf8').includes('store-bess-west'));
     assert.ok(fs.existsSync(auditPath));
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('tx-imagery-coverage-audit validates URL coordinates, GeoJSON/KML parity, and flagship caching queue', () => {
+  const report = auditImageryAndGeoCoverage({
+    assets: [
+      {
+        id: 'tx-nuc-comanche',
+        name: 'Comanche Peak',
+        category: 'nuclear',
+        ercotZone: 'NORTH',
+        county: 'Somervell',
+        lat: 32.2981,
+        lon: -97.7853,
+        voltageKv: 345,
+        capacityMw: 2400,
+        googleEarthUrl: 'https://earth.google.com/web/@32.298100,-97.785300,220a,950d',
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.298100,-97.785300',
+      },
+      {
+        id: 'bad-url-asset',
+        name: 'Bad URL Site',
+        category: 'substation',
+        ercotZone: 'WEST',
+        county: 'Pecos',
+        lat: 30.89,
+        lon: -102.87,
+        voltageKv: 345,
+        capacityMw: null,
+        googleEarthUrl: 'https://earth.google.com/web/@40.71,-74.00,100a', // outside TX
+        streetViewUrl: 'https://invalid.example.com/map',
+      },
+    ],
+    views: [
+      {
+        id: 'img-tx-nuc-comanche',
+        assetId: 'tx-nuc-comanche',
+        lat: 32.2981,
+        lon: -97.7853,
+        googleMapsUrl: 'https://www.google.com/maps/@?api=1&map_action=map&center=32.298100,-97.785300',
+        googleEarthUrl: 'https://earth.google.com/web/@32.298100,-97.785300,220a,950d',
+        streetViewUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.298100,-97.785300',
+        verificationStatus: 'verified_coords',
+        classificationConfidence: 0.92,
+      },
+      {
+        id: 'img-bad-url-asset',
+        assetId: 'bad-url-asset',
+        lat: 30.89,
+        lon: -102.87,
+        googleMapsUrl: 'https://www.google.com/maps/@?api=1&map_action=map&center=30.890000,-102.870000',
+        googleEarthUrl: 'https://earth.google.com/web/@40.71,-74.00,100a',
+        streetViewUrl: 'https://invalid.example.com/map',
+        verificationStatus: 'verified_coords',
+        classificationConfidence: 0.85,
+      },
+    ],
+    ders: [
+      {
+        id: 'load-dc-abilene',
+        name: 'Abilene AI Campus',
+        loadType: 'ai_datacenter',
+        ercotZone: 'WEST',
+        county: 'Taylor',
+        lat: 32.45,
+        lon: -99.73,
+        demandOrCapacityMw: 1200,
+        nearestSubstationId: null,
+      },
+    ],
+    corridorsCount: 1,
+    cachedAssetIds: new Set(['tx-nuc-comanche']),
+    geoArtifacts: {
+      assetsGeojsonExists: true,
+      assetsGeojsonTotal: 3,
+      assetsGeojsonFixedAssets: 2,
+      assetsGeojsonDerAndLoads: 1,
+      corridorsGeojsonExists: true,
+      corridorsGeojsonTotal: 1,
+      kmlExists: true,
+      kmlPlacemarksTotal: 4,
+      matchesSqliteAssets: true,
+      matchesSqliteCorridors: true,
+      matchesKmlTotal: true,
+    },
+  });
+
+  assert.equal(report.parity.missingImageryRows, 0);
+  assert.equal(report.parity.cachedPngCount, 1);
+  assert.equal(report.urlAndCoordinateValidation.invalidGoogleEarthUrls, 1);
+  assert.equal(report.urlAndCoordinateValidation.invalidStreetViewUrls, 1);
+  assert.equal(report.urlAndCoordinateValidation.invalidGoogleMapsUrls, 0);
+  assert.equal(report.coverageByZone.NORTH.validUrlPct, 100);
+  assert.equal(report.coverageByZone.WEST.validUrlPct, 0);
+  assert.equal(report.geoArtifactsParity.matchesKmlTotal, true);
+  assert.equal(report.top100GoogleCachingQueue[0].id, 'tx-nuc-comanche');
+  assert.equal(report.top100GoogleCachingQueue[0].cachedOnDisk, true);
+  assert.ok(report.top100GoogleCachingQueue.some((t) => t.id === 'load-dc-abilene'));
+});
+
+test('tx-seams-boundary-audit quantifies operational/planned HVDC ties and SPP/MISO/WECC seams', () => {
+  const audit = buildSeamsBoundaryAudit(
+    [
+      { id: 'tx-dc-east', name: 'East DC Tie', category: 'dc_tie', ercotZone: 'NORTH', county: 'Titus', lat: 33.09, lon: -94.96, voltageKv: 345, capacityMw: 600, operator: 'AEP', status: 'operational' },
+      { id: 'tx-dc-laredo', name: 'Laredo VFT Tie', category: 'dc_tie', ercotZone: 'SOUTH', county: 'Webb', lat: 27.55, lon: -99.49, voltageKv: 138, capacityMw: 100, operator: 'AEP', status: 'operational' },
+      { id: 'tx-dc-southern-spirit', name: 'Southern Spirit 3 GW ±525 kV HVDC', category: 'dc_tie', ercotZone: 'NORTH', county: 'Rusk', lat: 32.26, lon: -94.57, voltageKv: 525, capacityMw: 3000, operator: 'Pattern', status: 'planned' },
+      { id: 'sub-spp', name: 'Harrington SPP', category: 'substation', ercotZone: 'NON_ERCOT_SPP', county: 'Potter', lat: 35.29, lon: -101.75, voltageKv: 230, capacityMw: null, operator: 'Xcel SPS', status: 'operational' },
+      { id: 'sub-miso', name: 'Sabine MISO', category: 'substation', ercotZone: 'NON_ERCOT_MISO', county: 'Orange', lat: 30.02, lon: -93.88, voltageKv: 500, capacityMw: null, operator: 'Entergy TX', status: 'operational' },
+      { id: 'sub-wecc', name: 'Newman WECC', category: 'substation', ercotZone: 'NON_ERCOT_WECC', county: 'El Paso', lat: 31.99, lon: -106.29, voltageKv: 115, capacityMw: null, operator: 'EPE', status: 'operational' },
+      { id: 'gen-miso', name: 'Montgomery CCGT', category: 'natural_gas', ercotZone: 'NON_ERCOT_MISO', county: 'Montgomery', lat: 30.42, lon: -95.48, voltageKv: 230, capacityMw: 993, operator: 'Entergy TX', status: 'operational' },
+    ],
+    [
+      { id: 'c1', name: 'East DC -> SPP', corridorType: 'dc_tie', voltageKv: 345, ratingMva: 600, lengthKm: 20, owner: 'AEP', fromAssetId: 'tx-dc-east', toAssetId: 'sub-spp', ercotZone: 'NORTH' },
+      { id: 'c2', name: 'Sabine 500 kV', corridorType: 'transmission_345kv', voltageKv: 500, ratingMva: 2400, lengthKm: 50, owner: 'Entergy TX', fromAssetId: 'sub-miso', toAssetId: 'gen-miso', ercotZone: 'NON_ERCOT_MISO' },
+    ],
+    [
+      { id: 'load-elpaso', name: 'Meta El Paso', loadType: 'ai_cluster', ercotZone: 'NON_ERCOT_WECC', county: 'El Paso', demandOrCapacityMw: 1000, flexibleCurtailableMw: 100 },
+    ],
+    [
+      { id: 'con-spp', name: 'Panhandle Wildfire', constraintType: 'weather_derate', ercotZone: 'NON_ERCOT_SPP', severity: 'critical', limitMw: 4600 },
+    ]
+  );
+
+  assert.equal(audit.asyncHvdcAndVftTies.operationalCount, 2);
+  assert.equal(audit.asyncHvdcAndVftTies.operationalCapacityMw, 700);
+  assert.equal(audit.asyncHvdcAndVftTies.operationalToSppMw, 600);
+  assert.equal(audit.asyncHvdcAndVftTies.operationalToCfeMexicoMw, 100);
+  assert.equal(audit.asyncHvdcAndVftTies.plannedCount, 1);
+  assert.equal(audit.asyncHvdcAndVftTies.plannedCapacityMw, 3000);
+  assert.equal(audit.asyncHvdcAndVftTies.postExpansionTotalMw, 3700);
+  assert.equal(audit.nonErcotSeams.length, 3);
+  assert.equal(audit.borderOverlapCorridors.totalCrossSeamCorridors, 1);
+  assert.equal(audit.resilienceGaps.length, 5);
+  assert.equal(audit.nonErcotSeams.find((s) => s.zone === 'NON_ERCOT_WECC')?.derAndLflMw, 1000);
+});
+
+test('tx-dispatchable-reserve-audit classifies firm vs IBR inertia deficits and feeds compact bundle', () => {
+  const reserve = computeDispatchableReserveAudit(
+    [
+      { id: 'nuc-1', name: 'Comanche Peak', category: 'nuclear', ercotZone: 'NORTH', county: 'Somervell', capacityMw: 2400, capacityMwh: null, status: 'operational' },
+      { id: 'gas-1', name: 'Parish Gas', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Fort Bend', capacityMw: 3600, capacityMwh: null, status: 'operational' },
+      { id: 'wind-pan', name: 'Panhandle Wind', category: 'wind', ercotZone: 'PANHANDLE', county: 'Carson', capacityMw: 3000, capacityMwh: null, status: 'operational' },
+      { id: 'bess-west', name: 'Pecos BESS Queue', category: 'bess', ercotZone: 'WEST', county: 'Pecos', capacityMw: 800, capacityMwh: 1600, status: 'planned_queue' },
+      { id: 'geo-south', name: 'Sage EGS', category: 'other_gen', ercotZone: 'SOUTH', county: 'Atascosa', capacityMw: 150, capacityMwh: null, status: 'planned' },
+    ],
+    [
+      { id: 'dc-west', loadType: 'ai_datacenter', ercotZone: 'WEST', demandOrCapacityMw: 1200, flexibleCurtailableMw: 200, queueStatus: 'energized' },
+    ],
+    [
+      { id: 'dist-north', ercotZone: 'NORTH', peakLoadMw: 29500 },
+      { id: 'dist-houston', ercotZone: 'HOUSTON', peakLoadMw: 24400 },
+    ]
+  );
+
+  assert.equal(reserve.statewideTotals.operationalFirmMw, 6000);
+  assert.equal(reserve.statewideTotals.operationalIbrMw, 3000);
+  assert.equal(reserve.statewideTotals.totalPipelineMw, 950);
+  assert.equal(reserve.statewideTotals.pipelineFirmMw, 150);
+  assert.equal(reserve.statewideTotals.pipelineIbrMw, 800);
+
+  const panhandle = reserve.byZone.find((z) => z.zone === 'PANHANDLE');
+  assert.ok(panhandle);
+  assert.equal(panhandle.ibrShareOfOperationalPct, 100);
+  assert.equal(panhandle.synchronousInertiaStatus, 'CRITICAL_INERTIA_DEFICIT');
+  assert.equal(reserve.top25CountiesByPipelineMw[0].county, 'Pecos');
+});
+
+test('tx-tdsp-and-ami-load-audit evaluates Smart Meter AMI %, co-op/muni corridors, and zonal self-sufficiency', () => {
+  const audit = buildTdspAndAmiAudit({
+    distZones: [
+      {
+        id: 'dist-oncor',
+        name: 'Oncor Electric Delivery',
+        utilityType: 'TDSP',
+        ercotZone: 'NORTH',
+        customersCount: 4000000,
+        smartMetersCount: 3980000,
+        peakLoadMw: 29500,
+        registeredDerMw: 1450,
+        serviceAreaSqKm: 138000,
+        headquartersCity: 'Dallas',
+      },
+      {
+        id: 'dist-cps-energy',
+        name: 'CPS Energy',
+        utilityType: 'MUNI',
+        ercotZone: 'SOUTH',
+        customersCount: 950000,
+        smartMetersCount: 940000,
+        peakLoadMw: 5600,
+        registeredDerMw: 460,
+        serviceAreaSqKm: 4050,
+        headquartersCity: 'San Antonio',
+      },
+    ],
+    assets: [
+      { id: 'sub-oncor', name: 'Venus', category: 'substation', ercotZone: 'NORTH', voltageKv: 345, capacityMw: null, operator: 'Oncor Electric Delivery', status: 'operational' },
+      { id: 'gen-cps', name: 'Spruce', category: 'natural_gas', ercotZone: 'SOUTH', voltageKv: 345, capacityMw: 9000, operator: 'CPS Energy', status: 'operational' },
+      { id: 'gen-stec', name: 'Red Gate', category: 'natural_gas', ercotZone: 'SOUTH', voltageKv: 138, capacityMw: 225, operator: 'South Texas Electric Cooperative', status: 'operational' },
+    ],
+    corridors: [
+      { id: 'c-oncor', owner: 'Oncor Electric Delivery Co.', ratingMva: 2400, lengthKm: 40, ercotZone: 'NORTH' },
+      { id: 'c-bluebonnet', owner: 'Bluebonnet Electric Coop, Inc', ratingMva: 1200, lengthKm: 30, ercotZone: 'SOUTH' },
+    ],
+    ders: [
+      { id: 'der-cps', name: 'CPS Solar VPP', loadType: 'ader_vpp', operator: 'CPS Energy', ercotZone: 'SOUTH', demandOrCapacityMw: 100, flexibleCurtailableMw: 80 },
+    ],
+    orgs: [
+      { id: 'org-stec', name: 'STEC', roleType: 'Muni_Coop', headquarters: 'Victoria', regulatedAssetsSummary: 'South Texas Electric Cooperative 2598 MW', wave: 13 },
+      { id: 'org-bluebonnet', name: 'Bluebonnet EC', roleType: 'TDSP_Coop', headquarters: 'Bastrop', regulatedAssetsSummary: 'Bluebonnet EC 139k AMI', wave: 24 },
+    ],
+  });
+
+  assert.equal(audit.totals.distributionZonesCount, 2);
+  assert.equal(audit.totals.statewideAmiCoveragePct, 99.39);
+  const oncor = audit.distributionZones.find((d) => d.id === 'dist-oncor');
+  assert.ok(oncor);
+  assert.equal(oncor.ownedSubstationsCount, 1);
+  assert.equal(oncor.ownedCorridorsMva, 2400);
+  // NORTH has 0 operational gen in this tiny fixture -> import dependent
+  assert.equal(oncor.zoneNetImportDependenceDispatchableMw, 29500);
+
+  const southMatrix = audit.zonalSelfSufficiencyMatrix.find((z) => z.zone === 'SOUTH');
+  assert.ok(southMatrix);
+  assert.equal(southMatrix.status, 'NET_EXPORTER');
+
+  const bluebonnet = audit.coopAndMuniExpansions.find((c) => c.entityKey === 'bluebonnet-ec');
+  assert.ok(bluebonnet);
+  assert.equal(bluebonnet.matchedCorridorsMva, 1200);
+  assert.deepEqual(bluebonnet.waveCoverage, [24]);
+});
+
+test('tx-quality-and-provenance-audit audits domain balance, institutional URLs, and clean gates', () => {
+  assert.equal(extractHostname('https://www.puc.texas.gov/industry/electric/'), 'puc.texas.gov');
+  assert.equal(extractHostname('not-a-valid-url'), 'invalid-url');
+
+  const qa = buildQualityAndProvenanceAudit({
+    domains: [
+      { id: 'dom-grid', code: 'D01', name: 'Bulk Grid', targetBranches: 1, targetEntities: 10 },
+      { id: 'dom-lfl', code: 'D07', name: 'AI & LFL', targetBranches: 1, targetEntities: 5 },
+    ],
+    branches: [
+      { id: 'b1_1', code: 'B1.1', title: 'ERCOT Backbone', domainId: 'dom-grid', wave: 1, status: 'complete', wordCount: 450, entityCount: 12, citationCount: 3, markdownPath: 'corpus/waves/wave-1/b1_1.md' },
+      { id: 'b7_1', code: 'B7.1', title: 'LFL Queue', domainId: 'dom-lfl', wave: 7, status: 'complete', wordCount: 520, entityCount: 8, citationCount: 4, markdownPath: 'corpus/waves/wave-7/b7_1.md' },
+    ],
+    sources: [
+      { id: 'src-ercot', title: 'ERCOT GIS', publisher: 'ERCOT', url: 'https://www.ercot.com/gridinfo', tier: 'regulatory_filing', license: 'Public', domainId: 'dom-grid', wave: 1 },
+      { id: 'src-puct', title: 'PUCT Filings', publisher: 'PUCT', url: 'https://www.puc.texas.gov/rules', tier: 'regulatory_filing', license: 'Public', domainId: 'dom-lfl', wave: 7 },
+    ],
+    assets: [
+      { id: 'sub-1', name: 'Venus 345', category: 'substation', lat: 32.43, lon: -97.10, sourceId: 'src-ercot', branchId: 'b1_1' },
+      { id: 'sub-2', name: 'Odessa 345', category: 'substation', lat: 31.84, lon: -102.37, sourceId: 'src-ercot', branchId: 'b1_1' },
+    ],
+    corridors: [
+      { id: 'c1', fromLat: 32.43, fromLon: -97.10, toLat: 31.84, toLon: -102.37, fromAssetId: 'sub-1', toAssetId: 'sub-2', sourceId: 'src-ercot', branchId: 'b1_1' },
+    ],
+    ders: [
+      { id: 'd1', lat: 32.44, lon: -97.09, nearestSubstationId: 'sub-1', sourceId: 'src-puct', branchId: 'b7_1' },
+    ],
+    imagery: [
+      { id: 'img-sub-1', name: 'Venus 345', lat: 32.43, lon: -97.10, sourceId: 'src-ercot', branchId: 'b1_1' },
+    ],
+  });
+
+  assert.equal(qa.corpusTotals.domainsAt100Pct, 2);
+  assert.equal(qa.corpusTotals.totalWords, 970);
+  assert.equal(qa.corpusTotals.distinctHostnamesCount, 2);
+  assert.equal(qa.provenanceDiversity.keyInstitutionalDomains['ercot.com'], 1);
+  assert.equal(qa.provenanceDiversity.keyInstitutionalDomains['puc.texas.gov'], 1);
+  assert.equal(qa.geospatialAndFkQualityGates.allGatesPassed, true);
+  assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 0);
+});
+
+test('tx-quality-and-provenance-audit detects out-of-bounds coords, broken FKs, and same-source duplicates', () => {
+  const qa = buildQualityAndProvenanceAudit({
+    domains: [{ id: 'dom-1', code: 'D01', name: 'Test', targetBranches: 1, targetEntities: 1 }],
+    branches: [{ id: 'b1_1', code: 'B1.1', title: 'Test', domainId: 'dom-1', wave: 1, status: 'complete', wordCount: 100, entityCount: 1, citationCount: 1, markdownPath: '' }],
+    sources: [{ id: 'src-1', title: 'Src', publisher: 'EIA', url: 'https://www.eia.gov/', tier: 'live_open_api', license: 'Public', domainId: 'dom-1', wave: 1 }],
+    assets: [
+      { id: 'a1', name: 'Dup Plant', category: 'solar', lat: 31.50, lon: -100.50, sourceId: 'src-1', branchId: 'b1_1' },
+      { id: 'a2', name: 'Dup Plant Copy', category: 'solar', lat: 31.50, lon: -100.50, sourceId: 'src-1', branchId: 'b1_1' },
+      { id: 'a3', name: 'NYC OOB', category: 'solar', lat: 40.71, lon: -74.00, sourceId: 'src-missing', branchId: 'b1_1' },
+    ],
+    corridors: [
+      { id: 'c1', fromLat: 31.50, fromLon: -100.50, toLat: null, toLon: -100.50, fromAssetId: 'a1', toAssetId: 'sub-ghost', sourceId: 'src-1', branchId: 'b1_1' },
+    ],
+    ders: [
+      { id: 'd1', lat: 31.50, lon: -100.50, nearestSubstationId: 'sub-ghost', sourceId: 'src-1', branchId: 'b1_1' },
+    ],
+    imagery: [],
+  });
+
+  assert.equal(qa.geospatialAndFkQualityGates.allGatesPassed, false);
+  assert.equal(qa.geospatialAndFkQualityGates.outOfTexasBoundsCount, 1);
+  assert.equal(qa.geospatialAndFkQualityGates.nullCoordinatesCount, 1);
+  assert.equal(qa.geospatialAndFkQualityGates.brokenAssetSourceOrBranchFk, 1);
+  assert.equal(qa.geospatialAndFkQualityGates.brokenCorridorAssetFk, 1);
+  assert.equal(qa.geospatialAndFkQualityGates.brokenDerSubstationFk, 1);
+  assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 1);
+});
+
+test('refresh-all-analytics defines all 14 sequential stages, writes manifest, and isolates stage errors', () => {
+  const keys = ANALYTICS_PIPELINE_STAGES.map((s) => s.key);
+  assert.deepEqual(keys, [
+    'county-audit',
+    'network-analytics',
+    'dedup',
+    'graph-integrity',
+    'operator-rollup',
+    'gen-proximity',
+    'substation-hosting',
+    'imagery-coverage',
+    'seams-boundary',
+    'dispatchable-reserve',
+    'tdsp-ami',
+    'quality-provenance',
+    'pypsa-matpower-cli',
+    'tx-analytics-bundle',
+  ]);
+  assert.equal(keys[keys.length - 1], 'tx-analytics-bundle');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-texas-refresh-'));
+  try {
+    const manifestPath = path.join(tmpDir, 'manifest.json');
+    const manifest = runAllTexasAnalyticsRefresh(
+      [
+        {
+          key: 'ok-step',
+          label: 'Synthetic OK',
+          outputArtifact: 'ok.json',
+          run: () => 'ok 100%',
+        },
+        {
+          key: 'fail-step',
+          label: 'Synthetic Fail',
+          outputArtifact: 'fail.json',
+          run: () => {
+            throw new Error('simulated failure');
+          },
+        },
+      ],
+      manifestPath
+    );
+
+    assert.equal(manifest.stagesTotal, 2);
+    assert.equal(manifest.stagesPassed, 1);
+    assert.equal(manifest.stagesFailed, 1);
+    assert.equal(manifest.stages[0].status, 'PASS');
+    assert.equal(manifest.stages[1].status, 'FAIL');
+    assert.equal(manifest.stages[1].error, 'simulated failure');
+    assert.ok(fs.existsSync(manifestPath));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('tx-layered-kml-exporter writes 5 themed Google Earth KML layers with valid XML envelopes', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-texas-kml-'));
+  try {
+    const geoDir = path.join(tmpRoot, 'geo');
+    const manifestPath = path.join(tmpRoot, 'tx_kml_layer_manifest.json');
+
+    const manifest = generateLayeredKmlFiles(
+      {
+        assets: [
+          { id: 'nuc-1', name: 'Comanche & Peak', category: 'nuclear', ercotZone: 'NORTH', county: 'Somervell', lat: 32.3, lon: -97.78, voltageKv: 345, capacityMw: 2400, capacityMwh: null, fuelOrSubtype: 'PWR', operator: 'Luminant', status: 'operational', notes: 'safe <xml>' },
+          { id: 'bess-1', name: 'Bethel CAES & BESS', category: 'bess', ercotZone: 'NORTH', county: 'Anderson', lat: 31.8, lon: -95.9, voltageKv: 138, capacityMw: 317, capacityMwh: 16000, fuelOrSubtype: 'CAES', operator: 'Apex', status: 'planned_queue', notes: '' },
+          { id: 'sub-345', name: 'Venus 345', category: 'substation', ercotZone: 'NORTH', county: 'Ellis', lat: 32.43, lon: -97.1, voltageKv: 345, capacityMw: null, capacityMwh: null, fuelOrSubtype: '345 kV', operator: 'Oncor', status: 'operational', notes: '' },
+          { id: 'sub-spp', name: 'Harrington SPP', category: 'substation', ercotZone: 'NON_ERCOT_SPP', county: 'Potter', lat: 35.29, lon: -101.75, voltageKv: 230, capacityMw: null, capacityMwh: null, fuelOrSubtype: '230 kV', operator: 'Xcel', status: 'operational', notes: '' },
+          { id: 'tx-dc-east', name: 'East DC Tie', category: 'dc_tie', ercotZone: 'NORTH', county: 'Titus', lat: 33.09, lon: -94.96, voltageKv: 345, capacityMw: 600, capacityMwh: null, fuelOrSubtype: 'HVDC', operator: 'AEP', status: 'operational', notes: '' },
+        ],
+        corridors: [
+          { id: 'c-gas', name: 'PHP Gas', corridorType: 'gas_trunkline', voltageKv: null, ratingMva: 2500, lengthKm: 690, owner: 'Kinder', fromAssetId: null, toAssetId: null, fromLat: 31.27, fromLon: -103.09, toLat: 29.79, toLon: -95.82, ercotZone: 'WEST', notes: '' },
+          { id: 'c-765', name: 'STEP 765', corridorType: 'transmission_765kv', voltageKv: 765, ratingMva: 5500, lengthKm: 595, owner: 'Oncor', fromAssetId: 'sub-345', toAssetId: 'sub-spp', fromLat: 32.43, fromLon: -97.1, toLat: 35.29, toLon: -101.75, ercotZone: 'NORTH', notes: '' },
+          { id: 'c-dc', name: 'East Tie Link', corridorType: 'dc_tie', voltageKv: 345, ratingMva: 600, lengthKm: 20, owner: 'AEP', fromAssetId: 'tx-dc-east', toAssetId: 'sub-spp', fromLat: 33.09, fromLon: -94.96, toLat: 35.29, toLon: -101.75, ercotZone: 'NORTH', notes: '' },
+        ],
+        ders: [
+          { id: 'dc-ellis', name: 'Red Oak AI', loadType: 'ai_datacenter', operator: 'Compass', county: 'Ellis', ercotZone: 'NORTH', lat: 32.51, lon: -96.8, demandOrCapacityMw: 500, flexibleCurtailableMw: 100, queueStatus: 'energized', nearestSubstationId: 'sub-345', notes: '' },
+          { id: 'dc-elpaso', name: 'Meta WECC', loadType: 'ai_cluster', operator: 'Meta', county: 'El Paso', ercotZone: 'NON_ERCOT_WECC', lat: 31.9, lon: -106.3, demandOrCapacityMw: 1000, flexibleCurtailableMw: 100, queueStatus: 'under_construction', nearestSubstationId: null, notes: '' },
+        ],
+      },
+      { geoDir, manifestPath }
+    );
+
+    assert.equal(manifest.totalLayers, 5);
+    assert.equal(manifest.allValidKmlEnvelopes, true);
+    assert.ok(fs.existsSync(manifestPath));
+
+    const l1 = manifest.layers.find((l) => l.filename === 'layer_01_nuclear_thermal_gas.kml')!;
+    const l2 = manifest.layers.find((l) => l.filename === 'layer_02_wind_solar_bess_caes.kml')!;
+    const l3 = manifest.layers.find((l) => l.filename === 'layer_03_ehv_345kv_765kv_hvdc.kml')!;
+    const l4 = manifest.layers.find((l) => l.filename === 'layer_04_datacenters_ai_lfl_der.kml')!;
+    const l5 = manifest.layers.find((l) => l.filename === 'layer_05_non_ercot_seams_spp_miso_wecc.kml')!;
+
+    assert.equal(l1.placemarkCount, 2); // nuc-1 + c-gas
+    assert.equal(l2.placemarkCount, 1); // bess-1
+    assert.equal(l3.placemarkCount, 5); // sub-345, sub-spp, tx-dc-east, c-765, c-dc
+    assert.equal(l4.placemarkCount, 3); // dc-ellis, dc-elpaso, linked sub-345
+    assert.equal(l5.placemarkCount, 5); // sub-spp, tx-dc-east, c-765 (crosses to SPP), c-dc, dc-elpaso
+
+    const l1Xml = fs.readFileSync(path.join(geoDir, l1.filename), 'utf8');
+    assert.ok(l1Xml.includes('Comanche &amp; Peak'));
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

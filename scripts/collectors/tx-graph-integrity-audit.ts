@@ -475,7 +475,11 @@ export function auditTexasGraphIntegrity(
   };
 }
 
-export function runTexasGraphIntegrityAudit(outPath?: string) {
+export function runTexasGraphIntegrityAudit(
+  outPath?: string,
+  opts: { emitIncoming?: boolean } = {}
+) {
+  const { emitIncoming = true } = opts;
   if (!fs.existsSync(DB_PATH)) {
     throw new Error(`SQLite DB not found at ${DB_PATH}`);
   }
@@ -687,7 +691,7 @@ export function runTexasGraphIntegrityAudit(outPath?: string) {
     }
 
     let incomingWritten: string | null = null;
-    if (enrichedCorridors.length > 0 || enrichedDers.length > 0) {
+    if (emitIncoming && (enrichedCorridors.length > 0 || enrichedDers.length > 0)) {
       const payload: WaveIngestPayload = {
         waveNumber: 9,
         triggerType: 'manual_swarm',

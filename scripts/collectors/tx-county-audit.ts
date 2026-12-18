@@ -91,7 +91,7 @@ interface DerRow {
   nearest_substation_id: string | null;
 }
 
-export function runTexasCountyAndDedupAudit() {
+export function runTexasCountyAndDedupAudit(opts: { quiet?: boolean } = {}) {
   if (!fs.existsSync(DB_PATH)) {
     throw new Error(`SQLite DB not found at ${DB_PATH}`);
   }
@@ -329,7 +329,9 @@ export function runTexasCountyAndDedupAudit() {
       },
     };
 
-    console.log(JSON.stringify(report, null, 2));
+    if (!opts.quiet) {
+      console.log(JSON.stringify(report, null, 2));
+    }
     return report;
   } finally {
     db.close();

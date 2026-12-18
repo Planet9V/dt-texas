@@ -431,6 +431,76 @@ async function startServer() {
     }
   });
 
+  // 4j. Visual Imagery, URL Parity & Top-100 Flagship Satellite Queue (data/analytics/tx_imagery_coverage.json)
+  app.get('/api/analytics/imagery', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_imagery_coverage.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_imagery_coverage.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4k. Non-ERCOT Seams & Async HVDC Ties Audit (data/analytics/tx_seams_boundary_audit.json)
+  app.get('/api/analytics/seams', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_seams_boundary_audit.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_seams_boundary_audit.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4l. 8-Zone Dispatchable Firm vs IBR Reserve Audit (data/analytics/tx_dispatchable_reserve_audit.json)
+  app.get('/api/analytics/reserve', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_dispatchable_reserve_audit.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_dispatchable_reserve_audit.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4m. TDSP Smart Meter AMI & Co-op/Muni Audit (data/analytics/tx_tdsp_ami_audit.json)
+  app.get('/api/analytics/tdsp', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_tdsp_ami_audit.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_tdsp_ami_audit.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4n. Quality Gates & Provenance Diversity Audit (data/analytics/tx_quality_and_provenance_audit.json)
+  app.get('/api/analytics/quality', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_quality_and_provenance_audit.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_quality_and_provenance_audit.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

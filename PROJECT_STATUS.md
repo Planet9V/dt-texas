@@ -1,6 +1,6 @@
 # Planet9V/dt-texas — Texas Energy Digital Twin Project Status
 
-**Last Updated:** 2026-12-18T04:16:35Z  
+**Last Updated:** 2026-12-18T04:20:30Z  
 **Repository:** `Planet9V/dt-texas` (`main` local; PR #1 open at `https://github.com/Planet9V/dt-texas/pull/1` from `autonomous/phase-b-waves`)  
 **Maintainer / Release Shepherd:** `verifier-pm`  
 **Database Integrity:** `0` broken FKs (`PRAGMA foreign_key_check`) · `0` out-of-bounds coordinates (Texas bounds: `lat 25.7..36.6`, `lon -106.7..-93.4`) · `allGatesPassed: true`
@@ -14,11 +14,11 @@
 | **H0–H1** | Foundation SQLite 10-table DB (`texas_grid.db`), Wave 1–2 baseline (8 branches, 194 entities), Docker `dt-texas-web` stack on port `3040` | Seed / Infra | [x] Completed |
 | **H1–H2** | Operational pipeline: `scripts/ingest-queue.ts` (mtime-ordered queue + bounds/FK gate), `scripts/backup-db.ts` (`.json.gz` gzip compression + 5-file retention), `PROJECT_STATUS.md` | `@verifier-pm` | [x] Completed |
 | **H2–H4** | Phase A UI & Server Parity: `/api/config`, `/api/imagery`, `/api/imagery/:assetId`, `/api/backups`, `GoogleMaps3DTwin.tsx` (`gmp-map-3d` + presets), enhanced `FacilityImageryView.tsx`, `DigitalTwinMap.tsx` toggle | `@platform-ui-3d` + `@verifier-pm` | [x] Completed |
-| **H2–H5** | 14-Stage Analytics Pipeline (`refresh-all-analytics.ts`, `5.58s`): Bulk Collectors, Dedup (`1,339`), Graph Audit, Hosting Rank, PyPSA/MATPOWER, Imagery, Seams, Reserve, TDSP/AMI (`99.43%`), QA (`allGatesPassed=true`) & Bundle (`87.2 KB`) | `@data-ingestor` + `@verifier-pm` | [x] Completed (`21/21` Collector Tests Pass) |
-| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs + Waves 3–29 (**108/108 Branches · 12/12 domains 100% healthy**, `27,487` words, `80` provenance hostnames) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–29 Completed (`108/108`) |
-| **H3–H6** | Full Simulation Suite: FTA, Replay, PyPSA/MATPOWER, LOLP/ELCC/4CP/N-1, Gas-Water, DER/VPP, LMP/RTC+B, AI Power Quality, Black-Start, Supply Chain, DLR/Sag, Weather, Horizons, Stress Audit, 0.1s Swing, Transformer Health & 24h Duck Curve | `@platform-fault-sim` | [x] Completed (`59/59` Engine Tests Pass) |
-| **H6–H12** | Phase B–G Full Parity Integration (`HorizonBenchmarkMatrixView`, `generateTexasStressAuditBundle`, `/api/analytics/imagery`, offline fonts, `manualChunks` + `React.lazy`) + Offline Docker Rebuild & PR #1 | `@platform-ui-3d` + `@verifier-pm` | [x] Completed & Live on `:3040` (`index-CzR-qTUZ.js`) |
-| **H12+** | Phase H (`SeamsAndDispatchableView`, `ExecutiveStressAuditCard`, `SubHourlyFrequencyLab`, `TransformerAssetHealthLab`, `SeasonalDispatchAndDuckCurveLab`, `/api/analytics/{seams,reserve,tdsp,quality}`) + Wave 29 Catalog Sync | All + `@verifier-pm` | [ ] In Progress (Final Phase H Build) |
+| **H2–H5** | 14-Stage Analytics Pipeline (`refresh-all-analytics.ts`, `5.58s`) + 5-Layer Google Earth KML (`5,601` placemarks) + PyPSA/MATPOWER CLI + Seams, Reserve, TDSP/AMI (`99.43%`) & QA Audits | `@data-ingestor` + `@verifier-pm` | [x] Completed (`22/22` Collector Tests Pass) |
+| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs (Synced through Wave 29) + Waves 3–29 (**108/108 Branches · 12/12 domains 100% healthy**, `27,487` words, `80` provenance hostnames) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–29 + Catalogs Synced (`108/108`) |
+| **H3–H6** | Full Simulation Suite (23 Suites): FTA, Replay, PyPSA/MATPOWER, DC Power Flow (`B·θ=P` PCG/PTDF/LODF), LOLP/ELCC/4CP/N-1, Gas-Water, DER/VPP, LMP/RTC+B, AI PQ, Black-Start, Supply Chain, DLR, Weather, Horizons, 0.1s Swing, LPT & Duck Curve | `@platform-fault-sim` | [x] Completed (`62/62` Engine Tests Pass) |
+| **H6–H12** | Phase B–H Full Parity Integration (`SeamsAndDispatchableView`, `HorizonBenchmarkMatrixView`, `ExecutiveStressAuditCard`, `SubHourlyFrequencyLab`, `TransformerAssetHealthLab`, `SeasonalDispatchAndDuckCurveLab`, `/api/analytics/{seams,reserve,tdsp,quality,imagery}`, `manualChunks` + `React.lazy`) + Offline Docker Rebuild & PR #1 | `@platform-ui-3d` + `@verifier-pm` | [x] Completed & Live on `:3040` (`index-8mvUtzke.js`) |
+| **H12+** | Phase I (`CorpusExportAndKmlHub.tsx`, `texasCatalogs.test.ts`, UI wiring for DC Power Flow & 5-Layer KML downloads) | All + `@verifier-pm` | [ ] In Progress (Phase I) |
 
 ---
 
@@ -30,8 +30,8 @@
 - **Verified Provenance Sources:** `126` (`119` unique URLs across `80` distinct hostnames)
 - **Live Open Data Streams:** `6 / 9` connected (`EIA_API_KEY` wired in Docker `eiaEnabled: true`; `api.eia.gov` returned `HTTP 403 API_KEY_INVALID`)
 - **Open-Source Totality:** `81%` Public / `19%` CEII Proprietary Boundary
-- **Graph, QA, TDSP/AMI & Sim Exports:** `1,339` dedup clusters (`tx_entity_resolution.json`); `960` operators (`tx_operator_portfolios.json`); `1,733` gen proximity (`tx_generation_proximity.json`); `4,999` >=138 kV hosting ranks (`tx_substation_lfl_hosting.json`); `87.2 KB` bundle (`tx_corpus_analytics_bundle.json`); `93.35%` backbone (`tx_graph_audit.json`); `7,953` 1:1 imagery/KML parity (`tx_imagery_coverage.json`); `5,606 MW` async ties & seams (`tx_seams_boundary_audit.json`); `137.6 GW` Firm vs. `135.9 GW` IBR (`tx_dispatchable_reserve_audit.json`); `99.43%` AMI & 15 co-ops (`tx_tdsp_ami_audit.json`); `allGatesPassed=true` (`tx_quality_and_provenance_audit.json`); `14/14` stage refresh (`tx_analytics_refresh_manifest.json`); All-TX PyPSA + MATPOWER (`data/sim/`, `2.2 MB`)
-- **Broken Foreign Keys:** `0` · **Test Suite:** `80 / 80` tests passing (`59/59` simulation engines + `21/21` collectors)
+- **Graph, QA, KML & Sim Exports:** `1,339` dedup clusters (`tx_entity_resolution.json`); `960` operators (`tx_operator_portfolios.json`); `1,733` gen proximity (`tx_generation_proximity.json`); `4,999` >=138 kV hosting ranks (`tx_substation_lfl_hosting.json`); `87.2 KB` bundle (`tx_corpus_analytics_bundle.json`); `93.35%` backbone (`tx_graph_audit.json`); `7,953` 1:1 imagery/KML parity (`tx_imagery_coverage.json`) + 5 focused Google Earth KML layers (`5,601` placemarks, `tx_kml_layer_manifest.json`); `5,606 MW` async ties & seams (`tx_seams_boundary_audit.json`); `137.6 GW` Firm vs. `135.9 GW` IBR (`tx_dispatchable_reserve_audit.json`); `99.43%` AMI (`tx_tdsp_ami_audit.json`); `allGatesPassed=true` (`tx_quality_and_provenance_audit.json`); All-TX PyPSA + MATPOWER (`data/sim/`, `2.2 MB`)
+- **Broken Foreign Keys:** `0` · **Test Suite:** `84 / 84` tests passing (`62/62` simulation engines + `22/22` collectors)
 
 | Canonical Table | Records | Notes |
 |---|---:|---|
@@ -84,14 +84,14 @@
 
 | Capability | Target Implementation | Status | Notes |
 |---|---|---|---|
-| **Fault Tree Analysis (FTA) & Historical Replay** | `texasFaultTreeEngine.ts`, `FaultTreeAndReplayLab.tsx`, `SimulationExportAndCascadeView.tsx` | [x] Completed | Wired in `ResilienceLab`: 4 TX top events, Minimal Cut Sets, 5 incident replays, 6 Capex ROIs, PyPSA/MATPOWER export |
+| **Fault Tree Analysis (FTA), DC Flow & Historical Replay** | `texasFaultTreeEngine.ts`, `FaultTreeAndReplayLab.tsx`, `SimulationExportAndCascadeView.tsx`, `texasPowerFlowDcSolver.ts` | [x] Completed | `ResilienceLab`: 4 TX top events, Minimal Cut Sets, 5 incident replays, 6 Capex ROIs, PyPSA/MATPOWER + DC `B·θ=P` solver |
 | **LOLP / ELCC / 4CP & N-1 Scorer** | `texasGridReliabilityMetrics.ts`, `ReliabilityMetricsAndN1View.tsx` | [x] Completed | Wired in `ResilienceLab`: NERC 0.1 LOLE, seasonal ELCC, Jun–Sep 4CP simulator, `<20ms` N-1/N-2 leaderboard |
 | **254-County Explorer, Gas-Water & DER/VPP** | `TexasCountyExplorer.tsx`, `GasWaterNexusView.tsx`, `DerVppSmartMeterView.tsx` | [x] Completed | Live in Docker: 254-county table + exposure hubs/dedup, gas/water curves, 96-interval SMT duck curve |
-| **LMP/RTC+B, AI Power Quality, Black-Start & Supply Chain** | `LmpMarketAndRtcView.tsx`, `DataCenterAndLoadQueueLab.tsx`, `BlackStartAndProtectionView.tsx`, `SupplyChainAndQueueLab.tsx` | [x] Completed | Live in Docker: nodal LMP/RTC+B, 24s PCC/PRC-029-2, 110 GW·s inertia/SCR, 465.8 GW queue funnel |
-| **DLR/Sag, Weather, Swarm Ops & 2026–2035 Horizons** | `ConductorThermalAndSagLab.tsx`, `WildfireHailHurricaneLab.tsx`, `SwarmAndWaveOpsCenter.tsx`, `HorizonBenchmarkMatrixView.tsx`, `texasScenarioStressReportExporter.ts` | [x] Completed | Phase G live in Docker (`index-CzR-qTUZ.js`): 2026–2035 scenarios + 1-click `.md`/`.json` Stress Audit download + offline fonts |
-| **Value Chain, Org Chart & Epistemic OSINT** | `texasOrgOsintCatalog.ts`, `TexasOrgAndOsintView.tsx` | [x] Completed | Synced (`38` org nodes, `20` OSINT signals, `$231.08B` capex, 6 cut-sets, 5-stage Value Chain, 8 bottlenecks; Wave 29 sync queued) |
-| **Tech Stack Matrix & Explorer** | `texasTechCatalog.ts`, `TexasTechExplorer.tsx` | [x] Completed | Synced (`37` grid technologies, `7` subsystems, `19` open standards, CSV/JSON/Markdown exports; Wave 29 sync queued) |
-| **Google 3D Tiles, Taxonomy Studio & Imagery Audit** | `GoogleMaps3DTwin.tsx`, `TexasAssetTaxonomyStudio.tsx`, `FacilityImageryView.tsx`, `/api/config`, `/api/analytics/imagery` | [x] Completed | Phase G live in Docker: key-scrubbed `/api/config`, server-side `/api/maps/satellite/:assetId`, 7,947+ imagery/KML scorecard |
+| **LMP/RTC+B, AI PQ, Black-Start, Supply Chain & Seams/Reserves** | `LmpMarketAndRtcView.tsx`, `DataCenterAndLoadQueueLab.tsx`, `BlackStartAndProtectionView.tsx`, `SupplyChainAndQueueLab.tsx`, `SeamsAndDispatchableView.tsx` | [x] Completed | Phase H live in Docker (`index-8mvUtzke.js`): nodal LMP/RTC+B, 24s PCC, 110 GW·s inertia, 465.8 GW funnel, HVDC seams & Firm/IBR reserves |
+| **DLR/Sag, Weather, Swarm Ops, 2026–2035 Horizons, Swing, LPT & Duck Curve** | `ConductorThermalAndSagLab.tsx`, `WildfireHailHurricaneLab.tsx`, `SwarmAndWaveOpsCenter.tsx`, `HorizonBenchmarkMatrixView.tsx`, `ExecutiveStressAuditCard.tsx`, `SubHourlyFrequencyLab.tsx`, `TransformerAssetHealthLab.tsx`, `SeasonalDispatchAndDuckCurveLab.tsx` | [x] Completed | Phase G+H live in Docker (`index-8mvUtzke.js`): all 16 ResilienceLab modules organized into 4 groups + 1-click `.md`/`.json` Stress Audit |
+| **Value Chain, Org Chart & Epistemic OSINT** | `texasOrgOsintCatalog.ts`, `TexasOrgAndOsintView.tsx` | [x] Completed | Synced through Wave 29 (`$40B` Google TX, `$10B` Meta El Paso, Bethel CAES, LP&L/GSEC, UT CHP, Bluebonnet/Bastrop, Prysmian/Powell) |
+| **Tech Stack Matrix & Explorer** | `texasTechCatalog.ts`, `TexasTechExplorer.tsx` | [x] Completed | Synced through Wave 29 (`GFM UNIFI V3`, `Bethel CAES`, `NRG 1 GW VPP`, `PyPSA 6,641 buses`, `HELICS`, `108/108` citations) |
+| **Google 3D Tiles, Taxonomy Studio & Imagery/KML Audit** | `GoogleMaps3DTwin.tsx`, `TexasAssetTaxonomyStudio.tsx`, `FacilityImageryView.tsx`, `/api/config`, `/api/analytics/imagery`, `tx-layered-kml-exporter.ts` | [x] Completed | Phase G+H live in Docker: key-scrubbed `/api/config`, server-side `/api/maps/satellite/:assetId`, 7,953 imagery + 5-layer KML |
 
 ---
 
@@ -99,10 +99,10 @@
 
 ### Container Runtime Status
 - **Service:** `dt-texas-web` (`planet9v/dt-texas:latest`)
-- **Container Status:** `Up (healthy)` (Phase G rebuilt offline via `Dockerfile.local` / `npm run docker:local-rebuild`; running as `1001:1001` matching host UID for mutual SQLite WAL & `imagery_cache` RW)
+- **Container Status:** `Up (healthy)` (Phase H + Wave 29 Catalog Sync rebuilt offline via `Dockerfile.local` / `npm run docker:local-rebuild`; running as `1001:1001` matching host UID for mutual SQLite WAL & `imagery_cache` RW)
 - **Port Binding:** `0.0.0.0:3040->3040/tcp`
 - **Healthcheck:** `curl -sf http://localhost:3040/api/snapshot` (`interval: 20s`, `timeout: 5s`, `retries: 3`)
-- **Runtime Endpoints Verified:** `/` (`index-CzR-qTUZ.js`), `/api/snapshot` (200, 21,293 entities, 108/108 branches, 12/12 domains 100%), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/analytics/imagery`, `/api/analytics/summary`, `/api/analytics/network`, `/api/analytics/dedup`, `/api/analytics/graph`, `/api/analytics/bundle`, `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
+- **Runtime Endpoints Verified:** `/` (`index-8mvUtzke.js`), `/api/snapshot` (200, 21,293 entities, 108/108 branches, 12/12 domains 100%), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/analytics/{imagery,seams,reserve,tdsp,quality,summary,network,dedup,graph,bundle}`, `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
 - **Bind Mounts:** `./data:/app/data`, `./corpus:/app/corpus`
 - **Queue & Backup Pipelines:**
   - `npx tsx scripts/ingest-queue.ts` — Operational (`Waves 3–29 + USPVDB + HIFLD + EIA-860 + OSM + Topology/County Enrichments` ingested, `0` broken FKs, `0` out-of-bounds)

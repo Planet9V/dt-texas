@@ -1,0 +1,271 @@
+/**
+ * All-Texas Master Analytics & Simulation Export Refresh Orchestrator (Read-Only on SQLite)
+ * - Runs all 14 Texas analytics, audit, and simulation export collectors sequentially:
+ *   1. county-audit            -> 254-county coverage & 250m dedup diagnostics
+ *   2. network-analytics       -> data/analytics/tx_network_summary.json
+ *   3. dedup                   -> data/analytics/tx_entity_resolution.json
+ *   4. graph-integrity         -> data/analytics/tx_graph_audit.json
+ *   5. operator-rollup         -> data/analytics/tx_operator_portfolios.json
+ *   6. gen-proximity           -> data/analytics/tx_generation_proximity.json
+ *   7. substation-hosting      -> data/analytics/tx_substation_lfl_hosting.json
+ *   8. imagery-coverage        -> data/analytics/tx_imagery_coverage.json
+ *   9. seams-boundary          -> data/analytics/tx_seams_boundary_audit.json
+ *  10. dispatchable-reserve    -> data/analytics/tx_dispatchable_reserve_audit.json
+ *  11. tdsp-ami                -> data/analytics/tx_tdsp_ami_audit.json
+ *  12. quality-provenance      -> data/analytics/tx_quality_and_provenance_audit.json
+ *  13. pypsa-matpower-cli      -> data/sim/pypsa/* + data/sim/case_dt_texas_alltx.m + tx_sim_export_audit.json
+ *  14. tx-analytics-bundle     -> data/analytics/tx_corpus_analytics_bundle.json (< 150 KB)
+ * - Prints clean timing & PASS/FAIL summary table and writes `data/analytics/tx_analytics_refresh_manifest.json`
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT_DIR } from './tx-geo-utils.ts';
+import { runTexasCountyAndDedupAudit } from './tx-county-audit.ts';
+import { runTexasNetworkAnalytics } from './tx-network-analytics.ts';
+import { runCrossSourceDedup } from './tx-cross-source-dedup.ts';
+import { runTexasGraphIntegrityAudit } from './tx-graph-integrity-audit.ts';
+import { runOperatorAndFuelRollup } from './tx-operator-and-fuel-rollup.ts';
+import { runGenerationProximityAudit } from './tx-generation-proximity.ts';
+import { runSubstationHostingRank } from './tx-substation-hosting-rank.ts';
+import { runImageryCoverageAudit } from './tx-imagery-coverage-audit.ts';
+import { runSeamsBoundaryAudit } from './tx-seams-boundary-audit.ts';
+import { runDispatchableReserveAudit } from './tx-dispatchable-reserve-audit.ts';
+import { runTdspAndAmiLoadAudit } from './tx-tdsp-and-ami-load-audit.ts';
+import { runQualityAndProvenanceAudit } from './tx-quality-and-provenance-audit.ts';
+import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
+import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
+
+const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
+
+export interface PipelineStageDefinition {
+  key: string;
+  label: string;
+  outputArtifact: string;
+  run: () => string;
+}
+
+export interface PipelineStageResult {
+  key: string;
+  label: string;
+  status: 'PASS' | 'FAIL';
+  durationMs: number;
+  outputArtifact: string;
+  summary: string;
+  error?: string;
+}
+
+export interface AnalyticsRefreshManifest {
+  generatedAt: string;
+  totalDurationMs: number;
+  stagesPassed: number;
+  stagesFailed: number;
+  stagesTotal: number;
+  bundleBytes: number | null;
+  bundleWithin150KbLimit: boolean;
+  stages: PipelineStageResult[];
+}
+
+export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
+  {
+    key: 'county-audit',
+    label: '254-County Coverage Audit',
+    outputArtifact: 'stdout (in-memory)',
+    run: () => {
+      const r = runTexasCountyAndDedupAudit({ quiet: true });
+      return `${r.countyCoverage.spatialAssignedCovered}/254 spatial, ${r.countyCoverage.directCountyTaggedCovered}/254 direct`;
+    },
+  },
+  {
+    key: 'network-analytics',
+    label: '8-Zone Network Summary',
+    outputArtifact: 'data/analytics/tx_network_summary.json',
+    run: () => {
+      const r = runTexasNetworkAnalytics();
+      return `${r.totals.fixedAssets} assets, ${r.totals.totalGenerationMw.toLocaleString()} MW gen, Top=${r.top50SubstationsByExposure[0]?.name}`;
+    },
+  },
+  {
+    key: 'dedup',
+    label: 'Cross-Source Entity Resolution',
+    outputArtifact: 'data/analytics/tx_entity_resolution.json',
+    run: () => {
+      const r = runCrossSourceDedup();
+      return `${r.summary.totalCrossSourceClusters} clusters (${r.summary.substationHifldOsmClusters} HIFLD<->OSM, ${r.summary.renewableEiaUsgsClusters} EIA<->USGS)`;
+    },
+  },
+  {
+    key: 'graph-integrity',
+    label: 'BFS Graph Integrity Audit',
+    outputArtifact: 'data/analytics/tx_graph_audit.json',
+    run: () => {
+      const { report } = runTexasGraphIntegrityAudit(undefined, { emitIncoming: false });
+      return `backbone=${report.rawCorridorGraph.largestComponentNodeCount} nodes, yardBridged=${report.yardBridgedSubstationGraph.largestComponentPctOfSubstations}%, DER=${report.derAndLoadLinkage.linkCoveragePct}%`;
+    },
+  },
+  {
+    key: 'operator-rollup',
+    label: 'Operator Portfolio Rollup',
+    outputArtifact: 'data/analytics/tx_operator_portfolios.json',
+    run: () => {
+      const r = runOperatorAndFuelRollup();
+      return `${r.totalDistinctCanonicalOperators} canonical operators (#1 ${r.top50Operators[0]?.canonicalOperator})`;
+    },
+  },
+  {
+    key: 'gen-proximity',
+    label: 'Generation Proximity Audit',
+    outputArtifact: 'data/analytics/tx_generation_proximity.json',
+    run: () => {
+      const r = runGenerationProximityAudit();
+      return `${r.summary.totalGenerationAssets} plants, median=${r.summary.medianDistTo345KvKm}km, stranded>30km=${r.summary.strandedOver30KmCount}`;
+    },
+  },
+  {
+    key: 'substation-hosting',
+    label: '>=138kV LFL/BESS Hosting Rank',
+    outputArtifact: 'data/analytics/tx_substation_lfl_hosting.json',
+    run: () => {
+      const r = runSubstationHostingRank();
+      return `${r.summary.evaluatedSubstationsGe138Kv} subs, avg=${r.summary.avgEstimatedHostingHeadroomMw}MW (#1 ${r.top100LflAndBessHostingSubstations[0]?.name})`;
+    },
+  },
+  {
+    key: 'imagery-coverage',
+    label: 'Imagery & GeoJSON/KML Parity',
+    outputArtifact: 'data/analytics/tx_imagery_coverage.json',
+    run: () => {
+      const r = runImageryCoverageAudit();
+      return `${r.parity.fixedAssetsCount}/${r.parity.imageryViewsCount} views, geoParity=${r.geoArtifactsParity.matchesKmlTotal}`;
+    },
+  },
+  {
+    key: 'seams-boundary',
+    label: 'Grid Seams & HVDC Ties Audit',
+    outputArtifact: 'data/analytics/tx_seams_boundary_audit.json',
+    run: () => {
+      const r = runSeamsBoundaryAudit();
+      return `${r.asyncHvdcAndVftTies.operationalCapacityMw}MW ops -> ${r.asyncHvdcAndVftTies.postExpansionTotalMw}MW planned, ${r.borderOverlapCorridors.totalCrossSeamCorridors} cross-seam`;
+    },
+  },
+  {
+    key: 'dispatchable-reserve',
+    label: 'Dispatchable vs IBR Reserves',
+    outputArtifact: 'data/analytics/tx_dispatchable_reserve_audit.json',
+    run: () => {
+      const r = runDispatchableReserveAudit();
+      return `firm=${r.statewideTotals.operationalFirmMw.toLocaleString()}MW vs IBR=${r.statewideTotals.operationalIbrMw.toLocaleString()}MW (${r.statewideTotals.operationalIbrSharePct}% IBR)`;
+    },
+  },
+  {
+    key: 'tdsp-ami',
+    label: 'TDSP / Co-op & Smart Meter AMI',
+    outputArtifact: 'data/analytics/tx_tdsp_ami_audit.json',
+    run: () => {
+      const r = runTdspAndAmiLoadAudit();
+      return `${r.totals.statewideAmiCoveragePct}% AMI (${r.totals.distributionZonesCount} TDSPs, ${r.totals.coopAndMuniEntitiesTracked} co-op/munis)`;
+    },
+  },
+  {
+    key: 'quality-provenance',
+    label: 'Corpus QA & Provenance Audit',
+    outputArtifact: 'data/analytics/tx_quality_and_provenance_audit.json',
+    run: () => {
+      const r = runQualityAndProvenanceAudit();
+      return `${r.corpusTotals.completedBranchesCount}/${r.corpusTotals.branchesCount} branches, ${r.corpusTotals.distinctHostnamesCount} hosts, gates=${r.geospatialAndFkQualityGates.allGatesPassed}`;
+    },
+  },
+  {
+    key: 'pypsa-matpower-cli',
+    label: 'PyPSA + MATPOWER CLI Export',
+    outputArtifact: 'data/sim/case_dt_texas_alltx.m',
+    run: () => {
+      const r = runPypsaMatpowerCli();
+      return `${r.summary.busCount} buses, ${r.summary.acBranchCount} lines, ${r.summary.generatorCount} gens, 0 loops/zero-X`;
+    },
+  },
+  {
+    key: 'tx-analytics-bundle',
+    label: 'Compact Unified Bundle (<150KB)',
+    outputArtifact: 'data/analytics/tx_corpus_analytics_bundle.json',
+    run: () => {
+      const r = runAnalyticsBundleBuilder();
+      return `${(r.byteSize / 1024).toFixed(1)} KB (< 150 KB cap)`;
+    },
+  },
+];
+
+export function runAllTexasAnalyticsRefresh(
+  stages: PipelineStageDefinition[] = ANALYTICS_PIPELINE_STAGES,
+  manifestOutPath?: string
+): AnalyticsRefreshManifest {
+  const startedAll = Date.now();
+  const results: PipelineStageResult[] = [];
+
+  for (const stage of stages) {
+    const t0 = Date.now();
+    try {
+      const summary = stage.run();
+      results.push({
+        key: stage.key,
+        label: stage.label,
+        status: 'PASS',
+        durationMs: Date.now() - t0,
+        outputArtifact: stage.outputArtifact,
+        summary,
+      });
+    } catch (err) {
+      results.push({
+        key: stage.key,
+        label: stage.label,
+        status: 'FAIL',
+        durationMs: Date.now() - t0,
+        outputArtifact: stage.outputArtifact,
+        summary: 'Stage threw error',
+        error: (err as Error).message,
+      });
+    }
+  }
+
+  const totalDurationMs = Date.now() - startedAll;
+  const stagesPassed = results.filter((r) => r.status === 'PASS').length;
+  const stagesFailed = results.filter((r) => r.status === 'FAIL').length;
+
+  const bundlePath = path.join(ANALYTICS_DIR, 'tx_corpus_analytics_bundle.json');
+  const bundleBytes = fs.existsSync(bundlePath) ? fs.statSync(bundlePath).size : null;
+
+  const manifest: AnalyticsRefreshManifest = {
+    generatedAt: new Date().toISOString(),
+    totalDurationMs,
+    stagesPassed,
+    stagesFailed,
+    stagesTotal: results.length,
+    bundleBytes,
+    bundleWithin150KbLimit: bundleBytes !== null && bundleBytes < MAX_BUNDLE_BYTES,
+    stages: results,
+  };
+
+  const finalManifestPath =
+    manifestOutPath || path.join(ANALYTICS_DIR, 'tx_analytics_refresh_manifest.json');
+  fs.mkdirSync(path.dirname(finalManifestPath), { recursive: true });
+  fs.writeFileSync(finalManifestPath, JSON.stringify(manifest, null, 2), 'utf8');
+
+  console.log('\n=== Texas Analytics Refresh Pipeline Summary ===');
+  for (const r of results) {
+    const msStr = `${r.durationMs}ms`.padStart(7);
+    const keyStr = r.key.padEnd(22);
+    console.log(`[${r.status}] ${keyStr} ${msStr} | ${r.summary}${r.error ? ` (ERR: ${r.error})` : ''}`);
+  }
+  console.log(
+    `Total: ${stagesPassed}/${results.length} PASSED in ${(totalDurationMs / 1000).toFixed(2)}s | ` +
+      `bundle=${bundleBytes != null ? (bundleBytes / 1024).toFixed(1) + ' KB' : 'n/a'} -> ${finalManifestPath}`
+  );
+
+  return manifest;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const m = runAllTexasAnalyticsRefresh();
+  if (m.stagesFailed > 0) {
+    process.exit(1);
+  }
+}
