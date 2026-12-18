@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T04:13:23.819Z",
+  "generatedAt": "2026-12-18T04:25:06.987Z",
   "kpis": {
-    "totalWords": 27487,
-    "completedBranches": 108,
-    "totalBranches": 108,
-    "canonicalEntities": 21293,
+    "totalWords": 29279,
+    "completedBranches": 112,
+    "totalBranches": 116,
+    "canonicalEntities": 21307,
     "tableCount": 10,
-    "liveWebCitations": 126,
-    "uniqueUrls": 119,
+    "liveWebCitations": 130,
+    "uniqueUrls": 123,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
     "proprietaryBoundaryPct": 19,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 6212,
+    "substationsCount": 6214,
     "generationCount": 1716,
-    "dataCentersCount": 37,
+    "dataCentersCount": 38,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 44
+    "cascadeArcsCount": 46
   },
   "coverageByDomain": [
     {
@@ -110,10 +110,10 @@
       "code": "D07",
       "name": "Data Centers & Large Flexible Loads",
       "shortName": "Data Centers & LFL",
-      "words": 1390,
-      "entities": 49,
-      "citations": 8,
-      "completedBranches": 6,
+      "words": 1896,
+      "entities": 53,
+      "citations": 9,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 40,
       "completionPct": 100,
@@ -138,10 +138,10 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 1564,
-      "entities": 12,
-      "citations": 4,
-      "completedBranches": 5,
+      "words": 1993,
+      "entities": 13,
+      "citations": 5,
+      "completedBranches": 6,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -152,10 +152,10 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 1365,
-      "entities": 16,
-      "citations": 9,
-      "completedBranches": 6,
+      "words": 1812,
+      "entities": 19,
+      "citations": 10,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -180,10 +180,10 @@
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "shortName": "Tech & Simulation",
-      "words": 1254,
-      "entities": 29,
-      "citations": 8,
-      "completedBranches": 5,
+      "words": 1664,
+      "entities": 31,
+      "citations": 9,
+      "completedBranches": 6,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7953
+      "count": 7955
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7953
+      "count": 7955
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 126
+      "count": 130
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 95
+      "count": 97
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 69
+      "count": 71
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 44
+      "count": 46
     },
     {
       "table": "telemetry_streams",
@@ -503,6 +503,24 @@
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
+    },
+    {
+      "wave": 30,
+      "label": "Wave 30",
+      "words": 1792,
+      "entities": 10,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 31,
+      "label": "Wave 31",
+      "words": 0,
+      "entities": 0,
+      "citations": 0,
+      "completedBranches": 0,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
@@ -517,26 +535,76 @@
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 38,
-      "count": 59,
+      "count": 61,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
       "pct": 38,
-      "count": 59,
+      "count": 61,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 30,
+      "count": 31,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [],
+  "nextRecommendedGaps": [
+    {
+      "branchId": "custom_1797567906931",
+      "code": "C31.17",
+      "title": "Texas Gulf Coast Industrial Process Heat, Steam & Petrochem Islanding (Seadrift, Point Comfort & Freeport)",
+      "domainName": "Gas-Electric, Water & Cooling",
+      "wave": 31,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 31 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797567906742",
+      "code": "C31.39",
+      "title": "Base Power 500+ MWh / 205.5 MW Texas Residential Battery VPP & ERCOT ADER Pilot Dominance",
+      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
+      "wave": 31,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 31 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797567906632",
+      "code": "C31.66",
+      "title": "Dow Seadrift Long Mott 4x80 MW Xe-100 HTGR NRC Construction Permit & Texas Energy Fund (TxEF) Loans",
+      "domainName": "Thermal & Nuclear Generation",
+      "wave": 31,
+      "targetTable": "fixed_assets",
+      "reason": "Queued for Wave 31 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797567906832",
+      "code": "C31.82",
+      "title": "Lower Rio Grande Valley (LRGV) 345 kV Constraints, AEP/STEC/ETT CCNs & ERCOT ICCP Telemetry Migration",
+      "domainName": "Transmission Lines & Substations",
+      "wave": 31,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 31 automated 2-hour collector"
+    }
+  ],
   "waveRuns": [
+    {
+      "id": "run-w30-1797567837142",
+      "waveNumber": 30,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T04:23:56.083Z",
+      "completedAt": "2026-12-18T04:23:57.142Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1792,
+      "entitiesAdded": 10,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 30 High Plains AI Corridor, Solar API DSM, PoW SSO Detection & RTDS/OPAL-RT EMT MQT (112/112 Branches): Crusoe/Lancium 1 GW Childress + Abilene 2.1 GW under SB 6 / NOGRR 282, Google Solar API 0.1m DSM + DRSP-Net, Ajo 24 Hz SSR PoW vs PMU aliasing, and NOGRR 245 / IEEE 2800 / RTDS HIL MQT."
+    },
     {
       "id": "run-w29-1797567203770",
       "waveNumber": 29,
@@ -913,19 +981,6 @@
       "citationsAdded": 0,
       "brokenFks": 0,
       "summary": "Bulk OSM Overpass All-Texas 345/230/138 kV substation sweep: 1716 verified substations across NON_ERCOT_SPP, PANHANDLE, WEST, NON_ERCOT_WECC, SOUTH, NORTH, HOUSTON, NON_ERCOT_MISO (voltages: {\"138\":1384,\"230\":56,\"345\":276})."
-    },
-    {
-      "id": "run-w9-1797563719563",
-      "waveNumber": 9,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:15:19.263Z",
-      "completedAt": "2026-12-18T03:15:19.563Z",
-      "branchesCompleted": 0,
-      "wordsAdded": 0,
-      "entitiesAdded": 2996,
-      "citationsAdded": 0,
-      "brokenFks": 0,
-      "summary": "Bulk EIA-860M All-Texas utility power plant ingestion (>= 1 MW): 1498 facilities across ERCOT + SPP/MISO/WECC seams ({\"natural_gas\":380,\"coal\":12,\"cooling_reservoir\":17,\"nuclear\":3,\"bess\":414,\"solar\":422,\"wind\":250})."
     }
   ]
 }

@@ -86,6 +86,42 @@ async function startServer() {
     res.sendFile(p);
   });
 
+  const SAFE_KML_LAYER_MAP: Record<string, string> = {
+    layer_01_nuclear_thermal_gas: 'layer_01_nuclear_thermal_gas.kml',
+    layer_02_wind_solar_bess_caes: 'layer_02_wind_solar_bess_caes.kml',
+    layer_03_ehv_345kv_765kv_hvdc: 'layer_03_ehv_345kv_765kv_hvdc.kml',
+    layer_04_datacenters_ai_lfl_der: 'layer_04_datacenters_ai_lfl_der.kml',
+    layer_05_non_ercot_seams_spp_miso_wecc: 'layer_05_non_ercot_seams_spp_miso_wecc.kml',
+  };
+
+  app.get('/api/geo/layer/:layerName', (req, res) => {
+    const key = String(req.params.layerName || '').replace(/\.kml$/i, '');
+    const filename = SAFE_KML_LAYER_MAP[key];
+    if (!filename) {
+      return res.status(404).json({ error: 'Unknown KML layer name' });
+    }
+    const p = path.join(GEO_DIR, filename);
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ error: `${filename} not generated yet` });
+    }
+    res.setHeader('Content-Type', 'application/vnd.google-earth.kml+xml');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    return res.sendFile(p);
+  });
+
+  app.get('/api/analytics/kml-manifest', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_kml_layer_manifest.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_kml_layer_manifest.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
   // 4b. Runtime client configuration (safe booleans only — never expose raw API keys in JSON)
   app.get('/api/config', (_req, res) => {
     const serverProxyMapsEnabled = Boolean(

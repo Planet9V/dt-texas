@@ -1,0 +1,259 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+  TEXAS_INVESTMENTS,
+  TEXAS_ORG_TREE,
+  TEXAS_OSINT_SIGNALS,
+  TEXAS_SINGLE_POINT_DEPS,
+  TEXAS_SUPPLY_CHAIN,
+  TEXAS_VALUE_CHAIN,
+  buildTexasOrgTreeHierarchy,
+  computeTexasOrgOsintSummary,
+  exportTexasInvestmentsCsv,
+  exportTexasOrgAndOsintJson,
+  exportTexasOsintSignalsCsv,
+  exportTexasSupplyChainCsv,
+  filterTexasOsintSignals,
+  getSignalsForTexasOrgNode,
+  getSinglePointsForTexasOrgNode,
+  getTexasOrgAncestryPath,
+  getTexasOrgChildNodes,
+} from './texasOrgOsintCatalog.ts';
+import {
+  RAW_TEXAS_TECHNOLOGIES,
+  TEXAS_TECH_COMPARISON_PRESETS,
+  TEXAS_TECH_SUBSYSTEMS,
+  buildTexasComparisonCsv,
+  buildTexasComparisonJsonExport,
+  buildTexasComparisonMarkdown,
+  buildTexasComparisonMatrixRows,
+  buildTexasTechExportFilename,
+  buildTexasTechnologyCatalog,
+  buildTexasTechnologyCsv,
+  buildTexasTechnologyJsonExport,
+  buildTexasTechnologyMarkdownReport,
+  classifyTexasVendorGroup,
+  computeTexasTechDashboardAnalytics,
+  filterAndSortTexasTechnologies,
+} from './texasTechCatalog.ts';
+import type { ResearchBranch } from '../types.ts';
+
+function hasUniqueIds<T extends { id: string }>(items: T[]): boolean {
+  const seen = new Set<string>();
+  for (const item of items) {
+    if (!item.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+  }
+  return true;
+}
+
+describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
+  it('has unique node IDs and zero dangling parentId references in TEXAS_ORG_TREE', () => {
+    assert.ok(TEXAS_ORG_TREE.length >= 25);
+    assert.ok(hasUniqueIds(TEXAS_ORG_TREE), 'Duplicate ID detected in TEXAS_ORG_TREE');
+
+    const nodeIds = new Set(TEXAS_ORG_TREE.map((n) => n.id));
+    for (const node of TEXAS_ORG_TREE) {
+      assert.ok(node.name.trim().length > 0);
+      assert.ok(node.website.startsWith('http'), `Invalid website URL on ${node.id}`);
+      if (node.parentId !== null) {
+        assert.ok(
+          nodeIds.has(node.parentId),
+          `Dangling parentId '${node.parentId}' on node '${node.id}'`
+        );
+      }
+    }
+
+    const hierarchy = buildTexasOrgTreeHierarchy();
+    assert.ok(hierarchy.length >= 2);
+    const oncorPath = getTexasOrgAncestryPath('org-oncor');
+    assert.ok(oncorPath.length >= 2);
+    assert.equal(oncorPath[0].id, 'org-puct');
+    assert.equal(oncorPath[oncorPath.length - 1].id, 'org-oncor');
+
+    const ercotChildren = getTexasOrgChildNodes('org-ercot');
+    assert.ok(ercotChildren.length >= 4);
+  });
+
+  it('validates Wave 22–29 additions across orgs, signals, value chain, supply chain & investments', () => {
+    assert.ok(hasUniqueIds(TEXAS_OSINT_SIGNALS));
+    assert.ok(hasUniqueIds(TEXAS_SINGLE_POINT_DEPS));
+    assert.ok(hasUniqueIds(TEXAS_VALUE_CHAIN));
+    assert.ok(hasUniqueIds(TEXAS_SUPPLY_CHAIN));
+    assert.ok(hasUniqueIds(TEXAS_INVESTMENTS));
+
+    const orgIds = new Set(TEXAS_ORG_TREE.map((n) => n.id));
+    for (const sig of TEXAS_OSINT_SIGNALS) {
+      assert.ok(orgIds.has(sig.linkedOrgNodeId), `Unknown linkedOrgNodeId on ${sig.id}`);
+      assert.ok(sig.sourceUrl.startsWith('http'), `Invalid sourceUrl on ${sig.id}`);
+    }
+    for (const dep of TEXAS_SINGLE_POINT_DEPS) {
+      assert.ok(orgIds.has(dep.orgNodeId), `Unknown orgNodeId on ${dep.id}`);
+    }
+
+    // Confirm Wave 22–29 organizations & signals are searchable
+    const wave29Orgs = TEXAS_ORG_TREE.map((o) => `${o.id}:${o.name}:${o.scaleScope}:${o.mandate}`).join(' ');
+    for (const needle of [
+      'Meta',
+      'El Paso',
+      'Google',
+      'IREN',
+      'Bethel',
+      'UT Austin',
+      'Renew Home',
+      'Encore Wire',
+      'Powell',
+      'LP&L',
+      'Antelope Elk',
+      'Highland Lakes',
+      'Oyster Creek',
+      'Bluebonnet',
+    ]) {
+      assert.ok(wave29Orgs.includes(needle), `Missing Wave 22–29 keyword '${needle}' in TEXAS_ORG_TREE`);
+    }
+
+    const saltSignals = filterTexasOsintSignals({ query: 'Moss Bluff' });
+    assert.ok(saltSignals.length >= 1);
+    const auditSignals = filterTexasOsintSignals({ query: '108/108' });
+    assert.ok(auditSignals.length >= 1);
+
+    assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
+    assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
+  });
+
+  it('validates positive capex metrics, supply chain lead times & CSV/JSON exports', () => {
+    for (const inv of TEXAS_INVESTMENTS) {
+      assert.ok(Number.isFinite(inv.capitalBillionUsd) && inv.capitalBillionUsd > 0, `Invalid capex on ${inv.id}`);
+      assert.ok(inv.sourceUrl.startsWith('http'), `Invalid URL on ${inv.id}`);
+    }
+    for (const sc of TEXAS_SUPPLY_CHAIN) {
+      assert.ok(sc.leadTimeMonthsMin > 0 && sc.leadTimeMonthsMax >= sc.leadTimeMonthsMin);
+      assert.ok(sc.keyOems.length >= 3);
+      assert.ok(sc.sourceEvidence.trim().length > 5);
+    }
+    for (const vc of TEXAS_VALUE_CHAIN) {
+      assert.ok(vc.majorParticipants.length >= 3);
+      assert.ok(vc.capacityOrThroughputMetric.trim().length > 5);
+    }
+
+    const summary = computeTexasOrgOsintSummary();
+    assert.equal(summary.totalOrgNodes, TEXAS_ORG_TREE.length);
+    assert.equal(summary.totalOsintSignals, TEXAS_OSINT_SIGNALS.length);
+    assert.ok(summary.totalTrackedCapexBillionUsd > 200);
+
+    const sigCsv = exportTexasOsintSignalsCsv();
+    assert.ok(sigCsv.split('\n').length === TEXAS_OSINT_SIGNALS.length + 1);
+    const scCsv = exportTexasSupplyChainCsv();
+    assert.ok(scCsv.split('\n').length === TEXAS_SUPPLY_CHAIN.length + 1);
+    const invCsv = exportTexasInvestmentsCsv();
+    assert.ok(invCsv.split('\n').length === TEXAS_INVESTMENTS.length + 1);
+
+    const jsonBundle = JSON.parse(exportTexasOrgAndOsintJson());
+    assert.equal(jsonBundle.summary.totalOrgNodes, TEXAS_ORG_TREE.length);
+    assert.equal(jsonBundle.capitalInvestments.length, TEXAS_INVESTMENTS.length);
+  });
+});
+
+describe('Texas Technology Catalog Integrity (Waves 1–29)', () => {
+  const sampleBranches: ResearchBranch[] = [
+    {
+      id: 'b2_2',
+      code: 'B2.2',
+      domainId: 'dom-renewables',
+      wave: 2,
+      title: 'Solar, BESS GFM & Bethel CAES LDES',
+      targetTable: 'fixed_assets',
+      status: 'completed',
+      grounding: 'grounded_live',
+      summary: 'ERCOT grid-forming BESS, UNIFI V3, WSL EPS metering & Apex Bethel 317 MW CAES.',
+      markdownPath: 'corpus/waves/wave-02/b2_2.md',
+      wordCount: 420,
+      entityCount: 15,
+      citationCount: 4,
+      updatedAt: '2026-12-18T00:00:00Z',
+    },
+    {
+      id: 'b8_3',
+      code: 'B8.3',
+      domainId: 'dom-tech-sim',
+      wave: 8,
+      title: 'PyPSA-USA, OpenDSS & HELICS Co-Simulation',
+      targetTable: 'provenance_sources',
+      status: 'completed',
+      grounding: 'grounded_registry',
+      summary: '6,641-bus PyPSA export, EPRI OpenDSS QSTS, HELICS 2k Tx + 1M Dist, 108/108 QA.',
+      markdownPath: 'corpus/waves/wave-08/b8_3.md',
+      wordCount: 380,
+      entityCount: 29,
+      citationCount: 6,
+      updatedAt: '2026-12-18T00:00:00Z',
+    },
+  ];
+
+  it('has unique IDs, valid subsystem references, citations & Wave 22–29 entries', () => {
+    assert.ok(RAW_TEXAS_TECHNOLOGIES.length >= 24);
+    assert.ok(hasUniqueIds(RAW_TEXAS_TECHNOLOGIES), 'Duplicate ID detected in RAW_TEXAS_TECHNOLOGIES');
+
+    const subsystemIds = new Set(TEXAS_TECH_SUBSYSTEMS.map((s) => s.id));
+    for (const tech of RAW_TEXAS_TECHNOLOGIES) {
+      assert.ok(subsystemIds.has(tech.layerId), `Unknown layerId '${tech.layerId}' on '${tech.id}'`);
+      assert.ok(tech.sampleCitations.length >= 1, `Missing citation on '${tech.id}'`);
+      for (const cit of tech.sampleCitations) {
+        assert.ok(cit.url.startsWith('http'), `Invalid citation URL on '${tech.id}'`);
+      }
+      assert.ok(classifyTexasVendorGroup(tech.vendorOrStandard).length > 0);
+    }
+
+    const techIds = new Set(RAW_TEXAS_TECHNOLOGIES.map((t) => t.id));
+    for (const preset of TEXAS_TECH_COMPARISON_PRESETS) {
+      assert.ok(preset.techIds.length >= 3);
+      for (const tid of preset.techIds) {
+        assert.ok(techIds.has(tid), `Preset '${preset.id}' references missing tech '${tid}'`);
+      }
+    }
+
+    const catalog = buildTexasTechnologyCatalog(sampleBranches, { b2_2: 15, b8_3: 29 });
+    assert.equal(catalog.length, RAW_TEXAS_TECHNOLOGIES.length);
+
+    const caesMatches = filterAndSortTexasTechnologies(catalog, { search: 'Bethel' });
+    assert.ok(caesMatches.length >= 1);
+    const vppMatches = filterAndSortTexasTechnologies(catalog, { search: 'V2G' });
+    assert.ok(vppMatches.length >= 1);
+  });
+
+  it('computes dashboard analytics and generates valid CSV, Markdown & JSON exports', () => {
+    const catalog = buildTexasTechnologyCatalog(sampleBranches, { b2_2: 15, b8_3: 29 });
+    const analytics = computeTexasTechDashboardAnalytics(catalog);
+
+    assert.equal(analytics.totals.totalSystems, catalog.length);
+    assert.equal(analytics.totals.subsystemCount, TEXAS_TECH_SUBSYSTEMS.length);
+    assert.ok(analytics.totals.uniqueCitations >= 15);
+    assert.ok(analytics.bySubsystem.length === TEXAS_TECH_SUBSYSTEMS.length);
+    assert.ok(analytics.byLifecycle.reduce((acc, r) => acc + r.count, 0) === catalog.length);
+
+    const compareSubset = catalog.slice(0, 4);
+    const matrixRows = buildTexasComparisonMatrixRows(compareSubset);
+    assert.ok(matrixRows.length >= 10);
+    assert.ok(matrixRows.some((r) => r.differs));
+
+    const csv = buildTexasTechnologyCsv(catalog);
+    assert.equal(csv.split('\n').length, catalog.length + 1);
+
+    const md = buildTexasTechnologyMarkdownReport(catalog);
+    assert.ok(md.includes('# Texas Energy Digital Twin'));
+
+    const compareMd = buildTexasComparisonMarkdown(compareSubset);
+    assert.ok(compareMd.includes('Specification Attribute'));
+
+    const compareCsv = buildTexasComparisonCsv(compareSubset, true);
+    assert.ok(compareCsv.split('\n').length >= 2);
+
+    const jsonAll = JSON.parse(buildTexasTechnologyJsonExport(catalog));
+    assert.equal(jsonAll.totalRecords, catalog.length);
+
+    const jsonCompare = JSON.parse(buildTexasComparisonJsonExport(compareSubset, true));
+    assert.equal(jsonCompare.comparedSystemsCount, compareSubset.length);
+
+    assert.ok(buildTexasTechExportFilename('csv').endsWith('.csv'));
+  });
+});

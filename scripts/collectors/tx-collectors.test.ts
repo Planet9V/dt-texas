@@ -57,6 +57,7 @@ import {
   runAllTexasAnalyticsRefresh,
 } from './refresh-all-analytics.ts';
 import { generateLayeredKmlFiles } from './tx-layered-kml-exporter.ts';
+import { computeLflCountyConcentration } from './tx-ercot-lfl-county-concentration.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -1335,5 +1336,41 @@ test('tx-layered-kml-exporter writes 5 themed Google Earth KML layers with valid
     assert.ok(l1Xml.includes('Comanche &amp; Peak'));
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('tx-ercot-lfl-county-concentration enforces bounds, deterministic sorting, and finite metrics', () => {
+  const report = computeLflCountyConcentration({
+    assets: [
+      { id: 'sub-ellis-345', name: 'Venus 345', category: 'substation', ercotZone: 'NORTH', county: 'Ellis', lat: 32.43, lon: -97.1, voltageKv: 345, capacityMw: null, status: 'operational' },
+      { id: 'sub-bosque-138', name: 'Bosque 138', category: 'substation', ercotZone: 'NORTH', county: 'Bosque', lat: 31.9, lon: -97.6, voltageKv: 138, capacityMw: null, status: 'operational' },
+      { id: 'gen-ellis', name: 'Midlothian Gas', category: 'natural_gas', ercotZone: 'NORTH', county: 'Ellis', lat: 32.45, lon: -97.05, voltageKv: 345, capacityMw: 1600, status: 'operational' },
+      { id: 'oob-sub', name: 'Kansas Sub', category: 'substation', ercotZone: 'NON_ERCOT_SPP', county: 'Ellis', lat: 37.5, lon: -97.5, voltageKv: 345, capacityMw: null, status: 'operational' }, // outside 25.7..36.6 TX bounds skipped
+    ],
+    corridors: [
+      { id: 'c-ellis-bosque', name: 'Venus -> Bosque', corridorType: 'transmission_138kv', voltageKv: 138, ratingMva: 280, fromAssetId: 'sub-ellis-345', toAssetId: 'sub-bosque-138', ercotZone: 'NORTH' },
+    ],
+    ders: [
+      { id: 'dc-ellis', name: 'Red Oak AI', loadType: 'ai_datacenter', county: 'Ellis', ercotZone: 'NORTH', lat: 32.51, lon: -96.8, demandOrCapacityMw: 1800, flexibleCurtailableMw: 200, queueStatus: 'under_construction', nearestSubstationId: 'sub-ellis-345' },
+      { id: 'dc-taylor', name: 'Abilene AI', loadType: 'ai_cluster', county: 'Taylor', ercotZone: 'WEST', lat: 32.45, lon: -99.73, demandOrCapacityMw: 1800, flexibleCurtailableMw: 300, queueStatus: 'energized', nearestSubstationId: null },
+      { id: 'dc-bosque', name: 'Bosque LFL', loadType: 'crypto_lfl', county: 'Bosque', ercotZone: 'NORTH', lat: 31.91, lon: -97.61, demandOrCapacityMw: 600, flexibleCurtailableMw: 500, queueStatus: 'energized', nearestSubstationId: 'sub-bosque-138' },
+      { id: 'dc-oob', name: 'Out of Bounds LFL', loadType: 'ai_datacenter', county: 'Dallas', ercotZone: 'NORTH', lat: 40.71, lon: -74.0, demandOrCapacityMw: 9999, flexibleCurtailableMw: 0, queueStatus: 'planned', nearestSubstationId: null },
+    ],
+  });
+
+  assert.equal(report.summary.totalTexasCounties, 254);
+  assert.equal(report.summary.countiesWithLflCount, 3);
+  assert.equal(report.summary.outOfBoundsSkippedCount, 2); // oob-sub + dc-oob
+  assert.equal(report.summary.totalLflMw, 4200);
+  // Deterministic tie-breaker: Ellis (1800 queued) before Taylor (1800 active) before Bosque (600)
+  assert.equal(report.top25LflHotspotCounties[0].county, 'Ellis');
+  assert.equal(report.top25LflHotspotCounties[1].county, 'Taylor');
+  assert.equal(report.top25LflHotspotCounties[2].county, 'Bosque');
+  assert.equal(report.top25LflHotspotCounties[0].saturationRiskCorridorsCount, 1);
+
+  for (const row of report.all254Counties) {
+    assert.ok(Number.isFinite(row.concentrationRatio));
+    assert.ok(Number.isFinite(row.estimatedHostingHeadroomMw));
+    assert.ok(Number.isFinite(row.curtailableSharePct));
   }
 });

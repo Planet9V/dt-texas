@@ -28,6 +28,7 @@ import { IntelligenceDashboard } from './IntelligenceDashboard.tsx';
 import { TexasOrgAndOsintView } from './TexasOrgAndOsintView.tsx';
 import { TexasTechExplorer } from './TexasTechExplorer.tsx';
 import { SwarmAndWaveOpsCenter } from './SwarmAndWaveOpsCenter.tsx';
+import { CorpusExportAndKmlHub } from './CorpusExportAndKmlHub.tsx';
 
 export type CorpusSubTab =
   | 'dashboard'
@@ -37,6 +38,7 @@ export type CorpusSubTab =
   | 'dossiers'
   | 'swarm'
   | 'provenance'
+  | 'exports'
   | 'architecture';
 
 interface CorpusAndSchemaProps {
@@ -182,6 +184,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
     { id: 'dossiers', label: `Markdown Corpus (${snapshot.kpis.completedBranches})` },
     { id: 'swarm', label: 'Custom Swarm AI' },
     { id: 'provenance', label: `Open-Source Provenance (${snapshot.kpis.liveWebCitations})` },
+    { id: 'exports', label: 'Exports, KML & API Hub' },
     { id: 'architecture', label: 'Architecture & Schema' },
   ];
 
@@ -389,6 +392,8 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
           </div>
         </div>
       )}
+
+      {subTab === 'exports' && <CorpusExportAndKmlHub snapshot={snapshot} />}
 
       {subTab === 'architecture' && (
         <div className="tx-card p-5 space-y-4">

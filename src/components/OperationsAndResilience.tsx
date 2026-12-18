@@ -60,6 +60,7 @@ import { ExecutiveStressAuditCard } from './ExecutiveStressAuditCard.tsx';
 import { SubHourlyFrequencyLab } from './SubHourlyFrequencyLab.tsx';
 import { TransformerAssetHealthLab } from './TransformerAssetHealthLab.tsx';
 import { SeasonalDispatchAndDuckCurveLab } from './SeasonalDispatchAndDuckCurveLab.tsx';
+import { DcPowerFlowAndN1Lab } from './DcPowerFlowAndN1Lab.tsx';
 import { generateTexasStressAuditBundle } from '../utils/texasScenarioStressReportExporter.ts';
 
 export interface LiveErcotData {
@@ -379,7 +380,8 @@ export type ResilienceLabTab =
   | 'stress-audit'
   | 'subhourly-freq'
   | 'lpt-health'
-  | 'duck-curve';
+  | 'duck-curve'
+  | 'dc-powerflow';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -490,6 +492,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       group: 'Grid Modeling, Load & Dispatch',
       tabs: [
         { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
+        { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
@@ -892,6 +895,16 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       )}
 
       {labTab === 'duck-curve' && <SeasonalDispatchAndDuckCurveLab />}
+
+      {labTab === 'dc-powerflow' && (
+        <DcPowerFlowAndN1Lab
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          derAndLoads={derAndLoads}
+          distributionZones={distributionZones}
+          infraConstraints={infraConstraints}
+        />
+      )}
     </div>
   );
 };
