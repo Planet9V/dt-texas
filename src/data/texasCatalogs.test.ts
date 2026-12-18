@@ -174,6 +174,12 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave46Pg5.length >= 1);
     const wave47Nfpa = filterTexasOsintSignals({ query: 'NFPA 855' });
     assert.ok(wave47Nfpa.length >= 1);
+    const wave48Hb2555 = filterTexasOsintSignals({ query: 'HB 2555' });
+    assert.ok(wave48Hb2555.length >= 1);
+    const wave49Wisun = filterTexasOsintSignals({ query: 'Wi-SUN' });
+    assert.ok(wave49Wisun.length >= 1);
+    const wave50Msr = filterTexasOsintSignals({ query: 'Natura MSR-1' });
+    assert.ok(wave50Msr.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -321,10 +327,18 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'UL 9540A',
       'OCAPS',
       'GSEC',
+      'Wi-SUN',
+      'ANSI C12.22',
+      'Last-Gasp',
+      'WSCR',
+      'RULIS',
+      '43 TAC §21',
+      'Natura',
+      'FLiBe',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–47 tech search match for '${term}'`
+        `Expected Wave 22–50 tech search match for '${term}'`
       );
     }
   });

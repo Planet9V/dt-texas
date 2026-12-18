@@ -126,6 +126,24 @@ const CrrBasisAndScarcityLab = lazy(() =>
 const BrownfieldRepowerAndEcrsLab = lazy(() =>
   import('./BrownfieldRepowerAndEcrsLab.tsx').then((m) => ({ default: m.BrownfieldRepowerAndEcrsLab }))
 );
+const CoastalSurgeFloodwallLab = lazy(() =>
+  import('./CoastalSurgeFloodwallLab.tsx').then((m) => ({ default: m.CoastalSurgeFloodwallLab }))
+);
+const PostUriSecuritizationLab = lazy(() =>
+  import('./PostUriSecuritizationLab.tsx').then((m) => ({ default: m.PostUriSecuritizationLab }))
+);
+const BessFireSafetyNfpa855Lab = lazy(() =>
+  import('./BessFireSafetyNfpa855Lab.tsx').then((m) => ({ default: m.BessFireSafetyNfpa855Lab }))
+);
+const CoopGtDualJurisdictionRmrLab = lazy(() =>
+  import('./CoopGtDualJurisdictionRmrLab.tsx').then((m) => ({ default: m.CoopGtDualJurisdictionRmrLab }))
+);
+const LtlfOilfieldLoadLab = lazy(() =>
+  import('./LtlfOilfieldLoadLab.tsx').then((m) => ({ default: m.LtlfOilfieldLoadLab }))
+);
+const ImmPeakerAndSrpRoiLab = lazy(() =>
+  import('./ImmPeakerAndSrpRoiLab.tsx').then((m) => ({ default: m.ImmPeakerAndSrpRoiLab }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -467,7 +485,13 @@ export type ResilienceLabTab =
   | 'semifab-sag-upw'
   | 'solar-hail-wind'
   | 'crr-basis-scarcity'
-  | 'brownfield-ecrs';
+  | 'brownfield-ecrs'
+  | 'coastal-surge-gis'
+  | 'post-uri-credit'
+  | 'bess-nfpa855'
+  | 'coop-gt-rmr'
+  | 'ltlf-oilfield'
+  | 'imm-peaker-srp';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -557,6 +581,8 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
         { id: 'drrs-ldes', label: 'DRRS & 120h LDES Adequacy', icon: BatteryCharging },
         { id: 'crr-basis-scarcity', label: 'CRR Basis & RTC+B Scarcity', icon: ArrowLeftRight },
+        { id: 'post-uri-credit', label: 'HB 4492 & QSE Credit', icon: FileText },
+        { id: 'imm-peaker-srp', label: 'IMM PNM & HB 2555 SRP ROI', icon: TrendingUp },
       ],
     },
     {
@@ -570,6 +596,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'reactive-pv-qv', label: 'P–V / Q–V & FIDVR', icon: Zap },
         { id: 'pmu-ssci-gfm', label: 'PMU SSCI & GFM BESS', icon: Radio },
         { id: 'semifab-sag-upw', label: 'SemiFab SEMI F47 & UPW', icon: Cpu },
+        { id: 'coop-gt-rmr', label: 'Co-op G&T Seam & RMR/MRA', icon: ArrowLeftRight },
       ],
     },
     {
@@ -583,6 +610,8 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'gas-freeze-ffss', label: 'Gas Freeze-Off & FFSS', icon: Flame },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
         { id: 'extreme-weather', label: '5-Band Extreme Weather', icon: CloudLightning },
+        { id: 'coastal-surge-gis', label: 'Coastal Surge & GIS', icon: CloudLightning },
+        { id: 'bess-nfpa855', label: 'BESS NFPA 855 Fire Safety', icon: Flame },
         { id: 'solar-hail-wind', label: 'Solar Hail Stow & Wind Wake', icon: CloudHail },
         { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
         { id: 'ownership-hazard', label: 'Ownership HHI & Hazards', icon: Building2 },
@@ -602,6 +631,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'feeder-ami', label: 'TDSP Feeder & AMI', icon: Zap },
         { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
         { id: 'lng-crypto-clr', label: 'E-LNG & Crypto CLR', icon: Cpu },
+        { id: 'ltlf-oilfield', label: 'LTLF & Oilfield Electrification', icon: TrendingUp },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
       ],
@@ -1046,6 +1076,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'solar-hail-wind' && <SolarHailAndWindWakeLab />}
         {labTab === 'crr-basis-scarcity' && <CrrBasisAndScarcityLab />}
         {labTab === 'brownfield-ecrs' && <BrownfieldRepowerAndEcrsLab />}
+        {labTab === 'coastal-surge-gis' && <CoastalSurgeFloodwallLab />}
+        {labTab === 'post-uri-credit' && <PostUriSecuritizationLab />}
+        {labTab === 'bess-nfpa855' && <BessFireSafetyNfpa855Lab />}
+        {labTab === 'coop-gt-rmr' && <CoopGtDualJurisdictionRmrLab />}
+        {labTab === 'ltlf-oilfield' && <LtlfOilfieldLoadLab />}
+        {labTab === 'imm-peaker-srp' && <ImmPeakerAndSrpRoiLab />}
       </Suspense>
     </div>
   );

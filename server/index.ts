@@ -523,6 +523,18 @@ async function startServer() {
   // 4ae. Semiconductor Fabs & EV Fast-Charging Load Growth Audit (data/analytics/tx_semiconductor_ev_load_audit.json)
   app.get('/api/analytics/semiconductor-ev', serveAnalyticsJson('tx_semiconductor_ev_load_audit.json', 'tx_semiconductor_ev_load_audit.json not generated yet'));
 
+  // 4af. Co-op G&T & MOU Territory Coverage Audit (data/analytics/tx_coop_mou_coverage_audit.json)
+  app.get('/api/analytics/coop-mou', serveAnalyticsJson('tx_coop_mou_coverage_audit.json', 'tx_coop_mou_coverage_audit.json not generated yet'));
+
+  // 4ag. BESS Fire Safety (NFPA 855 / UL 9540A) & County Setback Audit (data/analytics/tx_bess_fire_safety_audit.json)
+  app.get('/api/analytics/bess-fire-safety', serveAnalyticsJson('tx_bess_fire_safety_audit.json', 'tx_bess_fire_safety_audit.json not generated yet'));
+
+  // 4ah. Wind/Solar Ramp Volatility & 1.35x ILR Clipping Audit (data/analytics/tx_wind_solar_ramp_volatility_audit.json)
+  app.get('/api/analytics/ramp-volatility', serveAnalyticsJson('tx_wind_solar_ramp_volatility_audit.json', 'tx_wind_solar_ramp_volatility_audit.json not generated yet'));
+
+  // 4ai. Digital Twin Calibration Benchmarks Audit (data/analytics/tx_twin_calibration_benchmarks.json)
+  app.get('/api/analytics/calibration', serveAnalyticsJson('tx_twin_calibration_benchmarks.json', 'tx_twin_calibration_benchmarks.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

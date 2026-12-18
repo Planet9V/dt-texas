@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:45:14.040Z",
+  "generatedAt": "2026-12-18T08:55:38.078Z",
   "statewideTotals": {
-    "totalLoadsAudited": 108,
-    "totalDemandMw": 66335,
-    "dual345KvMeshedReadyCount": 76,
-    "dual345KvMeshedReadyMw": 44752,
+    "totalLoadsAudited": 109,
+    "totalDemandMw": 66525,
+    "dual345KvMeshedReadyCount": 77,
+    "dual345KvMeshedReadyMw": 44942,
     "singleSubRadialRiskCount": 12,
     "singleSubRadialRiskMw": 9988,
     "dist138KvConstrainedCount": 20,
     "dist138KvConstrainedMw": 11595,
-    "medianDistToAnySubKm": 0.78,
-    "medianDistTo345KvSubKm": 6.02,
+    "medianDistToAnySubKm": 0.77,
+    "medianDistTo345KvSubKm": 6.11,
     "outOfBoundsSkippedCount": 0
   },
   "byZone": [
@@ -25,7 +25,7 @@
       "dist138KvConstrainedCount": 1,
       "dist138KvConstrainedMw": 220,
       "medianDistTo345KvKm": 2.81,
-      "avg50KmNetHeadroomMw": 1600.2
+      "avg50KmNetHeadroomMw": 1600.3
     },
     {
       "zone": "NORTH",
@@ -38,20 +38,20 @@
       "dist138KvConstrainedCount": 2,
       "dist138KvConstrainedMw": 1130,
       "medianDistTo345KvKm": 3.97,
-      "avg50KmNetHeadroomMw": 637.6
+      "avg50KmNetHeadroomMw": 631.7
     },
     {
       "zone": "SOUTH",
-      "totalLoadsCount": 31,
-      "totalDemandMw": 15387,
-      "dual345KvMeshedCount": 15,
-      "dual345KvMeshedMw": 4487,
+      "totalLoadsCount": 32,
+      "totalDemandMw": 15577,
+      "dual345KvMeshedCount": 16,
+      "dual345KvMeshedMw": 4677,
       "singleSubRadialCount": 5,
       "singleSubRadialMw": 2220,
       "dist138KvConstrainedCount": 11,
       "dist138KvConstrainedMw": 8680,
-      "medianDistTo345KvKm": 11.72,
-      "avg50KmNetHeadroomMw": 2723.4
+      "medianDistTo345KvKm": 11.84,
+      "avg50KmNetHeadroomMw": 2590.7
     },
     {
       "zone": "HOUSTON",
@@ -331,9 +331,9 @@
       "subsGe138KvWithin15Km": 4,
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 3467.6,
-      "queuedGenWithin50KmMw": 2999.5,
+      "queuedGenWithin50KmMw": 3000.5,
       "competingLoadWithin50KmMw": 1400,
-      "net50KmGenMinusLoadHeadroomMw": 1717.5,
+      "net50KmGenMinusLoadHeadroomMw": 1717.8,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -355,9 +355,9 @@
       "subsGe138KvWithin15Km": 14,
       "subsGe345KvWithin15Km": 5,
       "operationalGenWithin50KmMw": 3012.6,
-      "queuedGenWithin50KmMw": 2133.5,
+      "queuedGenWithin50KmMw": 2134.5,
       "competingLoadWithin50KmMw": 3500,
-      "net50KmGenMinusLoadHeadroomMw": -1140.7,
+      "net50KmGenMinusLoadHeadroomMw": -1140.3,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -427,9 +427,9 @@
       "subsGe138KvWithin15Km": 42,
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 3752,
-      "queuedGenWithin50KmMw": 2779.5,
+      "queuedGenWithin50KmMw": 2780.5,
       "competingLoadWithin50KmMw": 2300,
-      "net50KmGenMinusLoadHeadroomMw": 1224.8,
+      "net50KmGenMinusLoadHeadroomMw": 1225.2,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -717,9 +717,9 @@
       "subsGe138KvWithin15Km": 4,
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 3467.6,
-      "queuedGenWithin50KmMw": 2999.5,
+      "queuedGenWithin50KmMw": 3000.5,
       "competingLoadWithin50KmMw": 1400,
-      "net50KmGenMinusLoadHeadroomMw": 1717.5,
+      "net50KmGenMinusLoadHeadroomMw": 1717.8,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -741,9 +741,9 @@
       "subsGe138KvWithin15Km": 14,
       "subsGe345KvWithin15Km": 5,
       "operationalGenWithin50KmMw": 3012.6,
-      "queuedGenWithin50KmMw": 2133.5,
+      "queuedGenWithin50KmMw": 2134.5,
       "competingLoadWithin50KmMw": 3500,
-      "net50KmGenMinusLoadHeadroomMw": -1140.7,
+      "net50KmGenMinusLoadHeadroomMw": -1140.3,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -813,9 +813,9 @@
       "subsGe138KvWithin15Km": 42,
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 3752,
-      "queuedGenWithin50KmMw": 2779.5,
+      "queuedGenWithin50KmMw": 2780.5,
       "competingLoadWithin50KmMw": 2300,
-      "net50KmGenMinusLoadHeadroomMw": 1224.8,
+      "net50KmGenMinusLoadHeadroomMw": 1225.2,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -981,9 +981,9 @@
       "subsGe138KvWithin15Km": 47,
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 4092,
-      "queuedGenWithin50KmMw": 2779.5,
+      "queuedGenWithin50KmMw": 2780.5,
       "competingLoadWithin50KmMw": 2600,
-      "net50KmGenMinusLoadHeadroomMw": 1564.8,
+      "net50KmGenMinusLoadHeadroomMw": 1565.2,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1078,8 +1078,8 @@
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 4819.4,
       "queuedGenWithin50KmMw": 1921.6,
-      "competingLoadWithin50KmMw": 2464,
-      "net50KmGenMinusLoadHeadroomMw": 2278,
+      "competingLoadWithin50KmMw": 2654,
+      "net50KmGenMinusLoadHeadroomMw": 2088,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1390,8 +1390,8 @@
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 4155.3,
       "queuedGenWithin50KmMw": 2145,
-      "competingLoadWithin50KmMw": 5097,
-      "net50KmGenMinusLoadHeadroomMw": -770.9,
+      "competingLoadWithin50KmMw": 5287,
+      "net50KmGenMinusLoadHeadroomMw": -960.9,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1510,8 +1510,8 @@
       "subsGe345KvWithin15Km": 0,
       "operationalGenWithin50KmMw": 3926.1,
       "queuedGenWithin50KmMw": 552.1,
-      "competingLoadWithin50KmMw": 1884,
-      "net50KmGenMinusLoadHeadroomMw": 1735.3,
+      "competingLoadWithin50KmMw": 2074,
+      "net50KmGenMinusLoadHeadroomMw": 1545.3,
       "redundancyTier": "DIST_138KV_CONSTRAINED"
     },
     {
@@ -1558,8 +1558,8 @@
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3229,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3419,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1582,8 +1582,8 @@
       "subsGe345KvWithin15Km": 2,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3229,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3419,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1678,8 +1678,8 @@
       "subsGe345KvWithin15Km": 8,
       "operationalGenWithin50KmMw": 4989.2,
       "queuedGenWithin50KmMw": 1721.1,
-      "competingLoadWithin50KmMw": 3264,
-      "net50KmGenMinusLoadHeadroomMw": 1877.6,
+      "competingLoadWithin50KmMw": 3454,
+      "net50KmGenMinusLoadHeadroomMw": 1687.6,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2235,6 +2235,30 @@
       "redundancyTier": "DIST_138KV_CONSTRAINED"
     },
     {
+      "id": "load-vpp-austin-coserv-gvec-base-190mw",
+      "name": "Austin Energy (40 MW), CoServ (100 MW) & GVEC (50 MW) Base Power Utility VPP Portfolio",
+      "loadType": "ader_vpp",
+      "loadSegment": "VPP_EV_DER",
+      "operator": "Base Power / Austin Energy / CoServ / GVEC",
+      "county": "Travis",
+      "ercotZone": "SOUTH",
+      "demandOrCapacityMw": 190,
+      "flexibleCurtailableMw": 190,
+      "queueStatus": "contracted_deploying",
+      "nearestSubstationName": "Brackenridge",
+      "nearestSubstationKv": 69,
+      "nearestSubstationDistKm": 0,
+      "nearest345KvSubName": "Decker",
+      "nearest345KvSubDistKm": 11.95,
+      "subsGe138KvWithin15Km": 109,
+      "subsGe345KvWithin15Km": 4,
+      "operationalGenWithin50KmMw": 4509.2,
+      "queuedGenWithin50KmMw": 431.1,
+      "competingLoadWithin50KmMw": 3714,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
+      "redundancyTier": "DUAL_345KV_MESHED_READY"
+    },
+    {
       "id": "load-lfl-carson-panhandle-clr",
       "name": "Carson County Panhandle Wind-Curtailment Flexible Compute CLR",
       "loadType": "crypto_lfl",
@@ -2446,8 +2470,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3576,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3766,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2566,8 +2590,8 @@
       "subsGe345KvWithin15Km": 10,
       "operationalGenWithin50KmMw": 4989.2,
       "queuedGenWithin50KmMw": 1721.1,
-      "competingLoadWithin50KmMw": 3619,
-      "net50KmGenMinusLoadHeadroomMw": 1877.6,
+      "competingLoadWithin50KmMw": 3809,
+      "net50KmGenMinusLoadHeadroomMw": 1687.6,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2686,8 +2710,8 @@
       "subsGe345KvWithin15Km": 3,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3629,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3819,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2782,8 +2806,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3649,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3839,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2830,8 +2854,8 @@
       "subsGe345KvWithin15Km": 10,
       "operationalGenWithin50KmMw": 4989.2,
       "queuedGenWithin50KmMw": 1721.1,
-      "competingLoadWithin50KmMw": 3666,
-      "net50KmGenMinusLoadHeadroomMw": 1877.6,
+      "competingLoadWithin50KmMw": 3856,
+      "net50KmGenMinusLoadHeadroomMw": 1687.6,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2974,8 +2998,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3696,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3886,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -3022,8 +3046,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 4509.2,
       "queuedGenWithin50KmMw": 431.1,
-      "competingLoadWithin50KmMw": 3699,
-      "net50KmGenMinusLoadHeadroomMw": 946.1,
+      "competingLoadWithin50KmMw": 3889,
+      "net50KmGenMinusLoadHeadroomMw": 756.1,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T08:45:14.810Z",
+  "generatedAt": "2026-12-18T08:55:39.277Z",
   "statewideTotals": {
     "operationalWindSolarMw": 115333.1,
     "pipelineWindSolarMw": 45439.5,
     "operationalBessMw": 20572.9,
-    "estimatedAnnualCurtailedGwh": 55960.8,
-    "estimatedAnnualBasisRevenueAtRiskUsdM": 6492.1,
+    "estimatedAnnualCurtailedGwh": 56163.6,
+    "estimatedAnnualBasisRevenueAtRiskUsdM": 6512.2,
     "criticalAndHighBasisZonesCount": 5
   },
   "byZone": [
@@ -45,10 +45,10 @@
       "outboundInterZoneExportMva": 23330,
       "gtcLimitMw": 4600,
       "exportCongestionRatio": 1.98,
-      "estimatedAnnualCurtailedGwh": 2881.4,
-      "estimatedNegativeLmpHoursYr": 602,
-      "estimatedBasisSpreadVsHoustonUsdMwh": 21.59,
-      "estimatedAnnualBasisRevenueAtRiskUsdM": 438.3,
+      "estimatedAnnualCurtailedGwh": 3084.2,
+      "estimatedNegativeLmpHoursYr": 664,
+      "estimatedBasisSpreadVsHoustonUsdMwh": 22.81,
+      "estimatedAnnualBasisRevenueAtRiskUsdM": 458.4,
       "basisRiskTier": "HIGH_BASIS_VOLATILITY"
     },
     {
@@ -191,8 +191,8 @@
       "interZoneCorridorsCount": 4,
       "interZoneThermalMva": 2960,
       "sourceRenewableMw": 9125.5,
-      "estimatedAvgBasisSpreadUsdMwh": 19.86,
-      "estimatedPeakSpreadUsdMwh": 95.3,
+      "estimatedAvgBasisSpreadUsdMwh": 20.99,
+      "estimatedPeakSpreadUsdMwh": 100.8,
       "recommendedPtpOptionSharePct": 85,
       "recommendedPtpObligationSharePct": 15,
       "crrHedgePriorityTier": "HIGH_BASIS_VOLATILITY",

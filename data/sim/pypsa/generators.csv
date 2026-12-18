@@ -1093,6 +1093,7 @@ name,bus,carrier,p_nom,p_min_pu,marginal_cost,ramp_limit_up
 "gen-tx-gas-timmerman","bus-tx-gas-timmerman",natural_gas,376,0.250,44,0.0600
 "gen-tx-gas-vistra-permian","bus-tx-gas-vistra-permian",natural_gas,860,0.250,44,0.0600
 "gen-tx-gas-waparish","bus-tx-gas-waparish",natural_gas,3653,0.250,34,0.0600
+"gen-tx-nuc-acu-natura-msr1","bus-tx-nuc-acu-natura-msr1",nuclear,1,0.900,9.5,0.0100
 "gen-tx-nuc-comanche","bus-tx-nuc-comanche",nuclear,2400,0.900,9.5,0.0050
 "gen-tx-nuc-dow-seadrift-smr","bus-tx-nuc-dow-seadrift-smr",nuclear,320,0.900,9.5,0.0050
 "gen-tx-nuc-natura-acu","bus-tx-nuc-natura-acu",nuclear,1,0.900,9.5,0.0100

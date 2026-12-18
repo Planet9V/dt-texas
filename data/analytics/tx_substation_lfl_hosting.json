@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:45:11.147Z",
+  "generatedAt": "2026-12-18T08:55:34.642Z",
   "summary": {
     "evaluatedSubstationsGe138Kv": 5005,
-    "avgEstimatedHostingHeadroomMw": 649,
+    "avgEstimatedHostingHeadroomMw": 648,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
@@ -49,9 +49,9 @@
       },
       "PANHANDLE": {
         "substationsCount": 63,
-        "avgHeadroomMw": 531,
-        "maxHeadroomMw": 6084,
-        "gtcPenaltyMw": 400
+        "avgHeadroomMw": 474,
+        "maxHeadroomMw": 5904,
+        "gtcPenaltyMw": 580
       }
     }
   },
@@ -136,33 +136,6 @@
     },
     {
       "rank": 4,
-      "id": "hifld-sub-302914",
-      "name": "Alibates",
-      "category": "substation",
-      "ercotZone": "PANHANDLE",
-      "county": "Carson",
-      "voltageKv": 345,
-      "lat": 35.25489,
-      "lon": -101.35945,
-      "connectedCorridorCount": 5,
-      "connectedCorridorMva": 6000,
-      "nearbyGenCount25Km": 13,
-      "dispatchableGen25KmMw": 16147.3,
-      "renewableGen25KmMw": 1797,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 725,
-      "gtcPenaltyMw": 400,
-      "activeZoneConstraints": [
-        "con-gtc-panhandle",
-        "con-wscr-harmonics-pmu",
-        "con-crez-panhandle-pst-dlr-2026"
-      ],
-      "estimatedHostingHeadroomMw": 6084,
-      "lflHostingScore": 8167,
-      "gfmBessSitingScore": 2988.9
-    },
-    {
-      "rank": 5,
       "id": "hifld-sub-302147",
       "name": "Nichols",
       "category": "substation",
@@ -186,6 +159,34 @@
       "estimatedHostingHeadroomMw": 6085,
       "lflHostingScore": 8035.9,
       "gfmBessSitingScore": 1237.2
+    },
+    {
+      "rank": 5,
+      "id": "hifld-sub-302914",
+      "name": "Alibates",
+      "category": "substation",
+      "ercotZone": "PANHANDLE",
+      "county": "Carson",
+      "voltageKv": 345,
+      "lat": 35.25489,
+      "lon": -101.35945,
+      "connectedCorridorCount": 5,
+      "connectedCorridorMva": 6000,
+      "nearbyGenCount25Km": 13,
+      "dispatchableGen25KmMw": 16147.3,
+      "renewableGen25KmMw": 1797,
+      "existingAiLflCount25Km": 2,
+      "existingAiLfl25KmMw": 725,
+      "gtcPenaltyMw": 580,
+      "activeZoneConstraints": [
+        "con-gtc-panhandle",
+        "con-wscr-harmonics-pmu",
+        "con-crez-panhandle-pst-dlr-2026",
+        "con-ercot-wscr-1_5-syncon-statcom-2026"
+      ],
+      "estimatedHostingHeadroomMw": 5904,
+      "lflHostingScore": 7987,
+      "gfmBessSitingScore": 3240.9
     },
     {
       "rank": 6,
@@ -2676,7 +2677,7 @@
       "renewableGen25KmMw": 979.8,
       "existingAiLflCount25Km": 3,
       "existingAiLfl25KmMw": 2885,
-      "gtcPenaltyMw": 3673,
+      "gtcPenaltyMw": 3898,
       "activeZoneConstraints": [
         "con-gtc-west-export",
         "con-gtc-mccamey",
@@ -2687,7 +2688,7 @@
       ],
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 383.2,
-      "gfmBessSitingScore": 6910.1
+      "gfmBessSitingScore": 7225.1
     },
     {
       "rank": 2,
@@ -3181,8 +3182,8 @@
       "lon": -99.82256,
       "connectedCorridorCount": 8,
       "connectedCorridorMva": 7760,
-      "nearbyGenCount25Km": 8,
-      "dispatchableGen25KmMw": 322.2,
+      "nearbyGenCount25Km": 9,
+      "dispatchableGen25KmMw": 323.2,
       "renewableGen25KmMw": 200,
       "existingAiLflCount25Km": 2,
       "existingAiLfl25KmMw": 2100,
@@ -3196,7 +3197,7 @@
         "con-ercot-west-lmp-bifurcation"
       ],
       "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 874.8,
+      "lflHostingScore": 874.9,
       "gfmBessSitingScore": 4914
     },
     {
@@ -3494,6 +3495,34 @@
     },
     {
       "rank": 29,
+      "id": "hifld-sub-309190",
+      "name": "Tule Canyon",
+      "category": "substation",
+      "ercotZone": "PANHANDLE",
+      "county": "Briscoe",
+      "voltageKv": 345,
+      "lat": 34.43227,
+      "lon": -101.35964,
+      "connectedCorridorCount": 10,
+      "connectedCorridorMva": 12000,
+      "nearbyGenCount25Km": 4,
+      "dispatchableGen25KmMw": 0,
+      "renewableGen25KmMw": 1350,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 580,
+      "activeZoneConstraints": [
+        "con-gtc-panhandle",
+        "con-wscr-harmonics-pmu",
+        "con-crez-panhandle-pst-dlr-2026",
+        "con-ercot-wscr-1_5-syncon-statcom-2026"
+      ],
+      "estimatedHostingHeadroomMw": 2832,
+      "lflHostingScore": 4632,
+      "gfmBessSitingScore": 4584.5
+    },
+    {
+      "rank": 30,
       "id": "hifld-sub-302823",
       "name": "Gail 345 kV Substation (HIFLD #302823)",
       "category": "substation",
@@ -3521,36 +3550,6 @@
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 732,
       "gfmBessSitingScore": 4566.4
-    },
-    {
-      "rank": 30,
-      "id": "hifld-sub-303476",
-      "name": "West Shackelford",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Shackelford",
-      "voltageKv": 345,
-      "lat": 32.63565,
-      "lon": -99.53773,
-      "connectedCorridorCount": 6,
-      "connectedCorridorMva": 5360,
-      "nearbyGenCount25Km": 6,
-      "dispatchableGen25KmMw": 2.2,
-      "renewableGen25KmMw": 915.6,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 2800,
-      "gtcPenaltyMw": 1860,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 384.2,
-      "gfmBessSitingScore": 4564.5
     }
   ],
   "top5ByZone": {
@@ -4209,15 +4208,16 @@
         "renewableGen25KmMw": 1797,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 400,
+        "gtcPenaltyMw": 580,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
           "con-wscr-harmonics-pmu",
-          "con-crez-panhandle-pst-dlr-2026"
+          "con-crez-panhandle-pst-dlr-2026",
+          "con-ercot-wscr-1_5-syncon-statcom-2026"
         ],
-        "estimatedHostingHeadroomMw": 6084,
-        "lflHostingScore": 8167,
-        "gfmBessSitingScore": 2988.9
+        "estimatedHostingHeadroomMw": 5904,
+        "lflHostingScore": 7987,
+        "gfmBessSitingScore": 3240.9
       },
       {
         "rank": 2,
@@ -4236,15 +4236,16 @@
         "renewableGen25KmMw": 902.3,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 538,
+        "gtcPenaltyMw": 943,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
           "con-wscr-harmonics-pmu",
-          "con-crez-panhandle-pst-dlr-2026"
+          "con-crez-panhandle-pst-dlr-2026",
+          "con-ercot-wscr-1_5-syncon-statcom-2026"
         ],
-        "estimatedHostingHeadroomMw": 4842,
-        "lflHostingScore": 6321.9,
-        "gfmBessSitingScore": 1456.5
+        "estimatedHostingHeadroomMw": 4437,
+        "lflHostingScore": 5916.9,
+        "gfmBessSitingScore": 2023.5
       },
       {
         "rank": 3,
@@ -4263,15 +4264,16 @@
         "renewableGen25KmMw": 1797,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 725,
-        "gtcPenaltyMw": 400,
+        "gtcPenaltyMw": 580,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
           "con-wscr-harmonics-pmu",
-          "con-crez-panhandle-pst-dlr-2026"
+          "con-crez-panhandle-pst-dlr-2026",
+          "con-ercot-wscr-1_5-syncon-statcom-2026"
         ],
-        "estimatedHostingHeadroomMw": 4584,
-        "lflHostingScore": 5767,
-        "gfmBessSitingScore": 1488.9
+        "estimatedHostingHeadroomMw": 4404,
+        "lflHostingScore": 5587,
+        "gfmBessSitingScore": 1740.9
       },
       {
         "rank": 4,
@@ -4290,15 +4292,16 @@
         "renewableGen25KmMw": 997.3,
         "existingAiLflCount25Km": 3,
         "existingAiLfl25KmMw": 1325,
-        "gtcPenaltyMw": 400,
+        "gtcPenaltyMw": 580,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
           "con-wscr-harmonics-pmu",
-          "con-crez-panhandle-pst-dlr-2026"
+          "con-crez-panhandle-pst-dlr-2026",
+          "con-ercot-wscr-1_5-syncon-statcom-2026"
         ],
-        "estimatedHostingHeadroomMw": 4218,
-        "lflHostingScore": 5311,
-        "gfmBessSitingScore": 1209.1
+        "estimatedHostingHeadroomMw": 4038,
+        "lflHostingScore": 5131,
+        "gfmBessSitingScore": 1461.1
       },
       {
         "rank": 5,
@@ -4317,15 +4320,16 @@
         "renewableGen25KmMw": 1350,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 400,
+        "gtcPenaltyMw": 580,
         "activeZoneConstraints": [
           "con-gtc-panhandle",
           "con-wscr-harmonics-pmu",
-          "con-crez-panhandle-pst-dlr-2026"
+          "con-crez-panhandle-pst-dlr-2026",
+          "con-ercot-wscr-1_5-syncon-statcom-2026"
         ],
-        "estimatedHostingHeadroomMw": 3012,
-        "lflHostingScore": 4812,
-        "gfmBessSitingScore": 4332.5
+        "estimatedHostingHeadroomMw": 2832,
+        "lflHostingScore": 4632,
+        "gfmBessSitingScore": 4584.5
       }
     ],
     "SOUTH": [

@@ -51,6 +51,9 @@ import { runChpAndIndustrialExportAudit } from './tx-cogeneration-and-industrial
 import { runRenewableCurtailmentAndBasisAudit } from './tx-renewable-curtailment-and-basis-risk-audit.ts';
 import { runSemiconductorAndEvLoadAudit } from './tx-semiconductor-and-ev-load-growth-audit.ts';
 import { runCoopAndMouCoverageAudit } from './tx-coop-and-mou-territory-coverage-audit.ts';
+import { runBessFireSafetyAudit } from './tx-bess-fire-safety-and-county-setback-audit.ts';
+import { runWindSolarRampVolatilityAudit } from './tx-ercot-wind-solar-derate-and-ramp-volatility-audit.ts';
+import { runTwinCalibrationBenchmarksAudit } from './tx-eia930-hourly-profile-calibration-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -362,6 +365,33 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runCoopAndMouCoverageAudit();
       return `${r.statewideTotals.utilitiesAudited} utilities (IOU=${r.statewideTotals.iouTdspCount}, MOU=${r.statewideTotals.mouMunicipalCount}, COOP=${r.statewideTotals.coopGtCount}), dualSeam=${r.statewideTotals.dualJurisdictionUtilitiesCount}, MVA=${r.statewideTotals.totalAttributedCorridorMva.toLocaleString()}`;
+    },
+  },
+  {
+    key: 'bess-fire-safety',
+    label: 'BESS NFPA 855 Fire Safety & Setbacks',
+    outputArtifact: 'data/analytics/tx_bess_fire_safety_audit.json',
+    run: () => {
+      const r = runBessFireSafetyAudit();
+      return `${r.statewideTotals.totalBessSitesAudited} BESS (${r.statewideTotals.totalBessImputedMwh.toLocaleString()}MWh), MEGASITE=${r.statewideTotals.megasite1000MwhPlusCount}, URBAN_AHJ=${r.statewideTotals.urbanMetroAhjStrictCount}, NEAR_LFL=${r.statewideTotals.sitesWithin10KmOfLflCount}`;
+    },
+  },
+  {
+    key: 'wind-solar-ramp-volatility',
+    label: 'Wind/Solar Sunset Ramp & 1.35x ILR Clip',
+    outputArtifact: 'data/analytics/tx_wind_solar_ramp_volatility_audit.json',
+    run: () => {
+      const r = runWindSolarRampVolatilityAudit();
+      return `ERCOT 3hRamp=${r.statewideTotals.ercotNet3HrSunsetRampGwHr}GW/hr (${r.statewideTotals.ercotImplied10MinRampMw}MW/10m), ECRS=${r.statewideTotals.ecrs10MinRampCoverageRatio}x, Clip=${r.statewideTotals.totalDcCoupled135IlrClippingRecoveryGwhYr.toLocaleString()}GWh/yr`;
+    },
+  },
+  {
+    key: 'twin-calibration-benchmarks',
+    label: 'Digital Twin Macro Calibration Parity',
+    outputArtifact: 'data/analytics/tx_twin_calibration_benchmarks.json',
+    run: () => {
+      const r = runTwinCalibrationBenchmarksAudit();
+      return `Grade=${r.overallCalibrationReadiness.overallGrade}, Coords=${r.overallCalibrationReadiness.coordinateCompletenessPct}%, Counties=${r.overallCalibrationReadiness.countyCoverageCount}/254, MeanFuelDev=${r.overallCalibrationReadiness.meanAbsoluteFuelParityDeviationPct}%`;
     },
   },
   {

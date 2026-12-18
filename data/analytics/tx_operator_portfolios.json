@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:09.409Z",
+  "generatedAt": "2026-12-18T08:55:33.142Z",
   "totalDistinctCanonicalOperators": 962,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -1224,6 +1224,54 @@
     },
     {
       "rank": 24,
+      "canonicalOperator": "Austin Energy",
+      "roles": [
+        "ai_lfl",
+        "distribution",
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 74,
+      "generationFacilities": 7,
+      "substationAndDcTieCount": 61,
+      "corridorCount": 0,
+      "derAndLflCount": 6,
+      "totalGenerationMw": 1144,
+      "bessEnergyMwh": 8,
+      "mwByFuel": {
+        "natural_gas": 1022.5,
+        "bess": 6.5,
+        "other_gen": 115
+      },
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 1276,
+      "flexibleCurtailableMw": 435,
+      "countiesServedCount": 5,
+      "countiesServed": [
+        "Bastrop",
+        "Caldwell",
+        "Nacogdoches",
+        "Travis",
+        "Williamson"
+      ],
+      "zones": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "rawAliases": [
+        "Amazon Web Services / Austin Energy",
+        "Austin Energy",
+        "Austin Energy (acquired from Southern Power)",
+        "Austin Energy / Base Power / Tesla",
+        "Austin Energy / Pedernales EC Customers",
+        "Base Power / Austin Energy / CoServ / GVEC",
+        "CapMetro / Austin Energy / Holt Renewables",
+        "Tesla Energy / Austin Energy / TxDOT NEVI"
+      ]
+    },
+    {
+      "rank": 25,
       "canonicalOperator": "Lancium / Crusoe AI Campuses",
       "roles": [
         "ai_lfl"
@@ -1253,53 +1301,6 @@
         "Crusoe Energy / Lancium / Microsoft",
         "Crusoe Energy / Lancium Clean Campus / Unnamed Hyperscaler",
         "Lancium / Crusoe / Oracle-OpenAI"
-      ]
-    },
-    {
-      "rank": 25,
-      "canonicalOperator": "Austin Energy",
-      "roles": [
-        "ai_lfl",
-        "distribution",
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 73,
-      "generationFacilities": 7,
-      "substationAndDcTieCount": 61,
-      "corridorCount": 0,
-      "derAndLflCount": 5,
-      "totalGenerationMw": 1144,
-      "bessEnergyMwh": 8,
-      "mwByFuel": {
-        "natural_gas": 1022.5,
-        "bess": 6.5,
-        "other_gen": 115
-      },
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 1086,
-      "flexibleCurtailableMw": 245,
-      "countiesServedCount": 5,
-      "countiesServed": [
-        "Bastrop",
-        "Caldwell",
-        "Nacogdoches",
-        "Travis",
-        "Williamson"
-      ],
-      "zones": [
-        "NORTH",
-        "SOUTH"
-      ],
-      "rawAliases": [
-        "Amazon Web Services / Austin Energy",
-        "Austin Energy",
-        "Austin Energy (acquired from Southern Power)",
-        "Austin Energy / Base Power / Tesla",
-        "Austin Energy / Pedernales EC Customers",
-        "CapMetro / Austin Energy / Holt Renewables",
-        "Tesla Energy / Austin Energy / TxDOT NEVI"
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:12.946Z",
+  "generatedAt": "2026-12-18T08:55:36.598Z",
   "eia930LiveTelemetryReadiness": {
     "telemetryFilePresent": true,
     "lastAttemptAt": "2026-12-18T08:02:54.296Z",
@@ -84,7 +84,7 @@
         "PANHANDLE"
       ],
       "operationalGenMw": 246646.6,
-      "pipelineGenMw": 95049.6,
+      "pipelineGenMw": 95050.6,
       "operationalBessMw": 20572.9,
       "operationalBessMwhImputed": 34375.6,
       "pipelineBessMw": 23901.5,

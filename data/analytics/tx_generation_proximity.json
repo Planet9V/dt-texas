@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:45:10.674Z",
+  "generatedAt": "2026-12-18T08:55:34.300Z",
   "summary": {
-    "totalGenerationAssets": 1734,
-    "totalGenerationMw": 372535.05,
+    "totalGenerationAssets": 1735,
+    "totalGenerationMw": 372536.05,
     "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
     "aiLflTargetsCount": 81,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 354,
-    "within15KmOfAiLflMw": 79054.4
+    "within15KmOfAiLflCount": 355,
+    "within15KmOfAiLflMw": 79055.4
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -52098,6 +52098,35 @@
         "loadType": "ai_cluster",
         "demandMw": 900,
         "distKm": 5.78
+      },
+      "ehvRemoteOver30Km": false
+    },
+    {
+      "id": "tx-nuc-acu-natura-msr1",
+      "name": "ACU Natura Resources MSR-1 Molten Salt Research Reactor (Abilene, DOE Pilot)",
+      "category": "nuclear",
+      "ercotZone": "WEST",
+      "county": "Taylor",
+      "capacityMw": 1,
+      "status": "under_construction",
+      "nearestEhv345Hub": {
+        "id": "osm-sub-w454066818",
+        "name": "Mulberry Creek Substation",
+        "voltageKv": 345,
+        "distKm": 12.28
+      },
+      "nearestGasInfra": {
+        "id": "corr-gas-matterhorn",
+        "name": "Matterhorn Express 42-Inch Gas Trunkline (Waha–Katy, 2.5 Bcf/d)",
+        "kind": "gas_trunkline",
+        "distKm": 202.99
+      },
+      "nearestAiLfl": {
+        "id": "load-dc-crusoe-abilene-p2",
+        "name": "Crusoe Abilene Phase 2 AI Expansion (Taylor County)",
+        "loadType": "ai_cluster",
+        "demandMw": 900,
+        "distKm": 5.76
       },
       "ehvRemoteOver30Km": false
     }

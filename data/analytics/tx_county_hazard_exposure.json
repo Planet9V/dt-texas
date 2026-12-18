@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:13.109Z",
+  "generatedAt": "2026-12-18T08:55:36.827Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithAssetsCount": 254,
@@ -37,10 +37,10 @@
       "hazardBand": "permian_freeze_and_heat_derate",
       "displayName": "Permian / West Gas Freeze-Off & Dry-Bulb AI Heat",
       "primaryCountiesCount": 58,
-      "totalExposedGenerationMw": 78681.1,
+      "totalExposedGenerationMw": 78682.1,
       "totalExposedWindMw": 26400.1,
       "totalExposedSolarMw": 29913.6,
-      "totalExposedThermalNuclearMw": 13294.5,
+      "totalExposedThermalNuclearMw": 13295.5,
       "totalExposedAiLflMw": 20552,
       "totalEhv345PlusSubs": 198,
       "avgCompositeHazardScore": 41.4
@@ -65,9 +65,9 @@
       "totalExposedWindMw": 0,
       "totalExposedSolarMw": 718.3,
       "totalExposedThermalNuclearMw": 10482.9,
-      "totalExposedAiLflMw": 9369,
+      "totalExposedAiLflMw": 9559,
       "totalEhv345PlusSubs": 46,
-      "avgCompositeHazardScore": 84.1
+      "avgCompositeHazardScore": 84.4
     }
   ],
   "top25HighestRiskCounties": [
@@ -290,7 +290,7 @@
       "solarMw": 361.6,
       "thermalNuclearMw": 1199.7,
       "bessMw": 231.5,
-      "aiAndLflMw": 2384,
+      "aiAndLflMw": 2574,
       "hazardSeverityWeights": {
         "gulf_coast_hurricane_surge": 0.1,
         "panhandle_wildfire_and_icing": 0.15,
@@ -298,7 +298,7 @@
         "permian_freeze_and_heat_derate": 0.2,
         "urban_flash_flood_vault": 0.88
       },
-      "compositeHazardScore": 78.4,
+      "compositeHazardScore": 79.2,
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
@@ -418,6 +418,29 @@
     },
     {
       "rank": 16,
+      "county": "Taylor",
+      "primaryZone": "WEST",
+      "primaryHazardBand": "permian_freeze_and_heat_derate",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 84,
+      "ehv345PlusSubsCount": 4,
+      "windMw": 1705.6,
+      "solarMw": 0,
+      "thermalNuclearMw": 3.2,
+      "bessMw": 318.8,
+      "aiAndLflMw": 2100,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.1,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.25,
+        "permian_freeze_and_heat_derate": 0.94,
+        "urban_flash_flood_vault": 0.1
+      },
+      "compositeHazardScore": 73.3,
+      "hazardTier": "HIGH_EXPOSURE"
+    },
+    {
+      "rank": 17,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -437,29 +460,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 73.3,
-      "hazardTier": "HIGH_EXPOSURE"
-    },
-    {
-      "rank": 17,
-      "county": "Taylor",
-      "primaryZone": "WEST",
-      "primaryHazardBand": "permian_freeze_and_heat_derate",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 83,
-      "ehv345PlusSubsCount": 4,
-      "windMw": 1705.6,
-      "solarMw": 0,
-      "thermalNuclearMw": 2.2,
-      "bessMw": 318.8,
-      "aiAndLflMw": 2100,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.1,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.25,
-        "permian_freeze_and_heat_derate": 0.94,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 73.2,
       "hazardTier": "HIGH_EXPOSURE"
     },
     {
@@ -867,7 +867,7 @@
       "solarMw": 361.6,
       "thermalNuclearMw": 1199.7,
       "bessMw": 231.5,
-      "aiAndLflMw": 2384,
+      "aiAndLflMw": 2574,
       "hazardSeverityWeights": {
         "gulf_coast_hurricane_surge": 0.1,
         "panhandle_wildfire_and_icing": 0.15,
@@ -875,7 +875,7 @@
         "permian_freeze_and_heat_derate": 0.2,
         "urban_flash_flood_vault": 0.88
       },
-      "compositeHazardScore": 78.4,
+      "compositeHazardScore": 79.2,
       "hazardTier": "EXTREME_EXPOSURE"
     },
     {
@@ -995,6 +995,29 @@
     },
     {
       "rank": 16,
+      "county": "Taylor",
+      "primaryZone": "WEST",
+      "primaryHazardBand": "permian_freeze_and_heat_derate",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 84,
+      "ehv345PlusSubsCount": 4,
+      "windMw": 1705.6,
+      "solarMw": 0,
+      "thermalNuclearMw": 3.2,
+      "bessMw": 318.8,
+      "aiAndLflMw": 2100,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.1,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.25,
+        "permian_freeze_and_heat_derate": 0.94,
+        "urban_flash_flood_vault": 0.1
+      },
+      "compositeHazardScore": 73.3,
+      "hazardTier": "HIGH_EXPOSURE"
+    },
+    {
+      "rank": 17,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -1014,29 +1037,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 73.3,
-      "hazardTier": "HIGH_EXPOSURE"
-    },
-    {
-      "rank": 17,
-      "county": "Taylor",
-      "primaryZone": "WEST",
-      "primaryHazardBand": "permian_freeze_and_heat_derate",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 83,
-      "ehv345PlusSubsCount": 4,
-      "windMw": 1705.6,
-      "solarMw": 0,
-      "thermalNuclearMw": 2.2,
-      "bessMw": 318.8,
-      "aiAndLflMw": 2100,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.1,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.25,
-        "permian_freeze_and_heat_derate": 0.94,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 73.2,
       "hazardTier": "HIGH_EXPOSURE"
     },
     {

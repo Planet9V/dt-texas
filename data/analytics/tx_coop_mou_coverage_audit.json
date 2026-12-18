@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:15.232Z",
+  "generatedAt": "2026-12-18T08:55:39.802Z",
   "statewideTotals": {
     "utilitiesAudited": 30,
     "iouTdspCount": 10,
@@ -10,7 +10,7 @@
     "totalAttributedSubstationsGe138Kv": 1346,
     "totalAttributedSubstationsGe345Kv": 197,
     "totalAttributedGenMw": 48219,
-    "totalAttributedAiLflMw": 33572
+    "totalAttributedAiLflMw": 33762
   },
   "byGovernanceTier": [
     {
@@ -37,7 +37,7 @@
       "corridorsCount": 43,
       "corridorThermalMva": 12960,
       "generationMw": 16869.6,
-      "aiAndLflExposureMw": 3686,
+      "aiAndLflExposureMw": 3876,
       "distributionCustomers": 1500000,
       "dualJurisdictionUtilitiesCount": 0
     },
@@ -361,7 +361,7 @@
       "corridorsCount": 0,
       "corridorThermalMva": 0,
       "generationMw": 1144,
-      "aiAndLflExposureMw": 1086,
+      "aiAndLflExposureMw": 1276,
       "distributionCustomers": 550000,
       "distributionPeakLoadMw": 3150,
       "countiesCount": 5,

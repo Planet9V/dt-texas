@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:45:12.523Z",
+  "generatedAt": "2026-12-18T08:55:35.949Z",
   "totalLayers": 5,
-  "totalPlacemarksAcrossLayers": 5631,
-  "totalBytesAcrossLayers": 5010633,
+  "totalPlacemarksAcrossLayers": 5633,
+  "totalBytesAcrossLayers": 5012808,
   "allValidKmlEnvelopes": true,
   "layers": [
     {
@@ -10,16 +10,16 @@
       "filename": "layer_01_nuclear_thermal_gas.kml",
       "relativePath": "data/geo/layer_01_nuclear_thermal_gas.kml",
       "documentName": "TX Layer 01 — Nuclear, Thermal Gas/Coal/Hydro & Gas Spine",
-      "placemarkCount": 449,
-      "pointCount": 446,
+      "placemarkCount": 450,
+      "pointCount": 447,
       "lineStringCount": 3,
-      "bytes": 428612,
-      "kilobytes": 418.6,
+      "bytes": 429681,
+      "kilobytes": 419.6,
       "categoriesOrZonesSummary": {
         "natural_gas": 405,
         "coal": 14,
         "cooling_reservoir": 17,
-        "nuclear": 7,
+        "nuclear": 8,
         "gas_hub": 3,
         "gas_trunkline": 3
       },
@@ -71,11 +71,11 @@
       "filename": "layer_04_datacenters_ai_lfl_der.kml",
       "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
       "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
-      "placemarkCount": 179,
-      "pointCount": 179,
+      "placemarkCount": 180,
+      "pointCount": 180,
       "lineStringCount": 0,
-      "bytes": 183789,
-      "kilobytes": 179.5,
+      "bytes": 184895,
+      "kilobytes": 180.6,
       "categoriesOrZonesSummary": {
         "industrial_load": 35,
         "ai_datacenter": 24,
@@ -90,7 +90,7 @@
         "commercial_microgrid": 4,
         "microgrid": 1,
         "ev_depot_v2g": 1,
-        "ader_vpp": 7,
+        "ader_vpp": 8,
         "vpp_der": 2,
         "linked_poi_substation": 71
       },

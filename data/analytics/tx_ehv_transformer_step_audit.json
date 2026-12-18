@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:14.644Z",
+  "generatedAt": "2026-12-18T08:55:39.046Z",
   "ceiiRedactionNotice": "PUBLIC ANALYTICS ONLY (CEII REDACTED — 18 CFR §388.113): Aggregated voltage-step counts, implied autotransformer MVA, and public CIP-014 N-2 criticality tiers derived from HIFLD/OSM/PUCT filings; contains zero protection relay settings, physical barrier schematics, or non-public CIP-014 R1/R2 study records.",
   "statewideTotals": {
     "substationsGe138KvAudited": 5005,
@@ -41,8 +41,8 @@
       "connectedCorridorsCount": 1782,
       "impliedTransformerBankMva": 432000,
       "attachedCorridorMva": 1444590,
-      "nearby25KmGenMw": 1809743,
-      "nearby25KmAiLflMw": 547156,
+      "nearby25KmGenMw": 1809751,
+      "nearby25KmAiLflMw": 549626,
       "assumedOemLeadTimeMonths": "36–48 mo"
     },
     {
@@ -63,8 +63,8 @@
       "connectedCorridorsCount": 7205,
       "impliedTransformerBankMva": 768780,
       "attachedCorridorMva": 2101050,
-      "nearby25KmGenMw": 13705662.6,
-      "nearby25KmAiLflMw": 4775746,
+      "nearby25KmGenMw": 13705717.6,
+      "nearby25KmAiLflMw": 4808996,
       "assumedOemLeadTimeMonths": "24–36 mo"
     }
   ],
@@ -159,8 +159,8 @@
       "substationsGe500Kv": 0,
       "impliedTransformerMva": 100260,
       "corridorMva": 56400,
-      "attachedGen25KmMw": 539530.2,
-      "attachedAiLflMw": 412273,
+      "attachedGen25KmMw": 539532.2,
+      "attachedAiLflMw": 412653,
       "tier1Cip014CriticalHubsCount": 39,
       "zones": [
         "NON_ERCOT_MISO",
@@ -196,7 +196,7 @@
       "substationsGe500Kv": 1,
       "impliedTransformerMva": 37460,
       "corridorMva": 19790,
-      "attachedGen25KmMw": 216253.3,
+      "attachedGen25KmMw": 216272.3,
       "attachedAiLflMw": 82547,
       "tier1Cip014CriticalHubsCount": 10,
       "zones": [
@@ -216,8 +216,8 @@
       "substationsGe500Kv": 0,
       "impliedTransformerMva": 29700,
       "corridorMva": 6360,
-      "attachedGen25KmMw": 146936.4,
-      "attachedAiLflMw": 47174,
+      "attachedGen25KmMw": 146937.4,
+      "attachedAiLflMw": 49834,
       "tier1Cip014CriticalHubsCount": 9,
       "zones": [
         "HOUSTON",
@@ -286,7 +286,7 @@
       "impliedTransformerMva": 12240,
       "corridorMva": 280,
       "attachedGen25KmMw": 102684.2,
-      "attachedAiLflMw": 117868,
+      "attachedAiLflMw": 129268,
       "tier1Cip014CriticalHubsCount": 3,
       "zones": [
         "SOUTH"
@@ -319,7 +319,7 @@
       "impliedTransformerMva": 7380,
       "corridorMva": 280,
       "attachedGen25KmMw": 20367.2,
-      "attachedAiLflMw": 16079,
+      "attachedAiLflMw": 17219,
       "tier1Cip014CriticalHubsCount": 0,
       "zones": [
         "NORTH",
@@ -334,7 +334,7 @@
       "substationsGe500Kv": 0,
       "impliedTransformerMva": 7140,
       "corridorMva": 5200,
-      "attachedGen25KmMw": 57294,
+      "attachedGen25KmMw": 57295,
       "attachedAiLflMw": 8040,
       "tier1Cip014CriticalHubsCount": 2,
       "zones": [
@@ -397,7 +397,7 @@
       "substationsGe500Kv": 0,
       "impliedTransformerMva": 4740,
       "corridorMva": 560,
-      "attachedGen25KmMw": 29915.3,
+      "attachedGen25KmMw": 29921.3,
       "attachedAiLflMw": 19300,
       "tier1Cip014CriticalHubsCount": 1,
       "zones": [

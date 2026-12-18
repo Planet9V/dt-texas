@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:45:12.738Z",
+  "generatedAt": "2026-12-18T08:55:36.283Z",
   "generationQueueSummary": {
     "operationalMw": 275310.4,
-    "underConstructionMw": 34594.1,
+    "underConstructionMw": 34595.1,
     "plannedQueueMw": 64678.5,
-    "totalPipelineMw": 99272.6,
-    "expectedSurvivingAdditionsMw": 44579.7,
-    "expectedQueueDropoutMw": 54693,
+    "totalPipelineMw": 99273.6,
+    "expectedSurvivingAdditionsMw": 44580.5,
+    "expectedQueueDropoutMw": 54693.2,
     "overallPipelineAttritionPct": 55.1
   },
   "byFuel": [
@@ -61,13 +61,13 @@
     {
       "fuelGroup": "Nuclear/SMR",
       "operationalMw": 10098.6,
-      "underConstructionMw": 321,
+      "underConstructionMw": 322,
       "plannedQueueMw": 4468,
-      "totalPipelineMw": 4789,
+      "totalPipelineMw": 4790,
       "iaCompletionAssumptionPct": 82,
       "earlyScreenCompletionAssumptionPct": 25,
-      "expectedSurvivingAdditionsMw": 1380.2,
-      "expectedQueueDropoutMw": 3408.8,
+      "expectedSurvivingAdditionsMw": 1381,
+      "expectedQueueDropoutMw": 3409,
       "pipelineAttritionRatePct": 71.2
     },
     {
@@ -199,24 +199,24 @@
     "survivingExpectedLflMw": 24398.9
   },
   "ehvTransformerSupplyBacklog": {
-    "queuedGenGsuMva": 111185.3,
+    "queuedGenGsuMva": 111186.4,
     "queuedLflStepDownMva": 48325.3,
     "planned765AndHvdcMva": 22450,
-    "totalEhvTransformerBacklogMva": 181960.6,
+    "totalEhvTransformerBacklogMva": 181961.7,
     "assumedLptLeadTimeMonths": "36–48 mo (345 kV LPT) / 36–60 mo (765 kV & HVDC)"
   },
   "byZone": [
     {
       "zone": "WEST",
       "operationalGenMw": 52819.2,
-      "underConstructionGenMw": 11492.2,
+      "underConstructionGenMw": 11493.2,
       "plannedQueueGenMw": 8297.5,
-      "expectedSurvivingGenMw": 11191.1,
-      "expectedDropoutGenMw": 8598.6,
+      "expectedSurvivingGenMw": 11191.9,
+      "expectedDropoutGenMw": 8598.8,
       "queuedLflCountGe75Mw": 12,
       "queuedLflMwGe75Mw": 13520,
       "sb6SecurityDepositRequiredUsdMillions": 676,
-      "impliedGsuAndLptBacklogMva": 44862.5
+      "impliedGsuAndLptBacklogMva": 44863.6
     },
     {
       "zone": "NORTH",

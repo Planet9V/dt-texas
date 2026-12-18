@@ -1,0 +1,432 @@
+{
+  "generatedAt": "2026-12-18T08:55:51.770Z",
+  "statewideTotals": {
+    "countiesAudited": 254,
+    "distributionUtilitiesAudited": 7,
+    "totalDistributionCustomers": 10085000,
+    "totalDistributionPeakLoadMw": 72500,
+    "cbdSpotNetworkVaultsTotal": 1450,
+    "coastalFloodplainSubstationsCount": 1192,
+    "tier1PriorityCountiesCount": 22,
+    "hb2555TrackedSrpCapexBillionsUsd": 10.9
+  },
+  "cbdSpotNetworkVaults": [
+    {
+      "metroKey": "HOUSTON_CBD",
+      "county": "Harris",
+      "primaryTdspOrMou": "CenterPoint Energy",
+      "estimatedSpotNetworkVaults": 485,
+      "submersibleIp68ProtectorSharePct": 68,
+      "substationFeedersCount": 559,
+      "cbdPeakLoadMw": 1420,
+      "flashFloodSubmersionRiskTier": "EXTREME_VAULT_SUBMERSION"
+    },
+    {
+      "metroKey": "DALLAS_CBD",
+      "county": "Dallas",
+      "primaryTdspOrMou": "Oncor Electric Delivery",
+      "estimatedSpotNetworkVaults": 410,
+      "submersibleIp68ProtectorSharePct": 74,
+      "substationFeedersCount": 317,
+      "cbdPeakLoadMw": 1180,
+      "flashFloodSubmersionRiskTier": "HIGH_VAULT_HEAT_DERATE"
+    },
+    {
+      "metroKey": "AUSTIN_CBD",
+      "county": "Travis",
+      "primaryTdspOrMou": "Austin Energy",
+      "estimatedSpotNetworkVaults": 195,
+      "submersibleIp68ProtectorSharePct": 82,
+      "substationFeedersCount": 178,
+      "cbdPeakLoadMw": 620,
+      "flashFloodSubmersionRiskTier": "HIGH_VAULT_HEAT_DERATE"
+    },
+    {
+      "metroKey": "SAN_ANTONIO_CBD",
+      "county": "Bexar",
+      "primaryTdspOrMou": "CPS Energy",
+      "estimatedSpotNetworkVaults": 215,
+      "submersibleIp68ProtectorSharePct": 76,
+      "substationFeedersCount": 98,
+      "cbdPeakLoadMw": 690,
+      "flashFloodSubmersionRiskTier": "HIGH_VAULT_HEAT_DERATE"
+    },
+    {
+      "metroKey": "FORT_WORTH_CBD",
+      "county": "Tarrant",
+      "primaryTdspOrMou": "Oncor Electric Delivery",
+      "estimatedSpotNetworkVaults": 145,
+      "submersibleIp68ProtectorSharePct": 72,
+      "substationFeedersCount": 174,
+      "cbdPeakLoadMw": 460,
+      "flashFloodSubmersionRiskTier": "MODERATE"
+    }
+  ],
+  "hb2555TdspSrpExposures": [
+    {
+      "tdspName": "CenterPoint Energy Houston Electric",
+      "serviceCustomers": 2800000,
+      "peakLoadMw": 21800,
+      "estimatedOverheadSharePct": 66,
+      "estimatedUndergroundSharePct": 34,
+      "hb2555SrpCapexUsdBillions": 5,
+      "priorityHardeningCorridor": "GHRI 35,000 storm poles/yr, 99+ mi underground, coastal surge"
+    },
+    {
+      "tdspName": "Oncor Electric Delivery",
+      "serviceCustomers": 4000000,
+      "peakLoadMw": 29500,
+      "estimatedOverheadSharePct": 71,
+      "estimatedUndergroundSharePct": 29,
+      "hb2555SrpCapexUsdBillions": 3,
+      "priorityHardeningCorridor": "DFW composite poles, wildfire EPSS, 35k+ structures"
+    },
+    {
+      "tdspName": "AEP Texas (Central & North)",
+      "serviceCustomers": 1100000,
+      "peakLoadMw": 7400,
+      "estimatedOverheadSharePct": 82,
+      "estimatedUndergroundSharePct": 18,
+      "hb2555SrpCapexUsdBillions": 1.2,
+      "priorityHardeningCorridor": "Corpus/LRGV hurricane poles & coastal GIS"
+    },
+    {
+      "tdspName": "Texas-New Mexico Power (TNMP)",
+      "serviceCustomers": 275000,
+      "peakLoadMw": 2600,
+      "estimatedOverheadSharePct": 78,
+      "estimatedUndergroundSharePct": 22,
+      "hb2555SrpCapexUsdBillions": 0.65,
+      "priorityHardeningCorridor": "Texas City/Galveston & West Permian feeder hardening"
+    },
+    {
+      "tdspName": "CPS Energy",
+      "serviceCustomers": 950000,
+      "peakLoadMw": 5600,
+      "estimatedOverheadSharePct": 79,
+      "estimatedUndergroundSharePct": 21,
+      "hb2555SrpCapexUsdBillions": 0.35,
+      "priorityHardeningCorridor": "SOUTH pole/recloser & vegetation hardening"
+    },
+    {
+      "tdspName": "Austin Energy",
+      "serviceCustomers": 550000,
+      "peakLoadMw": 3150,
+      "estimatedOverheadSharePct": 79,
+      "estimatedUndergroundSharePct": 21,
+      "hb2555SrpCapexUsdBillions": 0.35,
+      "priorityHardeningCorridor": "SOUTH pole/recloser & vegetation hardening"
+    },
+    {
+      "tdspName": "Pedernales Electric Cooperative (PEC)",
+      "serviceCustomers": 410000,
+      "peakLoadMw": 2450,
+      "estimatedOverheadSharePct": 79,
+      "estimatedUndergroundSharePct": 21,
+      "hb2555SrpCapexUsdBillions": 0.35,
+      "priorityHardeningCorridor": "SOUTH pole/recloser & vegetation hardening"
+    }
+  ],
+  "top25CountyHardeningPriorities": [
+    {
+      "rank": 1,
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "substationsCount": 559,
+      "ehv345PlusSubsCount": 34,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": true,
+      "estimatedOverheadExposurePct": 58,
+      "hardeningPriorityScore": 100,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 2,
+      "county": "Brazoria",
+      "primaryZone": "HOUSTON",
+      "substationsCount": 126,
+      "ehv345PlusSubsCount": 11,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 76,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 3,
+      "county": "Dallas",
+      "primaryZone": "NORTH",
+      "substationsCount": 317,
+      "ehv345PlusSubsCount": 28,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": true,
+      "estimatedOverheadExposurePct": 58,
+      "hardeningPriorityScore": 73,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 4,
+      "county": "Tarrant",
+      "primaryZone": "NORTH",
+      "substationsCount": 174,
+      "ehv345PlusSubsCount": 20,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": true,
+      "estimatedOverheadExposurePct": 58,
+      "hardeningPriorityScore": 73,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 5,
+      "county": "Travis",
+      "primaryZone": "SOUTH",
+      "substationsCount": 178,
+      "ehv345PlusSubsCount": 11,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": true,
+      "estimatedOverheadExposurePct": 58,
+      "hardeningPriorityScore": 73,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 6,
+      "county": "Bexar",
+      "primaryZone": "SOUTH",
+      "substationsCount": 98,
+      "ehv345PlusSubsCount": 7,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": true,
+      "estimatedOverheadExposurePct": 58,
+      "hardeningPriorityScore": 68.7,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 7,
+      "county": "Nueces",
+      "primaryZone": "SOUTH",
+      "substationsCount": 48,
+      "ehv345PlusSubsCount": 8,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 67.2,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 8,
+      "county": "Galveston",
+      "primaryZone": "HOUSTON",
+      "substationsCount": 80,
+      "ehv345PlusSubsCount": 2,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 66.2,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 9,
+      "county": "Jefferson",
+      "primaryZone": "NON_ERCOT_MISO",
+      "substationsCount": 125,
+      "ehv345PlusSubsCount": 1,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 65.1,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 10,
+      "county": "Chambers",
+      "primaryZone": "HOUSTON",
+      "substationsCount": 41,
+      "ehv345PlusSubsCount": 7,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 64.6,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 11,
+      "county": "Cameron",
+      "primaryZone": "SOUTH",
+      "substationsCount": 50,
+      "ehv345PlusSubsCount": 2,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 61,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 12,
+      "county": "Matagorda",
+      "primaryZone": "HOUSTON",
+      "substationsCount": 29,
+      "ehv345PlusSubsCount": 4,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 58.5,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 13,
+      "county": "Orange",
+      "primaryZone": "NON_ERCOT_MISO",
+      "substationsCount": 41,
+      "ehv345PlusSubsCount": 1,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 58,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 14,
+      "county": "Calhoun",
+      "primaryZone": "SOUTH",
+      "substationsCount": 20,
+      "ehv345PlusSubsCount": 0,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 51.5,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 15,
+      "county": "San Patricio",
+      "primaryZone": "SOUTH",
+      "substationsCount": 20,
+      "ehv345PlusSubsCount": 0,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 51.5,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 16,
+      "county": "Victoria",
+      "primaryZone": "SOUTH",
+      "substationsCount": 19,
+      "ehv345PlusSubsCount": 0,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 51.2,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 17,
+      "county": "Denton",
+      "primaryZone": "NORTH",
+      "substationsCount": 90,
+      "ehv345PlusSubsCount": 14,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 49,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 18,
+      "county": "Lubbock",
+      "primaryZone": "WEST",
+      "substationsCount": 82,
+      "ehv345PlusSubsCount": 12,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 49,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 19,
+      "county": "Pecos",
+      "primaryZone": "WEST",
+      "substationsCount": 92,
+      "ehv345PlusSubsCount": 11,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 49,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 20,
+      "county": "Collin",
+      "primaryZone": "NORTH",
+      "substationsCount": 77,
+      "ehv345PlusSubsCount": 12,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 48.6,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 21,
+      "county": "Kenedy",
+      "primaryZone": "SOUTH",
+      "substationsCount": 6,
+      "ehv345PlusSubsCount": 2,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 48.1,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 22,
+      "county": "McLennan",
+      "primaryZone": "NORTH",
+      "substationsCount": 74,
+      "ehv345PlusSubsCount": 11,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 48.1,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 23,
+      "county": "Jackson",
+      "primaryZone": "SOUTH",
+      "substationsCount": 10,
+      "ehv345PlusSubsCount": 0,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 47.9,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    },
+    {
+      "rank": 24,
+      "county": "Bell",
+      "primaryZone": "NORTH",
+      "substationsCount": 69,
+      "ehv345PlusSubsCount": 17,
+      "isCoastalFloodplain": false,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 86,
+      "hardeningPriorityScore": 47.3,
+      "priorityTier": "TIER_2_METRO_OVERHEAD_STORM_HARDENING"
+    },
+    {
+      "rank": 25,
+      "county": "Refugio",
+      "primaryZone": "SOUTH",
+      "substationsCount": 4,
+      "ehv345PlusSubsCount": 2,
+      "isCoastalFloodplain": true,
+      "isCbdVaultMetro": false,
+      "estimatedOverheadExposurePct": 74,
+      "hardeningPriorityScore": 46.8,
+      "priorityTier": "TIER_1_COASTAL_SURGE_OR_CBD_VAULT"
+    }
+  ]
+}

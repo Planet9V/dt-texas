@@ -1253,7 +1253,7 @@ test('tx-quality-and-provenance-audit detects out-of-bounds coords, broken FKs, 
   assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 1);
 });
 
-test('refresh-all-analytics defines all 33 sequential stages, writes manifest, and isolates stage errors', () => {
+test('refresh-all-analytics defines all 36 sequential stages, writes manifest, and isolates stage errors', () => {
   const keys = ANALYTICS_PIPELINE_STAGES.map((s) => s.key);
   assert.deepEqual(keys, [
     'county-audit',
@@ -1287,6 +1287,9 @@ test('refresh-all-analytics defines all 33 sequential stages, writes manifest, a
     'curtailment-basis-risk',
     'semiconductor-ev-load',
     'coop-mou-coverage',
+    'bess-fire-safety',
+    'wind-solar-ramp-volatility',
+    'twin-calibration-benchmarks',
     'pypsa-matpower-cli',
     'tx-analytics-bundle',
   ]);

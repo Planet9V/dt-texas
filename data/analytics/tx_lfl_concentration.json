@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:45:12.201Z",
+  "generatedAt": "2026-12-18T08:55:35.619Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithLflCount": 45,
@@ -978,7 +978,7 @@
       "linkedCorridorsCount": 32,
       "linkedCorridorMva": 18000,
       "localOperationalGenMw": 1611.5,
-      "estimatedHostingHeadroomMw": 6084,
+      "estimatedHostingHeadroomMw": 5904,
       "concentrationRatio": 0.12,
       "saturationRiskCorridorsCount": 4,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1958,7 +1958,7 @@
       "linkedCorridorsCount": 32,
       "linkedCorridorMva": 18000,
       "localOperationalGenMw": 1611.5,
-      "estimatedHostingHeadroomMw": 6084,
+      "estimatedHostingHeadroomMw": 5904,
       "concentrationRatio": 0.12,
       "saturationRiskCorridorsCount": 4,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -3104,7 +3104,7 @@
       "linkedCorridorsCount": 10,
       "linkedCorridorMva": 12000,
       "localOperationalGenMw": 350,
-      "estimatedHostingHeadroomMw": 3012,
+      "estimatedHostingHeadroomMw": 2832,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",

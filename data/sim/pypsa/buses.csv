@@ -6607,6 +6607,7 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-gashub-aguadulce",0,gas,-97.90800,27.78200,US-TX,SOUTH
 "bus-tx-gashub-katy",0,gas,-95.82440,29.78580,US-TX,HOUSTON
 "bus-tx-gashub-waha",0,gas,-103.09100,31.26800,US-TX,WEST
+"bus-tx-nuc-acu-natura-msr1",69,AC,-99.70820,32.47010,US-TX,WEST
 "bus-tx-nuc-comanche",345,AC,-97.78530,32.29810,US-TX,NORTH
 "bus-tx-nuc-dow-seadrift-smr",138,AC,-96.76800,28.50800,US-TX,SOUTH
 "bus-tx-nuc-natura-acu",13,AC,-99.70800,32.47000,US-TX,WEST

@@ -99,6 +99,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-mg-ut-austin-eckhardt-chp","bus-hifld-sub-300028",138,62,microgrid
 "load-v2g-austin-isd-buses","bus-hifld-sub-300028",15,12,ev_depot_v2g
 "load-vpp-ader-phase3-500mw","bus-hifld-sub-300002",500,100,ader_vpp
+"load-vpp-austin-coserv-gvec-base-190mw","bus-hifld-sub-300028",190,190,ader_vpp
 "load-vpp-austin-powerpartner","bus-tx-sub-kendall",85,75,ader_vpp
 "load-vpp-basepower","bus-hifld-sub-306096",65,60,ader_vpp
 "load-vpp-basepower-coserv-100mw","bus-hifld-sub-300412",100,100,vpp_der

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T08:45:08.800Z",
+  "generatedAt": "2026-12-18T08:55:32.591Z",
   "totals": {
-    "fixedAssets": 7962,
+    "fixedAssets": 7963,
     "corridors": 5033,
-    "derAndLoads": 108,
-    "totalGenerationMw": 375798.05,
+    "derAndLoads": 109,
+    "totalGenerationMw": 375799.05,
     "totalCorridorMva": 1943430,
     "totalAiLflMw": 57518,
     "coveredCounties": 254
@@ -135,14 +135,14 @@
     {
       "zone": "WEST",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1509,
+      "fixedAssetsCount": 1510,
       "substationCount": 1105,
       "dcTieCount": 1,
       "gasHubCount": 1,
-      "generatorFacilitiesCount": 402,
-      "totalNameplateMw": 72608.9,
+      "generatorFacilitiesCount": 403,
+      "totalNameplateMw": 72609.9,
       "operationalMw": 52819.2,
-      "underConstructionMw": 11492.2,
+      "underConstructionMw": 11493.2,
       "plannedQueueMw": 8097.5,
       "bessEnergyMwh": 8499.2,
       "byCategory": {
@@ -175,8 +175,8 @@
           "mw": 66
         },
         "nuclear": {
-          "count": 1,
-          "mw": 1
+          "count": 2,
+          "mw": 2
         },
         "dc_tie": {
           "count": 1,
@@ -261,10 +261,10 @@
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
       "corridorTotalKm": 17255.34,
-      "derAndLflCount": 31,
-      "derAndLflMw": 15387,
+      "derAndLflCount": 32,
+      "derAndLflMw": 15577,
       "aiDatacenterLflMw": 12878,
-      "flexibleCurtailableMw": 2964
+      "flexibleCurtailableMw": 3154
     },
     {
       "zone": "PANHANDLE",

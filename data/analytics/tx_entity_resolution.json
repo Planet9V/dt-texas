@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T08:45:08.964Z",
+  "generatedAt": "2026-12-18T08:55:32.735Z",
   "thresholdMeters": 250,
-  "totalAssetsScanned": 7962,
+  "totalAssetsScanned": 7963,
   "summary": {
-    "totalCrossSourceClusters": 1340,
+    "totalCrossSourceClusters": 1341,
     "substationHifldOsmClusters": 1295,
     "renewableEiaUsgsClusters": 33,
-    "otherCrossSourceClusters": 12,
-    "totalClusteredAssets": 2891,
+    "otherCrossSourceClusters": 13,
+    "totalClusteredAssets": 2893,
     "byZone": {
       "HOUSTON": {
         "substationClusters": 303,
@@ -54205,6 +54205,45 @@
           "lon": -97.807,
           "voltageKv": 138,
           "capacityMw": 376
+        }
+      ]
+    },
+    {
+      "clusterId": "tx-er-1341",
+      "clusterType": "cross_source_other",
+      "canonicalName": "Natura Resources MSR-1 Molten Salt Research Reactor (ACU NEXT Lab, Abilene)",
+      "preferredAssetId": "tx-nuc-acu-natura-msr1",
+      "category": "nuclear",
+      "ercotZone": "WEST",
+      "county": "Taylor",
+      "centroidLat": 32.47005,
+      "centroidLon": -99.7081,
+      "maxSpreadMeters": 22,
+      "maxVoltageKv": 69,
+      "maxCapacityMw": 1,
+      "sources": [
+        "src-dow-xenergy-smr-2026",
+        "src-tx-micro-nuclear-2026"
+      ],
+      "memberCount": 2,
+      "members": [
+        {
+          "id": "tx-nuc-natura-acu",
+          "name": "Natura Resources MSR-1 Molten Salt Research Reactor (ACU NEXT Lab, Abilene)",
+          "sourceId": "src-dow-xenergy-smr-2026",
+          "lat": 32.47,
+          "lon": -99.708,
+          "voltageKv": 13,
+          "capacityMw": 1
+        },
+        {
+          "id": "tx-nuc-acu-natura-msr1",
+          "name": "ACU Natura Resources MSR-1 Molten Salt Research Reactor (Abilene, DOE Pilot)",
+          "sourceId": "src-tx-micro-nuclear-2026",
+          "lat": 32.4701,
+          "lon": -99.7082,
+          "voltageKv": 69,
+          "capacityMw": 1
         }
       ]
     }
