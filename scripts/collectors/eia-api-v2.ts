@@ -160,9 +160,18 @@ export function normalizeFuelMixSeries(rows: EiaFuelDatum[]): HourlyFuelMixSumma
   return Array.from(byKey.values()).sort((a, b) => b.period.localeCompare(a.period));
 }
 
-function redactSecret(msg: string, secret: string): string {
+export function redactSecret(msg: string, secret: string): string {
   if (!secret || !msg) return msg;
-  return msg.split(secret).join('[REDACTED_KEY]').split(encodeURIComponent(secret)).join('[REDACTED_KEY]');
+  return msg
+    .split(secret)
+    .join('[REDACTED_KEY]')
+    .split(encodeURIComponent(secret))
+    .join('[REDACTED_KEY]');
+}
+
+export function attachEiaApiKey(urlWithoutKey: string, apiKey: string): string {
+  const sep = urlWithoutKey.includes('?') ? '&' : '?';
+  return `${urlWithoutKey}${sep}api_key=${encodeURIComponent(apiKey)}`;
 }
 
 async function queryEiaEndpoint<T>(urlWithoutKey: string, apiKey: string): Promise<{
@@ -173,12 +182,12 @@ async function queryEiaEndpoint<T>(urlWithoutKey: string, apiKey: string): Promi
   errorMessage: string | null;
 }> {
   try {
-    // Prefer X-Api-Key header so the key never sits in query URLs
-    const resp = await fetch(urlWithoutKey, {
+    // Canonical EIA v2 format passes api_key as query param (urlWithoutKey remains unkeyed in saved reports)
+    const authedUrl = attachEiaApiKey(urlWithoutKey, apiKey);
+    const resp = await fetch(authedUrl, {
       headers: {
         'User-Agent': DEFAULT_USER_AGENT,
         Accept: 'application/json',
-        'X-Api-Key': apiKey,
       },
       signal: AbortSignal.timeout(15000),
     });

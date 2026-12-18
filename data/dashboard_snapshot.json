@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T03:36:59.681Z",
+  "generatedAt": "2026-12-18T03:42:54.354Z",
   "kpis": {
-    "totalWords": 16163,
-    "completedBranches": 48,
-    "totalBranches": 52,
-    "canonicalEntities": 21089,
+    "totalWords": 19226,
+    "completedBranches": 60,
+    "totalBranches": 64,
+    "canonicalEntities": 21128,
     "tableCount": 10,
-    "liveWebCitations": 66,
-    "uniqueUrls": 60,
+    "liveWebCitations": 78,
+    "uniqueUrls": 72,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
     "proprietaryBoundaryPct": 19,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 6204,
+    "substationsCount": 6210,
     "generationCount": 1714,
     "dataCentersCount": 12,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 22
+    "cascadeArcsCount": 27
   },
   "coverageByDomain": [
     {
@@ -26,10 +26,10 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 1874,
-      "entities": 250,
-      "citations": 4,
-      "completedBranches": 5,
+      "words": 2413,
+      "entities": 256,
+      "citations": 7,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -54,10 +54,10 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 990,
-      "entities": 2451,
-      "citations": 4,
-      "completedBranches": 4,
+      "words": 1230,
+      "entities": 2452,
+      "citations": 5,
+      "completedBranches": 5,
       "targetBranches": 4,
       "targetEntities": 60,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 2959,
-      "entities": 17436,
-      "citations": 10,
-      "completedBranches": 8,
+      "words": 3753,
+      "entities": 17447,
+      "citations": 13,
+      "completedBranches": 11,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -96,10 +96,10 @@
       "code": "D06",
       "name": "DER, Rooftop Solar, VPPs & Microgrids",
       "shortName": "DER & VPPs",
-      "words": 1753,
-      "entities": 18,
-      "citations": 8,
-      "completedBranches": 5,
+      "words": 2246,
+      "entities": 21,
+      "citations": 10,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -124,14 +124,14 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 1093,
-      "entities": 10,
-      "citations": 5,
-      "completedBranches": 3,
+      "words": 1319,
+      "entities": 12,
+      "citations": 6,
+      "completedBranches": 4,
       "targetBranches": 4,
       "targetEntities": 30,
-      "completionPct": 75,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-geospatial",
@@ -152,13 +152,13 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 528,
-      "entities": 12,
-      "citations": 5,
-      "completedBranches": 2,
+      "words": 778,
+      "entities": 13,
+      "citations": 6,
+      "completedBranches": 3,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 50,
+      "completionPct": 75,
       "gapPriority": "moderate"
     },
     {
@@ -166,10 +166,10 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 1297,
-      "entities": 14,
-      "citations": 5,
-      "completedBranches": 4,
+      "words": 1818,
+      "entities": 17,
+      "citations": 6,
+      "completedBranches": 6,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7938
+      "count": 7944
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7938
+      "count": 7944
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 66
+      "count": 78
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 46
+      "count": 51
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 26
+      "count": 31
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 22
+      "count": 27
     },
     {
       "table": "telemetry_streams",
@@ -372,6 +372,33 @@
     {
       "wave": 15,
       "label": "Wave 15",
+      "words": 1088,
+      "entities": 10,
+      "citations": 5,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 16,
+      "label": "Wave 16",
+      "words": 941,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 17,
+      "label": "Wave 17",
+      "words": 1034,
+      "entities": 12,
+      "citations": 3,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 18,
+      "label": "Wave 18",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -383,71 +410,110 @@
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 8,
+      "pct": 6,
       "count": 6,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 35,
-      "count": 28,
+      "pct": 37,
+      "count": 35,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 38,
-      "count": 30,
+      "pct": 37,
+      "count": 35,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 15,
+      "count": 18,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "custom_1797565019310",
-      "code": "C15.11",
-      "title": "ERCOT Synchronous Condensers, FACTS (SVC/STATCOM), Weak-Grid SCR & PMU Synchrophasor Fleet",
-      "domainName": "Transmission Lines & Substations",
-      "wave": 15,
-      "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 15 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797565019507",
-      "code": "C15.22",
-      "title": "Hyperscale Data Center PPAs, Chapter 403 JETI Tax Abatements & Co-Located Nuclear Deals (AWS Comanche Peak, TSMC Brazos)",
+      "branchId": "custom_1797565340199",
+      "code": "C18.23",
+      "title": "ERCOT Market Settlements, 4CP TCOS Cost Allocation & SB 6 Large-Load Rules (16 TAC §25.194 / NOGRR 282)",
       "domainName": "Grid Governance, ERCOT & OSINT",
-      "wave": 15,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 15 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797565019614",
-      "code": "C15.45",
-      "title": "Texas Coastal Hurricane, Storm Surge & Substation Floodwall Hardening (Galveston, Houston Ship Channel, Port Arthur, Corpus Christi)",
-      "domainName": "Outages, GTCs & Resilience Replay",
-      "wave": 15,
+      "wave": 18,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 15 automated 2-hour collector"
+      "reason": "Queued for Wave 18 automated 2-hour collector"
     },
     {
-      "branchId": "custom_1797565019414",
-      "code": "C15.98",
-      "title": "Texas Competitive Retail Electricity Providers (REPs), Smart Meter DR & Solar/BESS Buyback Tariffs",
-      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
-      "wave": 15,
+      "branchId": "custom_1797565374185",
+      "code": "C18.35",
+      "title": "Texas Utility Wildfire & Storm Liability, Insurance Markets & Capex Credit Ratings (Xcel/SPS, CenterPoint, Oncor, Vistra)",
+      "domainName": "Grid Governance, ERCOT & OSINT",
+      "wave": 18,
       "targetTable": "org_and_osint_entities",
-      "reason": "Queued for Wave 15 automated 2-hour collector"
+      "reason": "Queued for Wave 18 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797565374293",
+      "code": "C18.53",
+      "title": "Interregional HVDC Megaprojects & ERCOT Jurisdictional Seams (Southern Spirit 3 GW, Grid United Pecos West, FERC Order 1920)",
+      "domainName": "Transmission Lines & Substations",
+      "wave": 18,
+      "targetTable": "fixed_assets",
+      "reason": "Queued for Wave 18 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797565340328",
+      "code": "C18.86",
+      "title": "PUCT Weatherization (§25.55) & Railroad Commission Critical Natural Gas (§3.65 / §3.66) Inspection Audits",
+      "domainName": "Gas-Electric, Water & Cooling",
+      "wave": 18,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 18 automated 2-hour collector"
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w17-1797565278051",
+      "waveNumber": 17,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:41:17.475Z",
+      "completedAt": "2026-12-18T03:41:18.051Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1034,
+      "entitiesAdded": 12,
+      "citationsAdded": 3,
+      "brokenFks": 0,
+      "summary": "Wave 17 Rural 15-County Gap Closure (Custom Registered Branches): Panhandle/SPP (Hemphill, Collingsworth, Lipscomb, King, Motley, Hall), Trans-Pecos/WECC (Jeff Davis, Terrell, Hudspeth), South TX/Eagle Ford/Coastal (McMullen, Edwards, Lavaca, Aransas, Jim Hogg), and East TX MISO/Sabine (San Augustine / Deep East Texas EC / ETEC)."
+    },
+    {
+      "id": "run-w16-1797565181620",
+      "waveNumber": 16,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:39:40.651Z",
+      "completedAt": "2026-12-18T03:39:41.620Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 941,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 16 Deep Expansion (Custom Registered Branches): Oxy STRATOS & South TX King Ranch DAC/RRC Class VI CCS hubs, Fort Bend solar hail forensics (Fighting Jays vs Old 300/Cutlass II), ERCOT CRRs & 9.2 TWh curtailment economics (Modo Dec 2026), and CapMetro/DART/METRO fleet charging depots."
+    },
+    {
+      "id": "run-w15-1797565084181",
+      "waveNumber": 15,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:38:03.475Z",
+      "completedAt": "2026-12-18T03:38:04.181Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1088,
+      "entitiesAdded": 10,
+      "citationsAdded": 5,
+      "brokenFks": 0,
+      "summary": "Wave 15 Deep Expansion (Custom Registered Branches): ERCOT synchronous condensers/FACTS/PMU stability (Alibates, Tule Canyon, Reiter, Pharr SVC), Texas REPs & 2026 wholesale/VPP tariffs (TXU, Octopus, Gexa, Chariot), AWS 1.2 GW Comanche Peak nuclear §39.169 deal & TSMC $22.6B Brazos JETI fab, and Gulf Coast 500-yr floodplain & hurricane hardening."
+    },
     {
       "id": "run-w14-1797564928201",
       "waveNumber": 14,
