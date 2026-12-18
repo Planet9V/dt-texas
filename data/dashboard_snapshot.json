@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T04:26:39.087Z",
+  "generatedAt": "2026-12-18T04:37:36.007Z",
   "kpis": {
-    "totalWords": 31001,
-    "completedBranches": 116,
-    "totalBranches": 116,
-    "canonicalEntities": 21319,
+    "totalWords": 32749,
+    "completedBranches": 120,
+    "totalBranches": 120,
+    "canonicalEntities": 21333,
     "tableCount": 10,
-    "liveWebCitations": 134,
-    "uniqueUrls": 127,
+    "liveWebCitations": 138,
+    "uniqueUrls": 131,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 80,
     "proprietaryBoundaryPct": 20,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 6215,
+    "substationsCount": 6216,
     "generationCount": 1716,
-    "dataCentersCount": 38,
+    "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 48
+    "cascadeArcsCount": 50
   },
   "coverageByDomain": [
     {
@@ -40,10 +40,10 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 2339,
-      "entities": 781,
-      "citations": 11,
-      "completedBranches": 8,
+      "words": 2773,
+      "entities": 782,
+      "citations": 12,
+      "completedBranches": 9,
       "targetBranches": 4,
       "targetEntities": 45,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 4926,
-      "entities": 17460,
-      "citations": 18,
-      "completedBranches": 16,
+      "words": 5349,
+      "entities": 17463,
+      "citations": 19,
+      "completedBranches": 17,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -82,10 +82,10 @@
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "shortName": "TDSP & AMI",
-      "words": 2068,
-      "entities": 32,
-      "citations": 12,
-      "completedBranches": 10,
+      "words": 2503,
+      "entities": 34,
+      "citations": 13,
+      "completedBranches": 11,
       "targetBranches": 4,
       "targetEntities": 35,
       "completionPct": 100,
@@ -166,10 +166,10 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 1999,
-      "entities": 18,
-      "citations": 7,
-      "completedBranches": 7,
+      "words": 2455,
+      "entities": 22,
+      "citations": 8,
+      "completedBranches": 8,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7956
+      "count": 7958
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7956
+      "count": 7958
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 134
+      "count": 138
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 99
+      "count": 101
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 73
+      "count": 75
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 48
+      "count": 50
     },
     {
       "table": "telemetry_streams",
@@ -521,6 +521,15 @@
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
+    },
+    {
+      "wave": 32,
+      "label": "Wave 32",
+      "words": 1748,
+      "entities": 10,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
@@ -534,27 +543,40 @@
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 38,
-      "count": 62,
+      "pct": 37,
+      "count": 63,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 39,
-      "count": 64,
+      "pct": 40,
+      "count": 67,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 20,
-      "count": 32,
+      "count": 33,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [],
   "waveRuns": [
+    {
+      "id": "run-w32-1797568655950",
+      "waveNumber": 32,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T04:37:34.858Z",
+      "completedAt": "2026-12-18T04:37:35.950Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1748,
+      "entitiesAdded": 10,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 32 EHV 765 kV Eastern Backbone, Braunig/LCP Mobile MRA, Texas EGS Geothermal & Robotaxi/NEVI/Houston 12.2 GW Surge (120/120 Branches): Docket 55718 & 25RPG025 1,109-mi $9.38B 765 kV loop, Braunig 3 RMR + 15x30 MW LCP MRA in San Antonio, Sage 3 MW SMECI (<10% water loss) + Fervo EGS, and Dallas Robotaxi/TxDOT NEVI 50-mi corridors + CenterPoint Houston 12.2 GW surge."
+    },
     {
       "id": "run-w31-1797567999035",
       "waveNumber": 31,
@@ -931,19 +953,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 6 OSINT & Engineering Deep-Dive: Non-ERCOT Texas interconnections & $658M/$964.5M PUCT OEGP grants (b6_1), Rooftop PV & distributed solar baselines across 6 Texas metros (b6_2), Texas Grid-Scale BESS >50 MW fleet & RTC+B/NOGRR272 rules (b6_3), and ERCOT Nov 2026 GIS Queue 465.8 GW & $4.1B TxEF awards (b6_4)."
-    },
-    {
-      "id": "run-w5-1797563850261",
-      "waveNumber": 5,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:17:29.924Z",
-      "completedAt": "2026-12-18T03:17:30.261Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1528,
-      "entitiesAdded": 23,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 5 OSINT & Engineering Deep-Dive: Houston Ship Channel cogeneration & CenterPoint post-Beryl GHRI/SRP hardening (b5_1), Austin–San Antonio I-35 growth corridor & Samsung Taylor 345 kV expansion (b5_2), South TX / Rio Grande Valley LNG, wind & border DC ties (b5_3), and TWDB thermal cooling reservoirs & river basin drought derating (b5_4)."
     }
   ]
 }
