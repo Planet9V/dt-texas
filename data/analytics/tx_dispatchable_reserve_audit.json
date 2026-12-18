@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:32:05.286Z",
+  "generatedAt": "2026-12-18T04:41:39.991Z",
   "statewideTotals": {
     "totalGenerationFacilities": 1735,
     "operationalFirmMw": 137621.5,
@@ -202,7 +202,7 @@
       "zone": "HOUSTON",
       "tdspBaselineLoadMw": 24400,
       "energizedAndActiveLflMw": 2593,
-      "queuedLflMw": 1060,
+      "queuedLflMw": 4560,
       "estimatedPeakLoadMw": 25048.3,
       "operationalFirmMw": 42131.1,
       "operationalIbrMw": 13097.7,

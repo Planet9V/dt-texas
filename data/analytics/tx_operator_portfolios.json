@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:32:02.629Z",
+  "generatedAt": "2026-12-18T04:41:38.014Z",
   "totalDistinctCanonicalOperators": 960,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -17,11 +17,11 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 2318,
+      "totalEntities": 2319,
       "generationFacilities": 1,
       "substationAndDcTieCount": 348,
       "corridorCount": 1949,
-      "derAndLflCount": 20,
+      "derAndLflCount": 21,
       "totalGenerationMw": 317,
       "bessEnergyMwh": 16000,
       "mwByFuel": {
@@ -29,8 +29,8 @@
       },
       "corridorTotalMva": 789420,
       "corridorTotalKm": 25101.21,
-      "derAndLflTotalMw": 16940,
-      "flexibleCurtailableMw": 2840,
+      "derAndLflTotalMw": 17025,
+      "flexibleCurtailableMw": 2865,
       "countiesServedCount": 69,
       "countiesServed": [
         "Anderson",
@@ -91,19 +91,19 @@
         "distribution",
         "transmission"
       ],
-      "totalEntities": 964,
+      "totalEntities": 966,
       "generationFacilities": 0,
-      "substationAndDcTieCount": 210,
+      "substationAndDcTieCount": 211,
       "corridorCount": 748,
-      "derAndLflCount": 6,
+      "derAndLflCount": 7,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 263610,
       "corridorTotalKm": 6104.25,
-      "derAndLflTotalMw": 2613,
-      "flexibleCurtailableMw": 532,
-      "countiesServedCount": 12,
+      "derAndLflTotalMw": 6113,
+      "flexibleCurtailableMw": 1057,
+      "countiesServedCount": 13,
       "countiesServed": [
         "Austin",
         "Brazoria",
@@ -115,6 +115,7 @@
         "Limestone",
         "Matagorda",
         "Montgomery",
+        "Nueces",
         "Waller",
         "Wharton"
       ],
@@ -125,18 +126,18 @@
         "SOUTH"
       ],
       "rawAliases": [
+        "AEP Texas / CenterPoint Energy / CPS Energy",
         "Air Liquide / Linde / CenterPoint Energy",
         "Amazon Web Services / CenterPoint / AEP TX",
         "CenterPoint / AEP / CPS",
         "CenterPoint / Cross Texas / Garland",
         "CenterPoint Energy",
         "CenterPoint Energy / Smart Meter Texas",
+        "CenterPoint Energy Houston Electric / Hyperscale & Port Customers",
         "Centerpoint Energy",
         "Centerpoint Energy Houston Electric, Llc",
         "Chevron / Equinor / ExxonMobil Denbury / Entergy & CenterPoint",
-        "Dow Chemical Company / CenterPoint Energy",
-        "Port Houston Authority / CenterPoint Energy",
-        "Texas-New Mexico Power (TNMP) / CenterPoint"
+        "Dow Chemical Company / CenterPoint Energy"
       ]
     },
     {
@@ -333,12 +334,12 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 27,
-      "generationFacilities": 20,
+      "totalEntities": 28,
+      "generationFacilities": 21,
       "substationAndDcTieCount": 1,
       "corridorCount": 3,
       "derAndLflCount": 3,
-      "totalGenerationMw": 15133.1,
+      "totalGenerationMw": 15583.1,
       "bessEnergyMwh": 10,
       "mwByFuel": {
         "nuclear": 2560,
@@ -346,7 +347,7 @@
         "coal": 1488.5,
         "solar": 6,
         "bess": 10,
-        "gas_power": 300
+        "gas_power": 750
       },
       "corridorTotalMva": 840,
       "corridorTotalKm": 34.54,
@@ -373,6 +374,7 @@
         "City Of San Antonio - (Tx)",
         "City of San Antonio - (TX)",
         "Constellation / CPS Energy / Austin Energy",
+        "LifeCycle Power (Prime Power Solutions) / CPS Energy / ERCOT",
         "Microsoft Corp / CPS Energy",
         "ProEnergy Services / CPS Energy",
         "U.S. Air Force / Ameresco / CPS Energy"

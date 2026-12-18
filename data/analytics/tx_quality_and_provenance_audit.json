@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T04:32:05.546Z",
+  "generatedAt": "2026-12-18T04:41:40.224Z",
   "corpusTotals": {
     "domainsCount": 12,
     "domainsAt100Pct": 12,
-    "branchesCount": 116,
-    "completedBranchesCount": 116,
-    "totalWords": 31001,
-    "avgWordsPerBranch": 267,
-    "totalBranchEntities": 21185,
-    "totalCitations": 192,
-    "provenanceSourcesCount": 134,
-    "distinctHostnamesCount": 83,
-    "maxWaveNumber": 31
+    "branchesCount": 124,
+    "completedBranchesCount": 120,
+    "totalWords": 32749,
+    "avgWordsPerBranch": 264,
+    "totalBranchEntities": 21195,
+    "totalCitations": 198,
+    "provenanceSourcesCount": 138,
+    "distinctHostnamesCount": 85,
+    "maxWaveNumber": 33
   },
   "domainBalance": [
     {
@@ -19,11 +19,11 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "targetBranches": 4,
-      "actualBranches": 13,
+      "actualBranches": 14,
       "completedBranches": 13,
       "branchCompletionPct": 100,
       "totalWords": 3561,
-      "avgWordsPerBranch": 274,
+      "avgWordsPerBranch": 254,
       "totalBranchEntities": 261,
       "totalCitations": 23,
       "provenanceSourcesCount": 13
@@ -33,14 +33,14 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "targetBranches": 4,
-      "actualBranches": 8,
-      "completedBranches": 8,
+      "actualBranches": 9,
+      "completedBranches": 9,
       "branchCompletionPct": 100,
-      "totalWords": 2339,
-      "avgWordsPerBranch": 292,
-      "totalBranchEntities": 781,
-      "totalCitations": 18,
-      "provenanceSourcesCount": 11
+      "totalWords": 2773,
+      "avgWordsPerBranch": 308,
+      "totalBranchEntities": 782,
+      "totalCitations": 19,
+      "provenanceSourcesCount": 12
     },
     {
       "domainId": "dom-renewables",
@@ -61,28 +61,28 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "targetBranches": 4,
-      "actualBranches": 16,
-      "completedBranches": 16,
+      "actualBranches": 17,
+      "completedBranches": 17,
       "branchCompletionPct": 100,
-      "totalWords": 4926,
-      "avgWordsPerBranch": 308,
-      "totalBranchEntities": 17460,
-      "totalCitations": 32,
-      "provenanceSourcesCount": 18
+      "totalWords": 5349,
+      "avgWordsPerBranch": 315,
+      "totalBranchEntities": 17463,
+      "totalCitations": 34,
+      "provenanceSourcesCount": 19
     },
     {
       "domainId": "dom-distribution",
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "targetBranches": 4,
-      "actualBranches": 10,
-      "completedBranches": 10,
+      "actualBranches": 12,
+      "completedBranches": 11,
       "branchCompletionPct": 100,
-      "totalWords": 2068,
-      "avgWordsPerBranch": 207,
-      "totalBranchEntities": 32,
-      "totalCitations": 16,
-      "provenanceSourcesCount": 12
+      "totalWords": 2503,
+      "avgWordsPerBranch": 209,
+      "totalBranchEntities": 34,
+      "totalCitations": 17,
+      "provenanceSourcesCount": 13
     },
     {
       "domainId": "dom-der-vpp",
@@ -117,11 +117,11 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "targetBranches": 4,
-      "actualBranches": 14,
+      "actualBranches": 15,
       "completedBranches": 14,
       "branchCompletionPct": 100,
       "totalWords": 3401,
-      "avgWordsPerBranch": 243,
+      "avgWordsPerBranch": 227,
       "totalBranchEntities": 28,
       "totalCitations": 17,
       "provenanceSourcesCount": 15
@@ -159,14 +159,14 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "targetBranches": 4,
-      "actualBranches": 7,
-      "completedBranches": 7,
+      "actualBranches": 9,
+      "completedBranches": 8,
       "branchCompletionPct": 100,
-      "totalWords": 1999,
-      "avgWordsPerBranch": 286,
-      "totalBranchEntities": 18,
-      "totalCitations": 10,
-      "provenanceSourcesCount": 7
+      "totalWords": 2455,
+      "avgWordsPerBranch": 273,
+      "totalBranchEntities": 22,
+      "totalCitations": 12,
+      "provenanceSourcesCount": 8
     },
     {
       "domainId": "dom-tech-sim",
@@ -186,12 +186,12 @@
   "provenanceDiversity": {
     "byTier": {
       "live_open_api": 6,
-      "regulatory_filing": 64,
-      "public_portal_gis": 62,
+      "regulatory_filing": 67,
+      "public_portal_gis": 63,
       "proprietary_ceii": 2
     },
     "keyInstitutionalDomains": {
-      "ercot.com": 18,
+      "ercot.com": 20,
       "puc.texas.gov": 7,
       "eia.gov": 4,
       "usgs.gov": 2,
@@ -207,7 +207,7 @@
     "topHostnames": [
       {
         "hostname": "ercot.com",
-        "count": 17,
+        "count": 19,
         "publishers": [
           "ERCOT",
           "ERCOT / PUCT",
@@ -525,10 +525,10 @@
     ]
   },
   "geospatialAndFkQualityGates": {
-    "fixedAssetsCount": 7956,
+    "fixedAssetsCount": 7958,
     "corridorsCount": 5033,
-    "derAndLoadsCount": 99,
-    "imageryViewsCount": 7956,
+    "derAndLoadsCount": 101,
+    "imageryViewsCount": 7958,
     "nullCoordinatesCount": 0,
     "outOfTexasBoundsCount": 0,
     "brokenAssetSourceOrBranchFk": 0,

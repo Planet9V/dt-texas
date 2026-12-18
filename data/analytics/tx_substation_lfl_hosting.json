@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T04:32:04.347Z",
+  "generatedAt": "2026-12-18T04:41:39.499Z",
   "summary": {
-    "evaluatedSubstationsGe138Kv": 5002,
-    "avgEstimatedHostingHeadroomMw": 765,
+    "evaluatedSubstationsGe138Kv": 5003,
+    "avgEstimatedHostingHeadroomMw": 744,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
@@ -19,12 +19,12 @@
       },
       "HOUSTON": {
         "substationsCount": 963,
-        "avgHeadroomMw": 2475,
+        "avgHeadroomMw": 2368,
         "maxHeadroomMw": 8031,
         "gtcPenaltyMw": 110
       },
       "SOUTH": {
-        "substationsCount": 1077,
+        "substationsCount": 1078,
         "avgHeadroomMw": 380,
         "maxHeadroomMw": 4127,
         "gtcPenaltyMw": 220

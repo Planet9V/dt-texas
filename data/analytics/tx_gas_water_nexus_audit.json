@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:35:26.075Z",
+  "generatedAt": "2026-12-18T04:41:42.588Z",
   "statewideTotals": {
     "totalThermalNuclearFacilities": 445,
     "totalThermalNuclearMw": 166460.4,
@@ -10,11 +10,11 @@
     "saltCavernStorageBcf": 90.75,
     "saltCavernPeakWithdrawalBcfd": 4.48,
     "lngElectrificationLoadMw": 3100,
-    "aiDatacentersAudited": 39,
-    "aiDatacenterTotalMw": 34315,
+    "aiDatacentersAudited": 40,
+    "aiDatacenterTotalMw": 37815,
     "closedLoopOrAirCooledAiMw": 18140,
-    "evaporativeOrLegacyAiMw": 16175,
-    "estimatedTotalAiWaterMgalYr": 46193.5,
+    "evaporativeOrLegacyAiMw": 19675,
+    "estimatedTotalAiWaterMgalYr": 54799.3,
     "outOfBoundsSkippedCount": 0
   },
   "gasHubsAndSaltCaverns": [
@@ -149,9 +149,9 @@
       "freezeOffExposureMw": 3385.2,
       "gasPlantsWithin50KmOfHubOrCavernCount": 77,
       "gasPlantsStrandedOver50KmMw": 4954.3,
-      "aiDatacenterCount": 1,
-      "aiDatacenterMw": 480,
-      "estimatedAiWaterUseMgalYr": 1180.2,
+      "aiDatacenterCount": 2,
+      "aiDatacenterMw": 3980,
+      "estimatedAiWaterUseMgalYr": 9786,
       "assumedAiWueLitersPerKwh": 1.25,
       "lngAndSaltCavernLoadMw": 95
     },

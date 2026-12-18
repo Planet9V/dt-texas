@@ -1,0 +1,306 @@
+{
+  "generatedAt": "2026-12-18T04:41:43.501Z",
+  "generationQueueSummary": {
+    "operationalMw": 275310.4,
+    "underConstructionMw": 34594.1,
+    "plannedQueueMw": 62678.5,
+    "totalPipelineMw": 97272.6,
+    "expectedSurvivingAdditionsMw": 44099.7,
+    "expectedQueueDropoutMw": 53173,
+    "overallPipelineAttritionPct": 54.7
+  },
+  "byFuel": [
+    {
+      "fuelGroup": "Solar",
+      "operationalMw": 60711,
+      "underConstructionMw": 15774.6,
+      "plannedQueueMw": 23013.2,
+      "totalPipelineMw": 38787.8,
+      "iaCompletionAssumptionPct": 74,
+      "earlyScreenCompletionAssumptionPct": 22,
+      "expectedSurvivingAdditionsMw": 16736.1,
+      "expectedQueueDropoutMw": 22051.7,
+      "pipelineAttritionRatePct": 56.9
+    },
+    {
+      "fuelGroup": "BESS/CAES",
+      "operationalMw": 20572.9,
+      "underConstructionMw": 8178.1,
+      "plannedQueueMw": 16816.1,
+      "totalPipelineMw": 24994.2,
+      "iaCompletionAssumptionPct": 82,
+      "earlyScreenCompletionAssumptionPct": 28,
+      "expectedSurvivingAdditionsMw": 11414.6,
+      "expectedQueueDropoutMw": 13579.7,
+      "pipelineAttritionRatePct": 54.3
+    },
+    {
+      "fuelGroup": "Gas/Steam",
+      "operationalMw": 109184.4,
+      "underConstructionMw": 8522.6,
+      "plannedQueueMw": 15377.3,
+      "totalPipelineMw": 23899.9,
+      "iaCompletionAssumptionPct": 85,
+      "earlyScreenCompletionAssumptionPct": 34,
+      "expectedSurvivingAdditionsMw": 12472.5,
+      "expectedQueueDropoutMw": 11427.4,
+      "pipelineAttritionRatePct": 47.8
+    },
+    {
+      "fuelGroup": "Nuclear/SMR",
+      "operationalMw": 10098.6,
+      "underConstructionMw": 321,
+      "plannedQueueMw": 4468,
+      "totalPipelineMw": 4789,
+      "iaCompletionAssumptionPct": 82,
+      "earlyScreenCompletionAssumptionPct": 25,
+      "expectedSurvivingAdditionsMw": 1380.2,
+      "expectedQueueDropoutMw": 3408.8,
+      "pipelineAttritionRatePct": 71.2
+    },
+    {
+      "fuelGroup": "Wind",
+      "operationalMw": 54622,
+      "underConstructionMw": 1797.8,
+      "plannedQueueMw": 2853.9,
+      "totalPipelineMw": 4651.7,
+      "iaCompletionAssumptionPct": 76,
+      "earlyScreenCompletionAssumptionPct": 24,
+      "expectedSurvivingAdditionsMw": 2051.3,
+      "expectedQueueDropoutMw": 2600.4,
+      "pipelineAttritionRatePct": 55.9
+    },
+    {
+      "fuelGroup": "Hydro/Coal/EGS",
+      "operationalMw": 20121.5,
+      "underConstructionMw": 0,
+      "plannedQueueMw": 150,
+      "totalPipelineMw": 150,
+      "iaCompletionAssumptionPct": 80,
+      "earlyScreenCompletionAssumptionPct": 30,
+      "expectedSurvivingAdditionsMw": 45,
+      "expectedQueueDropoutMw": 105,
+      "pipelineAttritionRatePct": 70
+    }
+  ],
+  "txefAudit": {
+    "projectsCount": 9,
+    "operationalTxefMw": 1292,
+    "underConstructionTxefMw": 4408,
+    "totalTxefMw": 5700,
+    "early120kCbgUsdMillions": 155.04,
+    "standard80kCbgUsdMillions": 352.64,
+    "totalPotentialCbgUsdMillions": 507.68,
+    "projects": [
+      {
+        "id": "tx-gas-cpv-basin",
+        "name": "CPV Basin Ranch CCGT (TxEF APP-031)",
+        "ercotZone": "WEST",
+        "county": "Ward",
+        "status": "under_construction",
+        "txefQualifiedMw": 1350,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 108
+      },
+      {
+        "id": "tx-gas-vistra-permian",
+        "name": "Vistra Permian Power I Peaking Expansion (TxEF APP-245)",
+        "ercotZone": "WEST",
+        "county": "Ward",
+        "status": "under_construction",
+        "txefQualifiedMw": 860,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 68.8
+      },
+      {
+        "id": "tx-gas-cedarbayou5",
+        "name": "NRG Cedar Bayou 5 CCGT Expansion (721 MW TxEF APP-016)",
+        "ercotZone": "HOUSTON",
+        "county": "Chambers",
+        "status": "under_construction",
+        "txefQualifiedMw": 721,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 57.68
+      },
+      {
+        "id": "tx-gas-rayburn2",
+        "name": "Rayburn Country EC — Rayburn Energy Station II (570 MW TxEF APP-115)",
+        "ercotZone": "NORTH",
+        "county": "Grayson",
+        "status": "under_construction",
+        "txefQualifiedMw": 570,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 45.6
+      },
+      {
+        "id": "tx-gas-pinoak",
+        "name": "Constellation / Calpine Pin Oak Creek Energy Center (460 MW TxEF, Live)",
+        "ercotZone": "NORTH",
+        "county": "Freestone",
+        "status": "operational",
+        "txefQualifiedMw": 460,
+        "cbgRateUsdPerMw": 120000,
+        "potentialCbgUsdMillions": 55.2
+      },
+      {
+        "id": "tx-gas-thwharton",
+        "name": "NRG T.H. Wharton Generating Station (+456 MW TxEF)",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "status": "operational",
+        "txefQualifiedMw": 456,
+        "cbgRateUsdPerMw": 120000,
+        "potentialCbgUsdMillions": 54.72
+      },
+      {
+        "id": "tx-gas-greensbayou6",
+        "name": "NRG Greens Bayou 6 Peaker Project (455 MW TxEF APP-018)",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "status": "under_construction",
+        "txefQualifiedMw": 455,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 36.4
+      },
+      {
+        "id": "tx-gas-pecos-tef",
+        "name": "Pecos Power Plant LLC (452 MW TxEF APP-219)",
+        "ercotZone": "WEST",
+        "county": "Reeves",
+        "status": "under_construction",
+        "txefQualifiedMw": 452,
+        "cbgRateUsdPerMw": 80000,
+        "potentialCbgUsdMillions": 36.16
+      },
+      {
+        "id": "tx-gas-timmerman",
+        "name": "LCRA Timmerman Power Station Units 1 & 2 (376 MW Wärtsilä, TxEF CBG)",
+        "ercotZone": "SOUTH",
+        "county": "Caldwell",
+        "status": "operational",
+        "txefQualifiedMw": 376,
+        "cbgRateUsdPerMw": 120000,
+        "potentialCbgUsdMillions": 45.12
+      }
+    ]
+  },
+  "sb6LargeLoadSecurityGap": {
+    "sb6ThresholdMw": 75,
+    "securityDepositPerMwUsd": 50000,
+    "studyFeePerProjectUsd": 100000,
+    "activeLflMw": 15451,
+    "queuedLflCountTotal": 43,
+    "queuedLflMwTotal": 38962,
+    "queuedLflCountGe75Mw": 42,
+    "queuedLflMwGe75Mw": 38917,
+    "impliedSecurityDepositUsdMillions": 1945.85,
+    "impliedStudyFeesUsdMillions": 4.2,
+    "expectedSpeculativeBatchZeroDropoutMw": 16364,
+    "survivingExpectedLflMw": 22598
+  },
+  "ehvTransformerSupplyBacklog": {
+    "queuedGenGsuMva": 108945.3,
+    "queuedLflStepDownMva": 44754.5,
+    "planned765AndHvdcMva": 22450,
+    "totalEhvTransformerBacklogMva": 176149.8,
+    "assumedLptLeadTimeMonths": "36–48 mo (345 kV LPT) / 36–60 mo (765 kV & HVDC)"
+  },
+  "byZone": [
+    {
+      "zone": "WEST",
+      "operationalGenMw": 52819.2,
+      "underConstructionGenMw": 11492.2,
+      "plannedQueueGenMw": 8297.5,
+      "expectedSurvivingGenMw": 11191.1,
+      "expectedDropoutGenMw": 8598.6,
+      "queuedLflCountGe75Mw": 10,
+      "queuedLflMwGe75Mw": 12505,
+      "sb6SecurityDepositRequiredUsdMillions": 625.25,
+      "impliedGsuAndLptBacklogMva": 43695.2
+    },
+    {
+      "zone": "NORTH",
+      "operationalGenMw": 73885.2,
+      "underConstructionGenMw": 8869.3,
+      "plannedQueueGenMw": 11765.4,
+      "expectedSurvivingGenMw": 9697.9,
+      "expectedDropoutGenMw": 10936.8,
+      "queuedLflCountGe75Mw": 10,
+      "queuedLflMwGe75Mw": 7435,
+      "sb6SecurityDepositRequiredUsdMillions": 371.75,
+      "impliedGsuAndLptBacklogMva": 34961.1
+    },
+    {
+      "zone": "SOUTH",
+      "operationalGenMw": 54987.8,
+      "underConstructionGenMw": 5451.5,
+      "plannedQueueGenMw": 12733.3,
+      "expectedSurvivingGenMw": 7591.8,
+      "expectedDropoutGenMw": 10593,
+      "queuedLflCountGe75Mw": 10,
+      "queuedLflMwGe75Mw": 9712,
+      "sb6SecurityDepositRequiredUsdMillions": 485.6,
+      "impliedGsuAndLptBacklogMva": 31535.8
+    },
+    {
+      "zone": "PANHANDLE",
+      "operationalGenMw": 9425.5,
+      "underConstructionGenMw": 1124.1,
+      "plannedQueueGenMw": 21413.4,
+      "expectedSurvivingGenMw": 7161.2,
+      "expectedDropoutGenMw": 15376.3,
+      "queuedLflCountGe75Mw": 3,
+      "queuedLflMwGe75Mw": 2140,
+      "sb6SecurityDepositRequiredUsdMillions": 107,
+      "impliedGsuAndLptBacklogMva": 27703
+    },
+    {
+      "zone": "HOUSTON",
+      "operationalGenMw": 55528.8,
+      "underConstructionGenMw": 6555,
+      "plannedQueueGenMw": 5347.9,
+      "expectedSurvivingGenMw": 6641.9,
+      "expectedDropoutGenMw": 5261,
+      "queuedLflCountGe75Mw": 4,
+      "queuedLflMwGe75Mw": 4560,
+      "sb6SecurityDepositRequiredUsdMillions": 228,
+      "impliedGsuAndLptBacklogMva": 18575.2
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "operationalGenMw": 8811.8,
+      "underConstructionGenMw": 150,
+      "plannedQueueGenMw": 1078.3,
+      "expectedSurvivingGenMw": 404.3,
+      "expectedDropoutGenMw": 824,
+      "queuedLflCountGe75Mw": 3,
+      "queuedLflMwGe75Mw": 1065,
+      "sb6SecurityDepositRequiredUsdMillions": 53.25,
+      "impliedGsuAndLptBacklogMva": 14600.4
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "operationalGenMw": 16810,
+      "underConstructionGenMw": 349.8,
+      "plannedQueueGenMw": 2042.7,
+      "expectedSurvivingGenMw": 945.8,
+      "expectedDropoutGenMw": 1446.7,
+      "queuedLflCountGe75Mw": 0,
+      "queuedLflMwGe75Mw": 0,
+      "sb6SecurityDepositRequiredUsdMillions": 0,
+      "impliedGsuAndLptBacklogMva": 2679.6
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "operationalGenMw": 3042.1,
+      "underConstructionGenMw": 602.2,
+      "plannedQueueGenMw": 0,
+      "expectedSurvivingGenMw": 465.6,
+      "expectedDropoutGenMw": 136.6,
+      "queuedLflCountGe75Mw": 2,
+      "queuedLflMwGe75Mw": 1500,
+      "sb6SecurityDepositRequiredUsdMillions": 75,
+      "impliedGsuAndLptBacklogMva": 2399.5
+    }
+  ]
+}

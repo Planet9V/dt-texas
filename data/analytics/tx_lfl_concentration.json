@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-18T04:32:05.755Z",
+  "generatedAt": "2026-12-18T04:41:40.320Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithLflCount": 44,
-    "totalLflProjects": 74,
-    "totalLflMw": 50913,
+    "totalLflProjects": 75,
+    "totalLflMw": 54413,
     "activeEnergizedLflMw": 15451,
-    "queuedOrConstructionLflMw": 35462,
-    "aiHyperscaleMw": 34315,
+    "queuedOrConstructionLflMw": 38962,
+    "aiHyperscaleMw": 37815,
     "industrialCryptoMw": 16598,
-    "flexibleCurtailableMw": 10045,
-    "curtailableSharePct": 19.7,
-    "criticalConcentrationCountiesCount": 11,
-    "highConcentrationCountiesCount": 19,
-    "totalSaturationRiskCorridors": 121,
+    "flexibleCurtailableMw": 10570,
+    "curtailableSharePct": 19.4,
+    "criticalConcentrationCountiesCount": 12,
+    "highConcentrationCountiesCount": 18,
+    "totalSaturationRiskCorridors": 123,
     "outOfBoundsSkippedCount": 0,
     "byZone": {
       "NORTH": {
@@ -26,11 +26,11 @@
       },
       "HOUSTON": {
         "countiesWithLfl": 6,
-        "lflProjectsCount": 9,
-        "totalLflMw": 3653,
+        "lflProjectsCount": 10,
+        "totalLflMw": 7153,
         "activeEnergizedLflMw": 2593,
-        "queuedOrConstructionLflMw": 1060,
-        "flexibleCurtailableMw": 857
+        "queuedOrConstructionLflMw": 4560,
+        "flexibleCurtailableMw": 1382
       },
       "WEST": {
         "countiesWithLfl": 8,
@@ -199,6 +199,51 @@
     },
     {
       "rank": 4,
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 3,
+      "activeEnergizedLflMw": 515,
+      "queuedOrConstructionLflMw": 3500,
+      "totalLflMw": 4015,
+      "aiHyperscaleOnlyMw": 3980,
+      "industrialCryptoLflMw": 35,
+      "flexibleCurtailableMw": 607,
+      "curtailableSharePct": 15.1,
+      "substationsGe138KvCount": 533,
+      "substations345KvPlusCount": 34,
+      "linkedCorridorsCount": 550,
+      "linkedCorridorMva": 191340,
+      "localOperationalGenMw": 14828.1,
+      "estimatedHostingHeadroomMw": 6878,
+      "concentrationRatio": 0.06,
+      "saturationRiskCorridorsCount": 3,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-centerpoint-houston-12gw",
+          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+          "loadType": "ai_datacenter",
+          "mw": 3500,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-dc-houston-west",
+          "name": "Houston West / Katy Colocation & AI Campus Cluster",
+          "loadType": "hyperscale_dc",
+          "mw": 480,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-porthouston-bayport",
+          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+          "loadType": "industrial_load",
+          "mw": 35,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 5,
       "county": "Shackelford",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -236,7 +281,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 6,
       "county": "Ector",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -274,7 +319,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 7,
       "county": "Milam",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 3,
@@ -319,7 +364,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 8,
       "county": "Pecos",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -357,7 +402,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 9,
       "county": "Taylor",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -395,7 +440,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 10,
       "county": "Nolan",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -426,7 +471,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 11,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -471,7 +516,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 12,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "lflProjectsCount": 2,
@@ -509,7 +554,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 13,
       "county": "Brazoria",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 3,
@@ -554,7 +599,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 14,
       "county": "Dallas",
       "primaryZone": "NORTH",
       "lflProjectsCount": 7,
@@ -613,7 +658,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 15,
       "county": "Cameron",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -651,7 +696,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 16,
       "county": "Somervell",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -682,7 +727,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 17,
       "county": "Bexar",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -697,7 +742,7 @@
       "substations345KvPlusCount": 7,
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
-      "localOperationalGenMw": 7957.8,
+      "localOperationalGenMw": 8407.8,
       "estimatedHostingHeadroomMw": 4127,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
@@ -720,7 +765,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 18,
       "county": "Childress",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -751,7 +796,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Jefferson",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 2,
@@ -789,7 +834,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 20,
       "county": "Haskell",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -820,7 +865,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 21,
       "county": "Calhoun",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -858,7 +903,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 22,
       "county": "Bastrop",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -889,7 +934,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 23,
       "county": "Carson",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 2,
@@ -927,7 +972,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 24,
       "county": "Brazos",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -958,7 +1003,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 25,
       "county": "Galveston",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -985,37 +1030,6 @@
           "loadType": "industrial_load",
           "mw": 620,
           "queueStatus": "energized"
-        }
-      ]
-    },
-    {
-      "rank": 25,
-      "county": "Armstrong",
-      "primaryZone": "PANHANDLE",
-      "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 600,
-      "totalLflMw": 600,
-      "aiHyperscaleOnlyMw": 600,
-      "industrialCryptoLflMw": 0,
-      "flexibleCurtailableMw": 75,
-      "curtailableSharePct": 12.5,
-      "substationsGe138KvCount": 0,
-      "substations345KvPlusCount": 0,
-      "linkedCorridorsCount": 0,
-      "linkedCorridorMva": 0,
-      "localOperationalGenMw": 265.5,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 6,
-      "saturationRiskCorridorsCount": 0,
-      "saturationTier": "CRITICAL_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-google-armstrong-tx",
-          "name": "Google Armstrong County Panhandle AI Campus ($40B TX Commitment)",
-          "loadType": "ai_datacenter",
-          "mw": 600,
-          "queueStatus": "planned"
         }
       ]
     }
@@ -1137,6 +1151,51 @@
     },
     {
       "rank": 4,
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 3,
+      "activeEnergizedLflMw": 515,
+      "queuedOrConstructionLflMw": 3500,
+      "totalLflMw": 4015,
+      "aiHyperscaleOnlyMw": 3980,
+      "industrialCryptoLflMw": 35,
+      "flexibleCurtailableMw": 607,
+      "curtailableSharePct": 15.1,
+      "substationsGe138KvCount": 533,
+      "substations345KvPlusCount": 34,
+      "linkedCorridorsCount": 550,
+      "linkedCorridorMva": 191340,
+      "localOperationalGenMw": 14828.1,
+      "estimatedHostingHeadroomMw": 6878,
+      "concentrationRatio": 0.06,
+      "saturationRiskCorridorsCount": 3,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-centerpoint-houston-12gw",
+          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+          "loadType": "ai_datacenter",
+          "mw": 3500,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-dc-houston-west",
+          "name": "Houston West / Katy Colocation & AI Campus Cluster",
+          "loadType": "hyperscale_dc",
+          "mw": 480,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-porthouston-bayport",
+          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+          "loadType": "industrial_load",
+          "mw": 35,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 5,
       "county": "Shackelford",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -1174,7 +1233,7 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 6,
       "county": "Ector",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -1212,7 +1271,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 7,
       "county": "Milam",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 3,
@@ -1257,7 +1316,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 8,
       "county": "Pecos",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -1295,7 +1354,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 9,
       "county": "Taylor",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -1333,7 +1392,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 10,
       "county": "Nolan",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -1364,7 +1423,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 11,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -1409,7 +1468,7 @@
       ]
     },
     {
-      "rank": 11,
+      "rank": 12,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "lflProjectsCount": 2,
@@ -1447,7 +1506,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 13,
       "county": "Brazoria",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 3,
@@ -1492,7 +1551,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 14,
       "county": "Dallas",
       "primaryZone": "NORTH",
       "lflProjectsCount": 7,
@@ -1551,7 +1610,7 @@
       ]
     },
     {
-      "rank": 14,
+      "rank": 15,
       "county": "Cameron",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -1589,7 +1648,7 @@
       ]
     },
     {
-      "rank": 15,
+      "rank": 16,
       "county": "Somervell",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -1620,7 +1679,7 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 17,
       "county": "Bexar",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -1635,7 +1694,7 @@
       "substations345KvPlusCount": 7,
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
-      "localOperationalGenMw": 7957.8,
+      "localOperationalGenMw": 8407.8,
       "estimatedHostingHeadroomMw": 4127,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
@@ -1658,7 +1717,7 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 18,
       "county": "Childress",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -1689,7 +1748,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Jefferson",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 2,
@@ -1727,7 +1786,7 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 20,
       "county": "Haskell",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -1758,7 +1817,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 21,
       "county": "Calhoun",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -1796,7 +1855,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 22,
       "county": "Bastrop",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1827,7 +1886,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 23,
       "county": "Carson",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 2,
@@ -1865,7 +1924,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 24,
       "county": "Brazos",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1896,7 +1955,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 25,
       "county": "Galveston",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -1927,7 +1986,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 26,
       "county": "Armstrong",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -1958,7 +2017,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 27,
       "county": "Wharton",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -1989,7 +2048,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 28,
       "county": "Williamson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2016,44 +2075,6 @@
           "loadType": "industrial_load",
           "mw": 580,
           "queueStatus": "under_construction"
-        }
-      ]
-    },
-    {
-      "rank": 28,
-      "county": "Harris",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 2,
-      "activeEnergizedLflMw": 515,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 515,
-      "aiHyperscaleOnlyMw": 480,
-      "industrialCryptoLflMw": 35,
-      "flexibleCurtailableMw": 82,
-      "curtailableSharePct": 15.9,
-      "substationsGe138KvCount": 533,
-      "substations345KvPlusCount": 34,
-      "linkedCorridorsCount": 550,
-      "linkedCorridorMva": 191340,
-      "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6878,
-      "concentrationRatio": 0.01,
-      "saturationRiskCorridorsCount": 1,
-      "saturationTier": "HIGH_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-houston-west",
-          "name": "Houston West / Katy Colocation & AI Campus Cluster",
-          "loadType": "hyperscale_dc",
-          "mw": 480,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-porthouston-bayport",
-          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
-          "loadType": "industrial_load",
-          "mw": 35,
-          "queueStatus": "energized"
         }
       ]
     },
@@ -2531,8 +2552,8 @@
       "industrialCryptoLflMw": 45,
       "flexibleCurtailableMw": 15,
       "curtailableSharePct": 33.3,
-      "substationsGe138KvCount": 35,
-      "substations345KvPlusCount": 7,
+      "substationsGe138KvCount": 36,
+      "substations345KvPlusCount": 8,
       "linkedCorridorsCount": 48,
       "linkedCorridorMva": 20810,
       "localOperationalGenMw": 3407.5,

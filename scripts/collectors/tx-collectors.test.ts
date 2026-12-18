@@ -63,6 +63,8 @@ import {
   classifyTexasWaterBasin,
   computeGasWaterNexusAudit,
 } from './tx-gas-water-nexus-audit.ts';
+import { computeQueueDropoutAndTefAudit } from './tx-ercot-queue-dropout-and-tef-audit.ts';
+import { computeTransmissionBottleneckAndGtcAudit } from './tx-transmission-bottleneck-and-gtc-audit.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -1454,4 +1456,82 @@ test('tx-gas-water-nexus-audit classifies 8 TX river basins, enforces bounds, an
     assert.ok(Number.isFinite(b.freezeOffExposureMw));
     assert.ok(Number.isFinite(b.estimatedAiWaterUseMgalYr));
   }
+});
+
+test('tx-ercot-queue-dropout-and-tef-audit computes attrition, TxEF CBGs, SB 6 deposits, and LPT MVA backlog', () => {
+  const report = computeQueueDropoutAndTefAudit(
+    [
+      { id: 'tx-gas-thwharton', name: 'NRG T.H. Wharton (+456 MW TxEF)', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Harris', voltageKv: 345, capacityMw: 1450, capacityMwh: null, status: 'operational', notes: '' },
+      { id: 'tx-gas-cpv', name: 'CPV Basin Ranch (TxEF APP-031)', category: 'natural_gas', ercotZone: 'WEST', county: 'Ward', voltageKv: 345, capacityMw: 1000, capacityMwh: null, status: 'under_construction', notes: '' },
+      { id: 'sol-pq', name: 'Solar Early Queue', category: 'solar', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 1000, capacityMwh: null, status: 'planned_queue', notes: '' },
+      { id: 'tx-dc-ss', name: 'Southern Spirit 3 GW HVDC', category: 'dc_tie', ercotZone: 'NORTH', county: 'Rusk', voltageKv: 525, capacityMw: 3000, capacityMwh: null, status: 'planned', notes: '' },
+    ],
+    [
+      { id: 'c-765', corridorType: 'transmission_765kv', voltageKv: 765, ratingMva: 5500, ercotZone: 'WEST' },
+    ],
+    [
+      { id: 'dc-active', name: 'Active AI', loadType: 'ai_datacenter', ercotZone: 'NORTH', county: 'Dallas', demandOrCapacityMw: 500, flexibleCurtailableMw: 50, queueStatus: 'energized' },
+      { id: 'dc-sb6', name: 'Stargate Queued AI', loadType: 'ai_cluster', ercotZone: 'WEST', county: 'Taylor', demandOrCapacityMw: 1000, flexibleCurtailableMw: 150, queueStatus: 'under_construction' },
+      { id: 'dc-small', name: 'Small LFL Under 75MW', loadType: 'industrial_load', ercotZone: 'SOUTH', county: 'Travis', demandOrCapacityMw: 50, flexibleCurtailableMw: 10, queueStatus: 'planned' },
+    ]
+  );
+
+  // Pipeline = 1000 UC gas (85% = 850) + 1000 PQ solar (22% = 220) = 2000 MW -> 1070 surviving, 930 dropout
+  assert.equal(report.generationQueueSummary.totalPipelineMw, 2000);
+  assert.equal(report.generationQueueSummary.expectedSurvivingAdditionsMw, 1070);
+  assert.equal(report.generationQueueSummary.expectedQueueDropoutMw, 930);
+
+  // TxEF: 456 MW * $120k/MW = $54.72M + 1000 MW * $80k/MW = $80M -> $134.72M
+  assert.equal(report.txefAudit.totalTxefMw, 1456);
+  assert.equal(report.txefAudit.early120kCbgUsdMillions, 54.72);
+  assert.equal(report.txefAudit.standard80kCbgUsdMillions, 80);
+  assert.equal(report.txefAudit.totalPotentialCbgUsdMillions, 134.72);
+
+  // SB6: only >= 75 MW queued (1000 MW) triggers $50k/MW = $50.0M deposit
+  assert.equal(report.sb6LargeLoadSecurityGap.queuedLflCountGe75Mw, 1);
+  assert.equal(report.sb6LargeLoadSecurityGap.queuedLflMwGe75Mw, 1000);
+  assert.equal(report.sb6LargeLoadSecurityGap.impliedSecurityDepositUsdMillions, 50);
+  assert.equal(report.sb6LargeLoadSecurityGap.impliedStudyFeesUsdMillions, 0.1);
+
+  // LPT MVA: 2000*1.12 (2240) + 1000*1.15 (1150) + (3000*1.1 + 5500) (8800) = 12190 MVA
+  assert.equal(report.ehvTransformerSupplyBacklog.totalEhvTransformerBacklogMva, 12190);
+});
+
+test('tx-transmission-bottleneck-and-gtc-audit computes inter-zone N-1 MVA, radial spurs, and 765 kV STEP uplift', () => {
+  const report = computeTransmissionBottleneckAndGtcAudit({
+    assets: [
+      { id: 'sub-w1', name: 'Odessa', category: 'substation', ercotZone: 'WEST', county: 'Ector', voltageKv: 345, capacityMw: null, status: 'operational' },
+      { id: 'sub-w2', name: 'Pecos Spur', category: 'substation', ercotZone: 'WEST', county: 'Pecos', voltageKv: 138, capacityMw: null, status: 'operational' },
+      { id: 'sub-n1', name: 'Venus Hub', category: 'substation', ercotZone: 'NORTH', county: 'Ellis', voltageKv: 345, capacityMw: null, status: 'operational' },
+      { id: 'sub-h1', name: 'Parish Hub', category: 'substation', ercotZone: 'HOUSTON', county: 'Fort Bend', voltageKv: 345, capacityMw: null, status: 'operational' },
+      { id: 'gen-w', name: 'West Wind', category: 'wind', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 6000, status: 'operational' },
+    ],
+    corridors: [
+      { id: 'c-wn-1', name: 'Odessa -> Venus 345 #1', corridorType: 'transmission_345kv', voltageKv: 345, ratingMva: 2400, lengthKm: 310, fromAssetId: 'sub-w1', toAssetId: 'sub-n1', ercotZone: 'WEST' },
+      { id: 'c-wn-2', name: 'Odessa -> Venus 345 #2', corridorType: 'transmission_345kv', voltageKv: 345, ratingMva: 1200, lengthKm: 310, fromAssetId: 'sub-w1', toAssetId: 'sub-n1', ercotZone: 'WEST' },
+      { id: 'c-nh-1', name: 'Venus -> Parish 345', corridorType: 'transmission_345kv', voltageKv: 345, ratingMva: 3100, lengthKm: 350, fromAssetId: 'sub-n1', toAssetId: 'sub-h1', ercotZone: 'NORTH' },
+      { id: 'c-spur', name: 'Odessa -> Pecos Radial 138', corridorType: 'transmission_138kv', voltageKv: 138, ratingMva: 280, lengthKm: 80, fromAssetId: 'sub-w1', toAssetId: 'sub-w2', ercotZone: 'WEST' },
+      { id: 'c-step', name: 'Howard–Solstice 765 kV STEP', corridorType: 'transmission_765kv', voltageKv: 765, ratingMva: 5500, lengthKm: 595, fromAssetId: 'sub-w1', toAssetId: 'sub-n1', ercotZone: 'WEST' },
+      { id: 'c-gas', name: 'PHP Gas Trunkline', corridorType: 'gas_trunkline', voltageKv: null, ratingMva: 2500, lengthKm: 690, fromAssetId: null, toAssetId: null, ercotZone: 'WEST' },
+    ],
+    ders: [],
+    distZones: [{ id: 'dist-north', ercotZone: 'NORTH', peakLoadMw: 29500 }],
+    constraints: [{ id: 'con-gtc-west-export', name: 'West Export GTC', constraintType: 'gtc_transmission', ercotZone: 'WEST', severity: 'critical', limitMw: 11500 }],
+  });
+
+  assert.equal(report.networkTotals.electricCorridorsAudited, 5);
+  assert.equal(report.networkTotals.gasTrunklinesExcluded, 1);
+  // sub-w2 (degree 1) and sub-h1 (degree 1) are radial degree-1 endpoints
+  assert.equal(report.networkTotals.radialDegree1Nodes, 2);
+  assert.equal(report.canonicalGtcInterfaces.length, 7);
+  assert.equal(report.step765KvBackboneUpliftSummary.westPermianPreStepLimitMw, 11500);
+  assert.equal(report.step765KvBackboneUpliftSummary.postStepWestPermianCapabilityMw, 16000);
+  assert.equal(report.step765KvBackboneUpliftSummary.planned765KvCorridorsInDbMva, 5500);
+
+  const westNorth = report.interZoneMvaMatrix.find((p) => p.interfacePair === 'NORTH <-> WEST')!;
+  assert.equal(westNorth.corridorsCount, 3);
+  assert.equal(westNorth.totalThermalMva, 9100); // 2400 + 1200 + 5500
+  assert.equal(westNorth.n1LargestLineMva, 5500);
+  assert.equal(westNorth.n1RemainingMva, 3600);
+  assert.equal(report.top25N1Chokepoints[0].corridorId, 'c-step');
 });

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T04:32:03.959Z",
+  "generatedAt": "2026-12-18T04:41:39.193Z",
   "summary": {
     "totalGenerationAssets": 1733,
     "totalGenerationMw": 370535.05,
-    "ehvHubsCount": 729,
+    "ehvHubsCount": 730,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 74,
-    "medianDistTo345KvKm": 11.4,
+    "aiLflTargetsCount": 75,
+    "medianDistTo345KvKm": 11.39,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
     "strandedOver50KmCount": 59,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 327,
-    "within15KmOfAiLflMw": 76573.2
+    "within15KmOfAiLflCount": 328,
+    "within15KmOfAiLflMw": 76574.4
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -121,11 +121,11 @@
         "distKm": 78.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.74
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.92
       },
       "ehvRemoteOver30Km": true
     },
@@ -150,11 +150,11 @@
         "distKm": 78.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.74
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.92
       },
       "ehvRemoteOver30Km": true
     },
@@ -266,11 +266,11 @@
         "distKm": 77.91
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.31
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.49
       },
       "ehvRemoteOver30Km": true
     },
@@ -2474,11 +2474,11 @@
         "distKm": 33.21
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 19.22
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 17.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -2822,11 +2822,11 @@
         "distKm": 33.21
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 19.22
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 17.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -3315,11 +3315,11 @@
         "distKm": 78.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.74
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.92
       },
       "ehvRemoteOver30Km": true
     },
@@ -3344,11 +3344,11 @@
         "distKm": 78.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.74
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.92
       },
       "ehvRemoteOver30Km": true
     },
@@ -5403,11 +5403,11 @@
         "distKm": 77.91
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 68.31
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 65.49
       },
       "ehvRemoteOver30Km": true
     },
@@ -6592,11 +6592,11 @@
         "distKm": 18.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 28.85
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 28.07
       },
       "ehvRemoteOver30Km": false
     },
@@ -8216,11 +8216,11 @@
         "distKm": 33.29
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 19.32
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 17.21
       },
       "ehvRemoteOver30Km": false
     },
@@ -28417,10 +28417,10 @@
       "capacityMw": 125,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300262",
-        "name": "Corpus Christi 345 kV Substation (HIFLD #300262)",
-        "voltageKv": 345,
-        "distKm": 15.85
+        "id": "tx-sub-blu-lacy-765",
+        "name": "Blu Lacy 765 kV STEP Eastern Backbone Substation (Driscoll / Nueces Co.)",
+        "voltageKv": 765,
+        "distKm": 8.48
       },
       "nearestGasInfra": {
         "id": "corr-gas-gcx-whistler",
@@ -33678,11 +33678,11 @@
         "distKm": 46.82
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 43.73
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 41.31
       },
       "ehvRemoteOver30Km": false
     },
@@ -36566,10 +36566,10 @@
       "capacityMw": 44.2,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300348",
-        "name": "Petronila 345 kV Substation (HIFLD #300348)",
-        "voltageKv": 345,
-        "distKm": 15.21
+        "id": "tx-sub-blu-lacy-765",
+        "name": "Blu Lacy 765 kV STEP Eastern Backbone Substation (Driscoll / Nueces Co.)",
+        "voltageKv": 765,
+        "distKm": 12.01
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -38521,11 +38521,11 @@
         "distKm": 28.38
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 14.87
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 14.43
       },
       "ehvRemoteOver30Km": false
     },
@@ -38840,11 +38840,11 @@
         "distKm": 38.11
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 42.32
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 40.43
       },
       "ehvRemoteOver30Km": false
     },
@@ -41218,11 +41218,11 @@
         "distKm": 42.24
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 28.11
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 26.25
       },
       "ehvRemoteOver30Km": false
     },
@@ -41247,11 +41247,11 @@
         "distKm": 45.88
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 32.63
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 32.07
       },
       "ehvRemoteOver30Km": false
     },
@@ -43770,11 +43770,11 @@
         "distKm": 41.03
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 26.95
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 25.61
       },
       "ehvRemoteOver30Km": false
     },
@@ -43799,11 +43799,11 @@
         "distKm": 41.77
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 27.65
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 25.77
       },
       "ehvRemoteOver30Km": false
     },
@@ -44611,11 +44611,11 @@
         "distKm": 39.03
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 25.29
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 24.42
       },
       "ehvRemoteOver30Km": false
     },
@@ -44698,11 +44698,11 @@
         "distKm": 25
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 25.37
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 23.68
       },
       "ehvRemoteOver30Km": false
     },
@@ -44930,11 +44930,11 @@
         "distKm": 26.92
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 13.24
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 12.7
       },
       "ehvRemoteOver30Km": false
     },
@@ -44959,11 +44959,11 @@
         "distKm": 34.36
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 20.48
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 18.28
       },
       "ehvRemoteOver30Km": false
     },
@@ -46670,11 +46670,11 @@
         "distKm": 11.59
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 22.66
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 22.51
       },
       "ehvRemoteOver30Km": false
     },
@@ -48033,11 +48033,11 @@
         "distKm": 28.14
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 14.52
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 13.98
       },
       "ehvRemoteOver30Km": false
     },
@@ -49048,11 +49048,11 @@
         "distKm": 51.62
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 38.87
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 36.26
       },
       "ehvRemoteOver30Km": false
     },
@@ -49222,11 +49222,11 @@
         "distKm": 49.1
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 35.57
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 33.19
       },
       "ehvRemoteOver30Km": false
     },
@@ -49396,11 +49396,11 @@
         "distKm": 19.56
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 5.74
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 3.49
       },
       "ehvRemoteOver30Km": false
     },
@@ -49454,11 +49454,11 @@
         "distKm": 40.26
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 26.51
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 24.22
       },
       "ehvRemoteOver30Km": false
     },
@@ -49599,11 +49599,11 @@
         "distKm": 31.35
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 17.62
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 16.89
       },
       "ehvRemoteOver30Km": false
     },
@@ -49918,11 +49918,11 @@
         "distKm": 26.12
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 12.44
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 10.08
       },
       "ehvRemoteOver30Km": false
     },
@@ -50034,11 +50034,11 @@
         "distKm": 50.35
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 40.26
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 37.44
       },
       "ehvRemoteOver30Km": false
     },
@@ -50440,11 +50440,11 @@
         "distKm": 43.42
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 30.28
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 29.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -50498,11 +50498,11 @@
         "distKm": 33.68
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 21.57
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 18.82
       },
       "ehvRemoteOver30Km": false
     },
@@ -50556,11 +50556,11 @@
         "distKm": 24.44
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 15.25
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 12.57
       },
       "ehvRemoteOver30Km": false
     },
@@ -50643,11 +50643,11 @@
         "distKm": 44.19
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.58
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 28.92
       },
       "ehvRemoteOver30Km": false
     },
@@ -50933,11 +50933,11 @@
         "distKm": 24.24
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 17.83
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 15.47
       },
       "ehvRemoteOver30Km": false
     },
@@ -51107,11 +51107,11 @@
         "distKm": 33.37
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 20.58
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 17.93
       },
       "ehvRemoteOver30Km": false
     },
@@ -51252,11 +51252,11 @@
         "distKm": 51.69
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 40.57
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 37.77
       },
       "ehvRemoteOver30Km": false
     },
@@ -51571,11 +51571,11 @@
         "distKm": 50.31
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 42.5
+        "id": "load-dc-centerpoint-houston-12gw",
+        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+        "loadType": "ai_datacenter",
+        "demandMw": 3500,
+        "distKm": 39.76
       },
       "ehvRemoteOver30Km": false
     },
