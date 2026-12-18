@@ -7,16 +7,26 @@ import {
   Eye,
   Globe2,
   Layers,
+  Map as MapIcon,
   MapPin,
 } from 'lucide-react';
-import type { DerAndLoad, FixedAsset, InfraConstraint, TransmissionCorridor } from '../types.ts';
+import type {
+  DerAndLoad,
+  FixedAsset,
+  InfraConstraint,
+  ResearchDomain,
+  TransmissionCorridor,
+} from '../types.ts';
 import { GoogleMaps3DTwin, type RuntimeMapsConfig } from './GoogleMaps3DTwin.tsx';
+import { TexasCountyExplorer } from './TexasCountyExplorer.tsx';
 
 interface DigitalTwinMapProps {
   fixedAssets: FixedAsset[];
   corridors: TransmissionCorridor[];
   derAndLoads: DerAndLoad[];
   constraints: InfraConstraint[];
+  domains?: ResearchDomain[];
+  onRefresh?: () => void;
 }
 
 // Project Texas WGS84 (lat 25.7..36.6, lon -106.7..-93.4) cleanly to SVG viewport 960x760
@@ -84,8 +94,10 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   corridors,
   derAndLoads,
   constraints,
+  domains = [],
+  onRefresh,
 }) => {
-  const [mapMode, setMapMode] = useState<'vector' | '3d-tiles'>('vector');
+  const [mapMode, setMapMode] = useState<'vector' | '3d-tiles' | 'counties'>('vector');
   const [showCorridors, setShowCorridors] = useState(true);
   const [corridorVoltageMode, setCorridorVoltageMode] = useState<'345kv' | '138kv' | 'all'>('345kv');
   const [assetDensityMode, setAssetDensityMode] = useState<'backbone' | 'all'>('backbone');
@@ -358,6 +370,85 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
         </div>
   );
 
+  const modeToggleGroup = (
+    <div
+      role="group"
+      aria-label="Map render mode"
+      className="inline-flex flex-wrap items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
+    >
+      <button
+        type="button"
+        data-testid="map-mode-vector"
+        onClick={() => setMapMode('vector')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === 'vector' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <Globe2 className="w-3.5 h-3.5" />
+        Vector Twin
+      </button>
+      <button
+        type="button"
+        data-testid="map-mode-3d-tiles"
+        onClick={() => setMapMode('3d-tiles')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === '3d-tiles' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <Box className="w-3.5 h-3.5" />
+        Google Maps 3D Tiles
+        {googleKey && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+      </button>
+      <button
+        type="button"
+        data-testid="map-mode-counties"
+        onClick={() => setMapMode('counties')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === 'counties' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <MapIcon className="w-3.5 h-3.5" />
+        254-County Explorer
+      </button>
+    </div>
+  );
+
+  if (mapMode === 'counties') {
+    return (
+      <div className="space-y-4">
+        <div className="tx-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
+              <MapIcon className="w-4 h-4 text-orange-400" />
+              Texas Energy Geospatial Digital Twin — All-Texas 254-County Rollup &amp; Gap Queue
+            </h2>
+            <p className="text-[11px] text-zinc-500">
+              Aggregate density across all 254 counties &amp; 8 ERCOT/SPP/MISO/WECC zones, or switch back to Vector Twin / 3D Tiles.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {modeToggleGroup}
+            <a
+              href="/api/geo/kml"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ff6b00] hover:bg-[#ff7f24] text-xs font-semibold text-white"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Open in Google Earth (.kml)
+            </a>
+          </div>
+        </div>
+
+        <TexasCountyExplorer
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          derAndLoads={derAndLoads}
+          domains={domains}
+          onBranchQueued={onRefresh}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
       {/* Left: Interactive Texas Geospatial Map */}
@@ -370,41 +461,12 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             </h2>
             <p className="text-[11px] text-zinc-500">
               {googleKey
-                ? 'Google Maps Platform key detected (/api/config) — 3D Photorealistic Tiles & Satellite enabled.'
-                : 'Offline High-Precision Vector Twin active (add GOOGLE_MAPS_API_KEY in .env / Docker for live 3D Earth Tiles; Google Earth KML & deep links work immediately).'}
+                ? 'Google Maps Platform proxy detected (/api/config) — Satellite caching & 3D presets enabled.'
+                : 'Offline High-Precision Vector Twin active (add GOOGLE_MAPS_API_KEY in .env / Docker for live satellite caching; Google Earth KML & deep links work immediately).'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {/* Vector Twin vs Google Maps 3D Tiles Toggle */}
-            <div
-              role="group"
-              aria-label="Map render mode"
-              className="inline-flex items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
-            >
-              <button
-                type="button"
-                data-testid="map-mode-vector"
-                onClick={() => setMapMode('vector')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
-                  mapMode === 'vector' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <Globe2 className="w-3.5 h-3.5" />
-                Vector Twin
-              </button>
-              <button
-                type="button"
-                data-testid="map-mode-3d-tiles"
-                onClick={() => setMapMode('3d-tiles')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
-                  mapMode === '3d-tiles' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <Box className="w-3.5 h-3.5" />
-                Google Maps 3D Tiles
-                {googleKey && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
-              </button>
-            </div>
+            {modeToggleGroup}
 
             <a
               href="/api/geo/kml"

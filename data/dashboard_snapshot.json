@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T03:29:54.975Z",
+  "generatedAt": "2026-12-18T03:34:15.945Z",
   "kpis": {
-    "totalWords": 13404,
-    "completedBranches": 40,
-    "totalBranches": 40,
-    "canonicalEntities": 21056,
+    "totalWords": 14866,
+    "completedBranches": 44,
+    "totalBranches": 48,
+    "canonicalEntities": 21074,
     "tableCount": 10,
-    "liveWebCitations": 57,
-    "uniqueUrls": 51,
+    "liveWebCitations": 61,
+    "uniqueUrls": 55,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -15,10 +15,10 @@
     "researchDomainsCount": 12,
     "brokenFks": 0,
     "substationsCount": 6204,
-    "generationCount": 1708,
+    "generationCount": 1711,
     "dataCentersCount": 12,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 19
+    "cascadeArcsCount": 21
   },
   "coverageByDomain": [
     {
@@ -26,10 +26,10 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 1523,
-      "entities": 241,
-      "citations": 3,
-      "completedBranches": 4,
+      "words": 1874,
+      "entities": 250,
+      "citations": 4,
+      "completedBranches": 5,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 2251,
-      "entities": 17434,
-      "citations": 8,
-      "completedBranches": 6,
+      "words": 2622,
+      "entities": 17435,
+      "citations": 9,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -124,13 +124,13 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 718,
-      "entities": 7,
-      "citations": 4,
-      "completedBranches": 2,
+      "words": 1093,
+      "entities": 10,
+      "citations": 5,
+      "completedBranches": 3,
       "targetBranches": 4,
       "targetEntities": 30,
-      "completionPct": 50,
+      "completionPct": 75,
       "gapPriority": "moderate"
     },
     {
@@ -152,14 +152,14 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 163,
-      "entities": 11,
-      "citations": 4,
-      "completedBranches": 1,
+      "words": 528,
+      "entities": 12,
+      "citations": 5,
+      "completedBranches": 2,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 50,
+      "gapPriority": "moderate"
     },
     {
       "domainId": "dom-resilience",
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7932
+      "count": 7935
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7932
+      "count": 7935
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 57
+      "count": 61
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 40
+      "count": 43
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 23
+      "count": 26
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 19
+      "count": 21
     },
     {
       "table": "telemetry_streams",
@@ -350,40 +350,108 @@
       "citations": 2,
       "completedBranches": 2,
       "totalBranches": 2
+    },
+    {
+      "wave": 13,
+      "label": "Wave 13",
+      "words": 1462,
+      "entities": 14,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 14,
+      "label": "Wave 14",
+      "words": 0,
+      "entities": 0,
+      "citations": 0,
+      "completedBranches": 0,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 9,
+      "pct": 8,
       "count": 6,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 37,
-      "count": 25,
+      "pct": 36,
+      "count": 26,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 35,
-      "count": 24,
+      "pct": 37,
+      "count": 27,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 13,
+      "count": 14,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [],
+  "nextRecommendedGaps": [
+    {
+      "branchId": "custom_1797564855879",
+      "code": "C14.61",
+      "title": "ERCOT Battery Cycling Degradation, FFR/ECRS Saturation & NOGRR245 / IEEE 2800 / NERC PRC-029-2 Compliance",
+      "domainName": "Wind, Solar & Grid-Scale BESS",
+      "wave": 14,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 14 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797564855682",
+      "code": "C14.74",
+      "title": "Texas Semiconductor, Gigafactory & Heavy Industrial Mega-Loads (TI Sherman SM1–SM4, Samsung Taylor, Giga Texas, Dow Seadrift)",
+      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
+      "wave": 14,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 14 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797564855792",
+      "code": "C14.83",
+      "title": "Texas Nuclear Expansion, SMRs & Advanced Geothermal Pipeline (Dow/X-energy Seadrift, Natura ACU, Sage Geosystems, RELLIS)",
+      "domainName": "Thermal & Nuclear Generation",
+      "wave": 14,
+      "targetTable": "fixed_assets",
+      "reason": "Queued for Wave 14 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797564855578",
+      "code": "C14.86",
+      "title": "Permian & Delaware Basin Oilfield Electrification + Substation Capex (Reeves, Loving, Culberson, Winkler)",
+      "domainName": "Transmission Lines & Substations",
+      "wave": 14,
+      "targetTable": "fixed_assets",
+      "reason": "Queued for Wave 14 automated 2-hour collector"
+    }
+  ],
   "waveRuns": [
+    {
+      "id": "run-w13-1797564743531",
+      "waveNumber": 13,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:32:23.106Z",
+      "completedAt": "2026-12-18T03:32:23.531Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1462,
+      "entitiesAdded": 14,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 13 Deep Expansion (Custom Registered Branches): Gulf Coast LNG, Petrochemical & Hydrogen Load (Freeport, Corpus Christi, Golden Pass, Port Arthur), ERCOT RTC+B & Nodal LMP Congestion Basis Spreads (2025–2026 IMM), Texas LPT/765kV/Gas Turbine Supply Chain & EPCs, and Texas Public Power & G&T Co-op Inventory (LP&L, STEC, Golden Spread, Brazos, Garland, Denton, Bryan)."
+    },
     {
       "id": "run-w9-1797564594934",
       "waveNumber": 9,

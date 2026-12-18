@@ -109,6 +109,8 @@ export default function App() {
                 corridors={corpus.corridors}
                 derAndLoads={corpus.derAndLoads}
                 constraints={corpus.infraConstraints}
+                domains={corpus.domains}
+                onRefresh={() => loadAll()}
               />
             )}
             {activeTab === 'imagery' && (
@@ -124,6 +126,7 @@ export default function App() {
                 liveData={liveData}
                 telemetryStreams={corpus.telemetryStreams}
                 distributionZones={corpus.distributionZones}
+                derAndLoads={corpus.derAndLoads}
               />
             )}
             {activeTab === 'resilience' && (

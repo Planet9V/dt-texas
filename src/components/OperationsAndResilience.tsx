@@ -15,6 +15,7 @@ import {
   BatteryCharging,
   CloudLightning,
   Cpu,
+  Droplets,
   Flame,
   Gauge,
   GitBranch,
@@ -22,6 +23,7 @@ import {
   Network,
   ShieldAlert,
   Sliders,
+  Sun,
   Zap,
 } from 'lucide-react';
 import type {
@@ -36,6 +38,8 @@ import type {
 import { FaultTreeAndReplayLab } from './FaultTreeAndReplayLab.tsx';
 import { SimulationExportAndCascadeView } from './SimulationExportAndCascadeView.tsx';
 import { ReliabilityMetricsAndN1View } from './ReliabilityMetricsAndN1View.tsx';
+import { GasWaterNexusView } from './GasWaterNexusView.tsx';
+import { DerVppSmartMeterView } from './DerVppSmartMeterView.tsx';
 
 export interface LiveErcotData {
   source: string;
@@ -53,9 +57,50 @@ export const OperationsCenter: React.FC<{
   liveData: LiveErcotData | null;
   telemetryStreams: TelemetryStream[];
   distributionZones: DistributionZone[];
-}> = ({ liveData, telemetryStreams, distributionZones }) => {
+  derAndLoads?: DerAndLoad[];
+}> = ({ liveData, telemetryStreams, distributionZones, derAndLoads = [] }) => {
+  const [opsTab, setOpsTab] = useState<'live' | 'der-vpp'>('live');
+
   return (
     <div className="space-y-4">
+      {/* Operations Sub-Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-testid="ops-subtab-live"
+            onClick={() => setOpsTab('live')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition-all ${
+              opsTab === 'live' ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <Activity className="w-3.5 h-3.5" />
+            Live ERCOT Telemetry &amp; Settlement Prices
+          </button>
+          <button
+            type="button"
+            data-testid="ops-subtab-der-vpp"
+            onClick={() => setOpsTab('der-vpp')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition-all ${
+              opsTab === 'der-vpp' ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <Sun className="w-3.5 h-3.5" />
+            DER, ADER VPP, EV NEVI &amp; Smart Meter 15-Min
+          </button>
+        </div>
+        <span className="text-[11px] font-mono text-zinc-500">
+          ERCOT 5-min · NOAA NWS · TDSP Hosting · Smart Meter Texas AMI
+        </span>
+      </div>
+
+      {opsTab === 'der-vpp' ? (
+        <DerVppSmartMeterView
+          distributionZones={distributionZones}
+          derAndLoads={derAndLoads}
+        />
+      ) : (
+        <>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="tx-card p-4">
           <div className="text-[11px] text-zinc-400">ERCOT System Demand</div>
@@ -185,11 +230,19 @@ export const OperationsCenter: React.FC<{
           ))}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
 
-export type ResilienceLabTab = 'what-if' | 'fta' | 'replay' | 'sim-graph' | 'adequacy';
+export type ResilienceLabTab =
+  | 'what-if'
+  | 'fta'
+  | 'replay'
+  | 'sim-graph'
+  | 'adequacy'
+  | 'gas-water';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -271,6 +324,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
     { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
     { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
     { id: 'adequacy', label: 'LOLP / ELCC / 4CP & N-1', icon: Gauge },
+    { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
   ];
 
   return (
@@ -537,6 +591,14 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
           corridors={corridors}
           derAndLoads={derAndLoads}
           distributionZones={distributionZones}
+          infraConstraints={infraConstraints}
+        />
+      )}
+
+      {labTab === 'gas-water' && (
+        <GasWaterNexusView
+          fixedAssets={fixedAssets}
+          corridors={corridors}
           infraConstraints={infraConstraints}
         />
       )}
