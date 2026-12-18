@@ -59,6 +59,11 @@ import { runTelemetryIccpPmuReadinessAudit } from './tx-telemetry-iccp-pmu-readi
 import { runNoxPeakerSitingAudit } from './tx-nox-air-attainment-and-peaker-siting-audit.ts';
 import { runHtlsAnd765KvFaultDutyAudit } from './tx-htls-reconductoring-and-765kv-fault-duty-audit.ts';
 import { runRepPolrAndRetailAudit } from './tx-rep-polr-and-retail-customer-exposure-audit.ts';
+import { runPublicLandsRenewableAudit } from './tx-public-lands-glo-ut-renewable-lease-audit.ts';
+import { runSaltCavernGasStorageAudit } from './tx-salt-cavern-gas-storage-and-winter-coupling-audit.ts';
+import { runGloOffshoreCcusAudit } from './tx-glo-offshore-ccus-and-industrial-ports-audit.ts';
+import { runPermianProducedWaterDesalAudit } from './tx-permian-produced-water-desal-mvr-load-audit.ts';
+import { runCoastalHurricaneHardeningAudit } from './tx-coastal-hurricane-surge-and-hframe-hardening-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -442,6 +447,51 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runRepPolrAndRetailAudit();
       return `${r.statewideTotals.territoriesAudited} territories (${(r.statewideTotals.totalRetailCustomers / 1e6).toFixed(2)}M cust), Comp=${r.statewideTotals.competitiveChoiceSharePct}%, POLR=${r.statewideTotals.estimatedPolrMassTransitionReserveCustomers.toLocaleString()}, Buf=$${r.statewideTotals.recommendedSystemRepLiquidityBufferUsdM}M`;
+    },
+  },
+  {
+    key: 'glo-ut-public-lands',
+    label: 'UT Lands & TX GLO PSF Renewable Leases',
+    outputArtifact: 'data/analytics/tx_glo_ut_lands_renewable_audit.json',
+    run: () => {
+      const r = runPublicLandsRenewableAudit();
+      return `${r.statewideTotals.publicLandCountiesWithAssets} counties, UT=${r.statewideTotals.utLandsSolarWindBessMw.toLocaleString()}MW, GLO=${r.statewideTotals.gloPsfSolarWindBessMw.toLocaleString()}MW (${r.statewideTotals.combinedPublicLandShareOfStatewidePct}%)`;
+    },
+  },
+  {
+    key: 'salt-cavern-gas-storage',
+    label: 'Salt-Cavern Gas & 16 TAC §3.65 Coupling',
+    outputArtifact: 'data/analytics/tx_salt_cavern_gas_storage_audit.json',
+    run: () => {
+      const r = runSaltCavernGasStorageAudit();
+      return `${r.statewideTotals.saltCavernHubsAudited} hubs (${r.statewideTotals.totalWorkingGasBcf}Bcf / ${r.statewideTotals.totalPeakWithdrawalBcfd}Bcf/d), FreezeDeficit=${r.statewideTotals.totalExtremeFreezeDeficitBcfd}Bcf/d`;
+    },
+  },
+  {
+    key: 'glo-offshore-ccus',
+    label: 'GLO Offshore CCUS & Industrial Ports',
+    outputArtifact: 'data/analytics/tx_glo_offshore_ccus_audit.json',
+    run: () => {
+      const r = runGloOffshoreCcusAudit();
+      return `${r.statewideTotals.ccusCorridorsAudited} corridors (${r.statewideTotals.totalTargetCaptureMtpa}Mtpa), Gens50km=${r.statewideTotals.uniqueGenFacilitiesWithin50Km}, PortLoads=${r.statewideTotals.totalIndustrialPortLoadMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'permian-water-desal',
+    label: 'Permian Produced-Water MVR Desal & Solar',
+    outputArtifact: 'data/analytics/tx_permian_produced_water_desal_audit.json',
+    run: () => {
+      const r = runPermianProducedWaterDesalAudit();
+      return `${r.statewideTotals.permianCountiesAudited} counties (${r.statewideTotals.totalProducedWaterKbpd.toLocaleString()}kbpd), MVR=${r.statewideTotals.totalPotentialMvrDesalLoadMw.toLocaleString()}MW, Solar=${r.statewideTotals.totalOperationalSolarMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'coastal-hurricane-hardening',
+    label: 'Gulf Coast Surge & 150 mph H-Frame Audit',
+    outputArtifact: 'data/analytics/tx_coastal_hurricane_hardening_audit.json',
+    run: () => {
+      const r = runCoastalHurricaneHardeningAudit();
+      return `${r.statewideTotals.coastalCountiesAudited} counties, Subs=${r.statewideTotals.totalSubstationsInCoastalZone} (${r.statewideTotals.substationsGe345Kv}>=345kV), Gen=${r.statewideTotals.totalGenerationMw.toLocaleString()}MW`;
     },
   },
   {

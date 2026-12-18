@@ -180,6 +180,27 @@ const SaltCavernGasStorageLab = lazy(() =>
 const TexasCalibrationAndTelemetryView = lazy(() =>
   import('./TexasCalibrationAndTelemetryView.tsx').then((m) => ({ default: m.TexasCalibrationAndTelemetryView }))
 );
+const GloPoreSpaceCcusLab = lazy(() =>
+  import('./GloPoreSpaceCcusLab.tsx').then((m) => ({ default: m.GloPoreSpaceCcusLab }))
+);
+const FourCpIceStorageLab = lazy(() =>
+  import('./FourCpIceStorageLab.tsx').then((m) => ({ default: m.FourCpIceStorageLab }))
+);
+const PermianMvrDesalLab = lazy(() =>
+  import('./PermianMvrDesalLab.tsx').then((m) => ({ default: m.PermianMvrDesalLab }))
+);
+const WeakGridIbrEmtLab = lazy(() =>
+  import('./WeakGridIbrEmtLab.tsx').then((m) => ({ default: m.WeakGridIbrEmtLab }))
+);
+const LelZvrtNogrr282Lab = lazy(() =>
+  import('./LelZvrtNogrr282Lab.tsx').then((m) => ({ default: m.LelZvrtNogrr282Lab }))
+);
+const WildfirePspsLab = lazy(() =>
+  import('./WildfirePspsLab.tsx').then((m) => ({ default: m.WildfirePspsLab }))
+);
+const TexasPublicLandsAndCcusView = lazy(() =>
+  import('./TexasPublicLandsAndCcusView.tsx').then((m) => ({ default: m.TexasPublicLandsAndCcusView }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -539,7 +560,14 @@ export type ResilienceLabTab =
   | 'htls-765kv-fault'
   | 'rep-polr-collateral'
   | 'salt-cavern-gas'
-  | 'calibration-vaults';
+  | 'calibration-vaults'
+  | 'glo-offshore-ccus'
+  | 'fourcp-ice-storage'
+  | 'permian-mvr-desal'
+  | 'weak-grid-ibr-emt'
+  | 'lel-zvrt-nogrr282'
+  | 'wildfire-psps'
+  | 'public-lands-ccus';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -628,6 +656,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'stress-audit', label: 'Executive Stress Audit', icon: ShieldAlert },
         { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
         { id: 'calibration-vaults', label: 'Calibration & Vaults', icon: Building2 },
+        { id: 'public-lands-ccus', label: 'Public Lands & CCUS', icon: Compass },
         { id: 'drrs-ldes', label: 'DRRS & 120h LDES Adequacy', icon: BatteryCharging },
         { id: 'crr-basis-scarcity', label: 'CRR Basis & RTC+B Scarcity', icon: ArrowLeftRight },
         { id: 'post-uri-credit', label: 'HB 4492 & QSE Credit', icon: FileText },
@@ -646,7 +675,9 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
         { id: 'reactive-pv-qv', label: 'P–V / Q–V & FIDVR', icon: Zap },
         { id: 'pmu-ssci-gfm', label: 'PMU SSCI & GFM BESS', icon: Radio },
+        { id: 'weak-grid-ibr-emt', label: 'Weak-Grid IBR EMT', icon: Radio },
         { id: 'semifab-sag-upw', label: 'SemiFab SEMI F47 & UPW', icon: Cpu },
+        { id: 'lel-zvrt-nogrr282', label: 'NOGRR 282 LEL ZVRT', icon: Cpu },
         { id: 'coop-gt-rmr', label: 'Co-op G&T Seam & RMR/MRA', icon: ArrowLeftRight },
       ],
     },
@@ -660,11 +691,14 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'lpt-spare-pool', label: 'LPT Spare Pool & Queue', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
         { id: 'water-drought-ai', label: 'D4 Drought & AI Cooling', icon: Droplets },
+        { id: 'permian-mvr-desal', label: 'Permian MVR Desal', icon: Droplets },
         { id: 'gas-freeze-ffss', label: 'Gas Freeze-Off & FFSS', icon: Flame },
         { id: 'salt-cavern-gas', label: 'Salt-Cavern Gas', icon: Flame },
         { id: 'nox-peakers', label: 'NOx Peakers', icon: Flame },
+        { id: 'glo-offshore-ccus', label: 'GLO Offshore CCUS', icon: Flame },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
         { id: 'extreme-weather', label: '5-Band Extreme Weather', icon: CloudLightning },
+        { id: 'wildfire-psps', label: 'Wildfire & PSPS', icon: Flame },
         { id: 'coastal-surge-gis', label: 'Coastal Surge & GIS', icon: CloudLightning },
         { id: 'bess-nfpa855', label: 'BESS NFPA 855 Fire Safety', icon: Flame },
         { id: 'solar-hail-wind', label: 'Solar Hail Stow & Wind Wake', icon: CloudHail },
@@ -691,12 +725,15 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
         { id: 'lng-crypto-clr', label: 'E-LNG & Crypto CLR', icon: Cpu },
         { id: 'ltlf-oilfield', label: 'LTLF & Oilfield Electrification', icon: TrendingUp },
+        { id: 'fourcp-ice-storage', label: '4CP & Ice Storage', icon: Clock },
         { id: 'colocated-ai-btm', label: 'Co-Located AI BTM', icon: Cpu },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
       ],
     },
   ];
+
+  const totalLabCount = RESILIENCE_TAB_GROUPS.reduce((sum, g) => sum + g.tabs.length, 0);
 
   const handleExportStressAudit = (format: 'md' | 'json') => {
     const bundle = generateTexasStressAuditBundle({
@@ -726,7 +763,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
           <div className="max-w-3xl">
             <div className="text-[11px] font-mono uppercase text-orange-400 flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" />
-              TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — 20 SPECIALIZED ENGINEERING &amp; RESILIENCE LABS
+              TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — {totalLabCount} SPECIALIZED ENGINEERING &amp; RESILIENCE LABS
             </div>
             <h2 className="text-xl font-bold text-white mt-1" style={{ fontFamily: 'var(--font-display)' }}>
               ERCOT Resilience, Fault Tree Analysis &amp; Multi-Sector Simulation Lab
@@ -1154,6 +1191,13 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'rep-polr-collateral' && <RepPolrStressLab />}
         {labTab === 'salt-cavern-gas' && <SaltCavernGasStorageLab />}
         {labTab === 'calibration-vaults' && <TexasCalibrationAndTelemetryView />}
+        {labTab === 'glo-offshore-ccus' && <GloPoreSpaceCcusLab />}
+        {labTab === 'fourcp-ice-storage' && <FourCpIceStorageLab />}
+        {labTab === 'permian-mvr-desal' && <PermianMvrDesalLab />}
+        {labTab === 'weak-grid-ibr-emt' && <WeakGridIbrEmtLab />}
+        {labTab === 'lel-zvrt-nogrr282' && <LelZvrtNogrr282Lab />}
+        {labTab === 'wildfire-psps' && <WildfirePspsLab />}
+        {labTab === 'public-lands-ccus' && <TexasPublicLandsAndCcusView />}
       </Suspense>
     </div>
   );

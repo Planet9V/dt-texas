@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:11:33.090Z",
+  "generatedAt": "2026-12-18T09:28:22.818Z",
   "ceiiRedactionNotice": "PUBLIC ANALYTICS ONLY (CEII REDACTED — 18 CFR §388.113): Aggregated voltage-step counts, implied autotransformer MVA, and public CIP-014 N-2 criticality tiers derived from HIFLD/OSM/PUCT filings; contains zero protection relay settings, physical barrier schematics, or non-public CIP-014 R1/R2 study records.",
   "statewideTotals": {
     "substationsGe138KvAudited": 5005,

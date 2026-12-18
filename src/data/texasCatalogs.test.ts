@@ -192,6 +192,12 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave55Agc.length >= 1);
     const wave56Salt = filterTexasOsintSignals({ query: 'Bayou Bend' });
     assert.ok(wave56Salt.length >= 1);
+    const wave57Puf = filterTexasOsintSignals({ query: 'PUF' });
+    assert.ok(wave57Puf.length >= 1);
+    const wave58Nogrr = filterTexasOsintSignals({ query: 'NOGRR 282' });
+    assert.ok(wave58Nogrr.length >= 1);
+    const wave59Insar = filterTexasOsintSignals({ query: 'InSAR' });
+    assert.ok(wave59Insar.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -363,10 +369,22 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'CIP-013',
       'CIP-015',
       'INSM',
+      'Ice Bank',
+      'MVR',
+      'FEOC',
+      'Hempstead',
+      'PSCAD',
+      'ZVRT',
+      '150 mph',
+      'UV Corona',
+      'SCUC',
+      'MILP',
+      'InSAR',
+      'Sentinel-1',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–56 tech search match for '${term}'`
+        `Expected Wave 22–59 tech search match for '${term}'`
       );
     }
   });

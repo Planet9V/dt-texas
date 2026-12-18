@@ -550,6 +550,21 @@ async function startServer() {
   // 4an. REP Collateral (§25.107) & POLR (§25.43) Exposure Audit (data/analytics/tx_rep_polr_collateral_audit.json)
   app.get('/api/analytics/rep-polr', serveAnalyticsJson('tx_rep_polr_collateral_audit.json', 'tx_rep_polr_collateral_audit.json not generated yet'));
 
+  // 4ao. UT Lands & TX GLO PSF Renewable Lease Audit (data/analytics/tx_glo_ut_lands_renewable_audit.json)
+  app.get('/api/analytics/glo-ut-lands', serveAnalyticsJson('tx_glo_ut_lands_renewable_audit.json', 'tx_glo_ut_lands_renewable_audit.json not generated yet'));
+
+  // 4ap. Salt-Cavern Gas Storage & Winter Coupling Audit (data/analytics/tx_salt_cavern_gas_storage_audit.json)
+  app.get('/api/analytics/salt-cavern', serveAnalyticsJson('tx_salt_cavern_gas_storage_audit.json', 'tx_salt_cavern_gas_storage_audit.json not generated yet'));
+
+  // 4aq. Gulf Coast GLO Offshore CCUS & Port Compression Audit (data/analytics/tx_glo_offshore_ccus_audit.json)
+  app.get('/api/analytics/glo-ccus', serveAnalyticsJson('tx_glo_offshore_ccus_audit.json', 'tx_glo_offshore_ccus_audit.json not generated yet'));
+
+  // 4ar. Permian Produced-Water MVR Desalination Load Audit (data/analytics/tx_permian_produced_water_desal_audit.json)
+  app.get('/api/analytics/permian-desal', serveAnalyticsJson('tx_permian_produced_water_desal_audit.json', 'tx_permian_produced_water_desal_audit.json not generated yet'));
+
+  // 4as. Gulf Coast Hurricane Surge & 150 mph H-Frame Hardening Audit (data/analytics/tx_coastal_hurricane_hardening_audit.json)
+  app.get('/api/analytics/coastal-hurricane', serveAnalyticsJson('tx_coastal_hurricane_hardening_audit.json', 'tx_coastal_hurricane_hardening_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {
