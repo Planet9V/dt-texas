@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T03:47:22.036Z",
+  "generatedAt": "2026-12-18T04:03:46.761Z",
   "kpis": {
-    "totalWords": 22593,
-    "completedBranches": 76,
-    "totalBranches": 76,
-    "canonicalEntities": 21166,
+    "totalWords": 23257,
+    "completedBranches": 80,
+    "totalBranches": 84,
+    "canonicalEntities": 21176,
     "tableCount": 10,
-    "liveWebCitations": 93,
-    "uniqueUrls": 87,
+    "liveWebCitations": 97,
+    "uniqueUrls": 91,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -18,7 +18,7 @@
     "generationCount": 1714,
     "dataCentersCount": 12,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 33
+    "cascadeArcsCount": 34
   },
   "coverageByDomain": [
     {
@@ -40,10 +40,10 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 1464,
-      "entities": 774,
-      "citations": 7,
-      "completedBranches": 4,
+      "words": 1630,
+      "entities": 775,
+      "citations": 8,
+      "completedBranches": 5,
       "targetBranches": 4,
       "targetEntities": 45,
       "completionPct": 100,
@@ -54,10 +54,10 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 1230,
-      "entities": 2452,
-      "citations": 5,
-      "completedBranches": 5,
+      "words": 1396,
+      "entities": 2454,
+      "citations": 6,
+      "completedBranches": 6,
       "targetBranches": 4,
       "targetEntities": 60,
       "completionPct": 100,
@@ -124,10 +124,10 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 2365,
-      "entities": 20,
-      "citations": 10,
-      "completedBranches": 9,
+      "words": 2537,
+      "entities": 22,
+      "citations": 11,
+      "completedBranches": 10,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -152,10 +152,10 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 1205,
-      "entities": 15,
-      "citations": 8,
-      "completedBranches": 5,
+      "words": 1365,
+      "entities": 16,
+      "citations": 9,
+      "completedBranches": 6,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7946
+      "count": 7947
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7946
+      "count": 7947
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 93
+      "count": 97
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 59
+      "count": 61
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 36
+      "count": 37
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 33
+      "count": 34
     },
     {
       "table": "telemetry_streams",
@@ -431,6 +431,24 @@
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
+    },
+    {
+      "wave": 22,
+      "label": "Wave 22",
+      "words": 664,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 23,
+      "label": "Wave 23",
+      "words": 0,
+      "entities": 0,
+      "citations": 0,
+      "completedBranches": 0,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
@@ -445,26 +463,76 @@
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 34,
-      "count": 38,
+      "count": 40,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
       "pct": 42,
-      "count": 47,
+      "count": 49,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 22,
+      "count": 23,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [],
+  "nextRecommendedGaps": [
+    {
+      "branchId": "custom_1797566626588",
+      "code": "C23.24",
+      "title": "Texas Grid EMS, ADMS, DERMS, PMU & Protection Hardware/Software Vendor Matrix",
+      "domainName": "Tech Stack, Vendors & Sim Bridges",
+      "wave": 23,
+      "targetTable": "provenance_sources",
+      "reason": "Queued for Wave 23 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797566626699",
+      "code": "C23.38",
+      "title": "Power System Digital Twin & Open-Source Simulation Toolchain Provenance",
+      "domainName": "Tech Stack, Vendors & Sim Bridges",
+      "wave": 23,
+      "targetTable": "provenance_sources",
+      "reason": "Queued for Wave 23 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797566626473",
+      "code": "C23.64",
+      "title": "West Texas, Panhandle & Gulf Coast Mega-Load / Crypto CLR / Electrolyzer Atlas",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 23,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 23 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797566626366",
+      "code": "C23.88",
+      "title": "DFW, Austin, San Antonio & El Paso (WECC) Hyperscale / AI Colocation Campus Atlas",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 23,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 23 automated 2-hour collector"
+    }
+  ],
   "waveRuns": [
+    {
+      "id": "run-w22-1797566416688",
+      "waveNumber": 22,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T04:00:15.545Z",
+      "completedAt": "2026-12-18T04:00:16.688Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 664,
+      "entitiesAdded": 6,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 22 Clean Hydrogen, Refinery CHP, Geothermal EGS & Shoulder Outages (Custom Registered Branches): HyVelocity H2Hub & Chevron $5B Project Labrador, Dow Oyster Creek VIII / Exxon Baytown / Channelview cogen, Sage Geosystems 3 MW San Miguel live + 150 MW Meta PPA, and ERCOT Section 3.1 Outage Scheduler congestion."
+    },
     {
       "id": "run-w21-1797565641992",
       "waveNumber": 21,
