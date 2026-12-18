@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T03:34:15.945Z",
+  "generatedAt": "2026-12-18T03:36:59.681Z",
   "kpis": {
-    "totalWords": 14866,
-    "completedBranches": 44,
-    "totalBranches": 48,
-    "canonicalEntities": 21074,
+    "totalWords": 16163,
+    "completedBranches": 48,
+    "totalBranches": 52,
+    "canonicalEntities": 21089,
     "tableCount": 10,
-    "liveWebCitations": 61,
-    "uniqueUrls": 55,
+    "liveWebCitations": 66,
+    "uniqueUrls": 60,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -15,10 +15,10 @@
     "researchDomainsCount": 12,
     "brokenFks": 0,
     "substationsCount": 6204,
-    "generationCount": 1711,
+    "generationCount": 1714,
     "dataCentersCount": 12,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 21
+    "cascadeArcsCount": 22
   },
   "coverageByDomain": [
     {
@@ -40,38 +40,38 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 1126,
-      "entities": 768,
-      "citations": 5,
-      "completedBranches": 3,
+      "words": 1464,
+      "entities": 774,
+      "citations": 7,
+      "completedBranches": 4,
       "targetBranches": 4,
       "targetEntities": 45,
-      "completionPct": 75,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-renewables",
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 680,
-      "entities": 2450,
-      "citations": 3,
-      "completedBranches": 3,
+      "words": 990,
+      "entities": 2451,
+      "citations": 4,
+      "completedBranches": 4,
       "targetBranches": 4,
       "targetEntities": 60,
-      "completionPct": 75,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-transmission",
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 2622,
-      "entities": 17435,
-      "citations": 9,
-      "completedBranches": 7,
+      "words": 2959,
+      "entities": 17436,
+      "citations": 10,
+      "completedBranches": 8,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -96,10 +96,10 @@
       "code": "D06",
       "name": "DER, Rooftop Solar, VPPs & Microgrids",
       "shortName": "DER & VPPs",
-      "words": 1441,
-      "entities": 16,
-      "citations": 7,
-      "completedBranches": 4,
+      "words": 1753,
+      "entities": 18,
+      "citations": 8,
+      "completedBranches": 5,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7935
+      "count": 7938
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7935
+      "count": 7938
     },
     {
       "table": "transmission_corridors",
@@ -209,12 +209,12 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 61
+      "count": 66
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 43
+      "count": 46
     },
     {
       "table": "org_and_osint_entities",
@@ -224,7 +224,7 @@
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 21
+      "count": 22
     },
     {
       "table": "telemetry_streams",
@@ -363,6 +363,15 @@
     {
       "wave": 14,
       "label": "Wave 14",
+      "words": 1297,
+      "entities": 10,
+      "citations": 5,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 15,
+      "label": "Wave 15",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -381,64 +390,77 @@
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 36,
-      "count": 26,
+      "pct": 35,
+      "count": 28,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 37,
-      "count": 27,
+      "pct": 38,
+      "count": 30,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 14,
+      "count": 15,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "custom_1797564855879",
-      "code": "C14.61",
-      "title": "ERCOT Battery Cycling Degradation, FFR/ECRS Saturation & NOGRR245 / IEEE 2800 / NERC PRC-029-2 Compliance",
-      "domainName": "Wind, Solar & Grid-Scale BESS",
-      "wave": 14,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 14 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797564855682",
-      "code": "C14.74",
-      "title": "Texas Semiconductor, Gigafactory & Heavy Industrial Mega-Loads (TI Sherman SM1–SM4, Samsung Taylor, Giga Texas, Dow Seadrift)",
-      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
-      "wave": 14,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 14 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797564855792",
-      "code": "C14.83",
-      "title": "Texas Nuclear Expansion, SMRs & Advanced Geothermal Pipeline (Dow/X-energy Seadrift, Natura ACU, Sage Geosystems, RELLIS)",
-      "domainName": "Thermal & Nuclear Generation",
-      "wave": 14,
-      "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 14 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797564855578",
-      "code": "C14.86",
-      "title": "Permian & Delaware Basin Oilfield Electrification + Substation Capex (Reeves, Loving, Culberson, Winkler)",
+      "branchId": "custom_1797565019310",
+      "code": "C15.11",
+      "title": "ERCOT Synchronous Condensers, FACTS (SVC/STATCOM), Weak-Grid SCR & PMU Synchrophasor Fleet",
       "domainName": "Transmission Lines & Substations",
-      "wave": 14,
+      "wave": 15,
       "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 14 automated 2-hour collector"
+      "reason": "Queued for Wave 15 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797565019507",
+      "code": "C15.22",
+      "title": "Hyperscale Data Center PPAs, Chapter 403 JETI Tax Abatements & Co-Located Nuclear Deals (AWS Comanche Peak, TSMC Brazos)",
+      "domainName": "Grid Governance, ERCOT & OSINT",
+      "wave": 15,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 15 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797565019614",
+      "code": "C15.45",
+      "title": "Texas Coastal Hurricane, Storm Surge & Substation Floodwall Hardening (Galveston, Houston Ship Channel, Port Arthur, Corpus Christi)",
+      "domainName": "Outages, GTCs & Resilience Replay",
+      "wave": 15,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 15 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797565019414",
+      "code": "C15.98",
+      "title": "Texas Competitive Retail Electricity Providers (REPs), Smart Meter DR & Solar/BESS Buyback Tariffs",
+      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
+      "wave": 15,
+      "targetTable": "org_and_osint_entities",
+      "reason": "Queued for Wave 15 automated 2-hour collector"
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w14-1797564928201",
+      "waveNumber": 14,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:35:27.645Z",
+      "completedAt": "2026-12-18T03:35:28.201Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1297,
+      "entitiesAdded": 10,
+      "citationsAdded": 5,
+      "brokenFks": 0,
+      "summary": "Wave 14 Deep Expansion (Custom Registered Branches): Permian/Delaware Basin oilfield electrification ($202.2M Stages 3–4), Texas semiconductor/gigafactory mega-loads (TI Sherman SM1 live, Samsung Taylor, Dow Seadrift), Texas SMR & next-gen geothermal breakthroughs (Dow/X-energy NRC permit Nov 2026, Natura ACU, Sage San Miguel live), and BESS cycling/RTC+B/NOGRR245/PRC-029-2 compliance."
+    },
     {
       "id": "run-w13-1797564743531",
       "waveNumber": 13,

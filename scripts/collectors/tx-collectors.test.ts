@@ -21,6 +21,14 @@ import {
 import { listXlsxSheetNames, readXlsxNamedSheets } from './xlsx-utils.ts';
 import { buildErcotGisWavePayload, extractErcotGisRows } from './ercot-gis-queue.ts';
 import { validateAndNormalizePayload } from '../ingest-queue.ts';
+import {
+  buildEiaFuelTypeDataUrl,
+  buildEiaRegionDataUrl,
+  normalizeFuelMixSeries,
+  normalizeRegionSeries,
+  TEXAS_RESPONDENTS,
+} from './eia-api-v2.ts';
+import { clusterCrossSourceEntities, type DedupInputAsset } from './tx-cross-source-dedup.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -246,4 +254,115 @@ test('validateAndNormalizePayload rejects out-of-bounds coordinates and unknown 
   assert.equal(res.valid, false);
   assert.ok(res.errors.some((e) => e.includes('outside Texas bounds')));
   assert.ok(res.errors.some((e) => e.includes('sourceId')));
+});
+
+test('eia-api-v2 builds Texas BA URLs without key leakage and normalizes region + fuel series', () => {
+  const regUrl = buildEiaRegionDataUrl(TEXAS_RESPONDENTS, 100);
+  const fuelUrl = buildEiaFuelTypeDataUrl(TEXAS_RESPONDENTS, 100);
+  assert.ok(regUrl.includes('electricity/rto/region-data/data/'));
+  assert.ok(regUrl.includes('facets%5Brespondent%5D%5B%5D=ERCO'));
+  assert.ok(regUrl.includes('facets%5Brespondent%5D%5B%5D=EPE'));
+  assert.ok(!regUrl.includes('api_key='));
+  assert.ok(fuelUrl.includes('electricity/rto/fuel-type-data/data/'));
+
+  const { latestByRespondent, ercoHourlySeries } = normalizeRegionSeries([
+    { period: '2026-12-18T02', respondent: 'ERCO', type: 'D', value: 55420 },
+    { period: '2026-12-18T02', respondent: 'ERCO', type: 'DF', value: 55100 },
+    { period: '2026-12-18T02', respondent: 'ERCO', type: 'NG', value: 55390 },
+    { period: '2026-12-18T02', respondent: 'ERCO', type: 'TI', value: -30 },
+    { period: '2026-12-18T01', respondent: 'ERCO', type: 'D', value: 56100 },
+    { period: '2026-12-18T02', respondent: 'EPE', type: 'D', value: 1120 },
+  ]);
+  assert.equal(ercoHourlySeries.length, 2);
+  assert.equal(latestByRespondent.ERCO.demandMw, 55420);
+  assert.equal(latestByRespondent.ERCO.netGenerationMw, 55390);
+  assert.equal(latestByRespondent.ERCO.totalInterchangeMw, -30);
+  assert.equal(latestByRespondent.EPE.demandMw, 1120);
+
+  const fuels = normalizeFuelMixSeries([
+    { period: '2026-12-18T02', respondent: 'ERCO', fueltype: 'NG', 'type-name': 'Natural Gas', value: 24500 },
+    { period: '2026-12-18T02', respondent: 'ERCO', fueltype: 'WND', 'type-name': 'Wind', value: 18200 },
+    { period: '2026-12-18T02', respondent: 'ERCO', fueltype: 'NUC', 'type-name': 'Nuclear', value: 4980 },
+  ]);
+  assert.equal(fuels.length, 1);
+  assert.equal(fuels[0].totalMw, 47680);
+  assert.equal(fuels[0].fuelsMw.Wind, 18200);
+});
+
+test('tx-cross-source-dedup groups HIFLD<->OSM substations and EIA<->USGS renewables within 250m', () => {
+  const sample: DedupInputAsset[] = [
+    {
+      id: 'hifld-sub-1',
+      name: 'Cedar Valley',
+      category: 'substation',
+      ercotZone: 'SOUTH',
+      county: 'Travis',
+      lat: 30.22701,
+      lon: -97.95251,
+      voltageKv: 138,
+      capacityMw: null,
+      operator: 'HIFLD TX',
+      sourceId: 'src-hifld-grid',
+    },
+    {
+      id: 'osm-sub-w1',
+      name: 'Cedar Valley Substation',
+      category: 'substation',
+      ercotZone: 'SOUTH',
+      county: 'Travis',
+      lat: 30.22705,
+      lon: -97.95250,
+      voltageKv: 138,
+      capacityMw: null,
+      operator: 'LCRA',
+      sourceId: 'src-osm-power',
+    },
+    {
+      id: 'eia-62932-solar',
+      name: 'Oberon IB',
+      category: 'solar',
+      ercotZone: 'WEST',
+      county: 'Ector',
+      lat: 31.69430,
+      lon: -102.68840,
+      voltageKv: 138,
+      capacityMw: 30,
+      operator: 'Oberon Solar',
+      sourceId: 'src-eia-860',
+    },
+    {
+      id: 'usgs-pv-403279',
+      name: 'Oberon IB Solar',
+      category: 'solar',
+      ercotZone: 'WEST',
+      county: 'Ector',
+      lat: 31.69440,
+      lon: -102.68835,
+      voltageKv: 138,
+      capacityMw: 30,
+      operator: 'USGS USPVDB',
+      sourceId: 'src-usgs-uspvdb',
+    },
+    {
+      id: 'hifld-sub-far',
+      name: 'Distant Sub',
+      category: 'substation',
+      ercotZone: 'NORTH',
+      county: 'Dallas',
+      lat: 32.78,
+      lon: -96.80,
+      voltageKv: 345,
+      capacityMw: null,
+      operator: 'Oncor',
+      sourceId: 'src-hifld-grid',
+    },
+  ];
+
+  const report = clusterCrossSourceEntities(sample, 0.25);
+  assert.equal(report.summary.substationHifldOsmClusters, 1);
+  assert.equal(report.summary.renewableEiaUsgsClusters, 1);
+  assert.equal(report.summary.totalCrossSourceClusters, 2);
+  assert.equal(report.substationClusters[0].canonicalName, 'Cedar Valley');
+  assert.ok(report.substationClusters[0].maxSpreadMeters < 20);
+  assert.equal(report.renewableClusters[0].preferredAssetId, 'eia-62932-solar');
 });

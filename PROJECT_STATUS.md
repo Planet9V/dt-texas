@@ -1,6 +1,6 @@
 # Planet9V/dt-texas — Texas Energy Digital Twin Project Status
 
-**Last Updated:** 2026-12-18T03:34:20Z  
+**Last Updated:** 2026-12-18T03:36:00Z  
 **Repository:** `Planet9V/dt-texas` (`main` local; PR #1 open at `https://github.com/Planet9V/dt-texas/pull/1` from `autonomous/phase-b-waves`)  
 **Maintainer / Release Shepherd:** `verifier-pm`  
 **Database Integrity:** `0` broken FKs (`PRAGMA foreign_key_check`) · `0` out-of-bounds coordinates (Texas bounds: `lat 25.7..36.6`, `lon -106.7..-93.4`)
@@ -14,33 +14,34 @@
 | **H0–H1** | Foundation SQLite 10-table DB (`texas_grid.db`), Wave 1–2 baseline (8 branches, 194 entities), Docker `dt-texas-web` stack on port `3040` | Seed / Infra | [x] Completed |
 | **H1–H2** | Operational pipeline: `scripts/ingest-queue.ts` (mtime-ordered queue + bounds/FK gate), `scripts/backup-db.ts` (`.json.gz` gzip compression + 5-file retention), `PROJECT_STATUS.md` | `@verifier-pm` | [x] Completed |
 | **H2–H4** | Phase A UI & Server Parity: `/api/config`, `/api/imagery`, `/api/imagery/:assetId`, `/api/backups`, `GoogleMaps3DTwin.tsx` (`gmp-map-3d` + presets), enhanced `FacilityImageryView.tsx`, `DigitalTwinMap.tsx` toggle | `@platform-ui-3d` + `@verifier-pm` | [x] Completed |
-| **H2–H5** | Public Geospatial Bulk Collectors (`usgs-uspvdb`, `hifld-grid`, `eia-bulk`, `osm-texas`) + Offline Topology Linker (`5,032/5,033` corridors linked) & 254-County Tag Audit (`+1,777` county/zone refinements) | `@data-ingestor` + `@verifier-pm` | [x] Completed (`5/5` Collector Tests Pass) |
-| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs (`texasOrgOsintCatalog.ts`, `texasTechCatalog.ts`) + Waves 3–13 (`44/44` total branches including Wave 13 custom expansion) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–13 Completed (`44/44`) |
-| **H3–H6** | Fault Tree Analysis, Spatial Cascade, Simulation Graph, Reliability Metrics (LOLP/ELCC/4CP/N-1), Gas-Water Coupling, DER/VPP/SMT 15-min & Historical Replay + Capex ROI | `@platform-fault-sim` | [x] Completed (`31/31` Suite Tests Pass) |
+| **H2–H5** | Public Geospatial Bulk Collectors (`usgs-uspvdb`, `hifld-grid`, `eia-bulk`, `osm-texas`, `eia-api-v2`) + Offline Topology Linker (`5,032/5,033`) + Cross-Source Dedup (`1,337` clusters) & 254-County Audit | `@data-ingestor` + `@verifier-pm` | [x] Completed (`7/7` Collector Tests Pass) |
+| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs (`texasOrgOsintCatalog.ts`, `texasTechCatalog.ts`) + Waves 3–14 (`48/48` total branches including Wave 13–14 custom expansions) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–14 Completed (`48/48`) |
+| **H3–H6** | Fault Tree Analysis, Spatial Cascade, Simulation Graph, Reliability (LOLP/ELCC/4CP/N-1), Gas-Water, DER/VPP/SMT 15-min & LMP/RTC+B Engine + Historical Replay + Capex ROI | `@platform-fault-sim` | [x] Core + LMP Engines Pass (`29/29` + `5/5` DER) |
 | **H6–H10** | Phase B + C + D UI Integration (`TexasOrgAndOsintView`, `TexasTechExplorer`, `TexasAssetTaxonomyStudio`, `ReliabilityMetricsAndN1View`, `TexasCountyExplorer`, `GasWaterNexusView`, `DerVppSmartMeterView`, `eiaEnabled: true`) | `@platform-ui-3d` + `@verifier-pm` | [x] Completed & Live on `:3040` |
-| **H10–H12** | Wave 14 deep expansion (`POST /api/branches/custom`), LMP/RTC+B engine, EIA API v2 live ERCO collector & cross-source dedup (`eia-api-v2.ts`, `tx-cross-source-dedup.ts`) | All + `@verifier-pm` | [ ] In Progress (`Wave 14`, LMP/EIA Live) |
+| **H10–H12** | Phase E (`LmpMarketAndRtcView.tsx`, `DataCenterAndLoadQueueLab.tsx`) + Wave 15 expansion (`POST /api/branches/custom`), final audit, offline Docker rebuild & PR update | All + `@verifier-pm` | [ ] In Progress (`Wave 15`, Phase E) |
 
 ---
 
 ## 2. Corpus KPIs & Canonical Table Distribution
 
-- **Completed Branches:** `44 / 44` (`100.0%` including Wave 13 custom expansion)
-- **Total Corpus Words:** `14,866`
-- **Canonical Entities:** `21,074` across `10` tables (`6,204` substations, `1,711` generation plants, `5,033` corridors, `12` data centers, `21` cascade arcs)
-- **Verified Provenance Sources:** `61` (`55` unique URLs)
-- **Live Open Data Streams:** `6 / 9` connected (`EIA_API_KEY` live in Docker `eiaEnabled: true`)
+- **Completed Branches:** `48 / 48` (`100.0%` including Wave 13–14 custom expansions)
+- **Total Corpus Words:** `16,163`
+- **Canonical Entities:** `21,089` across `10` tables (`6,204` substations, `1,714` generation plants, `5,033` corridors, `12` data centers, `22` cascade arcs)
+- **Verified Provenance Sources:** `66` (`60` unique URLs)
+- **Live Open Data Streams:** `6 / 9` connected (`EIA_API_KEY` wired in Docker `eiaEnabled: true`; `api.eia.gov` returned `HTTP 403 API_KEY_INVALID`)
 - **Open-Source Totality:** `81%` Public / `19%` CEII Proprietary Boundary
+- **Cross-Source Entity Resolution:** `1,337` equivalence clusters covering `2,884` assets (`1,295` HIFLD↔OSM, `33` EIA↔USGS, `9` flagship) cataloged in `data/analytics/tx_entity_resolution.json`
 - **Broken Foreign Keys:** `0`
 
 | Canonical Table | Records | Notes |
 |---|---:|---|
-| `fixed_assets` | 7,935 | 6,204 substations across 254/254 TX counties, 1,711 generation plants (EIA-860 + USPVDB + USWTDB + TxEF/STEC/LP&L/BESS), DC ties, gas hubs |
-| `imagery_and_views` | 7,935 | Bound 1:1 to `fixed_assets` with 3D LookAt presets & visual tags |
+| `fixed_assets` | 7,938 | 6,204 substations across 254/254 TX counties, 1,714 generation plants (EIA-860 + USPVDB + USWTDB + TxEF + SMR/Geothermal), DC ties, gas hubs |
+| `imagery_and_views` | 7,938 | Bound 1:1 to `fixed_assets` with 3D LookAt presets & visual tags |
 | `transmission_corridors` | 5,033 | CREZ 345 kV, 765 kV STEP, HIFLD 69/138/345 kV lines (5,032/5,033 topology-linked), gas trunklines |
-| `provenance_sources` | 61 | ERCOT, EIA, Potomac Economics IMM, USGS, HIFLD, OSM, PUCT, SMT, RRC, NOAA, Google, TAMU, FERC, SEC 10-K, NERC, CEII |
-| `der_and_loads` | 43 | Hyperscale/AI campuses (incl. Vantage Frontier), Freeport LNG/Gulf Coast industrial, crypto LFL, microgrids, ADER VPPs, NEVI EV |
+| `provenance_sources` | 66 | ERCOT, EIA, Potomac Economics IMM, USGS, HIFLD, OSM, PUCT, SMT, RRC, NOAA, Google, TAMU, FERC, NRC, SEC 10-K, NERC, CEII |
+| `der_and_loads` | 46 | Hyperscale/AI + Semiconductor/Gigafactory mega-loads (TI Sherman, Samsung Taylor, Giga TX, Dow Seadrift), LNG, LFL, microgrids, VPPs, NEVI EV |
 | `org_and_osint_entities` | 26 | ERCOT, PUCT, RRC, TDSPs, Munis/G&T Co-ops (LP&L, STEC, Golden Spread), Non-ERCOT Seams, Gencos, Hyperscalers |
-| `infra_constraints` | 21 | Panhandle/West/Valley/North-Houston GTCs, RTC+B LMP congestion, LPT/GOES supply chain, gas freeze, black-start boundary |
+| `infra_constraints` | 22 | Panhandle/West/Valley/North-Houston GTCs, RTC+B LMP congestion, Permian PBRP oilfield load, LPT/GOES supply chain, NOGRR245/PRC-029-2 |
 | `telemetry_streams` | 9 | ERCOT fuel mix/supply/SPP, EIA-930, USGS, OSM, NOAA, Google Solar, CEII gap |
 | `distribution_zones` | 7 | Oncor, CenterPoint, AEP TX, TNMP, Austin Energy, CPS Energy, PEC |
 | `outage_and_stress_events` | 4 | Uri (Feb 2021), Aug 2023 Heat Dome, Sep 2023 EEA2, Hurricane Beryl (Jul 2024) |
@@ -54,11 +55,11 @@
 | Code | Domain ID | Domain Name | Branches | Words | Entities | Citations | Completion | Gap Priority |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | `D01` | `dom-governance` | Grid Governance, ERCOT & OSINT | 5 / 4 | 1,874 | 250 | 4 | 100% | HEALTHY |
-| `D02` | `dom-thermal` | Thermal & Nuclear Generation | 3 / 4 | 1,126 | 768 | 5 | 75% | MODERATE |
-| `D03` | `dom-renewables` | Wind, Solar & Grid-Scale BESS | 3 / 4 | 680 | 2,450 | 3 | 75% | MODERATE |
-| `D04` | `dom-transmission` | Transmission Lines & Substations | 7 / 4 | 2,622 | 17,435 | 9 | 100% | HEALTHY |
+| `D02` | `dom-thermal` | Thermal & Nuclear Generation | 4 / 4 | 1,464 | 774 | 7 | 100% | HEALTHY |
+| `D03` | `dom-renewables` | Wind, Solar & Grid-Scale BESS | 4 / 4 | 990 | 2,451 | 4 | 100% | HEALTHY |
+| `D04` | `dom-transmission` | Transmission Lines & Substations | 8 / 4 | 2,959 | 17,436 | 10 | 100% | HEALTHY |
 | `D05` | `dom-distribution` | Distribution, TDSPs & Smart Meters | 3 / 4 | 970 | 24 | 5 | 75% | MODERATE |
-| `D06` | `dom-der-vpp` | DER, Rooftop Solar, VPPs & Microgrids | 4 / 4 | 1,441 | 16 | 7 | 100% | HEALTHY |
+| `D06` | `dom-der-vpp` | DER, Rooftop Solar, VPPs & Microgrids | 5 / 4 | 1,753 | 18 | 8 | 100% | HEALTHY |
 | `D07` | `dom-datacenters` | Data Centers & Large Flexible Loads | 3 / 4 | 902 | 21 | 5 | 75% | MODERATE |
 | `D08` | `dom-cross-infra` | Gas-Electric, Water & Cooling | 3 / 4 | 1,093 | 10 | 5 | 75% | MODERATE |
 | `D09` | `dom-geospatial` | Google Maps/Earth Imagery & Classifier | 4 / 4 | 1,365 | 11 | 3 | 100% | HEALTHY |
@@ -66,7 +67,7 @@
 | `D11` | `dom-resilience` | Outages, GTCs & Resilience Replay | 4 / 4 | 1,297 | 14 | 5 | 100% | HEALTHY |
 | `D12` | `dom-tech-sim` | Tech Stack, Vendors & Sim Bridges | 3 / 4 | 968 | 2 | 5 | 75% | MODERATE |
 
-### Wave Schedule (Waves 1–13)
+### Wave Schedule (Waves 1–14)
 
 | Wave | Focus | Branches | Words | Entities | Citations | Status |
 |---:|---|---:|---:|---:|---:|---|
@@ -83,6 +84,7 @@
 | 11 | Google Earth Change Detection & NERC CIP / IEEE 1547/2030.5 (`b11_1`–`b11_2`) | 2 / 2 | 676 | 2 | 3 | Completed |
 | 12 | Statewide Coordinate Bounds, Dedup & Simulation Readiness Certification (`b12_1`–`b12_2`) | 2 / 2 | 656 | 0 | 2 | Completed (`40/40`) |
 | 13 | Gulf Coast LNG/H2, ERCOT RTC+B LMPs, LPT/765 kV Supply Chain, Munis & Co-ops (`C13.*`) | 4 / 4 | 1,462 | 14 | 4 | Completed (`44/44`) |
+| 14 | Permian Oilfield 765 kV, Semiconductor/Fab Mega-Loads, SMR/Geothermal, NOGRR245 BESS (`C14.*`) | 4 / 4 | 1,297 | 10 | 5 | Completed (`48/48`) |
 
 ---
 
@@ -108,10 +110,10 @@
 - **Container Status:** `Up (healthy)` (Phase D rebuilt offline via `Dockerfile.local` / `npm run docker:local-rebuild`; running as `1001:1001` matching host UID for mutual SQLite WAL & `imagery_cache` RW)
 - **Port Binding:** `0.0.0.0:3040->3040/tcp`
 - **Healthcheck:** `curl -sf http://localhost:3040/api/snapshot` (`interval: 20s`, `timeout: 5s`, `retries: 3`)
-- **Runtime Endpoints Verified:** `/` (`index-DhBTzeGx.js`), `/api/snapshot` (200, 21,074 entities, 44/44 branches), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
+- **Runtime Endpoints Verified:** `/` (`index-DhBTzeGx.js`), `/api/snapshot` (200, 21,089 entities, 48/48 branches), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
 - **Bind Mounts:** `./data:/app/data`, `./corpus:/app/corpus`
 - **Queue & Backup Pipelines:**
-  - `npx tsx scripts/ingest-queue.ts` — Operational (`Waves 3–13 + USPVDB + HIFLD + EIA-860 + OSM + Topology/County Enrichments` ingested, `0` broken FKs, `0` out-of-bounds)
+  - `npx tsx scripts/ingest-queue.ts` — Operational (`Waves 3–14 + USPVDB + HIFLD + EIA-860 + OSM + Topology/County Enrichments` ingested, `0` broken FKs, `0` out-of-bounds)
   - `npx tsx scripts/backup-db.ts` — Operational (`gzip` level 9, 5-backup retention; `data/backups/` & `data/geo/` gitignored to keep repo light)
 - **Git / PR Status:** Direct push to `origin/main` blocked by sandbox policy (`HTTP 403` on `main`); feature branch `autonomous/phase-b-waves` pushed cleanly with PR #1 (`https://github.com/Planet9V/dt-texas/pull/1`).
 
@@ -119,8 +121,8 @@
 
 | Timestamp (UTC) | Backup File | Compressed / Raw | Canonical Rows | Broken FKs | Retention |
 |---|---|---:|---:|---:|---|
-| 2026-12-18 03:32:25 | `data/backups/texas_grid_backup_20261218_033225.json.gz` | 1,194.0 KB / 15,037.9 KB | 21,074 (10 tables) | 0 | 5 / 5 |
-| 2026-12-18 03:29:56 | `data/backups/texas_grid_backup_20261218_032956.json.gz` | 1,190.2 KB / 15,023.0 KB | 21,056 (10 tables) | 0 | 4 / 5 |
-| 2026-12-18 03:27:19 | `data/backups/texas_grid_backup_20261218_032719.json.gz` | 1,184.8 KB / 14,956.0 KB | 21,056 (10 tables) | 0 | 3 / 5 |
-| 2026-12-18 03:25:23 | `data/backups/texas_grid_backup_20261218_032523.json.gz` | 1,184.4 KB / 14,954.5 KB | 21,054 (10 tables) | 0 | 2 / 5 |
-| 2026-12-18 03:22:52 | `data/backups/texas_grid_backup_20261218_032252.json.gz` | 1,179.9 KB / 14,939.8 KB | 21,034 (10 tables) | 0 | 1 / 5 |
+| 2026-12-18 03:35:29 | `data/backups/texas_grid_backup_20261218_033529.json.gz` | 1,197.3 KB / 15,050.9 KB | 21,089 (10 tables) | 0 | 5 / 5 |
+| 2026-12-18 03:32:25 | `data/backups/texas_grid_backup_20261218_033225.json.gz` | 1,194.0 KB / 15,037.9 KB | 21,074 (10 tables) | 0 | 4 / 5 |
+| 2026-12-18 03:29:56 | `data/backups/texas_grid_backup_20261218_032956.json.gz` | 1,190.2 KB / 15,023.0 KB | 21,056 (10 tables) | 0 | 3 / 5 |
+| 2026-12-18 03:27:19 | `data/backups/texas_grid_backup_20261218_032719.json.gz` | 1,184.8 KB / 14,956.0 KB | 21,056 (10 tables) | 0 | 2 / 5 |
+| 2026-12-18 03:25:23 | `data/backups/texas_grid_backup_20261218_032523.json.gz` | 1,184.4 KB / 14,954.5 KB | 21,054 (10 tables) | 0 | 1 / 5 |
