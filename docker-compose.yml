@@ -1,0 +1,26 @@
+services:
+  dt-texas-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: planet9v/dt-texas:latest
+    container_name: dt-texas-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3040}:3040"
+    environment:
+      NODE_ENV: production
+      PORT: "3040"
+      VITE_GOOGLE_MAPS_API_KEY: "${VITE_GOOGLE_MAPS_API_KEY:-}"
+      GOOGLE_MAPS_API_KEY: "${GOOGLE_MAPS_API_KEY:-}"
+      EIA_API_KEY: "${EIA_API_KEY:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    volumes:
+      - ./data:/app/data
+      - ./corpus:/app/corpus
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3040/api/snapshot"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

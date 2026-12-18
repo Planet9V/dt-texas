@@ -14,13 +14,21 @@ Inspired by lessons learned from **Amsterdam GVB Twin (`Planet9V/dt-ams`)**, upg
 
 ---
 
-## Quick Start
+## Quick Start (Docker Containerized Presentation)
+
+All web presentation and API services run inside Docker containers (`dt-texas-web`) with bind-mounted `data/` and `corpus/` volumes so every-2-hours research waves appear live in the UI with zero rebuilds:
 
 ```bash
-npm install
+docker compose up -d --build   # Build & start containerized web UI + SQLite API on port 3040
+docker compose ps              # Check container healthcheck status
+docker compose logs -f         # Stream container logs
+```
+
+### Local Corpus & Collector CLI (or run inside the container via `docker compose exec dt-texas-web ...`)
+
+```bash
 npm run db:init        # Initialize 10-table SQLite DB, Wave 1-2 baseline & 40-branch Wave 1-12 plan
 npm run wave:export    # Export data/geo/texas_assets.geojson, texas_corridors.geojson & texas_energy_twin.kml
-npm run dev            # Launch local web UI & Express SQLite API at http://localhost:3040
 ```
 
 ## Automated Research & Live Collectors

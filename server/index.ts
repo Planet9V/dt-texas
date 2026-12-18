@@ -2,7 +2,6 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer as createViteServer } from 'vite';
 import {
   CORPUS_DIR,
   GEO_DIR,
@@ -231,6 +230,7 @@ async function startServer() {
     app.use(express.static(distDir));
     app.get('*', (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
