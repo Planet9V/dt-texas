@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:28:25.227Z",
+  "generatedAt": "2026-12-18T13:26:57.742Z",
   "statewideTotals": {
     "ccusCorridorsAudited": 4,
     "totalGloLeaseAcresTracked": 588068,
@@ -10,7 +10,7 @@
     "uniqueIndustrialPortLoadsWithin50Km": 12,
     "totalIndustrialPortLoadMw": 4323,
     "totalEstimatedCompressionLoadMw": 971.6,
-    "ccusAndPortInfraConstraintsCount": 12
+    "ccusAndPortInfraConstraintsCount": 13
   },
   "corridors": [
     {
@@ -170,6 +170,13 @@
       "constraintType": "land_use",
       "ercotZone": "WEST",
       "severity": "medium"
+    },
+    {
+      "id": "con-tx-fema-500yr-substation-elevation",
+      "name": "FEMA 500-Year (0.2%) Coastal Substation Control-House & Cable-Trench Elevation Gate",
+      "constraintType": "flood_surge",
+      "ercotZone": "HOUSTON",
+      "severity": "high"
     }
   ]
 }

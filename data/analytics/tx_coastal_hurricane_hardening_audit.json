@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:28:25.427Z",
+  "generatedAt": "2026-12-18T13:26:57.870Z",
   "statewideTotals": {
     "coastalCountiesAudited": 20,
     "tier1DirectSurge150MphCounties": 14,
@@ -9,7 +9,7 @@
     "substationsGe345Kv": 82,
     "totalGenerationMw": 85496.2,
     "uniqueTransmissionCorridorsCount": 1270,
-    "matchingStormResilienceConstraintsCount": 12
+    "matchingStormResilienceConstraintsCount": 14
   },
   "byCounty": [
     {
@@ -375,6 +375,20 @@
       "id": "con-tx-coastal-150mph-hframe-caidi",
       "name": "Texas Gulf Coast 150 mph NESC Grade B Steel H-Frame & Non-Wood Hurricane CAIDI Gate",
       "constraintType": "weather_exposure",
+      "ercotZone": "HOUSTON",
+      "severity": "high"
+    },
+    {
+      "id": "con-tx-mobile-subs-cip014-spares",
+      "name": "Texas Mobile Substations (69/138 kV) & EEI SpareConnect 345 kV Restoration Logistics",
+      "constraintType": "proprietary_boundary",
+      "ercotZone": "HOUSTON",
+      "severity": "medium"
+    },
+    {
+      "id": "con-tx-fema-500yr-substation-elevation",
+      "name": "FEMA 500-Year (0.2%) Coastal Substation Control-House & Cable-Trench Elevation Gate",
+      "constraintType": "flood_surge",
       "ercotZone": "HOUSTON",
       "severity": "high"
     }

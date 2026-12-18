@@ -64,6 +64,10 @@ import { runSaltCavernGasStorageAudit } from './tx-salt-cavern-gas-storage-and-w
 import { runGloOffshoreCcusAudit } from './tx-glo-offshore-ccus-and-industrial-ports-audit.ts';
 import { runPermianProducedWaterDesalAudit } from './tx-permian-produced-water-desal-mvr-load-audit.ts';
 import { runCoastalHurricaneHardeningAudit } from './tx-coastal-hurricane-surge-and-hframe-hardening-audit.ts';
+import { runPanhandleWildfirePspsAudit } from './tx-panhandle-wildfire-psps-corridor-audit.ts';
+import { runFemaCoastalFloodplainAudit } from './tx-fema-coastal-floodplain-substation-exposure-audit.ts';
+import { runGmdTpl007Audit } from './tx-gmd-tpl007-345kv-autotransformer-audit.ts';
+import { runI35DfwUrbanDuctbankAudit } from './tx-i35-dfw-urban-ductbank-undergrounding-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -492,6 +496,42 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runCoastalHurricaneHardeningAudit();
       return `${r.statewideTotals.coastalCountiesAudited} counties, Subs=${r.statewideTotals.totalSubstationsInCoastalZone} (${r.statewideTotals.substationsGe345Kv}>=345kV), Gen=${r.statewideTotals.totalGenerationMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'panhandle-wildfire-psps',
+    label: 'Panhandle Wildfire, PSPS & Covered Conductor',
+    outputArtifact: 'data/analytics/tx_panhandle_wildfire_psps_audit.json',
+    run: () => {
+      const r = runPanhandleWildfirePspsAudit();
+      return `${r.statewideTotals.panhandleCountiesAudited} counties, Subs=${r.statewideTotals.totalSubstations} (${r.statewideTotals.substationsGe345Kv}>=345kV), Clean=${r.statewideTotals.totalWindSolarBessMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'fema-coastal-floodplain',
+    label: 'FEMA 100/500-Yr Coastal Substation Elevation',
+    outputArtifact: 'data/analytics/tx_fema_coastal_floodplain_audit.json',
+    run: () => {
+      const r = runFemaCoastalFloodplainAudit();
+      return `${r.statewideTotals.femaFloodCountiesAudited} counties, Subs=${r.statewideTotals.totalSubstations} (${r.statewideTotals.substationsGe345Kv}>=345kV), Gen=${r.statewideTotals.totalGenerationMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'gmd-tpl007-345kv',
+    label: 'NERC TPL-007 GMD & 345 kV Neutral Blocking',
+    outputArtifact: 'data/analytics/tx_gmd_tpl007_345kv_audit.json',
+    run: () => {
+      const r = runGmdTpl007Audit();
+      return `${r.statewideTotals.ehv345PlusSubstationsAudited} >=345kV subs, EW>=50km=${r.statewideTotals.longSpanEastWestCorridorsGe50Km}, Q_loss=${r.statewideTotals.totalEstimatedBenchmarkGicVarLossMvar.toLocaleString()}Mvar, P1=${r.statewideTotals.priority1NeutralBlockerHubsCount}`;
+    },
+  },
+  {
+    key: 'i35-dfw-ductbank',
+    label: 'DFW & I-35 Urban Duct-Bank Soil Derating',
+    outputArtifact: 'data/analytics/tx_i35_dfw_ductbank_audit.json',
+    run: () => {
+      const r = runI35DfwUrbanDuctbankAudit();
+      return `${r.statewideTotals.urbanCountiesAudited} counties, Subs=${r.statewideTotals.totalSubstations} (${r.statewideTotals.substationsGe345Kv}>=345kV), LFL/Semi=${r.statewideTotals.totalLflAndSemiconductorLoadMw.toLocaleString()}MW, SoilDerate=${r.statewideTotals.avgSummerSoilAmpacityDeratePct}%`;
     },
   },
   {

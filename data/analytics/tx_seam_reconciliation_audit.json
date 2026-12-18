@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T09:28:20.456Z",
+  "generatedAt": "2026-12-18T13:26:54.474Z",
   "eia930LiveTelemetryReadiness": {
     "telemetryFilePresent": true,
-    "lastAttemptAt": "2026-12-18T08:02:54.296Z",
+    "lastAttemptAt": "2026-12-18T13:23:13.430Z",
     "liveStatus": "http_error",
     "httpStatus": 403,
     "errorCode": "API_KEY_INVALID",

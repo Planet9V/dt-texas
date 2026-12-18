@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:28:25.309Z",
+  "generatedAt": "2026-12-18T13:26:57.777Z",
   "statewideTotals": {
     "permianCountiesAudited": 10,
     "totalProducedWaterKbpd": 19050,
@@ -12,7 +12,7 @@
     "totalSubstationsGe138Kv": 335,
     "totalSubstationsGe345Kv": 56,
     "totalImpliedSubstationHeadroomMw": 43335,
-    "matchingWaterAndMidstreamConstraintsCount": 8
+    "matchingWaterAndMidstreamConstraintsCount": 10
   },
   "byCounty": [
     {
@@ -241,6 +241,20 @@
       "name": "Permian Sentinel-1 InSAR Subsidence (~13 cm Pecos / TexNet Faults) & Methane Plume Corridor",
       "constraintType": "geotechnical_hazard",
       "ercotZone": "WEST",
+      "severity": "medium"
+    },
+    {
+      "id": "con-panhandle-50km-wind-wake-shadowing",
+      "name": "Panhandle & Permian 50 km Inter-Project Wind Wake Shadowing & FLORIS Lidar Wake-Steering",
+      "constraintType": "renewable_wake",
+      "ercotZone": "PANHANDLE",
+      "severity": "medium"
+    },
+    {
+      "id": "con-landsat-tir-cooling-pond-ceii-gate",
+      "name": "Satellite Thermal IR (8–14 um) Cooling-Pond Plume Proxy & Civil Multi-Spectral CEII Perimeter",
+      "constraintType": "water_cooling",
+      "ercotZone": "HOUSTON",
       "severity": "medium"
     }
   ]

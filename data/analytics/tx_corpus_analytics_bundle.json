@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:28:26.079Z",
+  "generatedAt": "2026-12-18T13:26:58.555Z",
   "totals": {
     "fixedAssets": 7963,
     "corridors": 5033,
@@ -1286,9 +1286,9 @@
       "byZone": {
         "WEST": {
           "substationsCount": 867,
-          "avgHeadroomMw": 6,
-          "maxHeadroomMw": 1578,
-          "gtcPenaltyMw": 1970
+          "avgHeadroomMw": 4,
+          "maxHeadroomMw": 1468,
+          "gtcPenaltyMw": 2080
         },
         "NORTH": {
           "substationsCount": 1462,
@@ -2722,15 +2722,15 @@
     "corpusTotals": {
       "domainsCount": 12,
       "domainsAt100Pct": 12,
-      "branchesCount": 236,
-      "completedBranchesCount": 228,
-      "totalWords": 77140,
-      "avgWordsPerBranch": 327,
-      "totalBranchEntities": 21303,
-      "totalCitations": 294,
-      "provenanceSourcesCount": 246,
-      "distinctHostnamesCount": 128,
-      "maxWaveNumber": 61
+      "branchesCount": 244,
+      "completedBranchesCount": 244,
+      "totalWords": 83722,
+      "avgWordsPerBranch": 343,
+      "totalBranchEntities": 21317,
+      "totalCitations": 308,
+      "provenanceSourcesCount": 262,
+      "distinctHostnamesCount": 134,
+      "maxWaveNumber": 63
     },
     "domainBalance": [
       {
@@ -2822,14 +2822,14 @@
         "code": "D07",
         "name": "Data Centers & Large Flexible Loads",
         "targetBranches": 4,
-        "actualBranches": 12,
-        "completedBranches": 10,
+        "actualBranches": 14,
+        "completedBranches": 14,
         "branchCompletionPct": 100,
-        "totalWords": 3107,
-        "avgWordsPerBranch": 259,
-        "totalBranchEntities": 56,
-        "totalCitations": 15,
-        "provenanceSourcesCount": 12
+        "totalWords": 4780,
+        "avgWordsPerBranch": 341,
+        "totalBranchEntities": 59,
+        "totalCitations": 18,
+        "provenanceSourcesCount": 16
       },
       {
         "domainId": "dom-cross-infra",
@@ -2850,14 +2850,14 @@
         "code": "D09",
         "name": "Google Maps/Earth Imagery & Classifier",
         "targetBranches": 4,
-        "actualBranches": 16,
-        "completedBranches": 14,
+        "actualBranches": 18,
+        "completedBranches": 18,
         "branchCompletionPct": 100,
-        "totalWords": 5265,
-        "avgWordsPerBranch": 329,
-        "totalBranchEntities": 17,
-        "totalCitations": 11,
-        "provenanceSourcesCount": 13
+        "totalWords": 6886,
+        "avgWordsPerBranch": 383,
+        "totalBranchEntities": 21,
+        "totalCitations": 15,
+        "provenanceSourcesCount": 17
       },
       {
         "domainId": "dom-telemetry",
@@ -2878,55 +2878,55 @@
         "code": "D11",
         "name": "Outages, GTCs & Resilience Replay",
         "targetBranches": 4,
-        "actualBranches": 14,
-        "completedBranches": 12,
+        "actualBranches": 16,
+        "completedBranches": 16,
         "branchCompletionPct": 100,
-        "totalWords": 4109,
-        "avgWordsPerBranch": 294,
-        "totalBranchEntities": 26,
-        "totalCitations": 16,
-        "provenanceSourcesCount": 12
+        "totalWords": 5735,
+        "avgWordsPerBranch": 358,
+        "totalBranchEntities": 30,
+        "totalCitations": 20,
+        "provenanceSourcesCount": 16
       },
       {
         "domainId": "dom-tech-sim",
         "code": "D12",
         "name": "Tech Stack, Vendors & Sim Bridges",
         "targetBranches": 4,
-        "actualBranches": 12,
-        "completedBranches": 10,
+        "actualBranches": 14,
+        "completedBranches": 14,
         "branchCompletionPct": 100,
-        "totalWords": 3293,
-        "avgWordsPerBranch": 274,
-        "totalBranchEntities": 35,
-        "totalCitations": 11,
-        "provenanceSourcesCount": 13
+        "totalWords": 4955,
+        "avgWordsPerBranch": 354,
+        "totalBranchEntities": 38,
+        "totalCitations": 14,
+        "provenanceSourcesCount": 17
       }
     ],
     "provenanceDiversity": {
       "byTier": {
         "live_open_api": 7,
-        "regulatory_filing": 131,
-        "public_portal_gis": 106,
+        "regulatory_filing": 138,
+        "public_portal_gis": 115,
         "proprietary_ceii": 2
       },
       "keyInstitutionalDomains": {
-        "ercot.com": 42,
-        "puc.texas.gov": 23,
+        "ercot.com": 44,
+        "puc.texas.gov": 25,
         "eia.gov": 5,
         "usgs.gov": 2,
         "ferc.gov": 3,
         "nerc.com": 0,
-        "rrc.texas.gov": 4,
-        "tceq.texas.gov": 1,
+        "rrc.texas.gov": 5,
+        "tceq.texas.gov": 2,
         "sec.gov / investor IR": 6,
-        "energy.gov / regulations.gov / .gov": 75,
+        "energy.gov / regulations.gov / .gov": 81,
         "tamu.edu / utexas.edu / .edu": 9,
         "potomaceconomics / epri / ieee": 4
       },
       "top10Hostnames": [
         {
           "hostname": "ercot.com",
-          "count": 40,
+          "count": 42,
           "publishers": [
             "ERCOT",
             "ERCOT / PUCT",
@@ -2946,7 +2946,7 @@
         },
         {
           "hostname": "ftp.puc.texas.gov",
-          "count": 8,
+          "count": 10,
           "publishers": [
             "Public Utility Commission of Texas",
             "PUCT / Reed Smith / Energy Solutions",
@@ -2995,6 +2995,16 @@
           ]
         },
         {
+          "hostname": "rrc.texas.gov",
+          "count": 5,
+          "publishers": [
+            "Railroad Commission of Texas",
+            "Railroad Commission of Texas (RRC) / Occidental 1PointFive / OGJ",
+            "ERCOT / Railroad Commission of Texas / Texas State Auditor Office",
+            "Railroad Commission of Texas / FERC-NERC"
+          ]
+        },
+        {
           "hostname": "electricgrids.engr.tamu.edu",
           "count": 4,
           "publishers": [
@@ -3002,15 +3012,6 @@
             "Texas A&M University / NREL / EPRI",
             "dt-texas Reliability & Simulation Lab",
             "Texas A&M Electric Grid Test Case Repository / DOE HELICS / NREL"
-          ]
-        },
-        {
-          "hostname": "rrc.texas.gov",
-          "count": 4,
-          "publishers": [
-            "Railroad Commission of Texas",
-            "Railroad Commission of Texas (RRC) / Occidental 1PointFive / OGJ",
-            "ERCOT / Railroad Commission of Texas / Texas State Auditor Office"
           ]
         },
         {
@@ -3042,7 +3043,7 @@
   "seamReconciliationSummary": {
     "eia930LiveTelemetryReadiness": {
       "telemetryFilePresent": true,
-      "lastAttemptAt": "2026-12-18T08:02:54.296Z",
+      "lastAttemptAt": "2026-12-18T13:23:13.430Z",
       "liveStatus": "http_error",
       "httpStatus": 403,
       "errorCode": "key_required",
@@ -4872,7 +4873,7 @@
     "status": "http_error",
     "httpStatus": 403,
     "errorCode": "key_required",
-    "generatedAt": "2026-12-18T08:02:54.296Z",
+    "generatedAt": "2026-12-18T13:23:13.430Z",
     "respondentsQueried": [
       "ERCO",
       "SWPP",

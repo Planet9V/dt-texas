@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:28:18.763Z",
+  "generatedAt": "2026-12-18T13:26:53.430Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -470,7 +470,14 @@
           "connectedMva": 600
         }
       ],
-      "activeConstraints": []
+      "activeConstraints": [
+        {
+          "id": "con-non-ercot-iou-85pct-ll-tariff-gate",
+          "name": "Non-ERCOT Texas IOU Large-Load Tariffs (SWEPCO 58796, EPE 60363, SPS & Entergy 85–90% Minimum Demand)",
+          "severity": "medium",
+          "limitMw": 3500
+        }
+      ]
     }
   ],
   "borderOverlapCorridors": {

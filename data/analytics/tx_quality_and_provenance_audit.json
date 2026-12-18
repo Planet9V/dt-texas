@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T09:28:19.179Z",
+  "generatedAt": "2026-12-18T13:26:53.724Z",
   "corpusTotals": {
     "domainsCount": 12,
     "domainsAt100Pct": 12,
-    "branchesCount": 236,
-    "completedBranchesCount": 228,
-    "totalWords": 77140,
-    "avgWordsPerBranch": 327,
-    "totalBranchEntities": 21303,
-    "totalCitations": 294,
-    "provenanceSourcesCount": 246,
-    "distinctHostnamesCount": 128,
-    "maxWaveNumber": 61
+    "branchesCount": 244,
+    "completedBranchesCount": 244,
+    "totalWords": 83722,
+    "avgWordsPerBranch": 343,
+    "totalBranchEntities": 21317,
+    "totalCitations": 308,
+    "provenanceSourcesCount": 262,
+    "distinctHostnamesCount": 134,
+    "maxWaveNumber": 63
   },
   "domainBalance": [
     {
@@ -103,14 +103,14 @@
       "code": "D07",
       "name": "Data Centers & Large Flexible Loads",
       "targetBranches": 4,
-      "actualBranches": 12,
-      "completedBranches": 10,
+      "actualBranches": 14,
+      "completedBranches": 14,
       "branchCompletionPct": 100,
-      "totalWords": 3107,
-      "avgWordsPerBranch": 259,
-      "totalBranchEntities": 56,
-      "totalCitations": 15,
-      "provenanceSourcesCount": 12
+      "totalWords": 4780,
+      "avgWordsPerBranch": 341,
+      "totalBranchEntities": 59,
+      "totalCitations": 18,
+      "provenanceSourcesCount": 16
     },
     {
       "domainId": "dom-cross-infra",
@@ -131,14 +131,14 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "targetBranches": 4,
-      "actualBranches": 16,
-      "completedBranches": 14,
+      "actualBranches": 18,
+      "completedBranches": 18,
       "branchCompletionPct": 100,
-      "totalWords": 5265,
-      "avgWordsPerBranch": 329,
-      "totalBranchEntities": 17,
-      "totalCitations": 11,
-      "provenanceSourcesCount": 13
+      "totalWords": 6886,
+      "avgWordsPerBranch": 383,
+      "totalBranchEntities": 21,
+      "totalCitations": 15,
+      "provenanceSourcesCount": 17
     },
     {
       "domainId": "dom-telemetry",
@@ -159,55 +159,55 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "targetBranches": 4,
-      "actualBranches": 14,
-      "completedBranches": 12,
+      "actualBranches": 16,
+      "completedBranches": 16,
       "branchCompletionPct": 100,
-      "totalWords": 4109,
-      "avgWordsPerBranch": 294,
-      "totalBranchEntities": 26,
-      "totalCitations": 16,
-      "provenanceSourcesCount": 12
+      "totalWords": 5735,
+      "avgWordsPerBranch": 358,
+      "totalBranchEntities": 30,
+      "totalCitations": 20,
+      "provenanceSourcesCount": 16
     },
     {
       "domainId": "dom-tech-sim",
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "targetBranches": 4,
-      "actualBranches": 12,
-      "completedBranches": 10,
+      "actualBranches": 14,
+      "completedBranches": 14,
       "branchCompletionPct": 100,
-      "totalWords": 3293,
-      "avgWordsPerBranch": 274,
-      "totalBranchEntities": 35,
-      "totalCitations": 11,
-      "provenanceSourcesCount": 13
+      "totalWords": 4955,
+      "avgWordsPerBranch": 354,
+      "totalBranchEntities": 38,
+      "totalCitations": 14,
+      "provenanceSourcesCount": 17
     }
   ],
   "provenanceDiversity": {
     "byTier": {
       "live_open_api": 7,
-      "regulatory_filing": 131,
-      "public_portal_gis": 106,
+      "regulatory_filing": 138,
+      "public_portal_gis": 115,
       "proprietary_ceii": 2
     },
     "keyInstitutionalDomains": {
-      "ercot.com": 42,
-      "puc.texas.gov": 23,
+      "ercot.com": 44,
+      "puc.texas.gov": 25,
       "eia.gov": 5,
       "usgs.gov": 2,
       "ferc.gov": 3,
       "nerc.com": 0,
-      "rrc.texas.gov": 4,
-      "tceq.texas.gov": 1,
+      "rrc.texas.gov": 5,
+      "tceq.texas.gov": 2,
       "sec.gov / investor IR": 6,
-      "energy.gov / regulations.gov / .gov": 75,
+      "energy.gov / regulations.gov / .gov": 81,
       "tamu.edu / utexas.edu / .edu": 9,
       "potomaceconomics / epri / ieee": 4
     },
     "topHostnames": [
       {
         "hostname": "ercot.com",
-        "count": 40,
+        "count": 42,
         "publishers": [
           "ERCOT",
           "ERCOT / PUCT",
@@ -227,7 +227,7 @@
       },
       {
         "hostname": "ftp.puc.texas.gov",
-        "count": 8,
+        "count": 10,
         "publishers": [
           "Public Utility Commission of Texas",
           "PUCT / Reed Smith / Energy Solutions",
@@ -276,6 +276,16 @@
         ]
       },
       {
+        "hostname": "rrc.texas.gov",
+        "count": 5,
+        "publishers": [
+          "Railroad Commission of Texas",
+          "Railroad Commission of Texas (RRC) / Occidental 1PointFive / OGJ",
+          "ERCOT / Railroad Commission of Texas / Texas State Auditor Office",
+          "Railroad Commission of Texas / FERC-NERC"
+        ]
+      },
+      {
         "hostname": "electricgrids.engr.tamu.edu",
         "count": 4,
         "publishers": [
@@ -283,15 +293,6 @@
           "Texas A&M University / NREL / EPRI",
           "dt-texas Reliability & Simulation Lab",
           "Texas A&M Electric Grid Test Case Repository / DOE HELICS / NREL"
-        ]
-      },
-      {
-        "hostname": "rrc.texas.gov",
-        "count": 4,
-        "publishers": [
-          "Railroad Commission of Texas",
-          "Railroad Commission of Texas (RRC) / Occidental 1PointFive / OGJ",
-          "ERCOT / Railroad Commission of Texas / Texas State Auditor Office"
         ]
       },
       {
@@ -311,6 +312,24 @@
           "Texas Comptroller / Office of the Texas Governor / VLSI",
           "Texas Comptroller / Dallas Innovates / SueDataCenters (Nov–Dec 2026)",
           "Texas Comptroller / PUCT §25.194"
+        ]
+      },
+      {
+        "hostname": "docs.nlr.gov",
+        "count": 3,
+        "publishers": [
+          "NREL / DOE / PyPSA-USA",
+          "NREL / American Farmland Trust / Texas Tribune",
+          "National Renewable Energy Laboratory (NREL)"
+        ]
+      },
+      {
+        "hostname": "energy-solutions.co",
+        "count": 3,
+        "publishers": [
+          "Energy Solutions / Relae",
+          "Energy Solutions / SenseNet",
+          "Energy Solutions / Cambridge Press"
         ]
       },
       {
@@ -359,6 +378,15 @@
         ]
       },
       {
+        "hostname": "researchgate.net",
+        "count": 3,
+        "publishers": [
+          "UT Austin BEG / Science Advances",
+          "IEEE Access / Keentel Engineering",
+          "Frontiers in Sustainability / ASCE / FEMA"
+        ]
+      },
+      {
         "hostname": "ashrae.org",
         "count": 2,
         "publishers": [
@@ -391,22 +419,6 @@
         ]
       },
       {
-        "hostname": "docs.nlr.gov",
-        "count": 2,
-        "publishers": [
-          "NREL / DOE / PyPSA-USA",
-          "NREL / American Farmland Trust / Texas Tribune"
-        ]
-      },
-      {
-        "hostname": "energy-solutions.co",
-        "count": 2,
-        "publishers": [
-          "Energy Solutions / Relae",
-          "Energy Solutions / SenseNet"
-        ]
-      },
-      {
         "hostname": "energy.usgs.gov",
         "count": 2,
         "publishers": [
@@ -420,14 +432,6 @@
         "publishers": [
           "ENKI / Energy Capital HTX / Enchanted Rock",
           "Sage Geosystems / Energy Capital HTX (Aug 2026) / Enki AI"
-        ]
-      },
-      {
-        "hostname": "enr.com",
-        "count": 2,
-        "publishers": [
-          "Engineering News-Record (ENR) / U.S. DOE FEMP / Ameresco",
-          "ENR / NBSO Texas (May 2026) / Railroad Commission of Texas"
         ]
       }
     ],

@@ -198,6 +198,14 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave58Nogrr.length >= 1);
     const wave59Insar = filterTexasOsintSignals({ query: 'InSAR' });
     assert.ok(wave59Insar.length >= 1);
+    const wave60Spare = filterTexasOsintSignals({ query: 'SpareConnect' });
+    assert.ok(wave60Spare.length >= 1);
+    const wave61Gmd = filterTexasOsintSignals({ query: 'TPL-007' });
+    assert.ok(wave61Gmd.length >= 1);
+    const wave62Floris = filterTexasOsintSignals({ query: 'FLORIS' });
+    assert.ok(wave62Floris.length >= 1);
+    const wave63Epe = filterTexasOsintSignals({ query: '60363' });
+    assert.ok(wave63Epe.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -381,10 +389,22 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'MILP',
       'InSAR',
       'Sentinel-1',
+      'SERVM',
+      'SpareConnect',
+      'FEMA 500-Yr',
+      'TPL-007',
+      '§106.511',
+      '1.27x',
+      'IEC 61850-9-2',
+      'TW87',
+      'SOFC',
+      'FLORIS',
+      'MMC-VSC',
+      '60363',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–59 tech search match for '${term}'`
+        `Expected Wave 22–63 tech search match for '${term}'`
       );
     }
   });

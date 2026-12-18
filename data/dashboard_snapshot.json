@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T09:26:39.518Z",
+  "generatedAt": "2026-12-18T13:31:42.048Z",
   "kpis": {
-    "totalWords": 77140,
-    "completedBranches": 228,
-    "totalBranches": 236,
-    "canonicalEntities": 21549,
+    "totalWords": 83722,
+    "completedBranches": 244,
+    "totalBranches": 252,
+    "canonicalEntities": 21579,
     "tableCount": 10,
-    "liveWebCitations": 246,
-    "uniqueUrls": 213,
+    "liveWebCitations": 262,
+    "uniqueUrls": 226,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -18,7 +18,7 @@
     "generationCount": 1718,
     "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 128
+    "cascadeArcsCount": 142
   },
   "coverageByDomain": [
     {
@@ -110,10 +110,10 @@
       "code": "D07",
       "name": "Data Centers & Large Flexible Loads",
       "shortName": "Data Centers & LFL",
-      "words": 3107,
-      "entities": 56,
-      "citations": 12,
-      "completedBranches": 10,
+      "words": 4780,
+      "entities": 59,
+      "citations": 16,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 40,
       "completionPct": 100,
@@ -138,10 +138,10 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 5265,
-      "entities": 17,
-      "citations": 13,
-      "completedBranches": 14,
+      "words": 6886,
+      "entities": 21,
+      "citations": 17,
+      "completedBranches": 18,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -166,10 +166,10 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 4109,
-      "entities": 26,
-      "citations": 12,
-      "completedBranches": 12,
+      "words": 5735,
+      "entities": 30,
+      "citations": 16,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -180,10 +180,10 @@
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "shortName": "Tech & Simulation",
-      "words": 3293,
-      "entities": 35,
-      "citations": 13,
-      "completedBranches": 10,
+      "words": 4955,
+      "entities": 38,
+      "citations": 17,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -209,12 +209,12 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 246
+      "count": 262
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 128
+      "count": 142
     },
     {
       "table": "der_and_loads",
@@ -777,6 +777,42 @@
     {
       "wave": 60,
       "label": "Wave 60",
+      "words": 1615,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 61,
+      "label": "Wave 61",
+      "words": 1631,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 62,
+      "label": "Wave 62",
+      "words": 1662,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 63,
+      "label": "Wave 63",
+      "words": 1674,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 64,
+      "label": "Wave 64",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -784,8 +820,8 @@
       "totalBranches": 4
     },
     {
-      "wave": 61,
-      "label": "Wave 61",
+      "wave": 65,
+      "label": "Wave 65",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -804,100 +840,152 @@
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 35,
-      "count": 106,
+      "pct": 36,
+      "count": 115,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
       "pct": 43,
-      "count": 131,
+      "count": 138,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 59,
+      "count": 62,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "custom_1797585859578",
-      "code": "C60.12",
-      "title": "Texas Synchrophasor (30–60 Hz PMU) Real-Time Mode-Metering & Oscillation Damping Controllers (POD / PSS) Across West TX 345 kV",
-      "domainName": "Tech Stack, Vendors & Sim Bridges",
-      "wave": 60,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 60 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585859864",
-      "code": "C60.17",
-      "title": "FEMA 100-Yr/500-Yr Coastal Floodplain Elevations & Substation Control-House / Sump Elevation Auditing Across Gulf Coast TDSPs",
-      "domainName": "Google Maps/Earth Imagery & Classifier",
-      "wave": 60,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 60 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585859773",
-      "code": "C60.40",
-      "title": "Texas Mobile Substations, Rapid-Deploy 345/138 kV Autotransformer Spares & STEP Mutual-Aid Restoration Logistics",
-      "domainName": "Outages, GTCs & Resilience Replay",
-      "wave": 60,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 60 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585859689",
-      "code": "C60.92",
-      "title": "ERCOT Behind-the-Meter (BTM) Co-Located Data Center Netting Rules, SB 6 Study Tiers & Minimum Transmission Cost Recovery",
+      "branchId": "custom_1797600448649",
+      "code": "C64.25",
+      "title": "Texas AI Data Center 800 V DC Rack Distribution, Solid-State Transformers (SST) & IEEE 1453 Sub-Cycle Flicker Mitigation",
       "domainName": "Data Centers & Large Flexible Loads",
-      "wave": 60,
+      "wave": 64,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 60 automated 2-hour collector"
+      "reason": "Queued for Wave 64 automated 2-hour collector"
     },
     {
-      "branchId": "custom_1797585999087",
-      "code": "C61.63",
-      "title": "Texas Data Center On-Site Backup Generation (EPA Tier 4 Final Diesel vs HVO / Gas Peakers) & TCEQ 30 TAC §106.511 / Ch. 117 Limits",
-      "domainName": "Data Centers & Large Flexible Loads",
-      "wave": 61,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 61 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585999456",
-      "code": "C61.67",
-      "title": "I-35 Corridor & DFW Urban TDSP Duct-Bank Undergrounding & Thermal Soil Resistivity Ampacity Derating",
-      "domainName": "Google Maps/Earth Imagery & Classifier",
-      "wave": 61,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 61 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585999379",
-      "code": "C61.70",
-      "title": "Texas Geomagnetic Disturbance (GMD, NERC TPL-007) & Geomagnetically Induced Current (GIC) 345 kV Neutral Blocking Devices",
-      "domainName": "Outages, GTCs & Resilience Replay",
-      "wave": 61,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 61 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797585999294",
-      "code": "C61.86",
-      "title": "ERCOT Probabilistic SERVM / EUE Loss-of-Load Expectation (LOLE) Modeling & Extreme Weather Synthetic Correlations",
+      "branchId": "custom_1797600448553",
+      "code": "C64.70",
+      "title": "Texas Real-Time Hardware-in-the-Loop (RTDS / OPAL-RT) Protection & Microgrid Controller Co-Simulation Testbeds (TAMU / UT / ERCOT)",
       "domainName": "Tech Stack, Vendors & Sim Bridges",
-      "wave": 61,
+      "wave": 64,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 61 automated 2-hour collector"
+      "reason": "Queued for Wave 64 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600448783",
+      "code": "C64.83",
+      "title": "Texas Gulf Coast Refinery, Petrochemical Cracker & CHP Turbine Islanding Boundaries Under ERCOT 25% UFLS Steps",
+      "domainName": "Outages, GTCs & Resilience Replay",
+      "wave": 64,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 64 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600448717",
+      "code": "C64.91",
+      "title": "ERCOT ADER Phase 3 & Phase 4 (ADESR) Aggregated DER Telemetry (500 MW Cap, V2G Fleets, Base Power & Nodal Shift-Factor Dispatch)",
+      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
+      "wave": 64,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 64 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701771",
+      "code": "C65.19",
+      "title": "Texas Dynamic Line Rating (DLR) Ice-Sag & Wind-Cooling LiDAR/EM Sensors (LineVision / Ampacimon) Integrated Into ERCOT SCED",
+      "domainName": "Tech Stack, Vendors & Sim Bridges",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701983",
+      "code": "C65.28",
+      "title": "Texas PMU / PTP Timing Holdover Resilience (GPS Anti-Spoofing, Rubidium Atomic Clocks) & Synchrophasor State-Estimator Bad-Data Rejection",
+      "domainName": "Live Telemetry & Grid Operations",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701847",
+      "code": "C65.31",
+      "title": "Texas Hyperscale AI Training Cluster All-Reduce Step-Load Transients (500+ MW/s) & Co-Located LFP BESS Sub-Cycle Power Conditioning",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701916",
+      "code": "C65.68",
+      "title": "All-Texas Seam-County (SPP / MISO / WECC / ERCOT) Substation Service Boundaries, Parcel Screening & Google Solar API Rooftop Capacity",
+      "domainName": "Google Maps/Earth Imagery & Classifier",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w63-1797600407004",
+      "waveNumber": 63,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:44.640Z",
+      "completedAt": "2026-12-18T13:26:47.004Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1674,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 63 All-Texas Seams, Non-ERCOT IOU Data Center Tariffs, Form CI-D Winter Gas-Electric & Satellite TIR Classification (244/244 branches): SPP/MISO/WECC LCC & MMC-VSC HVDC + PST dynamic bridges, SWEPCO (58796)/EPE (60363)/SPS/Entergy Large-Load 85–90% ratchets, RRC Form CI-D (§3.65) feeder-saturation & dual-feed Permian substations, and 8–14 um Landsat TIR + Sentinel-1/2 substation/cooling-pond verification."
+    },
+    {
+      "id": "run-w62-1797600404024",
+      "waveNumber": 62,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:41.737Z",
+      "completedAt": "2026-12-18T13:26:44.024Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1662,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 62 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 240/240 branches): IEC 61850-9-2/61869-9 Digital Substations & IEEE 1588 PTP, High-Load-Factor (85–95% HLF) AI Curtailment & SOFC+BESS Prime Power (55–90d deploy), 105–112 °F Heat-Dome CT/CCGT Inlet Chilling & Condenser Backpressure Derates, and Panhandle/Permian Wind Lidar Wake-Steering & 50 km Inter-Project Shadowing."
+    },
+    {
+      "id": "run-w61-1797600401033",
+      "waveNumber": 61,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:38.846Z",
+      "completedAt": "2026-12-18T13:26:41.033Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1631,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 61 4-Domain Balance (dom-datacenters, dom-tech-sim, dom-resilience, dom-geospatial -> 236/236 branches): Data center backup (TCEQ §106.511 / Ch. 117 / EPA Tier 4 Final + HVO), ERCOT probabilistic SERVM (5,500+ runs / LOLE / EUE), NERC TPL-007 GMD/GIC (75 A/phase) 345 kV neutral blocking, and I-35/DFW urban duct-bank undergrounding (1.27x routing & soil thermal derating)."
+    },
+    {
+      "id": "run-w60-1797600397606",
+      "waveNumber": 60,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:35.012Z",
+      "completedAt": "2026-12-18T13:26:37.606Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1615,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 60 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 232/232 branches): 30–60 Hz PMU mode-metering & POD/PSS damping, ERCOT BTM co-located data center SB 6 netting & minimum TCOS, mobile substations & EEI SpareConnect 345/138 kV spares, and FEMA 500-year coastal floodplain substation elevation auditing."
+    },
     {
       "id": "run-w59-1797585742159",
       "waveNumber": 59,
@@ -1235,58 +1323,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 34 core twin gap-fill (128/128 branches): NOGRR 245 repowering & hail-stow trackers, TxGIO/StratMap LiDAR + NAIP + 6-inch imagery fusion, EIA-930 seam reconciliation, and open-source co-simulation stack (HELICS/TAMU/MATPOWER/OpenDSS/PyPSA-USA)."
-    },
-    {
-      "id": "run-w33-1797580948612",
-      "waveNumber": 33,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T08:02:27.384Z",
-      "completedAt": "2026-12-18T08:02:28.612Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1812,
-      "entitiesAdded": 8,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 33 Market Cutover, Coastal Hardening, Ector DAC & Winter DoWP (124/124 Branches): ERCOT Dec 4–5 2025 RTC+B + IMM 2025 ASDC/FFSS audit, CenterPoint Q1 2026 GHRI (10k/35k poles, 99 mi underground, >50M min saved), 1PointFive Stratos $1.2B 500 kt/yr DAC + Swift Air 418.6 MW solar coupling, and Nov 4 2026 16 TAC §25.55 Winter DoWP (3,222+ inspections)."
-    },
-    {
-      "id": "run-w32-1797568655950",
-      "waveNumber": 32,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T04:37:34.858Z",
-      "completedAt": "2026-12-18T04:37:35.950Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1748,
-      "entitiesAdded": 10,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 32 EHV 765 kV Eastern Backbone, Braunig/LCP Mobile MRA, Texas EGS Geothermal & Robotaxi/NEVI/Houston 12.2 GW Surge (120/120 Branches): Docket 55718 & 25RPG025 1,109-mi $9.38B 765 kV loop, Braunig 3 RMR + 15x30 MW LCP MRA in San Antonio, Sage 3 MW SMECI (<10% water loss) + Fervo EGS, and Dallas Robotaxi/TxDOT NEVI 50-mi corridors + CenterPoint Houston 12.2 GW surge."
-    },
-    {
-      "id": "run-w31-1797567999035",
-      "waveNumber": 31,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T04:26:37.990Z",
-      "completedAt": "2026-12-18T04:26:39.035Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1722,
-      "entitiesAdded": 8,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 31 Nov–Dec 2026 Verified Milestones (116/116 Branches): NRC Nov 9 2026 Long Mott 4x80 MW Xe-100 Construction Permit + TxEF >3.5 GW Gas Loans, Base Power 500+ MWh / 205.5 MW VPP (103/145 MW ADER, CoServ 100 MW, GVEC 50 MW, AE 40 MW, EPE 10 MW), LRGV 345 kV Constraints + ERCOT ICCP Migration, and Gulf Coast Industrial Steam Islanding (Dow Seadrift / Formosa Point Comfort)."
-    },
-    {
-      "id": "run-w30-1797567837142",
-      "waveNumber": 30,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T04:23:56.083Z",
-      "completedAt": "2026-12-18T04:23:57.142Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1792,
-      "entitiesAdded": 10,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 30 High Plains AI Corridor, Solar API DSM, PoW SSO Detection & RTDS/OPAL-RT EMT MQT (112/112 Branches): Crusoe/Lancium 1 GW Childress + Abilene 2.1 GW under SB 6 / NOGRR 282, Google Solar API 0.1m DSM + DRSP-Net, Ajo 24 Hz SSR PoW vs PMU aliasing, and NOGRR 245 / IEEE 2800 / RTDS HIL MQT."
     }
   ]
 }
