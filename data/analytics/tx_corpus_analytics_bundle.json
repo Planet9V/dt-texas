@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:05:20.480Z",
+  "generatedAt": "2026-12-18T08:17:30.204Z",
   "totals": {
-    "fixedAssets": 7959,
+    "fixedAssets": 7960,
     "corridors": 5033,
-    "derAndLoads": 102,
+    "derAndLoads": 104,
     "totalGenerationMw": 372583.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 54578,
+    "totalAiLflMw": 54898,
     "coveredCounties": 254
   },
   "zones": [
@@ -40,7 +40,7 @@
       "bessEnergyMwh": 8871,
       "corridorCount": 782,
       "corridorTotalMva": 274700,
-      "aiDatacenterLflMw": 7153
+      "aiDatacenterLflMw": 7473
     },
     {
       "zone": "WEST",
@@ -109,8 +109,8 @@
     {
       "zone": "NON_ERCOT_MISO",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 468,
-      "substationCount": 438,
+      "fixedAssetsCount": 469,
+      "substationCount": 439,
       "dcTieCount": 0,
       "generatorFacilitiesCount": 30,
       "totalNameplateMw": 10040.1,
@@ -141,7 +141,7 @@
   ],
   "graphAudit": {
     "rawCorridorGraph": {
-      "totalAssetNodes": 7959,
+      "totalAssetNodes": 7960,
       "totalCorridors": 5033,
       "fullyLinkedCorridors": 5032,
       "nonSingletonComponentsCount": 69,
@@ -150,10 +150,10 @@
       "largestComponentShareOfLinkedNodesPct": 93.35
     },
     "yardBridgedSubstationGraph": {
-      "substationAndDcTieCount": 6217,
+      "substationAndDcTieCount": 6218,
       "colocated250mYardBridgesAdded": 2115,
       "largestComponentNodeCount": 4588,
-      "largestComponentPctOfSubstations": 73.8
+      "largestComponentPctOfSubstations": 73.79
     },
     "crossSeamAndDcTies": {
       "dcTieAssets": [
@@ -234,7 +234,7 @@
         },
         {
           "zone": "NON_ERCOT_MISO",
-          "substationCount": 438,
+          "substationCount": 439,
           "corridorCount": 430,
           "corridorMva": 152630
         },
@@ -329,12 +329,12 @@
       }
     ],
     "derAndLoadLinkage": {
-      "totalDerAndLoads": 102,
-      "linkedCount": 102,
+      "totalDerAndLoads": 104,
+      "linkedCount": 104,
       "unlinkedCount": 0,
       "invalidFkCount": 0,
       "linkCoveragePct": 100,
-      "totalLinkedMw": 62895
+      "totalLinkedMw": 63215
     }
   },
   "dedupSummary": {
@@ -414,11 +414,11 @@
         "distribution",
         "transmission"
       ],
-      "totalEntities": 966,
+      "totalEntities": 967,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "corridorTotalMva": 263610,
-      "derAndLflTotalMw": 6113,
+      "derAndLflTotalMw": 6338,
       "substationAndDcTieCount": 211,
       "countiesServedCount": 13,
       "zones": [
@@ -540,12 +540,12 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 356,
+      "totalEntities": 357,
       "totalGenerationMw": 6137.9,
       "bessEnergyMwh": 0,
       "corridorTotalMva": 86540,
       "derAndLflTotalMw": 415,
-      "substationAndDcTieCount": 99,
+      "substationAndDcTieCount": 100,
       "countiesServedCount": 17,
       "zones": [
         "HOUSTON",
@@ -576,6 +576,26 @@
     },
     {
       "rank": 10,
+      "canonicalOperator": "Constellation / Calpine",
+      "roles": [
+        "ai_lfl",
+        "generation"
+      ],
+      "totalEntities": 12,
+      "totalGenerationMw": 10292.6,
+      "bessEnergyMwh": 0,
+      "corridorTotalMva": 0,
+      "derAndLflTotalMw": 95,
+      "substationAndDcTieCount": 0,
+      "countiesServedCount": 7,
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH"
+      ]
+    },
+    {
+      "rank": 11,
       "canonicalOperator": "NextEra Energy",
       "roles": [
         "ai_lfl",
@@ -594,25 +614,6 @@
         "NORTH",
         "SOUTH",
         "WEST"
-      ]
-    },
-    {
-      "rank": 11,
-      "canonicalOperator": "Constellation / Calpine",
-      "roles": [
-        "generation"
-      ],
-      "totalEntities": 11,
-      "totalGenerationMw": 10292.6,
-      "bessEnergyMwh": 0,
-      "corridorTotalMva": 0,
-      "derAndLflTotalMw": 0,
-      "substationAndDcTieCount": 0,
-      "countiesServedCount": 7,
-      "zones": [
-        "HOUSTON",
-        "NORTH",
-        "SOUTH"
       ]
     },
     {
@@ -905,7 +906,7 @@
       "totalGenerationMw": 370535.05,
       "ehvHubsCount": 731,
       "gasInfraTargetsCount": 6,
-      "aiLflTargetsCount": 76,
+      "aiLflTargetsCount": 78,
       "medianDistTo345KvKm": 11.39,
       "strandedOver30KmCount": 200,
       "strandedOver30KmMw": 30535.67,
@@ -967,8 +968,8 @@
           "mw": 6731.4
         }
       },
-      "within15KmOfAiLflCount": 332,
-      "within15KmOfAiLflMw": 76975.8
+      "within15KmOfAiLflCount": 333,
+      "within15KmOfAiLflMw": 77146.7
     },
     "top15StrandedOver30Km": [
       {
@@ -1169,9 +1170,9 @@
         "category": "natural_gas",
         "ercotZone": "HOUSTON",
         "capacityMw": 2050,
-        "nearestAiName": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
-        "nearestAiMw": 240,
-        "distKm": 3.56
+        "nearestAiName": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
+        "nearestAiMw": 95,
+        "distKm": 2.57
       },
       {
         "id": "eia-55091-natural_gas",
@@ -1199,9 +1200,9 @@
         "category": "natural_gas",
         "ercotZone": "HOUSTON",
         "capacityMw": 1530,
-        "nearestAiName": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
-        "nearestAiMw": 240,
-        "distKm": 3.58
+        "nearestAiName": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
+        "nearestAiMw": 95,
+        "distKm": 2.54
       },
       {
         "id": "eia-69566-natural_gas-uc",
@@ -1259,9 +1260,9 @@
         "category": "natural_gas",
         "ercotZone": "HOUSTON",
         "capacityMw": 932.9,
-        "nearestAiName": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
-        "nearestAiMw": 240,
-        "distKm": 6.1
+        "nearestAiName": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
+        "nearestAiMw": 95,
+        "distKm": 3.46
       },
       {
         "id": "tx-gas-baytown",
@@ -1269,33 +1270,33 @@
         "category": "natural_gas",
         "ercotZone": "HOUSTON",
         "capacityMw": 890,
-        "nearestAiName": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
-        "nearestAiMw": 240,
-        "distKm": 6.1
+        "nearestAiName": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
+        "nearestAiMw": 95,
+        "distKm": 3.46
       }
     ]
   },
   "substationHosting": {
     "summary": {
-      "evaluatedSubstationsGe138Kv": 5004,
-      "avgEstimatedHostingHeadroomMw": 744,
+      "evaluatedSubstationsGe138Kv": 5005,
+      "avgEstimatedHostingHeadroomMw": 722,
       "topZoneByAvgHeadroom": "HOUSTON",
       "byZone": {
         "WEST": {
           "substationsCount": 867,
-          "avgHeadroomMw": 15,
-          "maxHeadroomMw": 2088,
-          "gtcPenaltyMw": 1460
+          "avgHeadroomMw": 12,
+          "maxHeadroomMw": 1978,
+          "gtcPenaltyMw": 1570
         },
         "NORTH": {
           "substationsCount": 1462,
-          "avgHeadroomMw": 434,
-          "maxHeadroomMw": 4702,
-          "gtcPenaltyMw": 110
+          "avgHeadroomMw": 367,
+          "maxHeadroomMw": 4592,
+          "gtcPenaltyMw": 220
         },
         "HOUSTON": {
           "substationsCount": 963,
-          "avgHeadroomMw": 2368,
+          "avgHeadroomMw": 2358,
           "maxHeadroomMw": 8031,
           "gtcPenaltyMw": 110
         },
@@ -1306,8 +1307,8 @@
           "gtcPenaltyMw": 220
         },
         "NON_ERCOT_MISO": {
-          "substationsCount": 360,
-          "avgHeadroomMw": 537,
+          "substationsCount": 361,
+          "avgHeadroomMw": 536,
           "maxHeadroomMw": 3396,
           "gtcPenaltyMw": 0
         },
@@ -1358,10 +1359,10 @@
         "connectedCorridorMva": 4800,
         "dispatchableGen25KmMw": 18715.9,
         "renewableGen25KmMw": 257.3,
-        "existingAiLfl25KmMw": 240,
+        "existingAiLfl25KmMw": 335,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6878,
-        "lflHostingScore": 9059.3,
+        "estimatedHostingHeadroomMw": 6835,
+        "lflHostingScore": 9002,
         "gfmBessSitingScore": 1744.1
       },
       {
@@ -1374,10 +1375,10 @@
         "connectedCorridorMva": 7880,
         "dispatchableGen25KmMw": 15350.8,
         "renewableGen25KmMw": 410.4,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6641,
-        "lflHostingScore": 9009.8,
+        "estimatedHostingHeadroomMw": 6598,
+        "lflHostingScore": 8952.6,
         "gfmBessSitingScore": 2567.6
       },
       {
@@ -1406,10 +1407,10 @@
         "connectedCorridorMva": 4160,
         "dispatchableGen25KmMw": 18609.8,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6640,
-        "lflHostingScore": 8711.5,
+        "estimatedHostingHeadroomMw": 6597,
+        "lflHostingScore": 8654.3,
         "gfmBessSitingScore": 1495.5
       },
       {
@@ -1470,10 +1471,10 @@
         "connectedCorridorMva": 2520,
         "dispatchableGen25KmMw": 18623.3,
         "renewableGen25KmMw": 192.5,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6006,
-        "lflHostingScore": 7832.6,
+        "estimatedHostingHeadroomMw": 5964,
+        "lflHostingScore": 7776.4,
         "gfmBessSitingScore": 951.4
       },
       {
@@ -1486,10 +1487,10 @@
         "connectedCorridorMva": 1680,
         "dispatchableGen25KmMw": 19429.2,
         "renewableGen25KmMw": 192.5,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6038,
-        "lflHostingScore": 7803.1,
+        "estimatedHostingHeadroomMw": 5995,
+        "lflHostingScore": 7745.8,
         "gfmBessSitingScore": 741.4
       },
       {
@@ -1502,10 +1503,10 @@
         "connectedCorridorMva": 2240,
         "dispatchableGen25KmMw": 18715.9,
         "renewableGen25KmMw": 259.7,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5972,
-        "lflHostingScore": 7764,
+        "estimatedHostingHeadroomMw": 5929,
+        "lflHostingScore": 7706.8,
         "gfmBessSitingScore": 904.9
       },
       {
@@ -1518,10 +1519,10 @@
         "connectedCorridorMva": 2240,
         "dispatchableGen25KmMw": 18670,
         "renewableGen25KmMw": 192.5,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5950,
-        "lflHostingScore": 7738.4,
+        "estimatedHostingHeadroomMw": 5908,
+        "lflHostingScore": 7682.1,
         "gfmBessSitingScore": 881.4
       },
       {
@@ -1534,10 +1535,10 @@
         "connectedCorridorMva": 1680,
         "dispatchableGen25KmMw": 18611,
         "renewableGen25KmMw": 190.6,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5792,
-        "lflHostingScore": 7491.6,
+        "estimatedHostingHeadroomMw": 5750,
+        "lflHostingScore": 7435.4,
         "gfmBessSitingScore": 740.7
       },
       {
@@ -1550,10 +1551,10 @@
         "connectedCorridorMva": 1680,
         "dispatchableGen25KmMw": 18597.3,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5766,
-        "lflHostingScore": 7464.5,
+        "estimatedHostingHeadroomMw": 5723,
+        "lflHostingScore": 7407.3,
         "gfmBessSitingScore": 675.5
       },
       {
@@ -1566,10 +1567,10 @@
         "connectedCorridorMva": 840,
         "dispatchableGen25KmMw": 19434.2,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5807,
-        "lflHostingScore": 7446.5,
+        "estimatedHostingHeadroomMw": 5764,
+        "lflHostingScore": 7389.2,
         "gfmBessSitingScore": 465.5
       },
       {
@@ -1582,10 +1583,10 @@
         "connectedCorridorMva": 840,
         "dispatchableGen25KmMw": 19434.2,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5807,
-        "lflHostingScore": 7446.5,
+        "estimatedHostingHeadroomMw": 5764,
+        "lflHostingScore": 7389.2,
         "gfmBessSitingScore": 465.5
       },
       {
@@ -1598,10 +1599,10 @@
         "connectedCorridorMva": 840,
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5807,
-        "lflHostingScore": 7446.4,
+        "estimatedHostingHeadroomMw": 5764,
+        "lflHostingScore": 7389.1,
         "gfmBessSitingScore": 465.5
       },
       {
@@ -1614,10 +1615,10 @@
         "connectedCorridorMva": 840,
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5807,
-        "lflHostingScore": 7446.4,
+        "estimatedHostingHeadroomMw": 5764,
+        "lflHostingScore": 7389.1,
         "gfmBessSitingScore": 465.5
       },
       {
@@ -1630,46 +1631,14 @@
         "connectedCorridorMva": 840,
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5807,
-        "lflHostingScore": 7446.4,
+        "estimatedHostingHeadroomMw": 5764,
+        "lflHostingScore": 7389.1,
         "gfmBessSitingScore": 465.5
       },
       {
         "rank": 20,
-        "id": "hifld-sub-305191",
-        "name": "Tap305191",
-        "ercotZone": "HOUSTON",
-        "county": "Harris",
-        "voltageKv": 138,
-        "connectedCorridorMva": 1400,
-        "dispatchableGen25KmMw": 18670,
-        "renewableGen25KmMw": 192.5,
-        "existingAiLfl25KmMw": 275,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5740,
-        "lflHostingScore": 7402.4,
-        "gfmBessSitingScore": 671.4
-      },
-      {
-        "rank": 21,
-        "id": "hifld-sub-309525",
-        "name": "Exxon",
-        "ercotZone": "HOUSTON",
-        "county": "Harris",
-        "voltageKv": 138,
-        "connectedCorridorMva": 1400,
-        "dispatchableGen25KmMw": 18618.5,
-        "renewableGen25KmMw": 192.5,
-        "existingAiLfl25KmMw": 275,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5725,
-        "lflHostingScore": 7383.2,
-        "gfmBessSitingScore": 671.4
-      },
-      {
-        "rank": 22,
         "id": "hifld-sub-302570",
         "name": "Tap302570",
         "ercotZone": "HOUSTON",
@@ -1685,7 +1654,7 @@
         "gfmBessSitingScore": 554.9
       },
       {
-        "rank": 23,
+        "rank": 21,
         "id": "hifld-sub-307912",
         "name": "Tap307912",
         "ercotZone": "HOUSTON",
@@ -1701,7 +1670,7 @@
         "gfmBessSitingScore": 554.9
       },
       {
-        "rank": 24,
+        "rank": 22,
         "id": "hifld-sub-308143",
         "name": "Tap308143",
         "ercotZone": "HOUSTON",
@@ -1717,6 +1686,38 @@
         "gfmBessSitingScore": 554.9
       },
       {
+        "rank": 23,
+        "id": "hifld-sub-305191",
+        "name": "Tap305191",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "voltageKv": 138,
+        "connectedCorridorMva": 1400,
+        "dispatchableGen25KmMw": 18670,
+        "renewableGen25KmMw": 192.5,
+        "existingAiLfl25KmMw": 370,
+        "gtcPenaltyMw": 110,
+        "estimatedHostingHeadroomMw": 5698,
+        "lflHostingScore": 7346.1,
+        "gfmBessSitingScore": 671.4
+      },
+      {
+        "rank": 24,
+        "id": "hifld-sub-309525",
+        "name": "Exxon",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "voltageKv": 138,
+        "connectedCorridorMva": 1400,
+        "dispatchableGen25KmMw": 18618.5,
+        "renewableGen25KmMw": 192.5,
+        "existingAiLfl25KmMw": 370,
+        "gtcPenaltyMw": 110,
+        "estimatedHostingHeadroomMw": 5682,
+        "lflHostingScore": 7326,
+        "gfmBessSitingScore": 671.4
+      },
+      {
         "rank": 25,
         "id": "hifld-sub-308460",
         "name": "La Porte 138 kV Substation (HIFLD #308460)",
@@ -1726,10 +1727,10 @@
         "connectedCorridorMva": 560,
         "dispatchableGen25KmMw": 19429.2,
         "renewableGen25KmMw": 190.6,
-        "existingAiLfl25KmMw": 275,
+        "existingAiLfl25KmMw": 370,
         "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5758,
-        "lflHostingScore": 7355.1,
+        "estimatedHostingHeadroomMw": 5715,
+        "lflHostingScore": 7297.8,
         "gfmBessSitingScore": 460.7
       }
     ]
@@ -1954,7 +1955,7 @@
       {
         "zone": "NON_ERCOT_MISO",
         "interconnection": "MISO",
-        "substationCount": 438,
+        "substationCount": 439,
         "subtransSharePctLe115Kv": 17.8,
         "totalGenerationMw": 10040.1,
         "corridorTotalMva": 152630,
@@ -2211,7 +2212,7 @@
         "zone": "HOUSTON",
         "tdspBaselineLoadMw": 24400,
         "energizedAndActiveLflMw": 2593,
-        "queuedLflMw": 4560,
+        "queuedLflMw": 4880,
         "estimatedPeakLoadMw": 25048.3,
         "operationalFirmMw": 42131.1,
         "operationalIbrMw": 13097.7,
@@ -2719,15 +2720,15 @@
     "corpusTotals": {
       "domainsCount": 12,
       "domainsAt100Pct": 12,
-      "branchesCount": 128,
-      "completedBranchesCount": 128,
-      "totalWords": 36336,
-      "avgWordsPerBranch": 284,
-      "totalBranchEntities": 21209,
-      "totalCitations": 207,
-      "provenanceSourcesCount": 146,
-      "distinctHostnamesCount": 88,
-      "maxWaveNumber": 34
+      "branchesCount": 140,
+      "completedBranchesCount": 140,
+      "totalWords": 41328,
+      "avgWordsPerBranch": 295,
+      "totalBranchEntities": 21226,
+      "totalCitations": 220,
+      "provenanceSourcesCount": 158,
+      "distinctHostnamesCount": 94,
+      "maxWaveNumber": 37
     },
     "domainBalance": [
       {
@@ -2735,70 +2736,70 @@
         "code": "D01",
         "name": "Grid Governance, ERCOT & OSINT",
         "targetBranches": 4,
-        "actualBranches": 14,
-        "completedBranches": 14,
+        "actualBranches": 15,
+        "completedBranches": 15,
         "branchCompletionPct": 100,
-        "totalWords": 4039,
-        "avgWordsPerBranch": 289,
-        "totalBranchEntities": 263,
-        "totalCitations": 24,
-        "provenanceSourcesCount": 14
+        "totalWords": 4468,
+        "avgWordsPerBranch": 298,
+        "totalBranchEntities": 264,
+        "totalCitations": 25,
+        "provenanceSourcesCount": 15
       },
       {
         "domainId": "dom-thermal",
         "code": "D02",
         "name": "Thermal & Nuclear Generation",
         "targetBranches": 4,
-        "actualBranches": 9,
-        "completedBranches": 9,
+        "actualBranches": 10,
+        "completedBranches": 10,
         "branchCompletionPct": 100,
-        "totalWords": 2773,
-        "avgWordsPerBranch": 308,
-        "totalBranchEntities": 782,
-        "totalCitations": 19,
-        "provenanceSourcesCount": 12
+        "totalWords": 3196,
+        "avgWordsPerBranch": 320,
+        "totalBranchEntities": 784,
+        "totalCitations": 20,
+        "provenanceSourcesCount": 13
       },
       {
         "domainId": "dom-renewables",
         "code": "D03",
         "name": "Wind, Solar & Grid-Scale BESS",
         "targetBranches": 4,
-        "actualBranches": 10,
-        "completedBranches": 10,
+        "actualBranches": 11,
+        "completedBranches": 11,
         "branchCompletionPct": 100,
-        "totalWords": 2350,
-        "avgWordsPerBranch": 235,
-        "totalBranchEntities": 2461,
-        "totalCitations": 19,
-        "provenanceSourcesCount": 10
+        "totalWords": 2790,
+        "avgWordsPerBranch": 254,
+        "totalBranchEntities": 2462,
+        "totalCitations": 20,
+        "provenanceSourcesCount": 11
       },
       {
         "domainId": "dom-transmission",
         "code": "D04",
         "name": "Transmission Lines & Substations",
         "targetBranches": 4,
-        "actualBranches": 17,
-        "completedBranches": 17,
+        "actualBranches": 19,
+        "completedBranches": 19,
         "branchCompletionPct": 100,
-        "totalWords": 5349,
-        "avgWordsPerBranch": 315,
-        "totalBranchEntities": 17463,
-        "totalCitations": 34,
-        "provenanceSourcesCount": 19
+        "totalWords": 6174,
+        "avgWordsPerBranch": 325,
+        "totalBranchEntities": 17466,
+        "totalCitations": 37,
+        "provenanceSourcesCount": 21
       },
       {
         "domainId": "dom-distribution",
         "code": "D05",
         "name": "Distribution, TDSPs & Smart Meters",
         "targetBranches": 4,
-        "actualBranches": 12,
-        "completedBranches": 12,
+        "actualBranches": 14,
+        "completedBranches": 14,
         "branchCompletionPct": 100,
-        "totalWords": 2944,
-        "avgWordsPerBranch": 245,
-        "totalBranchEntities": 35,
-        "totalCitations": 18,
-        "provenanceSourcesCount": 14
+        "totalWords": 3787,
+        "avgWordsPerBranch": 271,
+        "totalBranchEntities": 37,
+        "totalCitations": 20,
+        "provenanceSourcesCount": 16
       },
       {
         "domainId": "dom-der-vpp",
@@ -2819,28 +2820,28 @@
         "code": "D07",
         "name": "Data Centers & Large Flexible Loads",
         "targetBranches": 4,
-        "actualBranches": 7,
-        "completedBranches": 7,
+        "actualBranches": 8,
+        "completedBranches": 8,
         "branchCompletionPct": 100,
-        "totalWords": 1896,
-        "avgWordsPerBranch": 271,
-        "totalBranchEntities": 53,
-        "totalCitations": 13,
-        "provenanceSourcesCount": 9
+        "totalWords": 2300,
+        "avgWordsPerBranch": 288,
+        "totalBranchEntities": 55,
+        "totalCitations": 14,
+        "provenanceSourcesCount": 10
       },
       {
         "domainId": "dom-cross-infra",
         "code": "D08",
         "name": "Gas-Electric, Water & Cooling",
         "targetBranches": 4,
-        "actualBranches": 15,
-        "completedBranches": 15,
+        "actualBranches": 17,
+        "completedBranches": 17,
         "branchCompletionPct": 100,
-        "totalWords": 3856,
-        "avgWordsPerBranch": 257,
-        "totalBranchEntities": 32,
-        "totalCitations": 19,
-        "provenanceSourcesCount": 16
+        "totalWords": 4674,
+        "avgWordsPerBranch": 275,
+        "totalBranchEntities": 36,
+        "totalCitations": 21,
+        "provenanceSourcesCount": 18
       },
       {
         "domainId": "dom-geospatial",
@@ -2861,28 +2862,28 @@
         "code": "D10",
         "name": "Live Telemetry & Grid Operations",
         "targetBranches": 4,
-        "actualBranches": 8,
-        "completedBranches": 8,
+        "actualBranches": 9,
+        "completedBranches": 9,
         "branchCompletionPct": 100,
-        "totalWords": 2245,
-        "avgWordsPerBranch": 281,
-        "totalBranchEntities": 20,
-        "totalCitations": 14,
-        "provenanceSourcesCount": 11
+        "totalWords": 2652,
+        "avgWordsPerBranch": 295,
+        "totalBranchEntities": 21,
+        "totalCitations": 15,
+        "provenanceSourcesCount": 12
       },
       {
         "domainId": "dom-resilience",
         "code": "D11",
         "name": "Outages, GTCs & Resilience Replay",
         "targetBranches": 4,
-        "actualBranches": 9,
-        "completedBranches": 9,
+        "actualBranches": 10,
+        "completedBranches": 10,
         "branchCompletionPct": 100,
-        "totalWords": 2893,
-        "avgWordsPerBranch": 321,
-        "totalBranchEntities": 23,
-        "totalCitations": 13,
-        "provenanceSourcesCount": 9
+        "totalWords": 3296,
+        "avgWordsPerBranch": 330,
+        "totalBranchEntities": 24,
+        "totalCitations": 14,
+        "provenanceSourcesCount": 10
       },
       {
         "domainId": "dom-tech-sim",
@@ -2902,28 +2903,28 @@
     "provenanceDiversity": {
       "byTier": {
         "live_open_api": 7,
-        "regulatory_filing": 70,
-        "public_portal_gis": 67,
+        "regulatory_filing": 80,
+        "public_portal_gis": 69,
         "proprietary_ceii": 2
       },
       "keyInstitutionalDomains": {
-        "ercot.com": 23,
+        "ercot.com": 25,
         "puc.texas.gov": 7,
         "eia.gov": 5,
         "usgs.gov": 2,
-        "ferc.gov": 2,
+        "ferc.gov": 3,
         "nerc.com": 0,
         "rrc.texas.gov": 4,
         "tceq.texas.gov": 1,
         "sec.gov / investor IR": 6,
-        "energy.gov / regulations.gov / .gov": 40,
+        "energy.gov / regulations.gov / .gov": 43,
         "tamu.edu / utexas.edu / .edu": 6,
         "potomaceconomics / epri / ieee": 2
       },
       "top10Hostnames": [
         {
           "hostname": "ercot.com",
-          "count": 22,
+          "count": 24,
           "publishers": [
             "ERCOT",
             "ERCOT / PUCT",
@@ -2939,6 +2940,16 @@
             "U.S. Energy Information Administration (EIA)",
             "U.S. Department of Energy / FERC / EIA Texas Energy Profile",
             "U.S. Energy Information Administration"
+          ]
+        },
+        {
+          "hostname": "energy.gov",
+          "count": 5,
+          "publishers": [
+            "U.S. Department of Energy / CenterPoint SRP / PUCT OEGP",
+            "U.S. Department of Energy / Pattern Energy / Grid United",
+            "U.S. DOE / U.S. NRC (Release 26-083) / PUCT TxEF / CPV",
+            "U.S. Department of Energy / CenterPoint Energy"
           ]
         },
         {
@@ -2991,12 +3002,12 @@
           ]
         },
         {
-          "hostname": "energy.gov",
+          "hostname": "ferc.gov",
           "count": 3,
           "publishers": [
-            "U.S. Department of Energy / CenterPoint SRP / PUCT OEGP",
-            "U.S. Department of Energy / Pattern Energy / Grid United",
-            "U.S. DOE / U.S. NRC (Release 26-083) / PUCT TxEF / CPV"
+            "FERC / NERC",
+            "FERC / ERCOT / TDSPs",
+            "FERC / MMCG Invest / EIA-930"
           ]
         },
         {
@@ -3007,22 +3018,14 @@
             "PUCT / SPP / Wikipedia Texas Power Stations",
             "PUCT Interchange / AEP Texas / STEC / ERCOT Approved NPRRs"
           ]
-        },
-        {
-          "hostname": "centerpointenergy.com",
-          "count": 2,
-          "publishers": [
-            "CenterPoint Energy Houston Electric / PUCT",
-            "CenterPoint Energy / Houston Chronicle / Texas Tribune"
-          ]
         }
       ]
     },
     "geospatialAndFkQualityGates": {
-      "fixedAssetsCount": 7959,
+      "fixedAssetsCount": 7960,
       "corridorsCount": 5033,
-      "derAndLoadsCount": 102,
-      "imageryViewsCount": 7959,
+      "derAndLoadsCount": 104,
+      "imageryViewsCount": 7960,
       "nullCoordinatesCount": 0,
       "outOfTexasBoundsCount": 0,
       "brokenAssetSourceOrBranchFk": 0,
@@ -3032,10 +3035,726 @@
       "allGatesPassed": true
     }
   },
+  "seamReconciliationSummary": {
+    "eia930LiveTelemetryReadiness": {
+      "telemetryFilePresent": true,
+      "lastAttemptAt": "2026-12-18T08:02:54.296Z",
+      "liveStatus": "http_error",
+      "httpStatus": 403,
+      "errorCode": "key_required",
+      "respondentsConfiguredCount": 4,
+      "ercoHourlyPointsCached": 0,
+      "fallbackCoverageReadyPct": 100
+    },
+    "jan2025BatteryTaxonomySummary": {
+      "effectiveDate": "2025-01-01",
+      "operationalBessMwTotal": 20572.9,
+      "operationalBessMwhImputedTotal": 34375.6,
+      "pipelineBessMwTotal": 24994.2,
+      "ercotShareOfOperationalBessPct": 100,
+      "legacyOthMisclassificationEliminated": true
+    },
+    "intertieSummary": {
+      "operationalAsyncHvdcVftMw": 1106,
+      "plannedAsyncHvdcMw": 4500,
+      "postExpansionAsyncHvdcMw": 5606,
+      "totalCrossSeamBoundaryCorridors": 65,
+      "totalCrossSeamThermalMva": 31680
+    },
+    "byBalancingAuthority": [
+      {
+        "baCode": "ERCO",
+        "baName": "Electric Reliability Council of Texas (ERCOT)",
+        "interconnection": "ERCOT",
+        "coveredZones": [
+          "NORTH",
+          "HOUSTON",
+          "WEST",
+          "SOUTH",
+          "PANHANDLE"
+        ],
+        "operationalGenMw": 246646.6,
+        "pipelineGenMw": 93049.6,
+        "operationalBessMw": 20572.9,
+        "operationalBessMwhImputed": 34375.6,
+        "pipelineBessMw": 23901.5,
+        "jan2025Eia930BatTaxonomyActive": true,
+        "asyncDcTieOperationalMw": 1106,
+        "asyncDcTiePlannedMw": 4500,
+        "crossSeamCorridorsCount": 64,
+        "crossSeamThermalMva": 31400,
+        "pseudoTieAndDynamicScheduleRiskFlag": true,
+        "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+      },
+      {
+        "baCode": "SWPP",
+        "baName": "Southwest Power Pool (Xcel SPS / AEP SWEPCO Texas)",
+        "interconnection": "Eastern (SPP)",
+        "coveredZones": [
+          "NON_ERCOT_SPP"
+        ],
+        "operationalGenMw": 16810,
+        "pipelineGenMw": 2392.5,
+        "operationalBessMw": 0,
+        "operationalBessMwhImputed": 0,
+        "pipelineBessMw": 842.7,
+        "jan2025Eia930BatTaxonomyActive": true,
+        "asyncDcTieOperationalMw": 0,
+        "asyncDcTiePlannedMw": 0,
+        "crossSeamCorridorsCount": 39,
+        "crossSeamThermalMva": 22320,
+        "pseudoTieAndDynamicScheduleRiskFlag": true,
+        "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+      },
+      {
+        "baCode": "MISO",
+        "baName": "Midcontinent ISO (Entergy Texas / East TX Seam)",
+        "interconnection": "Eastern (MISO)",
+        "coveredZones": [
+          "NON_ERCOT_MISO"
+        ],
+        "operationalGenMw": 8811.8,
+        "pipelineGenMw": 1228.3,
+        "operationalBessMw": 0,
+        "operationalBessMwhImputed": 0,
+        "pipelineBessMw": 0,
+        "jan2025Eia930BatTaxonomyActive": true,
+        "asyncDcTieOperationalMw": 0,
+        "asyncDcTiePlannedMw": 0,
+        "crossSeamCorridorsCount": 26,
+        "crossSeamThermalMva": 9040,
+        "pseudoTieAndDynamicScheduleRiskFlag": true,
+        "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+      },
+      {
+        "baCode": "EPE",
+        "baName": "El Paso Electric (Far West Texas WECC)",
+        "interconnection": "Western (WECC)",
+        "coveredZones": [
+          "NON_ERCOT_WECC"
+        ],
+        "operationalGenMw": 3042.1,
+        "pipelineGenMw": 602.2,
+        "operationalBessMw": 0,
+        "operationalBessMwhImputed": 0,
+        "pipelineBessMw": 250,
+        "jan2025Eia930BatTaxonomyActive": true,
+        "asyncDcTieOperationalMw": 0,
+        "asyncDcTiePlannedMw": 0,
+        "crossSeamCorridorsCount": 0,
+        "crossSeamThermalMva": 0,
+        "pseudoTieAndDynamicScheduleRiskFlag": false,
+        "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+      }
+    ]
+  },
+  "ownershipSupplyChainSummary": {
+    "statewideGenerationHhi": {
+      "totalOperationalGenMw": 275310.5,
+      "attributedOperationalGenMw": 246389.5,
+      "unattributedGenericGenMw": 28920.9,
+      "distinctAttributedGenOwners": 767,
+      "statewideHhiScore": 250,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "top5CombinedSharePct": 30.5
+    },
+    "byZoneHhi": [
+      {
+        "zone": "NON_ERCOT_WECC",
+        "attributedOperationalGenMw": 3031.7,
+        "unattributedOperationalGenMw": 10.4,
+        "distinctAttributedOwners": 6,
+        "hhiScore": 9798,
+        "hhiMarketStructure": "HIGHLY_CONCENTRATED",
+        "topOwnerName": "El Paso Electric (WECC)",
+        "topOwnerSharePct": 99,
+        "top3CombinedSharePct": 99.7
+      },
+      {
+        "zone": "NON_ERCOT_MISO",
+        "attributedOperationalGenMw": 8551.9,
+        "unattributedOperationalGenMw": 259.9,
+        "distinctAttributedOwners": 15,
+        "hhiScore": 3317,
+        "hhiMarketStructure": "HIGHLY_CONCENTRATED",
+        "topOwnerName": "Entergy Texas (MISO)",
+        "topOwnerSharePct": 53.8,
+        "top3CombinedSharePct": 78.5
+      },
+      {
+        "zone": "NON_ERCOT_SPP",
+        "attributedOperationalGenMw": 16810,
+        "unattributedOperationalGenMw": 0,
+        "distinctAttributedOwners": 35,
+        "hhiScore": 1780,
+        "hhiMarketStructure": "MODERATELY_CONCENTRATED",
+        "topOwnerName": "Xcel Energy / SPS (SPP)",
+        "topOwnerSharePct": 28.8,
+        "top3CombinedSharePct": 70.5
+      },
+      {
+        "zone": "NORTH",
+        "attributedOperationalGenMw": 67425,
+        "unattributedOperationalGenMw": 6460.3,
+        "distinctAttributedOwners": 155,
+        "hhiScore": 1121,
+        "hhiMarketStructure": "UNCONCENTRATED",
+        "topOwnerName": "Vistra / Luminant",
+        "topOwnerSharePct": 31.8,
+        "top3CombinedSharePct": 41.9
+      },
+      {
+        "zone": "HOUSTON",
+        "attributedOperationalGenMw": 52527.6,
+        "unattributedOperationalGenMw": 3001.2,
+        "distinctAttributedOwners": 104,
+        "hhiScore": 1089,
+        "hhiMarketStructure": "UNCONCENTRATED",
+        "topOwnerName": "NRG Energy",
+        "topOwnerSharePct": 29.3,
+        "top3CombinedSharePct": 46.7
+      },
+      {
+        "zone": "SOUTH",
+        "attributedOperationalGenMw": 49772.2,
+        "unattributedOperationalGenMw": 5215.6,
+        "distinctAttributedOwners": 162,
+        "hhiScore": 682,
+        "hhiMarketStructure": "UNCONCENTRATED",
+        "topOwnerName": "CPS Energy",
+        "topOwnerSharePct": 21.4,
+        "top3CombinedSharePct": 37.9
+      },
+      {
+        "zone": "PANHANDLE",
+        "attributedOperationalGenMw": 8209.4,
+        "unattributedOperationalGenMw": 1216.1,
+        "distinctAttributedOwners": 28,
+        "hhiScore": 462,
+        "hhiMarketStructure": "UNCONCENTRATED",
+        "topOwnerName": "RWE Clean Energy",
+        "topOwnerSharePct": 7.5,
+        "top3CombinedSharePct": 22
+      },
+      {
+        "zone": "WEST",
+        "attributedOperationalGenMw": 40061.7,
+        "unattributedOperationalGenMw": 12757.5,
+        "distinctAttributedOwners": 151,
+        "hhiScore": 219,
+        "hhiMarketStructure": "UNCONCENTRATED",
+        "topOwnerName": "RWE Clean Energy",
+        "topOwnerSharePct": 7,
+        "top3CombinedSharePct": 19.1
+      }
+    ],
+    "top10FleetLeaders": [
+      {
+        "rank": 1,
+        "canonicalParent": "Vistra / Luminant",
+        "operationalGenMw": 23724.3,
+        "pipelineGenMw": 1082.8,
+        "totalGenMw": 24807.1,
+        "operationalSharePct": 9.63,
+        "hhiContributionPoints": 92.71,
+        "facilitiesCount": 24,
+        "zones": [
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 2,
+        "canonicalParent": "NRG Energy",
+        "operationalGenMw": 17353.6,
+        "pipelineGenMw": 1623,
+        "totalGenMw": 18976.6,
+        "operationalSharePct": 7.04,
+        "hhiContributionPoints": 49.61,
+        "facilitiesCount": 16,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "WEST"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 3,
+        "canonicalParent": "CPS Energy",
+        "operationalGenMw": 15583.1,
+        "pipelineGenMw": 0,
+        "totalGenMw": 15583.1,
+        "operationalSharePct": 6.32,
+        "hhiContributionPoints": 40,
+        "facilitiesCount": 21,
+        "zones": [
+          "HOUSTON",
+          "SOUTH"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 4,
+        "canonicalParent": "Constellation / Calpine",
+        "operationalGenMw": 10292.6,
+        "pipelineGenMw": 0,
+        "totalGenMw": 10292.6,
+        "operationalSharePct": 4.18,
+        "hhiContributionPoints": 17.45,
+        "facilitiesCount": 11,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "SOUTH"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 5,
+        "canonicalParent": "RWE Clean Energy",
+        "operationalGenMw": 8151.3,
+        "pipelineGenMw": 1206.8,
+        "totalGenMw": 9358.1,
+        "operationalSharePct": 3.31,
+        "hhiContributionPoints": 10.94,
+        "facilitiesCount": 50,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "PANHANDLE",
+          "SOUTH",
+          "WEST"
+        ],
+        "primaryCategory": "wind"
+      },
+      {
+        "rank": 6,
+        "canonicalParent": "Xcel Energy / SPS (SPP)",
+        "operationalGenMw": 5178.9,
+        "pipelineGenMw": 150,
+        "totalGenMw": 5328.9,
+        "operationalSharePct": 2.1,
+        "hhiContributionPoints": 4.42,
+        "facilitiesCount": 10,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "PANHANDLE"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 7,
+        "canonicalParent": "LCRA TSC",
+        "operationalGenMw": 5067.1,
+        "pipelineGenMw": 0,
+        "totalGenMw": 5067.1,
+        "operationalSharePct": 2.06,
+        "hhiContributionPoints": 4.23,
+        "facilitiesCount": 14,
+        "zones": [
+          "SOUTH"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 8,
+        "canonicalParent": "Entergy Texas (MISO)",
+        "operationalGenMw": 4605.6,
+        "pipelineGenMw": 1532.3,
+        "totalGenMw": 6137.9,
+        "operationalSharePct": 1.87,
+        "hhiContributionPoints": 3.49,
+        "facilitiesCount": 13,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "SOUTH"
+        ],
+        "primaryCategory": "natural_gas"
+      },
+      {
+        "rank": 9,
+        "canonicalParent": "Invenergy",
+        "operationalGenMw": 4323,
+        "pipelineGenMw": 288,
+        "totalGenMw": 4611,
+        "operationalSharePct": 1.75,
+        "hhiContributionPoints": 3.08,
+        "facilitiesCount": 17,
+        "zones": [
+          "NORTH",
+          "PANHANDLE",
+          "WEST"
+        ],
+        "primaryCategory": "solar"
+      },
+      {
+        "rank": 10,
+        "canonicalParent": "AEP / SWEPCO (SPP)",
+        "operationalGenMw": 3665.6,
+        "pipelineGenMw": 450,
+        "totalGenMw": 4115.6,
+        "operationalSharePct": 1.49,
+        "hhiContributionPoints": 2.21,
+        "facilitiesCount": 6,
+        "zones": [
+          "NON_ERCOT_SPP"
+        ],
+        "primaryCategory": "coal"
+      }
+    ],
+    "top10TdspStewards": [
+      {
+        "rank": 1,
+        "tdspOrUtility": "Oncor Electric Delivery",
+        "totalSubstationsAndDcTies": 348,
+        "ehv345PlusHubsCount": 86,
+        "hv138To230HubsCount": 262,
+        "countiesSpannedCount": 65,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 1949,
+        "corridorThermalMva": 789420,
+        "impliedAutotransformerExposureMva": 98760
+      },
+      {
+        "rank": 2,
+        "tdspOrUtility": "CenterPoint Energy",
+        "totalSubstationsAndDcTies": 211,
+        "ehv345PlusHubsCount": 24,
+        "hv138To230HubsCount": 187,
+        "countiesSpannedCount": 13,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NORTH",
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 748,
+        "corridorThermalMva": 263610,
+        "impliedAutotransformerExposureMva": 49460
+      },
+      {
+        "rank": 3,
+        "tdspOrUtility": "AEP Texas / ETT",
+        "totalSubstationsAndDcTies": 127,
+        "ehv345PlusHubsCount": 24,
+        "hv138To230HubsCount": 102,
+        "countiesSpannedCount": 41,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "PANHANDLE",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 499,
+        "corridorThermalMva": 185700,
+        "impliedAutotransformerExposureMva": 34210
+      },
+      {
+        "rank": 4,
+        "tdspOrUtility": "LCRA TSC",
+        "totalSubstationsAndDcTies": 123,
+        "ehv345PlusHubsCount": 18,
+        "hv138To230HubsCount": 105,
+        "countiesSpannedCount": 37,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 3,
+        "corridorThermalMva": 2760,
+        "impliedAutotransformerExposureMva": 29700
+      },
+      {
+        "rank": 5,
+        "tdspOrUtility": "Entergy Texas (MISO)",
+        "totalSubstationsAndDcTies": 100,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 98,
+        "countiesSpannedCount": 17,
+        "zones": [
+          "NON_ERCOT_MISO"
+        ],
+        "corridorsOwnedCount": 242,
+        "corridorThermalMva": 86540,
+        "impliedAutotransformerExposureMva": 18840
+      },
+      {
+        "rank": 6,
+        "tdspOrUtility": "Brazos Electric Power Co-op",
+        "totalSubstationsAndDcTies": 89,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 87,
+        "countiesSpannedCount": 25,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 16860
+      },
+      {
+        "rank": 7,
+        "tdspOrUtility": "TNMP (Texas-New Mexico Power)",
+        "totalSubstationsAndDcTies": 67,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 65,
+        "countiesSpannedCount": 9,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 83,
+        "corridorThermalMva": 25080,
+        "impliedAutotransformerExposureMva": 12900
+      },
+      {
+        "rank": 8,
+        "tdspOrUtility": "Austin Energy",
+        "totalSubstationsAndDcTies": 61,
+        "ehv345PlusHubsCount": 3,
+        "hv138To230HubsCount": 58,
+        "countiesSpannedCount": 4,
+        "zones": [
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 12240
+      },
+      {
+        "rank": 9,
+        "tdspOrUtility": "Pedernales Electric Coop",
+        "totalSubstationsAndDcTies": 41,
+        "ehv345PlusHubsCount": 0,
+        "hv138To230HubsCount": 41,
+        "countiesSpannedCount": 8,
+        "zones": [
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 53,
+        "corridorThermalMva": 19440,
+        "impliedAutotransformerExposureMva": 7380
+      },
+      {
+        "rank": 10,
+        "tdspOrUtility": "Sharyland Utilities",
+        "totalSubstationsAndDcTies": 37,
+        "ehv345PlusHubsCount": 11,
+        "hv138To230HubsCount": 26,
+        "countiesSpannedCount": 16,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "PANHANDLE",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 8,
+        "corridorThermalMva": 7120,
+        "impliedAutotransformerExposureMva": 11280
+      }
+    ]
+  },
+  "countyHazardExposureSummary": {
+    "summary": {
+      "totalTexasCounties": 254,
+      "countiesWithAssetsCount": 254,
+      "extremeExposureCountiesCount": 12,
+      "highExposureCountiesCount": 47,
+      "outOfBoundsSkippedCount": 0,
+      "statewideAvgHazardScore": 39.9
+    },
+    "byHazardBand": [
+      {
+        "hazardBand": "central_hail_convective_solar",
+        "displayName": "Central / I-35 Convective Hail & Solar Tracker",
+        "primaryCountiesCount": 117,
+        "totalExposedGenerationMw": 147863.3,
+        "totalExposedWindMw": 17392.2,
+        "totalExposedSolarMw": 48352.7,
+        "totalExposedThermalNuclearMw": 61745.8,
+        "totalExposedAiLflMw": 19695,
+        "totalEhv345PlusSubs": 308,
+        "avgCompositeHazardScore": 39.9
+      },
+      {
+        "hazardBand": "gulf_coast_hurricane_surge",
+        "displayName": "Gulf Coast Hurricane & Storm Surge",
+        "primaryCountiesCount": 29,
+        "totalExposedGenerationMw": 86443,
+        "totalExposedWindMw": 2592.3,
+        "totalExposedSolarMw": 14203.2,
+        "totalExposedThermalNuclearMw": 57232.8,
+        "totalExposedAiLflMw": 12159,
+        "totalEhv345PlusSubs": 93,
+        "avgCompositeHazardScore": 44.8
+      },
+      {
+        "hazardBand": "permian_freeze_and_heat_derate",
+        "displayName": "Permian / West Gas Freeze-Off & Dry-Bulb AI Heat",
+        "primaryCountiesCount": 58,
+        "totalExposedGenerationMw": 78681.1,
+        "totalExposedWindMw": 26400.1,
+        "totalExposedSolarMw": 29913.6,
+        "totalExposedThermalNuclearMw": 13294.5,
+        "totalExposedAiLflMw": 19702,
+        "totalEhv345PlusSubs": 198,
+        "avgCompositeHazardScore": 41.4
+      },
+      {
+        "hazardBand": "panhandle_wildfire_and_icing",
+        "displayName": "Panhandle / Rolling Plains Wildfire & Ice Storm",
+        "primaryCountiesCount": 47,
+        "totalExposedGenerationMw": 46403.1,
+        "totalExposedWindMw": 12889,
+        "totalExposedSolarMw": 6311,
+        "totalExposedThermalNuclearMw": 25487.4,
+        "totalExposedAiLflMw": 2790,
+        "totalEhv345PlusSubs": 89,
+        "avgCompositeHazardScore": 32.1
+      },
+      {
+        "hazardBand": "urban_flash_flood_vault",
+        "displayName": "Metro CBD Flash Flood & Sub-Grade Vaults",
+        "primaryCountiesCount": 3,
+        "totalExposedGenerationMw": 13192.4,
+        "totalExposedWindMw": 0,
+        "totalExposedSolarMw": 718.3,
+        "totalExposedThermalNuclearMw": 10482.9,
+        "totalExposedAiLflMw": 8869,
+        "totalEhv345PlusSubs": 46,
+        "avgCompositeHazardScore": 83.4
+      }
+    ],
+    "top10HighestRiskCounties": [
+      {
+        "rank": 1,
+        "county": "Harris",
+        "primaryZone": "HOUSTON",
+        "primaryHazardBand": "gulf_coast_hurricane_surge",
+        "compositeHazardScore": 99,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 34,
+        "aiAndLflMw": 6255
+      },
+      {
+        "rank": 2,
+        "county": "Pecos",
+        "primaryZone": "WEST",
+        "primaryHazardBand": "permian_freeze_and_heat_derate",
+        "compositeHazardScore": 93.9,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 11,
+        "aiAndLflMw": 2280
+      },
+      {
+        "rank": 3,
+        "county": "Brazoria",
+        "primaryZone": "HOUSTON",
+        "primaryHazardBand": "gulf_coast_hurricane_surge",
+        "compositeHazardScore": 91.2,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 11,
+        "aiAndLflMw": 1683
+      },
+      {
+        "rank": 4,
+        "county": "Ector",
+        "primaryZone": "WEST",
+        "primaryHazardBand": "permian_freeze_and_heat_derate",
+        "compositeHazardScore": 91,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 13,
+        "aiAndLflMw": 2885
+      },
+      {
+        "rank": 5,
+        "county": "Bexar",
+        "primaryZone": "SOUTH",
+        "primaryHazardBand": "urban_flash_flood_vault",
+        "compositeHazardScore": 89.4,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 7,
+        "aiAndLflMw": 1600
+      },
+      {
+        "rank": 6,
+        "county": "Nolan",
+        "primaryZone": "WEST",
+        "primaryHazardBand": "permian_freeze_and_heat_derate",
+        "compositeHazardScore": 88.3,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 16,
+        "aiAndLflMw": 2000
+      },
+      {
+        "rank": 7,
+        "county": "Ellis",
+        "primaryZone": "NORTH",
+        "primaryHazardBand": "central_hail_convective_solar",
+        "compositeHazardScore": 87.3,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 4,
+        "aiAndLflMw": 4095
+      },
+      {
+        "rank": 8,
+        "county": "Carson",
+        "primaryZone": "PANHANDLE",
+        "primaryHazardBand": "panhandle_wildfire_and_icing",
+        "compositeHazardScore": 84.7,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 11,
+        "aiAndLflMw": 725
+      },
+      {
+        "rank": 9,
+        "county": "Dallas",
+        "primaryZone": "NORTH",
+        "primaryHazardBand": "urban_flash_flood_vault",
+        "compositeHazardScore": 84.5,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 28,
+        "aiAndLflMw": 5385
+      },
+      {
+        "rank": 10,
+        "county": "El Paso",
+        "primaryZone": "NON_ERCOT_WECC",
+        "primaryHazardBand": "permian_freeze_and_heat_derate",
+        "compositeHazardScore": 77.3,
+        "hazardTier": "EXTREME_EXPOSURE",
+        "ehv345PlusSubsCount": 6,
+        "aiAndLflMw": 1500
+      }
+    ]
+  },
   "eiaTelemetryStatus": {
     "status": "http_error",
     "httpStatus": 403,
-    "errorCode": "API_KEY_INVALID",
+    "errorCode": "key_required",
     "generatedAt": "2026-12-18T08:02:54.296Z",
     "respondentsQueried": [
       "ERCO",

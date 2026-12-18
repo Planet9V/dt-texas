@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:05:19.796Z",
+  "generatedAt": "2026-12-18T08:17:29.389Z",
   "statewideTotals": {
     "operationalWindMw": 54622.1,
     "operationalSolarMw": 60711,
@@ -10,8 +10,8 @@
     "pipelineBessMw": 24994.2,
     "pipelineBessMwhWithImputed2h": 66454.4,
     "bessToRenewableMwPct": 17.8,
-    "estimatedAnnualCurtailedGwh": 34978.2,
-    "estimatedBessRecoverableGwh": 6034.5
+    "estimatedAnnualCurtailedGwh": 35956.5,
+    "estimatedBessRecoverableGwh": 6866.1
   },
   "byZone": [
     {
@@ -93,9 +93,9 @@
       "bessToRenewableMwPct": 22.3,
       "renewableToEhvExportRatio": 0.24,
       "estimatedAnnualRenewableGenGwh": 65223,
-      "estimatedCurtailmentRatePct": 1.9,
-      "estimatedAnnualCurtailedGwh": 1207.3,
-      "estimatedBessRecoverableGwh": 1026.2,
+      "estimatedCurtailmentRatePct": 3.4,
+      "estimatedAnnualCurtailedGwh": 2185.6,
+      "estimatedBessRecoverableGwh": 1857.8,
       "curtailmentAndStorageStatus": "BALANCED_GROWTH"
     },
     {

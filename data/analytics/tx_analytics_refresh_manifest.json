@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T08:05:20.483Z",
-  "totalDurationMs": 6910,
-  "stagesPassed": 20,
+  "generatedAt": "2026-12-18T08:17:30.207Z",
+  "totalDurationMs": 6822,
+  "stagesPassed": 23,
   "stagesFailed": 0,
-  "stagesTotal": 20,
-  "bundleBytes": 89514,
+  "stagesTotal": 23,
+  "bundleBytes": 111164,
   "bundleWithin150KbLimit": true,
   "stages": [
     {
       "key": "county-audit",
       "label": "254-County Coverage Audit",
       "status": "PASS",
-      "durationMs": 2288,
+      "durationMs": 2233,
       "outputArtifact": "stdout (in-memory)",
       "summary": "254/254 spatial, 254/254 direct"
     },
@@ -19,15 +19,15 @@
       "key": "network-analytics",
       "label": "8-Zone Network Summary",
       "status": "PASS",
-      "durationMs": 252,
+      "durationMs": 212,
       "outputArtifact": "data/analytics/tx_network_summary.json",
-      "summary": "7959 assets, 372,583.05 MW gen, Top=Venus"
+      "summary": "7960 assets, 372,583.05 MW gen, Top=Venus"
     },
     {
       "key": "dedup",
       "label": "Cross-Source Entity Resolution",
       "status": "PASS",
-      "durationMs": 136,
+      "durationMs": 124,
       "outputArtifact": "data/analytics/tx_entity_resolution.json",
       "summary": "1340 clusters (1295 HIFLD<->OSM, 33 EIA<->USGS)"
     },
@@ -35,15 +35,15 @@
       "key": "graph-integrity",
       "label": "BFS Graph Integrity Audit",
       "status": "PASS",
-      "durationMs": 262,
+      "durationMs": 222,
       "outputArtifact": "data/analytics/tx_graph_audit.json",
-      "summary": "backbone=3312 nodes, yardBridged=73.8%, DER=100%"
+      "summary": "backbone=3312 nodes, yardBridged=73.79%, DER=100%"
     },
     {
       "key": "operator-rollup",
       "label": "Operator Portfolio Rollup",
       "status": "PASS",
-      "durationMs": 119,
+      "durationMs": 125,
       "outputArtifact": "data/analytics/tx_operator_portfolios.json",
       "summary": "961 canonical operators (#1 Oncor Electric Delivery)"
     },
@@ -51,7 +51,7 @@
       "key": "gen-proximity",
       "label": "Generation Proximity Audit",
       "status": "PASS",
-      "durationMs": 1497,
+      "durationMs": 1355,
       "outputArtifact": "data/analytics/tx_generation_proximity.json",
       "summary": "1733 plants, median=11.39km, stranded>30km=200"
     },
@@ -59,23 +59,23 @@
       "key": "substation-hosting",
       "label": ">=138kV LFL/BESS Hosting Rank",
       "status": "PASS",
-      "durationMs": 364,
+      "durationMs": 371,
       "outputArtifact": "data/analytics/tx_substation_lfl_hosting.json",
-      "summary": "5004 subs, avg=744MW (#1 Parish)"
+      "summary": "5005 subs, avg=722MW (#1 Parish)"
     },
     {
       "key": "imagery-coverage",
       "label": "Imagery & GeoJSON/KML Parity",
       "status": "PASS",
-      "durationMs": 413,
+      "durationMs": 446,
       "outputArtifact": "data/analytics/tx_imagery_coverage.json",
-      "summary": "7959/7959 views, geoParity=true"
+      "summary": "7960/7960 views, geoParity=true"
     },
     {
       "key": "seams-boundary",
       "label": "Grid Seams & HVDC Ties Audit",
       "status": "PASS",
-      "durationMs": 101,
+      "durationMs": 103,
       "outputArtifact": "data/analytics/tx_seams_boundary_audit.json",
       "summary": "1106MW ops -> 5606MW planned, 64 cross-seam"
     },
@@ -91,7 +91,7 @@
       "key": "tdsp-ami",
       "label": "TDSP / Co-op & Smart Meter AMI",
       "status": "PASS",
-      "durationMs": 133,
+      "durationMs": 139,
       "outputArtifact": "data/analytics/tx_tdsp_ami_audit.json",
       "summary": "99.43% AMI (7 TDSPs, 15 co-op/munis)"
     },
@@ -99,17 +99,17 @@
       "key": "quality-provenance",
       "label": "Corpus QA & Provenance Audit",
       "status": "PASS",
-      "durationMs": 127,
+      "durationMs": 155,
       "outputArtifact": "data/analytics/tx_quality_and_provenance_audit.json",
-      "summary": "128/128 branches, 88 hosts, gates=true"
+      "summary": "140/140 branches, 94 hosts, gates=true"
     },
     {
       "key": "lfl-concentration",
       "label": "254-County LFL Concentration",
       "status": "PASS",
-      "durationMs": 109,
+      "durationMs": 110,
       "outputArtifact": "data/analytics/tx_lfl_concentration.json",
-      "summary": "44/254 counties, 54,578 MW (12 CRITICAL)"
+      "summary": "44/254 counties, 54,898 MW (12 CRITICAL)"
     },
     {
       "key": "layered-kml",
@@ -117,21 +117,21 @@
       "status": "PASS",
       "durationMs": 290,
       "outputArtifact": "data/analytics/tx_kml_layer_manifest.json",
-      "summary": "5 layers, 5618 placemarks, valid=true"
+      "summary": "5 layers, 5623 placemarks, valid=true"
     },
     {
       "key": "curtailment-bess",
       "label": "Wind/Solar Curtailment & BESS Saturation",
       "status": "PASS",
-      "durationMs": 88,
+      "durationMs": 75,
       "outputArtifact": "data/analytics/tx_curtailment_and_bess_audit.json",
-      "summary": "W+S=115,333.1MW vs BESS=20,572.9MW (17.8%), curtailed=34,978.2GWh/yr"
+      "summary": "W+S=115,333.1MW vs BESS=20,572.9MW (17.8%), curtailed=35,956.5GWh/yr"
     },
     {
       "key": "gas-water-nexus",
       "label": "Gas-Electric & Cooling-Water Basin Nexus",
       "status": "PASS",
-      "durationMs": 74,
+      "durationMs": 64,
       "outputArtifact": "data/analytics/tx_gas_water_nexus_audit.json",
       "summary": "445 thermal plants, drought=20,658.2MW, freezeOff=30,769.3MW, AI water=54,799.3Mgal/yr"
     },
@@ -139,33 +139,57 @@
       "key": "queue-tef",
       "label": "Queue Attrition, TxEF & SB 6 Security Audit",
       "status": "PASS",
-      "durationMs": 81,
+      "durationMs": 67,
       "outputArtifact": "data/analytics/tx_queue_and_tef_audit.json",
-      "summary": "pipeline=97,272.6MW (attrition 54.7%), TxEF=5,700MW, LPT backlog=176,339.6MVA"
+      "summary": "pipeline=97,272.6MW (attrition 54.7%), TxEF=5,700MW, LPT backlog=176,707.6MVA"
     },
     {
       "key": "transmission-gtc",
       "label": "Transmission Bottleneck & GTC Interfaces",
       "status": "PASS",
-      "durationMs": 177,
+      "durationMs": 127,
       "outputArtifact": "data/analytics/tx_transmission_gtc_audit.json",
       "summary": "5030 corridors, radial=20.5%, 14 inter-zone pairs, 7 GTCs"
+    },
+    {
+      "key": "seam-reconciliation",
+      "label": "EIA-930 4-BA & Jan 2025 BAT Seam Recon",
+      "status": "PASS",
+      "durationMs": 68,
+      "outputArtifact": "data/analytics/tx_seam_reconciliation_audit.json",
+      "summary": "4 BAs, opBESS=20,572.9MW, HVDC=1106->5606MW, crossSeam=65"
+    },
+    {
+      "key": "ownership-supplychain",
+      "label": "Fleet Ownership HHI & TDSP Stewardship",
+      "status": "PASS",
+      "durationMs": 110,
+      "outputArtifact": "data/analytics/tx_ownership_and_supplychain_audit.json",
+      "summary": "HHI=250 (UNCONCENTRATED), 767 owners, #1=Vistra / Luminant"
+    },
+    {
+      "key": "county-hazard",
+      "label": "254-County Extreme-Weather Hazard Audit",
+      "status": "PASS",
+      "durationMs": 52,
+      "outputArtifact": "data/analytics/tx_county_hazard_exposure.json",
+      "summary": "254/254 counties, EXTREME=12, HIGH=47, #1=Harris (99)"
     },
     {
       "key": "pypsa-matpower-cli",
       "label": "PyPSA + MATPOWER CLI Export",
       "status": "PASS",
-      "durationMs": 319,
+      "durationMs": 295,
       "outputArtifact": "data/sim/case_dt_texas_alltx.m",
-      "summary": "6646 buses, 4734 lines, 1716 gens, 0 loops/zero-X"
+      "summary": "6647 buses, 4734 lines, 1716 gens, 0 loops/zero-X"
     },
     {
       "key": "tx-analytics-bundle",
       "label": "Compact Unified Bundle (<150KB)",
       "status": "PASS",
-      "durationMs": 35,
+      "durationMs": 34,
       "outputArtifact": "data/analytics/tx_corpus_analytics_bundle.json",
-      "summary": "87.4 KB (< 150 KB cap)"
+      "summary": "108.6 KB (< 150 KB cap)"
     }
   ]
 }

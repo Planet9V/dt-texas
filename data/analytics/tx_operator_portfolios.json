@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:05:16.628Z",
+  "generatedAt": "2026-12-18T08:17:26.300Z",
   "totalDistinctCanonicalOperators": 961,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -91,18 +91,18 @@
         "distribution",
         "transmission"
       ],
-      "totalEntities": 966,
+      "totalEntities": 967,
       "generationFacilities": 0,
       "substationAndDcTieCount": 211,
       "corridorCount": 748,
-      "derAndLflCount": 7,
+      "derAndLflCount": 8,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 263610,
       "corridorTotalKm": 6104.25,
-      "derAndLflTotalMw": 6113,
-      "flexibleCurtailableMw": 1057,
+      "derAndLflTotalMw": 6338,
+      "flexibleCurtailableMw": 1102,
       "countiesServedCount": 13,
       "countiesServed": [
         "Austin",
@@ -421,9 +421,9 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 356,
+      "totalEntities": 357,
       "generationFacilities": 13,
-      "substationAndDcTieCount": 99,
+      "substationAndDcTieCount": 100,
       "corridorCount": 242,
       "derAndLflCount": 2,
       "totalGenerationMw": 6137.9,
@@ -467,6 +467,7 @@
         "Entergy",
         "Entergy Louisiana LLC",
         "Entergy Texas",
+        "Entergy Texas / Golden Pass LNG / Port Arthur LNG",
         "Entergy Texas Inc.",
         "Entergy Texas, Inc.",
         "NeuVentus / Enbridge Moss Bluff Hub / Entergy TX"
@@ -534,6 +535,52 @@
     },
     {
       "rank": 10,
+      "canonicalOperator": "Constellation / Calpine",
+      "roles": [
+        "ai_lfl",
+        "generation"
+      ],
+      "totalEntities": 12,
+      "generationFacilities": 11,
+      "substationAndDcTieCount": 0,
+      "corridorCount": 0,
+      "derAndLflCount": 1,
+      "totalGenerationMw": 10292.6,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {
+        "natural_gas": 10292.6
+      },
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 95,
+      "flexibleCurtailableMw": 25,
+      "countiesServedCount": 7,
+      "countiesServed": [
+        "Chambers",
+        "Freestone",
+        "Harris",
+        "Hidalgo",
+        "Hood",
+        "Tarrant",
+        "Wharton"
+      ],
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH"
+      ],
+      "rawAliases": [
+        "Calpine / Constellation",
+        "Calpine / Constellation Energy",
+        "Calpine Corp - Hidalgo",
+        "Calpine Corp-Magic Valley",
+        "Calpine Corporation / ExxonMobil Low Carbon Solutions",
+        "Constellation Power, Inc",
+        "Deer Park Refining / Calpine"
+      ]
+    },
+    {
+      "rank": 11,
       "canonicalOperator": "NextEra Energy",
       "roles": [
         "ai_lfl",
@@ -592,50 +639,6 @@
         "NextEra Energy Resources - ERCOT",
         "NextEra Wolf Ridge LLC",
         "Related Digital / NextEra Energy / Lewis Energy"
-      ]
-    },
-    {
-      "rank": 11,
-      "canonicalOperator": "Constellation / Calpine",
-      "roles": [
-        "generation"
-      ],
-      "totalEntities": 11,
-      "generationFacilities": 11,
-      "substationAndDcTieCount": 0,
-      "corridorCount": 0,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 10292.6,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {
-        "natural_gas": 10292.6
-      },
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 7,
-      "countiesServed": [
-        "Chambers",
-        "Freestone",
-        "Harris",
-        "Hidalgo",
-        "Hood",
-        "Tarrant",
-        "Wharton"
-      ],
-      "zones": [
-        "HOUSTON",
-        "NORTH",
-        "SOUTH"
-      ],
-      "rawAliases": [
-        "Calpine / Constellation",
-        "Calpine / Constellation Energy",
-        "Calpine Corp - Hidalgo",
-        "Calpine Corp-Magic Valley",
-        "Constellation Power, Inc",
-        "Deer Park Refining / Calpine"
       ]
     },
     {

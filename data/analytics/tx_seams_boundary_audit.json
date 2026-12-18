@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:05:19.004Z",
+  "generatedAt": "2026-12-18T08:17:28.575Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -244,16 +244,16 @@
         "Deep East Texas EC",
         "Sam Rayburn G&T"
       ],
-      "substationCount": 438,
+      "substationCount": 439,
       "substationsByKv": {
         "138 kV": 308,
         "69 kV": 74,
-        "230 kV": 42,
+        "230 kV": 43,
         "345 kV": 6,
         "500 kV": 4,
         "115 kV": 4
       },
-      "ehvSubstationsGe230Kv": 52,
+      "ehvSubstationsGe230Kv": 53,
       "subtransSharePctLe115Kv": 17.8,
       "generationCount": 30,
       "totalGenerationMw": 10040.1,

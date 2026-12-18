@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:05:16.095Z",
+  "generatedAt": "2026-12-18T08:17:25.813Z",
   "totals": {
-    "fixedAssets": 7959,
+    "fixedAssets": 7960,
     "corridors": 5033,
-    "derAndLoads": 102,
+    "derAndLoads": 104,
     "totalGenerationMw": 372583.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 54578,
+    "totalAiLflMw": 54898,
     "coveredCounties": 254
   },
   "zones": [
@@ -127,10 +127,10 @@
       "corridorCount": 782,
       "corridorTotalMva": 274700,
       "corridorTotalKm": 6796.69,
-      "derAndLflCount": 16,
-      "derAndLflMw": 9399,
-      "aiDatacenterLflMw": 7153,
-      "flexibleCurtailableMw": 2627
+      "derAndLflCount": 18,
+      "derAndLflMw": 9719,
+      "aiDatacenterLflMw": 7473,
+      "flexibleCurtailableMw": 2697
     },
     {
       "zone": "WEST",
@@ -367,8 +367,8 @@
     {
       "zone": "NON_ERCOT_MISO",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 468,
-      "substationCount": 438,
+      "fixedAssetsCount": 469,
+      "substationCount": 439,
       "dcTieCount": 0,
       "gasHubCount": 0,
       "generatorFacilitiesCount": 30,
@@ -383,8 +383,8 @@
           "mw": 1280.8
         },
         "substation": {
-          "count": 438,
-          "mw": 0
+          "count": 439,
+          "mw": 900
         },
         "natural_gas": {
           "count": 18,
@@ -1035,6 +1035,25 @@
     },
     {
       "rank": 32,
+      "id": "hifld-sub-300463",
+      "name": "Dow Velasco",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Brazoria",
+      "voltageKv": 345,
+      "lat": 28.98593,
+      "lon": -95.35814,
+      "connectedCorridorCount": 10,
+      "connectedCorridorMva": 6480,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 1,
+      "directLinkedDerLflMw": 498,
+      "nearbyAiLflCount15Km": 4,
+      "nearbyAiLflMw15Km": 1683,
+      "compositeExposureScore": 9004.5
+    },
+    {
+      "rank": 33,
       "id": "hifld-sub-307106",
       "name": "Arlington 345 kV Substation (HIFLD #307106)",
       "category": "substation",
@@ -1053,7 +1072,7 @@
       "compositeExposureScore": 9000
     },
     {
-      "rank": 33,
+      "rank": 34,
       "id": "hifld-sub-304964",
       "name": "Cagnon Road",
       "category": "substation",
@@ -1072,7 +1091,7 @@
       "compositeExposureScore": 8925
     },
     {
-      "rank": 34,
+      "rank": 35,
       "id": "hifld-sub-300812",
       "name": "Colorado City 345 kV Substation (HIFLD #300812)",
       "category": "substation",
@@ -1091,7 +1110,7 @@
       "compositeExposureScore": 8880
     },
     {
-      "rank": 35,
+      "rank": 36,
       "id": "hifld-sub-302968",
       "name": "Skyline",
       "category": "substation",
@@ -1110,7 +1129,7 @@
       "compositeExposureScore": 8800
     },
     {
-      "rank": 36,
+      "rank": 37,
       "id": "hifld-sub-307083",
       "name": "Moss Switchyard",
       "category": "substation",
@@ -1129,7 +1148,7 @@
       "compositeExposureScore": 8720
     },
     {
-      "rank": 37,
+      "rank": 38,
       "id": "hifld-sub-301020",
       "name": "Scurry",
       "category": "substation",
@@ -1148,7 +1167,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 38,
+      "rank": 39,
       "id": "hifld-sub-304015",
       "name": "Graham 345 kV Substation (HIFLD #304015)",
       "category": "substation",
@@ -1167,7 +1186,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 39,
+      "rank": 40,
       "id": "hifld-sub-310452",
       "name": "Edith Clark",
       "category": "substation",
@@ -1184,25 +1203,6 @@
       "nearbyAiLflCount15Km": 0,
       "nearbyAiLflMw15Km": 0,
       "compositeExposureScore": 8680
-    },
-    {
-      "rank": 40,
-      "id": "hifld-sub-300463",
-      "name": "Dow Velasco",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Brazoria",
-      "voltageKv": 345,
-      "lat": 28.98593,
-      "lon": -95.35814,
-      "connectedCorridorCount": 10,
-      "connectedCorridorMva": 6480,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 1,
-      "directLinkedDerLflMw": 498,
-      "nearbyAiLflCount15Km": 3,
-      "nearbyAiLflMw15Km": 1458,
-      "compositeExposureScore": 8667
     },
     {
       "rank": 41,
@@ -1301,6 +1301,25 @@
     },
     {
       "rank": 46,
+      "id": "hifld-sub-302357",
+      "name": "Cedar Bayou Plant",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Chambers",
+      "voltageKv": 345,
+      "lat": 29.74806,
+      "lon": -94.9249,
+      "connectedCorridorCount": 15,
+      "connectedCorridorMva": 7880,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 335,
+      "compositeExposureScore": 8382.5
+    },
+    {
+      "rank": 47,
       "id": "hifld-sub-306109",
       "name": "Anna",
       "category": "substation",
@@ -1317,25 +1336,6 @@
       "nearbyAiLflCount15Km": 0,
       "nearbyAiLflMw15Km": 0,
       "compositeExposureScore": 8320
-    },
-    {
-      "rank": 47,
-      "id": "hifld-sub-302357",
-      "name": "Cedar Bayou Plant",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Chambers",
-      "voltageKv": 345,
-      "lat": 29.74806,
-      "lon": -94.9249,
-      "connectedCorridorCount": 15,
-      "connectedCorridorMva": 7880,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 1,
-      "nearbyAiLflMw15Km": 240,
-      "compositeExposureScore": 8240
     },
     {
       "rank": 48,

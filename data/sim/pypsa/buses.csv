@@ -6618,6 +6618,7 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-sub-childress-hyper-345",230,AC,-100.22700,34.41950,US-TX,PANHANDLE
 "bus-tx-sub-clearcrossing",345,AC,-99.73400,33.15180,US-TX,WEST
 "bus-tx-sub-cowpen",345,AC,-102.89270,31.59430,US-TX,WEST
+"bus-tx-sub-golden-pass-sabine-230",230,AC,-93.92450,29.76620,US-TX,NON_ERCOT_MISO
 "bus-tx-sub-hemphill-canadian",115,AC,-100.38210,35.91280,US-TX,NON_ERCOT_SPP
 "bus-tx-sub-howard",765,AC,-98.61200,29.26500,US-TX,SOUTH
 "bus-tx-sub-hudspeth-northbliss",115,AC,-105.90500,31.82500,US-TX,NON_ERCOT_WECC

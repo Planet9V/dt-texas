@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:05:19.870Z",
+  "generatedAt": "2026-12-18T08:17:29.452Z",
   "statewideTotals": {
     "totalThermalNuclearFacilities": 445,
     "totalThermalNuclearMw": 166460.4,
@@ -9,7 +9,7 @@
     "gasPlantsOver50KmStrandedMw": 82116.6,
     "saltCavernStorageBcf": 90.75,
     "saltCavernPeakWithdrawalBcfd": 4.48,
-    "lngElectrificationLoadMw": 3100,
+    "lngElectrificationLoadMw": 3325,
     "aiDatacentersAudited": 40,
     "aiDatacenterTotalMw": 37815,
     "closedLoopOrAirCooledAiMw": 18140,
@@ -132,7 +132,7 @@
       "aiDatacenterMw": 2400,
       "estimatedAiWaterUseMgalYr": 3375.4,
       "assumedAiWueLitersPerKwh": 0.71,
-      "lngAndSaltCavernLoadMw": 700
+      "lngAndSaltCavernLoadMw": 925
     },
     {
       "basin": "SAN_JACINTO_GALVESTON_BAY",

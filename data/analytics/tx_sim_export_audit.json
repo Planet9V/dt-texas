@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T08:05:20.358Z",
+  "generatedAt": "2026-12-18T08:17:30.079Z",
   "convention": "TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA",
   "baseMva": 100,
   "slackBusNumber": 7609,
   "summary": {
-    "busCount": 6646,
+    "busCount": 6647,
     "acBranchCount": 4734,
     "dcLinkCount": 1,
     "gasLinkCount": 3,
     "generatorCount": 1716,
-    "derLoadCount": 102,
+    "derLoadCount": 104,
     "totalGenCapacityMw": 369820.3,
     "totalStorageMwh": 100830,
     "totalBaseLoadMw": 78178,
-    "totalDerAndDcLoadMw": 62895,
-    "totalCurtailableMw": 13633
+    "totalDerAndDcLoadMw": 63215,
+    "totalCurtailableMw": 13703
   },
   "integrityChecks": {
     "slackBusCount": 1,
-    "acBusesCount": 6643,
+    "acBusesCount": 6644,
     "gasBusesCount": 3,
     "pypsaGeneratorsCount": 1292,
     "pypsaStorageUnitsCount": 424,
@@ -42,7 +42,7 @@
       "genCapacityMw": 67131.7,
       "storageMwh": 18805.2,
       "basePdMw": 24880,
-      "derLoadMw": 9399,
+      "derLoadMw": 9719,
       "branches": 762
     },
     "SOUTH": {
@@ -55,7 +55,7 @@
       "branches": 1051
     },
     "NON_ERCOT_MISO": {
-      "buses": 456,
+      "buses": 457,
       "generators": 27,
       "genCapacityMw": 9880.4,
       "storageMwh": 0,
@@ -103,8 +103,8 @@
   "exportedFiles": [
     {
       "file": "data/sim/pypsa/buses.csv",
-      "rowsOrLines": 6647,
-      "bytes": 422474
+      "rowsOrLines": 6648,
+      "bytes": 422557
     },
     {
       "file": "data/sim/pypsa/lines.csv",
@@ -118,8 +118,8 @@
     },
     {
       "file": "data/sim/pypsa/loads.csv",
-      "rowsOrLines": 103,
-      "bytes": 7435
+      "rowsOrLines": 105,
+      "bytes": 7594
     },
     {
       "file": "data/sim/pypsa/storage_units.csv",
@@ -133,8 +133,8 @@
     },
     {
       "file": "data/sim/case_dt_texas_alltx.m",
-      "rowsOrLines": 13116,
-      "bytes": 1208880
+      "rowsOrLines": 13117,
+      "bytes": 1209013
     }
   ]
 }

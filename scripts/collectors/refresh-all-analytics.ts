@@ -38,6 +38,9 @@ import { runBessAndRenewableCurtailmentAudit } from './tx-bess-and-renewable-cur
 import { runGasWaterNexusAudit } from './tx-gas-water-nexus-audit.ts';
 import { runQueueDropoutAndTefAudit } from './tx-ercot-queue-dropout-and-tef-audit.ts';
 import { runTransmissionBottleneckAndGtcAudit } from './tx-transmission-bottleneck-and-gtc-audit.ts';
+import { runEia930SeamReconciliationAudit } from './tx-eia930-seam-hourly-reconciliation-audit.ts';
+import { runOwnershipAndSupplyChainAudit } from './tx-facility-ownership-and-supplychain-audit.ts';
+import { runCountyHazardExposureAudit } from './tx-county-weather-and-hazard-exposure-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -232,6 +235,33 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runTransmissionBottleneckAndGtcAudit();
       return `${r.networkTotals.electricCorridorsAudited} corridors, radial=${r.networkTotals.statewideRadialSpurSharePct}%, ${r.networkTotals.interZoneInterfacesCount} inter-zone pairs, ${r.canonicalGtcInterfaces.length} GTCs`;
+    },
+  },
+  {
+    key: 'seam-reconciliation',
+    label: 'EIA-930 4-BA & Jan 2025 BAT Seam Recon',
+    outputArtifact: 'data/analytics/tx_seam_reconciliation_audit.json',
+    run: () => {
+      const r = runEia930SeamReconciliationAudit();
+      return `4 BAs, opBESS=${r.jan2025BatteryTaxonomySummary.operationalBessMwTotal.toLocaleString()}MW, HVDC=${r.intertieAndSeamSummary.operationalAsyncHvdcVftMw}->${r.intertieAndSeamSummary.postExpansionAsyncHvdcMw}MW, crossSeam=${r.intertieAndSeamSummary.totalCrossSeamBoundaryCorridors}`;
+    },
+  },
+  {
+    key: 'ownership-supplychain',
+    label: 'Fleet Ownership HHI & TDSP Stewardship',
+    outputArtifact: 'data/analytics/tx_ownership_and_supplychain_audit.json',
+    run: () => {
+      const r = runOwnershipAndSupplyChainAudit();
+      return `HHI=${r.statewideGenerationHhi.statewideHhiScore} (${r.statewideGenerationHhi.hhiMarketStructure}), ${r.statewideGenerationHhi.distinctAttributedGenOwners} owners, #1=${r.top25GenerationFleetLeaders[0]?.canonicalParent}`;
+    },
+  },
+  {
+    key: 'county-hazard',
+    label: '254-County Extreme-Weather Hazard Audit',
+    outputArtifact: 'data/analytics/tx_county_hazard_exposure.json',
+    run: () => {
+      const r = runCountyHazardExposureAudit();
+      return `254/254 counties, EXTREME=${r.summary.extremeExposureCountiesCount}, HIGH=${r.summary.highExposureCountiesCount}, #1=${r.top25HighestRiskCounties[0]?.county} (${r.top25HighestRiskCounties[0]?.compositeHazardScore})`;
     },
   },
   {

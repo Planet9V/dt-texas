@@ -54,6 +54,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-aws-eagle-boling-wharton","bus-hifld-sub-302284",600,60,ai_datacenter
 "load-ind-bayou-bend-ccs-chambers","bus-hifld-sub-300404",240,30,industrial_load
 "load-ind-brownsville-lng","bus-tx-sub-lapalma",850,120,industrial_load
+"load-ind-calpine-baytown-ccs-2mta","bus-hifld-sub-300404",95,25,industrial_load
 "load-ind-cc-desal-cluster","bus-hifld-sub-300262",45,15,industrial_load
 "load-ind-corpus-lng","bus-tx-sub-lonhill",420,50,industrial_load
 "load-ind-delaware-oilfield","bus-hifld-sub-302987",5032,450,industrial_load
@@ -62,6 +63,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-encore-altamesa-rosita","bus-hifld-sub-307608",18,3,industrial_load
 "load-ind-formosa-point-comfort","bus-hifld-sub-301247",420,85,industrial_load
 "load-ind-freeport-airliquide-electrolyzer","bus-hifld-sub-300917",260,90,industrial_load
+"load-ind-freeport-elng-train4","bus-hifld-sub-300129",225,45,industrial_load
 "load-ind-freeport-lng","bus-tx-gas-waparish",700,150,industrial_load
 "load-ind-goldenpass-portarthur-lng","bus-tx-gas-montgomery-miso",650,80,industrial_load
 "load-ind-hyvelocity-labrador","bus-hifld-sub-300013",320,45,industrial_load

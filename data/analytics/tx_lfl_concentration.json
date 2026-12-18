@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:05:19.416Z",
+  "generatedAt": "2026-12-18T08:17:29.022Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithLflCount": 44,
-    "totalLflProjects": 76,
-    "totalLflMw": 54578,
+    "totalLflProjects": 78,
+    "totalLflMw": 54898,
     "activeEnergizedLflMw": 15451,
-    "queuedOrConstructionLflMw": 39127,
+    "queuedOrConstructionLflMw": 39447,
     "aiHyperscaleMw": 37815,
-    "industrialCryptoMw": 16763,
-    "flexibleCurtailableMw": 10615,
-    "curtailableSharePct": 19.4,
+    "industrialCryptoMw": 17083,
+    "flexibleCurtailableMw": 10685,
+    "curtailableSharePct": 19.5,
     "criticalConcentrationCountiesCount": 12,
     "highConcentrationCountiesCount": 18,
     "totalSaturationRiskCorridors": 123,
@@ -26,11 +26,11 @@
       },
       "HOUSTON": {
         "countiesWithLfl": 6,
-        "lflProjectsCount": 10,
-        "totalLflMw": 7153,
+        "lflProjectsCount": 12,
+        "totalLflMw": 7473,
         "activeEnergizedLflMw": 2593,
-        "queuedOrConstructionLflMw": 4560,
-        "flexibleCurtailableMw": 1382
+        "queuedOrConstructionLflMw": 4880,
+        "flexibleCurtailableMw": 1452
       },
       "WEST": {
         "countiesWithLfl": 8,
@@ -162,7 +162,7 @@
       "linkedCorridorsCount": 42,
       "linkedCorridorMva": 24640,
       "localOperationalGenMw": 4381.4,
-      "estimatedHostingHeadroomMw": 4306,
+      "estimatedHostingHeadroomMw": 4196,
       "concentrationRatio": 0.47,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -214,7 +214,7 @@
       "linkedCorridorsCount": 550,
       "linkedCorridorMva": 191340,
       "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6878,
+      "estimatedHostingHeadroomMw": 6835,
       "concentrationRatio": 0.06,
       "saturationRiskCorridorsCount": 3,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -479,6 +479,58 @@
     },
     {
       "rank": 11,
+      "county": "Brazoria",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 4,
+      "activeEnergizedLflMw": 1458,
+      "queuedOrConstructionLflMw": 225,
+      "totalLflMw": 1683,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 1683,
+      "flexibleCurtailableMw": 445,
+      "curtailableSharePct": 26.4,
+      "substationsGe138KvCount": 122,
+      "substations345KvPlusCount": 11,
+      "linkedCorridorsCount": 106,
+      "linkedCorridorMva": 39800,
+      "localOperationalGenMw": 7294.2,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.12,
+      "saturationRiskCorridorsCount": 7,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-ind-freeport-lng",
+          "name": "Freeport LNG Electric-Drive Liquefaction Terminal (Quintana Island, ~700 MW)",
+          "loadType": "industrial_load",
+          "mw": 700,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-dow-freeport-chp",
+          "name": "Dow Freeport Oyster Creek Chemical Complex & Net-Export CHP Hub (Brazoria Co.)",
+          "loadType": "industrial_load",
+          "mw": 498,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-freeport-airliquide-electrolyzer",
+          "name": "Freeport / Brazoria Gulf Coast Electrolyzer & Industrial Cryo Hub",
+          "loadType": "industrial_load",
+          "mw": 260,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-freeport-elng-train4",
+          "name": "Freeport LNG Train 4 All-Electric Expansion (15.3 -> 20.4 MTPA, Brazoria Co.)",
+          "loadType": "industrial_load",
+          "mw": 225,
+          "queueStatus": "planned"
+        }
+      ]
+    },
+    {
+      "rank": 12,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -523,7 +575,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 13,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "lflProjectsCount": 2,
@@ -557,51 +609,6 @@
           "loadType": "ai_datacenter",
           "mw": 500,
           "queueStatus": "planned"
-        }
-      ]
-    },
-    {
-      "rank": 13,
-      "county": "Brazoria",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 3,
-      "activeEnergizedLflMw": 1458,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 1458,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 1458,
-      "flexibleCurtailableMw": 400,
-      "curtailableSharePct": 27.4,
-      "substationsGe138KvCount": 122,
-      "substations345KvPlusCount": 11,
-      "linkedCorridorsCount": 106,
-      "linkedCorridorMva": 39800,
-      "localOperationalGenMw": 7294.2,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.1,
-      "saturationRiskCorridorsCount": 7,
-      "saturationTier": "HIGH_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-ind-freeport-lng",
-          "name": "Freeport LNG Electric-Drive Liquefaction Terminal (Quintana Island, ~700 MW)",
-          "loadType": "industrial_load",
-          "mw": 700,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-dow-freeport-chp",
-          "name": "Dow Freeport Oyster Creek Chemical Complex & Net-Export CHP Hub (Brazoria Co.)",
-          "loadType": "industrial_load",
-          "mw": 498,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-freeport-airliquide-electrolyzer",
-          "name": "Freeport / Brazoria Gulf Coast Electrolyzer & Industrial Cryo Hub",
-          "loadType": "industrial_load",
-          "mw": 260,
-          "queueStatus": "energized"
         }
       ]
     },
@@ -719,7 +726,7 @@
       "linkedCorridorsCount": 10,
       "linkedCorridorMva": 11080,
       "localOperationalGenMw": 4830,
-      "estimatedHostingHeadroomMw": 4702,
+      "estimatedHostingHeadroomMw": 4592,
       "concentrationRatio": 0.31,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -814,7 +821,7 @@
       "industrialCryptoLflMw": 970,
       "flexibleCurtailableMw": 125,
       "curtailableSharePct": 12.9,
-      "substationsGe138KvCount": 83,
+      "substationsGe138KvCount": 84,
       "substations345KvPlusCount": 1,
       "linkedCorridorsCount": 118,
       "linkedCorridorMva": 40060,
@@ -857,7 +864,7 @@
       "linkedCorridorsCount": 16,
       "linkedCorridorMva": 13960,
       "localOperationalGenMw": 2105.6,
-      "estimatedHostingHeadroomMw": 1136,
+      "estimatedHostingHeadroomMw": 1026,
       "concentrationRatio": 0.16,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1121,7 +1128,7 @@
       "linkedCorridorsCount": 42,
       "linkedCorridorMva": 24640,
       "localOperationalGenMw": 4381.4,
-      "estimatedHostingHeadroomMw": 4306,
+      "estimatedHostingHeadroomMw": 4196,
       "concentrationRatio": 0.47,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -1173,7 +1180,7 @@
       "linkedCorridorsCount": 550,
       "linkedCorridorMva": 191340,
       "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6878,
+      "estimatedHostingHeadroomMw": 6835,
       "concentrationRatio": 0.06,
       "saturationRiskCorridorsCount": 3,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -1438,6 +1445,58 @@
     },
     {
       "rank": 11,
+      "county": "Brazoria",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 4,
+      "activeEnergizedLflMw": 1458,
+      "queuedOrConstructionLflMw": 225,
+      "totalLflMw": 1683,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 1683,
+      "flexibleCurtailableMw": 445,
+      "curtailableSharePct": 26.4,
+      "substationsGe138KvCount": 122,
+      "substations345KvPlusCount": 11,
+      "linkedCorridorsCount": 106,
+      "linkedCorridorMva": 39800,
+      "localOperationalGenMw": 7294.2,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.12,
+      "saturationRiskCorridorsCount": 7,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-ind-freeport-lng",
+          "name": "Freeport LNG Electric-Drive Liquefaction Terminal (Quintana Island, ~700 MW)",
+          "loadType": "industrial_load",
+          "mw": 700,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-dow-freeport-chp",
+          "name": "Dow Freeport Oyster Creek Chemical Complex & Net-Export CHP Hub (Brazoria Co.)",
+          "loadType": "industrial_load",
+          "mw": 498,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-freeport-airliquide-electrolyzer",
+          "name": "Freeport / Brazoria Gulf Coast Electrolyzer & Industrial Cryo Hub",
+          "loadType": "industrial_load",
+          "mw": 260,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-freeport-elng-train4",
+          "name": "Freeport LNG Train 4 All-Electric Expansion (15.3 -> 20.4 MTPA, Brazoria Co.)",
+          "loadType": "industrial_load",
+          "mw": 225,
+          "queueStatus": "planned"
+        }
+      ]
+    },
+    {
+      "rank": 12,
       "county": "Tarrant",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -1482,7 +1541,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 13,
       "county": "El Paso",
       "primaryZone": "NON_ERCOT_WECC",
       "lflProjectsCount": 2,
@@ -1516,51 +1575,6 @@
           "loadType": "ai_datacenter",
           "mw": 500,
           "queueStatus": "planned"
-        }
-      ]
-    },
-    {
-      "rank": 13,
-      "county": "Brazoria",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 3,
-      "activeEnergizedLflMw": 1458,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 1458,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 1458,
-      "flexibleCurtailableMw": 400,
-      "curtailableSharePct": 27.4,
-      "substationsGe138KvCount": 122,
-      "substations345KvPlusCount": 11,
-      "linkedCorridorsCount": 106,
-      "linkedCorridorMva": 39800,
-      "localOperationalGenMw": 7294.2,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.1,
-      "saturationRiskCorridorsCount": 7,
-      "saturationTier": "HIGH_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-ind-freeport-lng",
-          "name": "Freeport LNG Electric-Drive Liquefaction Terminal (Quintana Island, ~700 MW)",
-          "loadType": "industrial_load",
-          "mw": 700,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-dow-freeport-chp",
-          "name": "Dow Freeport Oyster Creek Chemical Complex & Net-Export CHP Hub (Brazoria Co.)",
-          "loadType": "industrial_load",
-          "mw": 498,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-freeport-airliquide-electrolyzer",
-          "name": "Freeport / Brazoria Gulf Coast Electrolyzer & Industrial Cryo Hub",
-          "loadType": "industrial_load",
-          "mw": 260,
-          "queueStatus": "energized"
         }
       ]
     },
@@ -1678,7 +1692,7 @@
       "linkedCorridorsCount": 10,
       "linkedCorridorMva": 11080,
       "localOperationalGenMw": 4830,
-      "estimatedHostingHeadroomMw": 4702,
+      "estimatedHostingHeadroomMw": 4592,
       "concentrationRatio": 0.31,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1773,7 +1787,7 @@
       "industrialCryptoLflMw": 970,
       "flexibleCurtailableMw": 125,
       "curtailableSharePct": 12.9,
-      "substationsGe138KvCount": 83,
+      "substationsGe138KvCount": 84,
       "substations345KvPlusCount": 1,
       "linkedCorridorsCount": 118,
       "linkedCorridorMva": 40060,
@@ -1816,7 +1830,7 @@
       "linkedCorridorsCount": 16,
       "linkedCorridorMva": 13960,
       "localOperationalGenMw": 2105.6,
-      "estimatedHostingHeadroomMw": 1136,
+      "estimatedHostingHeadroomMw": 1026,
       "concentrationRatio": 0.16,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -2263,6 +2277,44 @@
     },
     {
       "rank": 34,
+      "county": "Chambers",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 2,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 335,
+      "totalLflMw": 335,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 335,
+      "flexibleCurtailableMw": 55,
+      "curtailableSharePct": 16.4,
+      "substationsGe138KvCount": 41,
+      "substations345KvPlusCount": 7,
+      "linkedCorridorsCount": 54,
+      "linkedCorridorMva": 21560,
+      "localOperationalGenMw": 5975.3,
+      "estimatedHostingHeadroomMw": 6598,
+      "concentrationRatio": 0.04,
+      "saturationRiskCorridorsCount": 2,
+      "saturationTier": "MODERATE_GROWTH",
+      "topProjects": [
+        {
+          "id": "load-ind-bayou-bend-ccs-chambers",
+          "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+          "loadType": "industrial_load",
+          "mw": 240,
+          "queueStatus": "class_vi_permitting"
+        },
+        {
+          "id": "load-ind-calpine-baytown-ccs-2mta",
+          "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
+          "loadType": "industrial_load",
+          "mw": 95,
+          "queueStatus": "planned"
+        }
+      ]
+    },
+    {
+      "rank": 35,
       "county": "Kleberg",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -2300,7 +2352,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 36,
       "county": "Hale",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 1,
@@ -2331,7 +2383,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 37,
       "county": "Reeves",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -2369,7 +2421,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 38,
       "county": "Medina",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2396,37 +2448,6 @@
           "loadType": "hyperscale_dc",
           "mw": 300,
           "queueStatus": "under_construction"
-        }
-      ]
-    },
-    {
-      "rank": 38,
-      "county": "Chambers",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 240,
-      "totalLflMw": 240,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 240,
-      "flexibleCurtailableMw": 30,
-      "curtailableSharePct": 12.5,
-      "substationsGe138KvCount": 41,
-      "substations345KvPlusCount": 7,
-      "linkedCorridorsCount": 54,
-      "linkedCorridorMva": 21560,
-      "localOperationalGenMw": 5975.3,
-      "estimatedHostingHeadroomMw": 6641,
-      "concentrationRatio": 0.03,
-      "saturationRiskCorridorsCount": 2,
-      "saturationTier": "MODERATE_GROWTH",
-      "topProjects": [
-        {
-          "id": "load-ind-bayou-bend-ccs-chambers",
-          "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
-          "loadType": "industrial_load",
-          "mw": 240,
-          "queueStatus": "class_vi_permitting"
         }
       ]
     },
@@ -5784,7 +5805,7 @@
       "linkedCorridorsCount": 25,
       "linkedCorridorMva": 22560,
       "localOperationalGenMw": 687.5,
-      "estimatedHostingHeadroomMw": 1240,
+      "estimatedHostingHeadroomMw": 1130,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6060,7 +6081,7 @@
       "linkedCorridorsCount": 43,
       "linkedCorridorMva": 24920,
       "localOperationalGenMw": 3.2,
-      "estimatedHostingHeadroomMw": 3582,
+      "estimatedHostingHeadroomMw": 3472,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6359,7 +6380,7 @@
       "linkedCorridorsCount": 23,
       "linkedCorridorMva": 15640,
       "localOperationalGenMw": 125,
-      "estimatedHostingHeadroomMw": 4334,
+      "estimatedHostingHeadroomMw": 4224,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6543,7 +6564,7 @@
       "linkedCorridorsCount": 30,
       "linkedCorridorMva": 25880,
       "localOperationalGenMw": 3710,
-      "estimatedHostingHeadroomMw": 2088,
+      "estimatedHostingHeadroomMw": 1978,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -7325,7 +7346,7 @@
       "linkedCorridorsCount": 59,
       "linkedCorridorMva": 25720,
       "localOperationalGenMw": 2482.1,
-      "estimatedHostingHeadroomMw": 4176,
+      "estimatedHostingHeadroomMw": 4066,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",

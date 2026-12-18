@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T08:05:18.902Z",
+  "generatedAt": "2026-12-18T08:17:28.471Z",
   "parity": {
-    "fixedAssetsCount": 7959,
-    "imageryViewsCount": 7959,
-    "derAndLoadsCount": 102,
+    "fixedAssetsCount": 7960,
+    "imageryViewsCount": 7960,
+    "derAndLoadsCount": 104,
     "corridorsCount": 5033,
     "missingImageryRows": 0,
     "orphanedImageryRows": 0,
     "cachedPngCount": 0,
     "verificationStatusBreakdown": {
-      "verified_coords": 7959
+      "verified_coords": 7960
     }
   },
   "urlAndCoordinateValidation": {
@@ -52,8 +52,8 @@
       "validUrlPct": 100
     },
     "NON_ERCOT_MISO": {
-      "fixedAssets": 468,
-      "imageryViews": 468,
+      "fixedAssets": 469,
+      "imageryViews": 469,
       "cachedPngs": 0,
       "validUrlPct": 100
     },
@@ -76,13 +76,13 @@
   },
   "geoArtifactsParity": {
     "assetsGeojsonExists": true,
-    "assetsGeojsonTotal": 8061,
-    "assetsGeojsonFixedAssets": 7959,
-    "assetsGeojsonDerAndLoads": 102,
+    "assetsGeojsonTotal": 8064,
+    "assetsGeojsonFixedAssets": 7960,
+    "assetsGeojsonDerAndLoads": 104,
     "corridorsGeojsonExists": true,
     "corridorsGeojsonTotal": 5033,
     "kmlExists": true,
-    "kmlPlacemarksTotal": 13094,
+    "kmlPlacemarksTotal": 13097,
     "matchesSqliteAssets": true,
     "matchesSqliteCorridors": true,
     "matchesKmlTotal": true
@@ -1008,6 +1008,23 @@
     },
     {
       "rank": 55,
+      "id": "tx-sub-golden-pass-sabine-230",
+      "entityType": "fixed_asset",
+      "name": "Golden Pass / Sabine Pass LNG Gulf Coast Interconnect Anchor (Jefferson Co.)",
+      "category": "substation",
+      "ercotZone": "NON_ERCOT_MISO",
+      "county": "Jefferson",
+      "lat": 29.7662,
+      "lon": -93.9245,
+      "capacityOrDemandMw": 900,
+      "recommendedZoom": 16,
+      "priorityScore": 1140,
+      "cachedOnDisk": false,
+      "googleEarthUrl": "https://earth.google.com/web/@29.766200,-93.924500,220a,1100d,35y,0h,45t,0r",
+      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.766200,-93.924500"
+    },
+    {
+      "rank": 56,
       "id": "tx-sub-hemphill-canadian",
       "entityType": "fixed_asset",
       "name": "Canadian / Hemphill County SPP 115 kV Rural & Gas-Processing Sub (North Plains EC)",
@@ -1024,7 +1041,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.912800,-100.382100"
     },
     {
-      "rank": 56,
+      "rank": 57,
       "id": "tx-sub-hudspeth-northbliss",
       "entityType": "fixed_asset",
       "name": "RGEC / El Paso Electric North Bliss 50 MVA Tie Substation (Hudspeth / WECC)",
@@ -1041,7 +1058,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.825000,-105.905000"
     },
     {
-      "rank": 57,
+      "rank": 58,
       "id": "tx-sub-sanaugustine-detec",
       "entityType": "fixed_asset",
       "name": "Deep East Texas EC San Augustine & Sabine Corridor Operations Hub (MISO/SPP Seam)",
@@ -1058,7 +1075,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.531000,-94.106000"
     },
     {
-      "rank": 58,
+      "rank": 59,
       "id": "tx-sub-stinnett-sps",
       "entityType": "fixed_asset",
       "name": "Stinnett / Panhandle Wildfire Corridor Reference Node (Hutchinson Co., SPP)",
@@ -1075,7 +1092,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.840000,-101.442000"
     },
     {
-      "rank": 59,
+      "rank": 60,
       "id": "tx-sub-wellington-collingsworth",
       "entityType": "fixed_asset",
       "name": "Wellington / Eastern Panhandle Substation (Collingsworth County, SPP)",
@@ -1092,7 +1109,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.856000,-100.213600"
     },
     {
-      "rank": 60,
+      "rank": 61,
       "id": "tx-gas-pinoak",
       "entityType": "fixed_asset",
       "name": "Constellation / Calpine Pin Oak Creek Energy Center (460 MW TxEF, Live)",
@@ -1109,7 +1126,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.884000,-96.121000"
     },
     {
-      "rank": 61,
+      "rank": 62,
       "id": "tx-gas-greensbayou6",
       "entityType": "fixed_asset",
       "name": "NRG Greens Bayou 6 Peaker Project (455 MW TxEF APP-018)",
@@ -1126,7 +1143,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.822200,-95.219400"
     },
     {
-      "rank": 62,
+      "rank": 63,
       "id": "tx-gas-pecos-tef",
       "entityType": "fixed_asset",
       "name": "Pecos Power Plant LLC (452 MW TxEF APP-219)",
@@ -1143,7 +1160,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.412000,-103.515000"
     },
     {
-      "rank": 63,
+      "rank": 64,
       "id": "tx-solar-aktina",
       "entityType": "fixed_asset",
       "name": "Aktina Renewable Power Project",
@@ -1160,7 +1177,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.312500,-96.102400"
     },
     {
-      "rank": 64,
+      "rank": 65,
       "id": "tx-solar-roadrunner",
       "entityType": "fixed_asset",
       "name": "Roadrunner Solar Project",
@@ -1177,7 +1194,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.341200,-102.214500"
     },
     {
-      "rank": 65,
+      "rank": 66,
       "id": "tx-bess-batcave",
       "entityType": "fixed_asset",
       "name": "Bat Cave Energy Storage",
@@ -1194,7 +1211,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.748500,-99.231000"
     },
     {
-      "rank": 66,
+      "rank": 67,
       "id": "tx-bess-chisholm",
       "entityType": "fixed_asset",
       "name": "Chisholm Grid Battery Energy Storage System (100 MW)",
@@ -1211,7 +1228,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.948000,-97.326000"
     },
     {
-      "rank": 67,
+      "rank": 68,
       "id": "tx-bess-gambit",
       "entityType": "fixed_asset",
       "name": "Gambit Energy Storage Park",
@@ -1228,7 +1245,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.167200,-95.432800"
     },
     {
-      "rank": 68,
+      "rank": 69,
       "id": "tx-sub-ajo-345-ssr",
       "entityType": "fixed_asset",
       "name": "Ajo 345 kV Series-Compensated PoW / DFR SSO Monitoring Station (South TX)",
@@ -1245,7 +1262,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.927200,-97.789600"
     },
     {
-      "rank": 69,
+      "rank": 70,
       "id": "tx-sub-alibates",
       "entityType": "fixed_asset",
       "name": "Alibates 345 kV CREZ Switching & Synchronous Condenser Hub",
@@ -1262,7 +1279,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.582000,-101.671700"
     },
     {
-      "rank": 70,
+      "rank": 71,
       "id": "tx-sub-bearkat",
       "entityType": "fixed_asset",
       "name": "Bearkat 345 kV Switching & SynCon Hub",
@@ -1279,7 +1296,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.841000,-101.512000"
     },
     {
-      "rank": 71,
+      "rank": 72,
       "id": "tx-sub-clearcrossing",
       "entityType": "fixed_asset",
       "name": "Clear Crossing 345 kV CREZ Station",
@@ -1296,7 +1313,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.151800,-99.734000"
     },
     {
-      "rank": 72,
+      "rank": 73,
       "id": "tx-sub-cowpen",
       "entityType": "fixed_asset",
       "name": "TNMP Cowpen 345/138 kV Station",
@@ -1313,7 +1330,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.594300,-102.892700"
     },
     {
-      "rank": 73,
+      "rank": 74,
       "id": "tx-sub-kendall",
       "entityType": "fixed_asset",
       "name": "Kendall 345 kV Switching Station",
@@ -1330,7 +1347,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.882000,-98.719000"
     },
     {
-      "rank": 74,
+      "rank": 75,
       "id": "tx-sub-limestone",
       "entityType": "fixed_asset",
       "name": "Limestone 345 kV Switching Hub",
@@ -1347,7 +1364,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.425600,-96.254000"
     },
     {
-      "rank": 75,
+      "rank": 76,
       "id": "tx-sub-lonhill",
       "entityType": "fixed_asset",
       "name": "Lon Hill 345/138 kV Substation",
@@ -1364,7 +1381,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.812400,-97.601200"
     },
     {
-      "rank": 76,
+      "rank": 77,
       "id": "tx-sub-lrgv-chalybe-345",
       "entityType": "fixed_asset",
       "name": "Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)",
@@ -1381,7 +1398,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.351000,-98.185000"
     },
     {
-      "rank": 77,
+      "rank": 78,
       "id": "tx-sub-morgancreek",
       "entityType": "fixed_asset",
       "name": "Morgan Creek 345 kV Switching Station",
@@ -1398,7 +1415,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.337200,-100.916500"
     },
     {
-      "rank": 78,
+      "rank": 79,
       "id": "tx-sub-odessa",
       "entityType": "fixed_asset",
       "name": "Odessa EHV 345/138 kV Switching Station",
@@ -1415,7 +1432,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.835800,-102.382200"
     },
     {
-      "rank": 79,
+      "rank": 80,
       "id": "tx-sub-reiter",
       "entityType": "fixed_asset",
       "name": "Oncor Reiter 345 kV Switching & 350 MVAr SynCon Hub",
@@ -1432,7 +1449,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.862000,-102.451000"
     },
     {
-      "rank": 80,
+      "rank": 81,
       "id": "tx-sub-riverton",
       "entityType": "fixed_asset",
       "name": "Oncor Riverton 345/138 kV Delaware Basin Station",
@@ -1449,7 +1466,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.833000,-103.854000"
     },
     {
-      "rank": 81,
+      "rank": 82,
       "id": "tx-sub-sandlake",
       "entityType": "fixed_asset",
       "name": "Oncor Sand Lake 765/345/138 kV Substation",
@@ -1466,7 +1483,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.422900,-103.493200"
     },
     {
-      "rank": 82,
+      "rank": 83,
       "id": "tx-sub-silverleaf",
       "entityType": "fixed_asset",
       "name": "TNMP Silverleaf 345/138 kV Permian Station",
@@ -1483,7 +1500,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.857600,-103.092800"
     },
     {
-      "rank": 83,
+      "rank": 84,
       "id": "tx-sub-stratos-goldsmith-345",
       "entityType": "fixed_asset",
       "name": "Stratos DAC / Swift Air Solar 345 kV Ector County Coupling Hub",
@@ -1500,7 +1517,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.958000,-102.612000"
     },
     {
-      "rank": 84,
+      "rank": 85,
       "id": "tx-sub-taylor-muscovy",
       "entityType": "fixed_asset",
       "name": "Oncor Taylor / Williamson 345 kV Fab & Data Center Hub",
@@ -1517,7 +1534,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.566500,-97.434200"
     },
     {
-      "rank": 85,
+      "rank": 86,
       "id": "tx-sub-tulecanyon",
       "entityType": "fixed_asset",
       "name": "Tule Canyon 345 kV CREZ Switching & SynCon Hub",
@@ -1534,7 +1551,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.535600,-101.768500"
     },
     {
-      "rank": 86,
+      "rank": 87,
       "id": "tx-sub-venus",
       "entityType": "fixed_asset",
       "name": "Venus 345 kV Switching Station",
@@ -1551,7 +1568,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.433500,-97.102100"
     },
     {
-      "rank": 87,
+      "rank": 88,
       "id": "tx-sub-zenith",
       "entityType": "fixed_asset",
       "name": "Zenith 345 kV Substation",
@@ -1568,7 +1585,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.012400,-95.741200"
     },
     {
-      "rank": 88,
+      "rank": 89,
       "id": "tx-gas-stec-braesbayou",
       "entityType": "fixed_asset",
       "name": "STEC Braes Bayou Fast-Start Gas Station (384 MW, Fort Bend Co.)",
@@ -1585,7 +1602,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.480300,-95.620300"
     },
     {
-      "rank": 89,
+      "rank": 90,
       "id": "tx-gas-stec-brotman",
       "entityType": "fixed_asset",
       "name": "STEC Brotman Fast-Start Gas Station (384 MW, Brazoria Co.)",
@@ -1602,7 +1619,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.364100,-95.435100"
     },
     {
-      "rank": 90,
+      "rank": 91,
       "id": "tx-gas-timmerman",
       "entityType": "fixed_asset",
       "name": "LCRA Timmerman Power Station Units 1 & 2 (376 MW Wärtsilä, TxEF CBG)",
@@ -1619,7 +1636,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.875000,-97.807000"
     },
     {
-      "rank": 91,
+      "rank": 92,
       "id": "tx-wind-panhandle",
       "entityType": "fixed_asset",
       "name": "Panhandle Wind I & II Complex",
@@ -1636,7 +1653,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.421000,-101.351000"
     },
     {
-      "rank": 92,
+      "rank": 93,
       "id": "tx-solar-oberon",
       "entityType": "fixed_asset",
       "name": "Oberon Solar + Storage (West TX)",
@@ -1653,7 +1670,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.842100,-102.521000"
     },
     {
-      "rank": 93,
+      "rank": 94,
       "id": "tx-geo-sage-sanmiguel",
       "entityType": "fixed_asset",
       "name": "Sage Geosystems & San Miguel Pressure Geothermal Storage Pilot (Christine)",
@@ -1670,7 +1687,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.704200,-98.476700"
     },
     {
-      "rank": 94,
+      "rank": 95,
       "id": "load-dc-microsoft-chevron-permian",
       "entityType": "ai_lfl_campus",
       "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
@@ -1687,7 +1704,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.862000,-102.412000"
     },
     {
-      "rank": 95,
+      "rank": 96,
       "id": "tx-gas-gsec-antelope-elk-738mw",
       "entityType": "fixed_asset",
       "name": "Antelope Elk Energy Center (Golden Spread EC 738 MW South Plains Balancing)",
@@ -1704,7 +1721,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.833000,-101.842000"
     },
     {
-      "rank": 96,
+      "rank": 97,
       "id": "load-dc-gwranch-pecos",
       "entityType": "ai_lfl_campus",
       "name": "Pacifico Energy GW Ranch AI Campus (Fort Stockton)",
@@ -1721,7 +1738,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.890000,-102.878000"
     },
     {
-      "rank": 97,
+      "rank": 98,
       "id": "load-dc-iren-sweetwater-nolan",
       "entityType": "ai_lfl_campus",
       "name": "IREN Sweetwater 2,000 MW West Texas AI & Compute Hub (Nolan Co.)",
@@ -1738,7 +1755,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.392000,-100.382000"
     },
     {
-      "rank": 98,
+      "rank": 99,
       "id": "load-dc-powerhouse-grandprairie",
       "entityType": "ai_lfl_campus",
       "name": "Provident / PowerHouse Grand Prairie 768-Acre Campus (2,000 MW)",
@@ -1755,7 +1772,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.625000,-97.022000"
     },
     {
-      "rank": 99,
+      "rank": 100,
       "id": "tx-sub-childress-hyper-345",
       "entityType": "fixed_asset",
       "name": "Childress Clean Campus 345/230 kV Interconnect Switchyard (Lancium / Crusoe)",
@@ -1770,23 +1787,6 @@
       "cachedOnDisk": false,
       "googleEarthUrl": "https://earth.google.com/web/@34.419500,-100.227000,220a,1100d,35y,0h,45t,0r",
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.419500,-100.227000"
-    },
-    {
-      "rank": 100,
-      "id": "tx-sub-lapalma",
-      "entityType": "fixed_asset",
-      "name": "AEP Texas La Palma 138 kV SVC & Brownsville Corridor Hub",
-      "category": "substation",
-      "ercotZone": "SOUTH",
-      "county": "Cameron",
-      "lat": 26.159,
-      "lon": -97.705,
-      "capacityOrDemandMw": null,
-      "recommendedZoom": 16,
-      "priorityScore": 920,
-      "cachedOnDisk": false,
-      "googleEarthUrl": "https://earth.google.com/web/@26.159000,-97.705000,220a,1100d,35y,0h,45t,0r",
-      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.159000,-97.705000"
     }
   ]
 }

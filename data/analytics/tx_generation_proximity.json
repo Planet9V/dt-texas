@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T08:05:18.104Z",
+  "generatedAt": "2026-12-18T08:17:27.633Z",
   "summary": {
     "totalGenerationAssets": 1733,
     "totalGenerationMw": 370535.05,
     "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 76,
+    "aiLflTargetsCount": 78,
     "medianDistTo345KvKm": 11.39,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 332,
-    "within15KmOfAiLflMw": 76975.8
+    "within15KmOfAiLflCount": 333,
+    "within15KmOfAiLflMw": 77146.7
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -1080,11 +1080,11 @@
         "distKm": 86.8
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.56
+        "demandMw": 95,
+        "distKm": 2.57
       },
       "ehvRemoteOver30Km": false
     },
@@ -1167,11 +1167,11 @@
         "distKm": 86.85
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.58
+        "demandMw": 95,
+        "distKm": 2.54
       },
       "ehvRemoteOver30Km": false
     },
@@ -1341,11 +1341,11 @@
         "distKm": 89.04
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 6.1
+        "demandMw": 95,
+        "distKm": 3.46
       },
       "ehvRemoteOver30Km": false
     },
@@ -1370,11 +1370,11 @@
         "distKm": 89.04
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 6.1
+        "demandMw": 95,
+        "distKm": 3.46
       },
       "ehvRemoteOver30Km": false
     },
@@ -1515,11 +1515,11 @@
         "distKm": 87.27
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.6
+        "demandMw": 95,
+        "distKm": 2.19
       },
       "ehvRemoteOver30Km": false
     },
@@ -1544,11 +1544,11 @@
         "distKm": 86.86
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.52
+        "demandMw": 95,
+        "distKm": 2.51
       },
       "ehvRemoteOver30Km": false
     },
@@ -1805,11 +1805,11 @@
         "distKm": 87.08
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.69
+        "demandMw": 95,
+        "distKm": 2.39
       },
       "ehvRemoteOver30Km": false
     }
@@ -2155,11 +2155,11 @@
         "distKm": 86.8
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.56
+        "demandMw": 95,
+        "distKm": 2.57
       },
       "ehvRemoteOver30Km": false
     },
@@ -2416,11 +2416,11 @@
         "distKm": 86.85
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.58
+        "demandMw": 95,
+        "distKm": 2.54
       },
       "ehvRemoteOver30Km": false
     },
@@ -3489,11 +3489,11 @@
         "distKm": 89.04
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 6.1
+        "demandMw": 95,
+        "distKm": 3.46
       },
       "ehvRemoteOver30Km": false
     },
@@ -3605,11 +3605,11 @@
         "distKm": 68.03
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 23.91
+        "demandMw": 95,
+        "distKm": 23.77
       },
       "ehvRemoteOver30Km": false
     },
@@ -3721,11 +3721,11 @@
         "distKm": 89.04
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 6.1
+        "demandMw": 95,
+        "distKm": 3.46
       },
       "ehvRemoteOver30Km": false
     },
@@ -4301,11 +4301,11 @@
         "distKm": 87.27
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.6
+        "demandMw": 95,
+        "distKm": 2.19
       },
       "ehvRemoteOver30Km": false
     },
@@ -4330,11 +4330,11 @@
         "distKm": 86.86
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.52
+        "demandMw": 95,
+        "distKm": 2.51
       },
       "ehvRemoteOver30Km": false
     },
@@ -5490,11 +5490,11 @@
         "distKm": 87.08
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 3.69
+        "demandMw": 95,
+        "distKm": 2.39
       },
       "ehvRemoteOver30Km": false
     },
@@ -6563,11 +6563,11 @@
         "distKm": 78.26
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 17.4
+        "demandMw": 95,
+        "distKm": 16.24
       },
       "ehvRemoteOver30Km": false
     },
@@ -16916,11 +16916,11 @@
         "distKm": 78.38
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 19.91
+        "demandMw": 95,
+        "distKm": 18.53
       },
       "ehvRemoteOver30Km": false
     },
@@ -19381,11 +19381,11 @@
         "distKm": 78.05
       },
       "nearestAiLfl": {
-        "id": "load-ind-mossbluff-truhub-caverns",
-        "name": "Moss Bluff Salt Dome Gas Storage Complex (NeuVentus TRU Hub 28 Bcf + Enbridge)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
         "demandMw": 95,
-        "distKm": 20.89
+        "distKm": 20.02
       },
       "ehvRemoteOver30Km": false
     },
@@ -23093,11 +23093,11 @@
         "distKm": 87.07
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 15.09
+        "demandMw": 95,
+        "distKm": 12.75
       },
       "ehvRemoteOver30Km": false
     },
@@ -28893,11 +28893,11 @@
         "distKm": 69.63
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 26.33
+        "demandMw": 95,
+        "distKm": 25.66
       },
       "ehvRemoteOver30Km": false
     },
@@ -31358,11 +31358,11 @@
         "distKm": 69.59
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 26.24
+        "demandMw": 95,
+        "distKm": 25.58
       },
       "ehvRemoteOver30Km": false
     },
@@ -37999,11 +37999,11 @@
         "distKm": 87.4
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 11.73
+        "demandMw": 95,
+        "distKm": 9.37
       },
       "ehvRemoteOver30Km": false
     },
@@ -38376,11 +38376,11 @@
         "distKm": 89.31
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 13.28
+        "demandMw": 95,
+        "distKm": 10.69
       },
       "ehvRemoteOver30Km": false
     },
@@ -38637,11 +38637,11 @@
         "distKm": 78.58
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 19.7
+        "demandMw": 95,
+        "distKm": 18.31
       },
       "ehvRemoteOver30Km": false
     },
@@ -47221,11 +47221,11 @@
         "distKm": 87.93
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 11.27
+        "demandMw": 95,
+        "distKm": 8.83
       },
       "ehvRemoteOver30Km": false
     },
@@ -48613,11 +48613,11 @@
         "distKm": 82.03
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 8.59
+        "demandMw": 95,
+        "distKm": 8.05
       },
       "ehvRemoteOver30Km": false
     },
@@ -49628,11 +49628,11 @@
         "distKm": 89.22
       },
       "nearestAiLfl": {
-        "id": "load-ind-bayou-bend-ccs-chambers",
-        "name": "Bayou Bend CCS & ExxonMobil Denbury Gulf Coast CO2 Compression Hub (Chambers Co.)",
+        "id": "load-ind-calpine-baytown-ccs-2mta",
+        "name": "Calpine Baytown Energy Center 2 MTA Amine CCS & ExxonMobil 16 MTA Trunkline Hub",
         "loadType": "industrial_load",
-        "demandMw": 240,
-        "distKm": 11.01
+        "demandMw": 95,
+        "distKm": 8.4
       },
       "ehvRemoteOver30Km": false
     },

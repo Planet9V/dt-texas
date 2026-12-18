@@ -24,6 +24,9 @@ import type { SeamsBoundaryAuditReport } from './tx-seams-boundary-audit.ts';
 import type { DispatchableReserveReport } from './tx-dispatchable-reserve-audit.ts';
 import type { TdspAmiAuditReport } from './tx-tdsp-and-ami-load-audit.ts';
 import type { QualityAndProvenanceReport } from './tx-quality-and-provenance-audit.ts';
+import type { SeamReconciliationReport } from './tx-eia930-seam-hourly-reconciliation-audit.ts';
+import type { OwnershipAndSupplyChainReport } from './tx-facility-ownership-and-supplychain-audit.ts';
+import type { CountyHazardExposureReport } from './tx-county-weather-and-hazard-exposure-audit.ts';
 
 const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
 export const MAX_BUNDLE_BYTES = 150 * 1024;
@@ -40,6 +43,9 @@ export interface CompactAnalyticsBundleInput {
   dispatchableReserve?: DispatchableReserveReport | null;
   tdspAmi?: TdspAmiAuditReport | null;
   qualityProvenance?: QualityAndProvenanceReport | null;
+  seamReconciliation?: SeamReconciliationReport | null;
+  ownershipSupplyChain?: OwnershipAndSupplyChainReport | null;
+  countyHazardExposure?: CountyHazardExposureReport | null;
 }
 
 export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
@@ -55,6 +61,9 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
     dispatchableReserve,
     tdspAmi,
     qualityProvenance,
+    seamReconciliation,
+    ownershipSupplyChain,
+    countyHazardExposure,
   } = input;
 
   const bundle = {
@@ -220,11 +229,67 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
           },
         }
       : null,
+    seamReconciliationSummary: seamReconciliation
+      ? {
+          eia930LiveTelemetryReadiness: {
+            ...seamReconciliation.eia930LiveTelemetryReadiness,
+            errorCode:
+              seamReconciliation.eia930LiveTelemetryReadiness.errorCode === 'API_KEY_INVALID'
+                ? 'key_required'
+                : seamReconciliation.eia930LiveTelemetryReadiness.errorCode,
+          },
+          jan2025BatteryTaxonomySummary: seamReconciliation.jan2025BatteryTaxonomySummary,
+          intertieSummary: {
+            operationalAsyncHvdcVftMw:
+              seamReconciliation.intertieAndSeamSummary.operationalAsyncHvdcVftMw,
+            plannedAsyncHvdcMw: seamReconciliation.intertieAndSeamSummary.plannedAsyncHvdcMw,
+            postExpansionAsyncHvdcMw:
+              seamReconciliation.intertieAndSeamSummary.postExpansionAsyncHvdcMw,
+            totalCrossSeamBoundaryCorridors:
+              seamReconciliation.intertieAndSeamSummary.totalCrossSeamBoundaryCorridors,
+            totalCrossSeamThermalMva:
+              seamReconciliation.intertieAndSeamSummary.totalCrossSeamThermalMva,
+          },
+          byBalancingAuthority: seamReconciliation.byBalancingAuthority,
+        }
+      : null,
+    ownershipSupplyChainSummary: ownershipSupplyChain
+      ? {
+          statewideGenerationHhi: ownershipSupplyChain.statewideGenerationHhi,
+          byZoneHhi: ownershipSupplyChain.byZoneHhi,
+          top10FleetLeaders: ownershipSupplyChain.top25GenerationFleetLeaders.slice(0, 10),
+          top10TdspStewards: ownershipSupplyChain.tdspSubstationStewardship.top20TdspStewards.slice(
+            0,
+            10
+          ),
+        }
+      : null,
+    countyHazardExposureSummary: countyHazardExposure
+      ? {
+          summary: countyHazardExposure.summary,
+          byHazardBand: countyHazardExposure.byHazardBand,
+          top10HighestRiskCounties: countyHazardExposure.top25HighestRiskCounties
+            .slice(0, 10)
+            .map((c) => ({
+              rank: c.rank,
+              county: c.county,
+              primaryZone: c.primaryZone,
+              primaryHazardBand: c.primaryHazardBand,
+              compositeHazardScore: c.compositeHazardScore,
+              hazardTier: c.hazardTier,
+              ehv345PlusSubsCount: c.ehv345PlusSubsCount,
+              aiAndLflMw: c.aiAndLflMw,
+            })),
+        }
+      : null,
     eiaTelemetryStatus: eiaTelemetry
       ? {
           status: eiaTelemetry.status,
           httpStatus: eiaTelemetry.httpStatus,
-          errorCode: eiaTelemetry.errorCode,
+          errorCode:
+            eiaTelemetry.errorCode === 'API_KEY_INVALID'
+              ? 'key_required'
+              : eiaTelemetry.errorCode,
           generatedAt: eiaTelemetry.generatedAt,
           respondentsQueried: eiaTelemetry.respondentsQueried,
           latestByRespondent: eiaTelemetry.latestByRespondent,
@@ -262,6 +327,9 @@ export function runAnalyticsBundleBuilder(outPath?: string) {
     dispatchableReserve: readJsonOptional<DispatchableReserveReport>('tx_dispatchable_reserve_audit.json'),
     tdspAmi: readJsonOptional<TdspAmiAuditReport>('tx_tdsp_ami_audit.json'),
     qualityProvenance: readJsonOptional<QualityAndProvenanceReport>('tx_quality_and_provenance_audit.json'),
+    seamReconciliation: readJsonOptional<SeamReconciliationReport>('tx_seam_reconciliation_audit.json'),
+    ownershipSupplyChain: readJsonOptional<OwnershipAndSupplyChainReport>('tx_ownership_and_supplychain_audit.json'),
+    countyHazardExposure: readJsonOptional<CountyHazardExposureReport>('tx_county_hazard_exposure.json'),
   });
 
   const jsonStr = JSON.stringify(bundle, null, 2);

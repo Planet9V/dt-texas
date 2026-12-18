@@ -74,6 +74,10 @@ import {
   classifyCountyHazardWeights,
   computeCountyHazardExposureAudit,
 } from './tx-county-weather-and-hazard-exposure-audit.ts';
+import {
+  computeGeneratorVintageAndRetirementAudit,
+  mapCategoryToVintageFuel,
+} from './tx-generator-vintage-and-retirement-risk-audit.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -1249,7 +1253,7 @@ test('tx-quality-and-provenance-audit detects out-of-bounds coords, broken FKs, 
   assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 1);
 });
 
-test('refresh-all-analytics defines all 20 sequential stages, writes manifest, and isolates stage errors', () => {
+test('refresh-all-analytics defines all 23 sequential stages, writes manifest, and isolates stage errors', () => {
   const keys = ANALYTICS_PIPELINE_STAGES.map((s) => s.key);
   assert.deepEqual(keys, [
     'county-audit',
@@ -1270,6 +1274,9 @@ test('refresh-all-analytics defines all 20 sequential stages, writes manifest, a
     'gas-water-nexus',
     'queue-tef',
     'transmission-gtc',
+    'seam-reconciliation',
+    'ownership-supplychain',
+    'county-hazard',
     'pypsa-matpower-cli',
     'tx-analytics-bundle',
   ]);
@@ -1622,4 +1629,67 @@ test('tx-facility-ownership-and-supplychain-audit computes bounded HHI, parent p
   assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].tdspOrUtility, 'Oncor Electric Delivery');
   assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].ehv345PlusHubsCount, 1);
   assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].corridorThermalMva, 2400);
+});
+
+test('tx-county-weather-and-hazard-exposure-audit covers 254 counties across 5 bands with bounded 0..100 scores', () => {
+  assert.equal(classifyCountyHazardWeights('Harris', 'HOUSTON').primaryBand, 'gulf_coast_hurricane_surge');
+  assert.equal(classifyCountyHazardWeights('Carson', 'PANHANDLE').primaryBand, 'panhandle_wildfire_and_icing');
+  assert.equal(classifyCountyHazardWeights('Pecos', 'WEST').primaryBand, 'permian_freeze_and_heat_derate');
+  assert.equal(classifyCountyHazardWeights('Dallas', 'NORTH').primaryBand, 'urban_flash_flood_vault');
+
+  const report = computeCountyHazardExposureAudit(
+    [
+      { id: 'h-gas', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Harris', lat: 29.75, lon: -95.1, voltageKv: 345, capacityMw: 5000, status: 'operational' },
+      { id: 'h-sub', category: 'substation', ercotZone: 'HOUSTON', county: 'Harris', lat: 29.76, lon: -95.2, voltageKv: 345, capacityMw: null, status: 'operational' },
+      { id: 'p-wind', category: 'wind', ercotZone: 'WEST', county: 'Pecos', lat: 30.89, lon: -102.87, voltageKv: 345, capacityMw: 4000, status: 'operational' },
+      { id: 'oob', category: 'solar', ercotZone: 'WEST', county: 'Pecos', lat: 40.0, lon: -102.0, voltageKv: 345, capacityMw: 9000, status: 'operational' },
+    ],
+    [
+      { id: 'h-dc', loadType: 'ai_datacenter', county: 'Harris', ercotZone: 'HOUSTON', lat: 29.77, lon: -95.3, demandOrCapacityMw: 1500 },
+    ]
+  );
+
+  assert.equal(report.summary.totalTexasCounties, 254);
+  assert.equal(report.summary.countiesWithAssetsCount, 2);
+  assert.equal(report.summary.outOfBoundsSkippedCount, 1);
+  assert.equal(report.byHazardBand.length, 5);
+  assert.equal(report.top25HighestRiskCounties.length, 25);
+  assert.equal(report.top25HighestRiskCounties[0].county, 'Harris');
+
+  for (const r of report.all254Counties) {
+    assert.ok(Number.isFinite(r.compositeHazardScore));
+    assert.ok(r.compositeHazardScore >= 0 && r.compositeHazardScore <= 100);
+  }
+});
+
+test('tx-generator-vintage-and-retirement-risk-audit conserves fuel MW across 8 zones and scores brownfield 345kV risk', () => {
+  assert.equal(mapCategoryToVintageFuel('coal'), 'coal_lignite');
+  assert.equal(mapCategoryToVintageFuel('natural_gas'), 'natural_gas_ccgt_ct');
+  assert.equal(mapCategoryToVintageFuel('substation'), null);
+
+  const report = computeGeneratorVintageAndRetirementAudit([
+    { id: 'c1', name: 'Martin Lake', category: 'coal', ercotZone: 'NORTH', county: 'Rusk', voltageKv: 345, capacityMw: 2250, fuelOrSubtype: 'Conventional Steam Coal', operator: 'Vistra', status: 'operational', notes: '' },
+    { id: 'g-steam', name: 'Mountain Creek', category: 'natural_gas', ercotZone: 'NORTH', county: 'Dallas', voltageKv: 345, capacityMw: 850, fuelOrSubtype: 'Natural Gas Steam Turbine (3 units)', operator: 'Vistra', status: 'operational', notes: '' },
+    { id: 'g-ccgt', name: 'Modern CCGT', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Harris', voltageKv: 345, capacityMw: 1200, fuelOrSubtype: 'Natural Gas Fired Combined Cycle', operator: 'NRG', status: 'under_construction', notes: '' },
+    { id: 'w1', name: 'Sweetwater Wind', category: 'wind', ercotZone: 'WEST', county: 'Nolan', voltageKv: 345, capacityMw: 500, fuelOrSubtype: 'GE 2007 Repower', operator: 'RWE', status: 'operational', notes: '' },
+    { id: 'sub-skip', name: 'Venus 345', category: 'substation', ercotZone: 'NORTH', county: 'Ellis', voltageKv: 345, capacityMw: null, fuelOrSubtype: '345 kV', operator: 'Oncor', status: 'operational', notes: '' },
+  ]);
+
+  assert.equal(report.statewideTotals.totalGenerationFacilities, 4);
+  assert.equal(report.statewideTotals.totalNameplateMw, 4800);
+  assert.equal(report.statewideTotals.operationalMw, 3600);
+  assert.equal(report.statewideTotals.underConstructionMw, 1200);
+  assert.equal(report.statewideTotals.coalLigniteOperationalMw, 2250);
+  assert.equal(report.statewideTotals.legacyGasSteamRiskMw, 850);
+  assert.equal(report.statewideTotals.brownfield345KvInterconnectReuseMw, 3100);
+
+  // Fuel-class conservation across 8 zones
+  const zoneSumMw = report.byZone.reduce(
+    (s, z) => s + z.operationalMw + z.proposedPipelineMw + z.retiredMw,
+    0
+  );
+  assert.equal(zoneSumMw, report.statewideTotals.totalNameplateMw);
+  assert.equal(report.byZone.length, 8);
+  assert.equal(report.top25Brownfield345KvRepowerCandidates[0].id, 'c1');
+  assert.equal(report.top25Brownfield345KvRepowerCandidates[0].riskTier, 'HIGH_RETIREMENT_RMR_RISK');
 });

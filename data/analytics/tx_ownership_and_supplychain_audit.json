@@ -1,0 +1,811 @@
+{
+  "generatedAt": "2026-12-18T08:17:29.825Z",
+  "statewideGenerationHhi": {
+    "totalOperationalGenMw": 275310.5,
+    "attributedOperationalGenMw": 246389.5,
+    "unattributedGenericGenMw": 28920.9,
+    "distinctAttributedGenOwners": 767,
+    "statewideHhiScore": 250,
+    "hhiMarketStructure": "UNCONCENTRATED",
+    "top5CombinedSharePct": 30.5
+  },
+  "top25GenerationFleetLeaders": [
+    {
+      "rank": 1,
+      "canonicalParent": "Vistra / Luminant",
+      "operationalGenMw": 23724.3,
+      "pipelineGenMw": 1082.8,
+      "totalGenMw": 24807.1,
+      "operationalSharePct": 9.63,
+      "hhiContributionPoints": 92.71,
+      "facilitiesCount": 24,
+      "zones": [
+        "NORTH",
+        "SOUTH",
+        "WEST"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 2,
+      "canonicalParent": "NRG Energy",
+      "operationalGenMw": 17353.6,
+      "pipelineGenMw": 1623,
+      "totalGenMw": 18976.6,
+      "operationalSharePct": 7.04,
+      "hhiContributionPoints": 49.61,
+      "facilitiesCount": 16,
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "WEST"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 3,
+      "canonicalParent": "CPS Energy",
+      "operationalGenMw": 15583.1,
+      "pipelineGenMw": 0,
+      "totalGenMw": 15583.1,
+      "operationalSharePct": 6.32,
+      "hhiContributionPoints": 40,
+      "facilitiesCount": 21,
+      "zones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 4,
+      "canonicalParent": "Constellation / Calpine",
+      "operationalGenMw": 10292.6,
+      "pipelineGenMw": 0,
+      "totalGenMw": 10292.6,
+      "operationalSharePct": 4.18,
+      "hhiContributionPoints": 17.45,
+      "facilitiesCount": 11,
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 5,
+      "canonicalParent": "RWE Clean Energy",
+      "operationalGenMw": 8151.3,
+      "pipelineGenMw": 1206.8,
+      "totalGenMw": 9358.1,
+      "operationalSharePct": 3.31,
+      "hhiContributionPoints": 10.94,
+      "facilitiesCount": 50,
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH",
+        "WEST"
+      ],
+      "primaryCategory": "wind"
+    },
+    {
+      "rank": 6,
+      "canonicalParent": "Xcel Energy / SPS (SPP)",
+      "operationalGenMw": 5178.9,
+      "pipelineGenMw": 150,
+      "totalGenMw": 5328.9,
+      "operationalSharePct": 2.1,
+      "hhiContributionPoints": 4.42,
+      "facilitiesCount": 10,
+      "zones": [
+        "NON_ERCOT_SPP",
+        "PANHANDLE"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 7,
+      "canonicalParent": "LCRA TSC",
+      "operationalGenMw": 5067.1,
+      "pipelineGenMw": 0,
+      "totalGenMw": 5067.1,
+      "operationalSharePct": 2.06,
+      "hhiContributionPoints": 4.23,
+      "facilitiesCount": 14,
+      "zones": [
+        "SOUTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 8,
+      "canonicalParent": "Entergy Texas (MISO)",
+      "operationalGenMw": 4605.6,
+      "pipelineGenMw": 1532.3,
+      "totalGenMw": 6137.9,
+      "operationalSharePct": 1.87,
+      "hhiContributionPoints": 3.49,
+      "facilitiesCount": 13,
+      "zones": [
+        "HOUSTON",
+        "NON_ERCOT_MISO",
+        "SOUTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 9,
+      "canonicalParent": "Invenergy",
+      "operationalGenMw": 4323,
+      "pipelineGenMw": 288,
+      "totalGenMw": 4611,
+      "operationalSharePct": 1.75,
+      "hhiContributionPoints": 3.08,
+      "facilitiesCount": 17,
+      "zones": [
+        "NORTH",
+        "PANHANDLE",
+        "WEST"
+      ],
+      "primaryCategory": "solar"
+    },
+    {
+      "rank": 10,
+      "canonicalParent": "AEP / SWEPCO (SPP)",
+      "operationalGenMw": 3665.6,
+      "pipelineGenMw": 450,
+      "totalGenMw": 4115.6,
+      "operationalSharePct": 1.49,
+      "hhiContributionPoints": 2.21,
+      "facilitiesCount": 6,
+      "zones": [
+        "NON_ERCOT_SPP"
+      ],
+      "primaryCategory": "coal"
+    },
+    {
+      "rank": 11,
+      "canonicalParent": "ENGIE North America",
+      "operationalGenMw": 3572.9,
+      "pipelineGenMw": 575,
+      "totalGenMw": 4147.9,
+      "operationalSharePct": 1.45,
+      "hhiContributionPoints": 2.1,
+      "facilitiesCount": 36,
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH",
+        "WEST"
+      ],
+      "primaryCategory": "bess"
+    },
+    {
+      "rank": 12,
+      "canonicalParent": "Golden Spread Electric Co-op",
+      "operationalGenMw": 3346.1,
+      "pipelineGenMw": 199.8,
+      "totalGenMw": 3545.9,
+      "operationalSharePct": 1.36,
+      "hhiContributionPoints": 1.84,
+      "facilitiesCount": 8,
+      "zones": [
+        "NON_ERCOT_SPP"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 13,
+      "canonicalParent": "El Paso Electric (WECC)",
+      "operationalGenMw": 3000.9,
+      "pipelineGenMw": 102.2,
+      "totalGenMw": 3103.1,
+      "operationalSharePct": 1.22,
+      "hhiContributionPoints": 1.48,
+      "facilitiesCount": 8,
+      "zones": [
+        "NON_ERCOT_WECC"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 14,
+      "canonicalParent": "NextEra Energy",
+      "operationalGenMw": 2881.1,
+      "pipelineGenMw": 1000,
+      "totalGenMw": 3881.1,
+      "operationalSharePct": 1.17,
+      "hhiContributionPoints": 1.37,
+      "facilitiesCount": 12,
+      "zones": [
+        "NON_ERCOT_SPP",
+        "NORTH",
+        "WEST"
+      ],
+      "primaryCategory": "wind"
+    },
+    {
+      "rank": 15,
+      "canonicalParent": "STP Nuclear Operating Co",
+      "operationalGenMw": 2708.6,
+      "pipelineGenMw": 0,
+      "totalGenMw": 2708.6,
+      "operationalSharePct": 1.1,
+      "hhiContributionPoints": 1.21,
+      "facilitiesCount": 1,
+      "zones": [
+        "HOUSTON"
+      ],
+      "primaryCategory": "nuclear"
+    },
+    {
+      "rank": 16,
+      "canonicalParent": "Deriva Energy",
+      "operationalGenMw": 2462,
+      "pipelineGenMw": 0,
+      "totalGenMw": 2462,
+      "operationalSharePct": 1,
+      "hhiContributionPoints": 1,
+      "facilitiesCount": 16,
+      "zones": [
+        "NORTH",
+        "SOUTH",
+        "WEST"
+      ],
+      "primaryCategory": "wind"
+    },
+    {
+      "rank": 17,
+      "canonicalParent": "Southern Power",
+      "operationalGenMw": 1741.8,
+      "pipelineGenMw": 132,
+      "totalGenMw": 1873.8,
+      "operationalSharePct": 0.71,
+      "hhiContributionPoints": 0.5,
+      "facilitiesCount": 10,
+      "zones": [
+        "NON_ERCOT_SPP",
+        "NORTH",
+        "PANHANDLE",
+        "WEST"
+      ],
+      "primaryCategory": "wind"
+    },
+    {
+      "rank": 18,
+      "canonicalParent": "Midlothian Energy",
+      "operationalGenMw": 1734,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1734,
+      "operationalSharePct": 0.7,
+      "hhiContributionPoints": 0.5,
+      "facilitiesCount": 1,
+      "zones": [
+        "NORTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 19,
+      "canonicalParent": "Repsol Renewables NA",
+      "operationalGenMw": 1665,
+      "pipelineGenMw": 457,
+      "totalGenMw": 2122,
+      "operationalSharePct": 0.68,
+      "hhiContributionPoints": 0.46,
+      "facilitiesCount": 5,
+      "zones": [
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH"
+      ],
+      "primaryCategory": "solar"
+    },
+    {
+      "rank": 20,
+      "canonicalParent": "Temple Generation Holdings",
+      "operationalGenMw": 1606.4,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1606.4,
+      "operationalSharePct": 0.65,
+      "hhiContributionPoints": 0.43,
+      "facilitiesCount": 1,
+      "zones": [
+        "NORTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 21,
+      "canonicalParent": "Avangrid Power",
+      "operationalGenMw": 1497.2,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1497.2,
+      "operationalSharePct": 0.61,
+      "hhiContributionPoints": 0.37,
+      "facilitiesCount": 7,
+      "zones": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "primaryCategory": "wind"
+    },
+    {
+      "rank": 22,
+      "canonicalParent": "Freestone Power Generation",
+      "operationalGenMw": 1480,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1480,
+      "operationalSharePct": 0.6,
+      "hhiContributionPoints": 0.36,
+      "facilitiesCount": 2,
+      "zones": [
+        "NORTH"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 23,
+      "canonicalParent": "IPX Power USA",
+      "operationalGenMw": 1453.2,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1453.2,
+      "operationalSharePct": 0.59,
+      "hhiContributionPoints": 0.35,
+      "facilitiesCount": 6,
+      "zones": [
+        "NORTH",
+        "WEST"
+      ],
+      "primaryCategory": "solar"
+    },
+    {
+      "rank": 24,
+      "canonicalParent": "Cottonwood Energy Company",
+      "operationalGenMw": 1433.6,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1433.6,
+      "operationalSharePct": 0.58,
+      "hhiContributionPoints": 0.34,
+      "facilitiesCount": 1,
+      "zones": [
+        "NON_ERCOT_MISO"
+      ],
+      "primaryCategory": "natural_gas"
+    },
+    {
+      "rank": 25,
+      "canonicalParent": "South Texas Electric Co-op (STEC)",
+      "operationalGenMw": 1386.8,
+      "pipelineGenMw": 0,
+      "totalGenMw": 1386.8,
+      "operationalSharePct": 0.56,
+      "hhiContributionPoints": 0.32,
+      "facilitiesCount": 5,
+      "zones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "primaryCategory": "natural_gas"
+    }
+  ],
+  "byZoneHhi": [
+    {
+      "zone": "NON_ERCOT_WECC",
+      "attributedOperationalGenMw": 3031.7,
+      "unattributedOperationalGenMw": 10.4,
+      "distinctAttributedOwners": 6,
+      "hhiScore": 9798,
+      "hhiMarketStructure": "HIGHLY_CONCENTRATED",
+      "topOwnerName": "El Paso Electric (WECC)",
+      "topOwnerSharePct": 99,
+      "top3CombinedSharePct": 99.7
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "attributedOperationalGenMw": 8551.9,
+      "unattributedOperationalGenMw": 259.9,
+      "distinctAttributedOwners": 15,
+      "hhiScore": 3317,
+      "hhiMarketStructure": "HIGHLY_CONCENTRATED",
+      "topOwnerName": "Entergy Texas (MISO)",
+      "topOwnerSharePct": 53.8,
+      "top3CombinedSharePct": 78.5
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "attributedOperationalGenMw": 16810,
+      "unattributedOperationalGenMw": 0,
+      "distinctAttributedOwners": 35,
+      "hhiScore": 1780,
+      "hhiMarketStructure": "MODERATELY_CONCENTRATED",
+      "topOwnerName": "Xcel Energy / SPS (SPP)",
+      "topOwnerSharePct": 28.8,
+      "top3CombinedSharePct": 70.5
+    },
+    {
+      "zone": "NORTH",
+      "attributedOperationalGenMw": 67425,
+      "unattributedOperationalGenMw": 6460.3,
+      "distinctAttributedOwners": 155,
+      "hhiScore": 1121,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "topOwnerName": "Vistra / Luminant",
+      "topOwnerSharePct": 31.8,
+      "top3CombinedSharePct": 41.9
+    },
+    {
+      "zone": "HOUSTON",
+      "attributedOperationalGenMw": 52527.6,
+      "unattributedOperationalGenMw": 3001.2,
+      "distinctAttributedOwners": 104,
+      "hhiScore": 1089,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "topOwnerName": "NRG Energy",
+      "topOwnerSharePct": 29.3,
+      "top3CombinedSharePct": 46.7
+    },
+    {
+      "zone": "SOUTH",
+      "attributedOperationalGenMw": 49772.2,
+      "unattributedOperationalGenMw": 5215.6,
+      "distinctAttributedOwners": 162,
+      "hhiScore": 682,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "topOwnerName": "CPS Energy",
+      "topOwnerSharePct": 21.4,
+      "top3CombinedSharePct": 37.9
+    },
+    {
+      "zone": "PANHANDLE",
+      "attributedOperationalGenMw": 8209.4,
+      "unattributedOperationalGenMw": 1216.1,
+      "distinctAttributedOwners": 28,
+      "hhiScore": 462,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "topOwnerName": "RWE Clean Energy",
+      "topOwnerSharePct": 7.5,
+      "top3CombinedSharePct": 22
+    },
+    {
+      "zone": "WEST",
+      "attributedOperationalGenMw": 40061.7,
+      "unattributedOperationalGenMw": 12757.5,
+      "distinctAttributedOwners": 151,
+      "hhiScore": 219,
+      "hhiMarketStructure": "UNCONCENTRATED",
+      "topOwnerName": "RWE Clean Energy",
+      "topOwnerSharePct": 7,
+      "top3CombinedSharePct": 19.1
+    }
+  ],
+  "tdspSubstationStewardship": {
+    "totalSubstationsAndDcTiesInDb": 6218,
+    "attributedSubstationsCount": 1569,
+    "unattributedGenericSubstationsCount": 4649,
+    "top20TdspStewards": [
+      {
+        "rank": 1,
+        "tdspOrUtility": "Oncor Electric Delivery",
+        "totalSubstationsAndDcTies": 348,
+        "ehv345PlusHubsCount": 86,
+        "hv138To230HubsCount": 262,
+        "countiesSpannedCount": 65,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 1949,
+        "corridorThermalMva": 789420,
+        "impliedAutotransformerExposureMva": 98760
+      },
+      {
+        "rank": 2,
+        "tdspOrUtility": "CenterPoint Energy",
+        "totalSubstationsAndDcTies": 211,
+        "ehv345PlusHubsCount": 24,
+        "hv138To230HubsCount": 187,
+        "countiesSpannedCount": 13,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NORTH",
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 748,
+        "corridorThermalMva": 263610,
+        "impliedAutotransformerExposureMva": 49460
+      },
+      {
+        "rank": 3,
+        "tdspOrUtility": "AEP Texas / ETT",
+        "totalSubstationsAndDcTies": 127,
+        "ehv345PlusHubsCount": 24,
+        "hv138To230HubsCount": 102,
+        "countiesSpannedCount": 41,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "PANHANDLE",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 499,
+        "corridorThermalMva": 185700,
+        "impliedAutotransformerExposureMva": 34210
+      },
+      {
+        "rank": 4,
+        "tdspOrUtility": "LCRA TSC",
+        "totalSubstationsAndDcTies": 123,
+        "ehv345PlusHubsCount": 18,
+        "hv138To230HubsCount": 105,
+        "countiesSpannedCount": 37,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 3,
+        "corridorThermalMva": 2760,
+        "impliedAutotransformerExposureMva": 29700
+      },
+      {
+        "rank": 5,
+        "tdspOrUtility": "Entergy Texas (MISO)",
+        "totalSubstationsAndDcTies": 100,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 98,
+        "countiesSpannedCount": 17,
+        "zones": [
+          "NON_ERCOT_MISO"
+        ],
+        "corridorsOwnedCount": 242,
+        "corridorThermalMva": 86540,
+        "impliedAutotransformerExposureMva": 18840
+      },
+      {
+        "rank": 6,
+        "tdspOrUtility": "Brazos Electric Power Co-op",
+        "totalSubstationsAndDcTies": 89,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 87,
+        "countiesSpannedCount": 25,
+        "zones": [
+          "HOUSTON",
+          "NON_ERCOT_MISO",
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 16860
+      },
+      {
+        "rank": 7,
+        "tdspOrUtility": "TNMP (Texas-New Mexico Power)",
+        "totalSubstationsAndDcTies": 67,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 65,
+        "countiesSpannedCount": 9,
+        "zones": [
+          "HOUSTON",
+          "NORTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 83,
+        "corridorThermalMva": 25080,
+        "impliedAutotransformerExposureMva": 12900
+      },
+      {
+        "rank": 8,
+        "tdspOrUtility": "Austin Energy",
+        "totalSubstationsAndDcTies": 61,
+        "ehv345PlusHubsCount": 3,
+        "hv138To230HubsCount": 58,
+        "countiesSpannedCount": 4,
+        "zones": [
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 12240
+      },
+      {
+        "rank": 9,
+        "tdspOrUtility": "Pedernales Electric Coop",
+        "totalSubstationsAndDcTies": 41,
+        "ehv345PlusHubsCount": 0,
+        "hv138To230HubsCount": 41,
+        "countiesSpannedCount": 8,
+        "zones": [
+          "NORTH",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 53,
+        "corridorThermalMva": 19440,
+        "impliedAutotransformerExposureMva": 7380
+      },
+      {
+        "rank": 10,
+        "tdspOrUtility": "Sharyland Utilities",
+        "totalSubstationsAndDcTies": 37,
+        "ehv345PlusHubsCount": 11,
+        "hv138To230HubsCount": 26,
+        "countiesSpannedCount": 16,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "PANHANDLE",
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 8,
+        "corridorThermalMva": 7120,
+        "impliedAutotransformerExposureMva": 11280
+      },
+      {
+        "rank": 11,
+        "tdspOrUtility": "Xcel Energy / SPS (SPP)",
+        "totalSubstationsAndDcTies": 26,
+        "ehv345PlusHubsCount": 3,
+        "hv138To230HubsCount": 21,
+        "countiesSpannedCount": 14,
+        "zones": [
+          "NON_ERCOT_SPP"
+        ],
+        "corridorsOwnedCount": 207,
+        "corridorThermalMva": 68590,
+        "impliedAutotransformerExposureMva": 5680
+      },
+      {
+        "rank": 12,
+        "tdspOrUtility": "Golden Spread Electric Co-op",
+        "totalSubstationsAndDcTies": 24,
+        "ehv345PlusHubsCount": 1,
+        "hv138To230HubsCount": 23,
+        "countiesSpannedCount": 10,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 4740
+      },
+      {
+        "rank": 13,
+        "tdspOrUtility": "Sam Houston Electric Cooperative",
+        "totalSubstationsAndDcTies": 24,
+        "ehv345PlusHubsCount": 0,
+        "hv138To230HubsCount": 24,
+        "countiesSpannedCount": 7,
+        "zones": [
+          "NON_ERCOT_MISO",
+          "NORTH"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 4320
+      },
+      {
+        "rank": 14,
+        "tdspOrUtility": "NextEra Energy",
+        "totalSubstationsAndDcTies": 21,
+        "ehv345PlusHubsCount": 8,
+        "hv138To230HubsCount": 13,
+        "countiesSpannedCount": 12,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 7140
+      },
+      {
+        "rank": 15,
+        "tdspOrUtility": "Garland Power & Light",
+        "totalSubstationsAndDcTies": 18,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 16,
+        "countiesSpannedCount": 3,
+        "zones": [
+          "NORTH"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 4080
+      },
+      {
+        "rank": 16,
+        "tdspOrUtility": "Bryan Texas Utilities",
+        "totalSubstationsAndDcTies": 15,
+        "ehv345PlusHubsCount": 0,
+        "hv138To230HubsCount": 15,
+        "countiesSpannedCount": 2,
+        "zones": [
+          "NORTH",
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 2700
+      },
+      {
+        "rank": 17,
+        "tdspOrUtility": "Bluebonnet Electric Coop",
+        "totalSubstationsAndDcTies": 14,
+        "ehv345PlusHubsCount": 0,
+        "hv138To230HubsCount": 14,
+        "countiesSpannedCount": 6,
+        "zones": [
+          "HOUSTON",
+          "SOUTH"
+        ],
+        "corridorsOwnedCount": 131,
+        "corridorThermalMva": 60600,
+        "impliedAutotransformerExposureMva": 2520
+      },
+      {
+        "rank": 18,
+        "tdspOrUtility": "AEP / SWEPCO (SPP)",
+        "totalSubstationsAndDcTies": 12,
+        "ehv345PlusHubsCount": 3,
+        "hv138To230HubsCount": 9,
+        "countiesSpannedCount": 10,
+        "zones": [
+          "NON_ERCOT_SPP"
+        ],
+        "corridorsOwnedCount": 59,
+        "corridorThermalMva": 21120,
+        "impliedAutotransformerExposureMva": 3420
+      },
+      {
+        "rank": 19,
+        "tdspOrUtility": "Invenergy",
+        "totalSubstationsAndDcTies": 9,
+        "ehv345PlusHubsCount": 2,
+        "hv138To230HubsCount": 7,
+        "countiesSpannedCount": 8,
+        "zones": [
+          "NON_ERCOT_SPP",
+          "NORTH",
+          "PANHANDLE",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 2460
+      },
+      {
+        "rank": 20,
+        "tdspOrUtility": "E.ON",
+        "totalSubstationsAndDcTies": 8,
+        "ehv345PlusHubsCount": 7,
+        "hv138To230HubsCount": 1,
+        "countiesSpannedCount": 7,
+        "zones": [
+          "SOUTH",
+          "WEST"
+        ],
+        "corridorsOwnedCount": 0,
+        "corridorThermalMva": 0,
+        "impliedAutotransformerExposureMva": 4380
+      }
+    ]
+  }
+}
