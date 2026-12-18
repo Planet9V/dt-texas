@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   CORPUS_DIR,
+  DATA_DIR,
   GEO_DIR,
   getDb,
   getDashboardSnapshot,
@@ -83,6 +84,92 @@ async function startServer() {
     res.setHeader('Content-Type', 'application/vnd.google-earth.kml+xml');
     res.setHeader('Content-Disposition', 'attachment; filename="texas_energy_twin.kml"');
     res.sendFile(p);
+  });
+
+  // 4b. Runtime client configuration (safe runtime injection for Docker without rebuilding Vite dist)
+  app.get('/api/config', (_req, res) => {
+    const googleMapsApiKey =
+      process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
+    res.json({
+      googleMapsEnabled: Boolean(googleMapsApiKey),
+      googleMapsApiKey,
+      eiaEnabled: Boolean(process.env.EIA_API_KEY),
+      geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
+    });
+  });
+
+  // 4c. Local cached satellite imagery endpoints (./data/imagery_cache/${assetId}_sat.png)
+  app.get('/api/imagery', (_req, res) => {
+    const cacheDir = path.join(DATA_DIR, 'imagery_cache');
+    if (!fs.existsSync(cacheDir)) {
+      return res.json({ cachedAssetIds: [], count: 0 });
+    }
+    try {
+      const files = fs.readdirSync(cacheDir);
+      const cachedAssetIds = files
+        .filter((f) => f.endsWith('_sat.png'))
+        .map((f) => f.slice(0, -'_sat.png'.length))
+        .sort();
+      return res.json({ cachedAssetIds, count: cachedAssetIds.length });
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.get('/api/imagery/:assetId', (req, res) => {
+    const rawId = String(req.params.assetId || '');
+    if (!/^[a-zA-Z0-9_-]+$/.test(rawId)) {
+      return res.status(400).json({ available: false, error: 'Invalid assetId format' });
+    }
+    const imgPath = path.join(DATA_DIR, 'imagery_cache', `${rawId}_sat.png`);
+    if (fs.existsSync(imgPath)) {
+      try {
+        const stat = fs.statSync(imgPath);
+        if (stat.isFile() && stat.size > 0) {
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+          return res.sendFile(imgPath);
+        }
+      } catch {
+        // Fall through to 404 JSON
+      }
+    }
+    return res.status(404).json({
+      available: false,
+      assetId: rawId,
+      message: 'Local satellite thumbnail not cached yet. Set GOOGLE_MAPS_API_KEY and run npm run collect:google.',
+    });
+  });
+
+  // 4d. List recent SQLite/JSON backups in ./data/backups/
+  app.get('/api/backups', (_req, res) => {
+    const backupsDir = path.join(DATA_DIR, 'backups');
+    if (!fs.existsSync(backupsDir)) {
+      return res.json({ backups: [], count: 0, directory: 'data/backups' });
+    }
+    try {
+      const entries = fs
+        .readdirSync(backupsDir, { withFileTypes: true })
+        .filter((d) => d.isFile() && !d.name.startsWith('.'))
+        .map((d) => {
+          const full = path.join(backupsDir, d.name);
+          const stat = fs.statSync(full);
+          return {
+            filename: d.name,
+            sizeBytes: stat.size,
+            createdAt: stat.mtime.toISOString(),
+            mtimeMs: stat.mtimeMs,
+          };
+        })
+        .sort((a, b) => b.mtimeMs - a.mtimeMs)
+        .map(({ mtimeMs: _omit, ...rest }) => rest);
+      return res.json({
+        backups: entries,
+        count: entries.length,
+        directory: 'data/backups',
+      });
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
   });
 
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
