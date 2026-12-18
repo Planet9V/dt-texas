@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-18T13:26:57.742Z",
+  "statewideTotals": {
+    "ccusCorridorsAudited": 4,
+    "totalGloLeaseAcresTracked": 588068,
+    "totalTargetCaptureMtpa": 67,
+    "uniqueGenFacilitiesWithin50Km": 131,
+    "uniqueSubstationsGe138KvWithin50Km": 420,
+    "uniqueSubstationsGe345KvWithin50Km": 32,
+    "uniqueIndustrialPortLoadsWithin50Km": 12,
+    "totalIndustrialPortLoadMw": 4323,
+    "totalEstimatedCompressionLoadMw": 971.6,
+    "ccusAndPortInfraConstraintsCount": 13
+  },
+  "corridors": [
+    {
+      "hubId": "bayou_bend_jefferson_chambers",
+      "displayName": "Bayou Bend CCS & Chambers–Jefferson Corridor",
+      "county": "Chambers / Jefferson",
+      "ercotZone": "HOUSTON",
+      "gloLeaseAcres": 140000,
+      "targetCaptureMtpa": 22.5,
+      "genFacilitiesWithin50Km": 20,
+      "thermalGasAndChpMw50Km": 9334.2,
+      "cleanWindSolarBessMw50Km": 369.8,
+      "substationsGe138Kv50Km": 105,
+      "substationsGe345Kv50Km": 7,
+      "industrialAndPortLoadsCount50Km": 4,
+      "industrialAndPortLoadMw50Km": 1305,
+      "flexibleCurtailableMw50Km": 180,
+      "estimatedCompressionLoadMw": 326.3,
+      "ccusGridReadinessStatus": "MODERATE_EXPORT_HEADROOM"
+    },
+    {
+      "hubId": "galveston_offshore_brazoria",
+      "displayName": "Galveston Offshore GLO Lease & Brazoria–Freeport Hub",
+      "county": "Galveston / Brazoria",
+      "ercotZone": "HOUSTON",
+      "gloLeaseAcres": 271068,
+      "targetCaptureMtpa": 18,
+      "genFacilitiesWithin50Km": 67,
+      "thermalGasAndChpMw50Km": 5275.8,
+      "cleanWindSolarBessMw50Km": 6915.9,
+      "substationsGe138Kv50Km": 202,
+      "substationsGe345Kv50Km": 13,
+      "industrialAndPortLoadsCount50Km": 5,
+      "industrialAndPortLoadMw50Km": 2303,
+      "flexibleCurtailableMw50Km": 590,
+      "estimatedCompressionLoadMw": 261,
+      "ccusGridReadinessStatus": "HIGH_THERMAL_SUB_DENSITY"
+    },
+    {
+      "hubId": "port_arthur_sabine",
+      "displayName": "Port Arthur / Sabine Pass Refining & Blue H2–CCUS Hub",
+      "county": "Jefferson",
+      "ercotZone": "NON_ERCOT_MISO",
+      "gloLeaseAcres": 95000,
+      "targetCaptureMtpa": 14.5,
+      "genFacilitiesWithin50Km": 13,
+      "thermalGasAndChpMw50Km": 5951,
+      "cleanWindSolarBessMw50Km": 0,
+      "substationsGe138Kv50Km": 117,
+      "substationsGe345Kv50Km": 4,
+      "industrialAndPortLoadsCount50Km": 2,
+      "industrialAndPortLoadMw50Km": 970,
+      "flexibleCurtailableMw50Km": 125,
+      "estimatedCompressionLoadMw": 210.3,
+      "ccusGridReadinessStatus": "MISO_SEAM_COUPLED"
+    },
+    {
+      "hubId": "corpus_christi_ship_channel",
+      "displayName": "Corpus Christi Ship Channel & Coastal Bend CCUS Hub",
+      "county": "Nueces / San Patricio",
+      "ercotZone": "SOUTH",
+      "gloLeaseAcres": 82000,
+      "targetCaptureMtpa": 12,
+      "genFacilitiesWithin50Km": 37,
+      "thermalGasAndChpMw50Km": 3584.3,
+      "cleanWindSolarBessMw50Km": 3937,
+      "substationsGe138Kv50Km": 54,
+      "substationsGe345Kv50Km": 9,
+      "industrialAndPortLoadsCount50Km": 3,
+      "industrialAndPortLoadMw50Km": 715,
+      "flexibleCurtailableMw50Km": 140,
+      "estimatedCompressionLoadMw": 174,
+      "ccusGridReadinessStatus": "MODERATE_EXPORT_HEADROOM"
+    }
+  ],
+  "matchingInfraConstraints": [
+    {
+      "id": "con-gtc-west-export",
+      "name": "West Texas Export Interface Constraint",
+      "constraintType": "gtc_transmission",
+      "ercotZone": "WEST",
+      "severity": "critical"
+    },
+    {
+      "id": "con-gtc-valley",
+      "name": "Rio Grande Valley Import GTC",
+      "constraintType": "gtc_transmission",
+      "ercotZone": "SOUTH",
+      "severity": "high"
+    },
+    {
+      "id": "con-houston-coastal-hurricane",
+      "name": "CenterPoint Coastal Overhead Feeder Wind & Hurricane Storm-Surge Exposure",
+      "constraintType": "weather_derate",
+      "ercotZone": "HOUSTON",
+      "severity": "critical"
+    },
+    {
+      "id": "con-tx-ghri-poles-underground",
+      "name": "Coastal Distribution Wind/Flood Hardening Gate (25k Composite Poles & 4,500 FLISR Devices)",
+      "constraintType": "weather_derate",
+      "ercotZone": "HOUSTON",
+      "severity": "high"
+    },
+    {
+      "id": "con-ercot-master-nprr-nogrr-matrix",
+      "name": "ERCOT 2025–2026 NPRR/NOGRR/PGRR Interconnect, SOC, IBR & Houston Import Ceiling Gate",
+      "constraintType": "regulatory_mandate",
+      "ercotZone": "HOUSTON",
+      "severity": "critical"
+    },
+    {
+      "id": "con-cnp-ghri-35k-poles-2026",
+      "name": "CenterPoint GHRI 2026 Coastal Hardening (35k Poles, 99 Mi Underground, 500 Tx Structures)",
+      "constraintType": "weather_exposure",
+      "ercotZone": "HOUSTON",
+      "severity": "high"
+    },
+    {
+      "id": "con-rrc-classvi-primacy-16mta",
+      "name": "Texas RRC EPA Class VI CO2 Primacy (Dec 2025) & 16 MTA Gulf Coast Trunkline Gate",
+      "constraintType": "regulatory_mandate",
+      "ercotZone": "HOUSTON",
+      "severity": "medium"
+    },
+    {
+      "id": "con-gulf-chp-qf-nclr-gap",
+      "name": "Gulf Coast Industrial CHP/QF Exports (Mont Belvieu/Baytown/Corpus) & NCLR 2.5–4 GW Gap",
+      "constraintType": "generation_reserve",
+      "ercotZone": "HOUSTON",
+      "severity": "medium"
+    },
+    {
+      "id": "con-coastal-bend-lonhill-saltfog-2026",
+      "name": "Coastal Bend 345 kV (Lon Hill–White Point) & Marine Salt-Fog Flashover Hardening",
+      "constraintType": "weather_exposure",
+      "ercotZone": "SOUTH",
+      "severity": "high"
+    },
+    {
+      "id": "con-port-houston-airports-critical-load",
+      "name": "DFW / IAH / AUS Airport & Port Houston Shore-Power (5–50 MW) Critical Microgrid Gate",
+      "constraintType": "distribution_thermal",
+      "ercotZone": "HOUSTON",
+      "severity": "medium"
+    },
+    {
+      "id": "con-tx-glo-bayou-bend-ccus-compression",
+      "name": "Texas GLO Offshore CO2 Leasing & Bayou Bend CCUS (20–25 Mtpa) Compressor Load Gate",
+      "constraintType": "industrial_load",
+      "ercotZone": "NON_ERCOT_MISO",
+      "severity": "medium"
+    },
+    {
+      "id": "con-ut-lands-glo-52_9gw-royalty-footprint",
+      "name": "UT Lands (2.1M Ac) & TX GLO PSF Renewable Footprint (52.9 GW / $63.3M/yr Royalties)",
+      "constraintType": "land_use",
+      "ercotZone": "WEST",
+      "severity": "medium"
+    },
+    {
+      "id": "con-tx-fema-500yr-substation-elevation",
+      "name": "FEMA 500-Year (0.2%) Coastal Substation Control-House & Cable-Trench Elevation Gate",
+      "constraintType": "flood_surge",
+      "ercotZone": "HOUSTON",
+      "severity": "high"
+    }
+  ]
+}

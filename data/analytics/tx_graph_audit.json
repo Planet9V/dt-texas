@@ -1,0 +1,717 @@
+{
+  "generatedAt": "2026-12-18T13:26:51.344Z",
+  "rawCorridorGraph": {
+    "totalAssetNodes": 7963,
+    "substationAndDcTieNodes": 6218,
+    "totalCorridors": 5033,
+    "fullyLinkedCorridors": 5032,
+    "partiallyUnlinkedCorridors": 1,
+    "nonSingletonComponentsCount": 69,
+    "isolatedSingletonsCount": 4415,
+    "largestComponentNodeCount": 3312,
+    "largestComponentEdgeCount": 4552,
+    "largestComponentShareOfLinkedNodesPct": 93.35,
+    "topComponents": [
+      {
+        "componentIndex": 1,
+        "nodeCount": 3312,
+        "substationCount": 3311,
+        "edgeCount": 4552,
+        "zones": {
+          "HOUSTON": 602,
+          "NORTH": 1065,
+          "WEST": 361,
+          "SOUTH": 752,
+          "NON_ERCOT_MISO": 218,
+          "PANHANDLE": 50,
+          "NON_ERCOT_SPP": 264
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 19616,
+        "sampleNodes": [
+          "South Texas Project (STP) Nuclear Generating Station",
+          "Zenith 345 kV Substation",
+          "Limestone 345 kV Switching Hub",
+          "Venus 345 kV Switching Station",
+          "Farrar 345 kV Substation (HIFLD #308971)"
+        ]
+      },
+      {
+        "componentIndex": 2,
+        "nodeCount": 43,
+        "substationCount": 43,
+        "edgeCount": 56,
+        "zones": {
+          "NON_ERCOT_WECC": 43
+        },
+        "primaryZone": "NON_ERCOT_WECC",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Caliente",
+          "Montwood",
+          "Picante",
+          "Coyote",
+          "Diamond Head"
+        ]
+      },
+      {
+        "componentIndex": 3,
+        "nodeCount": 9,
+        "substationCount": 9,
+        "edgeCount": 9,
+        "zones": {
+          "HOUSTON": 9
+        },
+        "primaryZone": "HOUSTON",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Eagle Lake 138 kV Substation (HIFLD #301707)",
+          "Eagle Lake 138 kV Substation (HIFLD #309222)",
+          "Tap307842",
+          "Tap308029",
+          "Eagle Lake 138 kV Substation (HIFLD #306708)"
+        ]
+      },
+      {
+        "componentIndex": 4,
+        "nodeCount": 8,
+        "substationCount": 8,
+        "edgeCount": 7,
+        "zones": {
+          "NORTH": 8
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Stephenville 138 kV Substation (HIFLD #302194)",
+          "Wright Substation",
+          "Tolar 138 kV Substation (HIFLD #303614)",
+          "Weatherford 138 kV Substation (HIFLD #309234)",
+          "Weatherford 138 kV Substation (HIFLD #304740)"
+        ]
+      },
+      {
+        "componentIndex": 5,
+        "nodeCount": 6,
+        "substationCount": 6,
+        "edgeCount": 5,
+        "zones": {
+          "NORTH": 6
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Commerce 69 kV Substation (HIFLD #300237)",
+          "Commerce 69 kV Substation (HIFLD #301459)",
+          "Commerce 345 kV Substation (HIFLD #300783)",
+          "Neylandville 138 kV Substation (HIFLD #306664)",
+          "Tap302465"
+        ]
+      },
+      {
+        "componentIndex": 6,
+        "nodeCount": 6,
+        "substationCount": 6,
+        "edgeCount": 5,
+        "zones": {
+          "SOUTH": 6
+        },
+        "primaryZone": "SOUTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Bluebonnet",
+          "Bastrop West",
+          "Wyldwood",
+          "Wolf Lane",
+          "Elroy"
+        ]
+      },
+      {
+        "componentIndex": 7,
+        "nodeCount": 6,
+        "substationCount": 6,
+        "edgeCount": 5,
+        "zones": {
+          "NON_ERCOT_SPP": 4,
+          "NORTH": 2
+        },
+        "primaryZone": "NON_ERCOT_SPP",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Rocky Mound 138 kV Substation (HIFLD #301665)",
+          "Tap302420",
+          "Pittsburg 138 kV Substation (HIFLD #303578)",
+          "Mount Pleasant 138 kV Substation (HIFLD #304197)",
+          "Pittsburg 138 kV Substation (HIFLD #306061)"
+        ]
+      },
+      {
+        "componentIndex": 8,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 4,
+        "zones": {
+          "NORTH": 5
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Lone Oak 345 kV Substation (HIFLD #300444)",
+          "Tap305223",
+          "East Tawakoni 345 kV Substation (HIFLD #302230)",
+          "Cumby 138 kV Substation (HIFLD #305101)",
+          "Cumby 138 kV Substation (HIFLD #300897)"
+        ]
+      },
+      {
+        "componentIndex": 9,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 4,
+        "zones": {
+          "NORTH": 5
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Holliday 138 kV Substation (HIFLD #300782)",
+          "Tap302488",
+          "Electra 69 kV Substation (HIFLD #308209)",
+          "Holliday 69 kV Substation (HIFLD #303233)",
+          "Holliday 138 kV Substation (HIFLD #309899)"
+        ]
+      },
+      {
+        "componentIndex": 10,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "NORTH": 4
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Wolfe City 138 kV Substation (HIFLD #300149)",
+          "Tap308058",
+          "Wolfe City 138 kV Substation (HIFLD #303945)",
+          "Bonham 69 kV Substation (HIFLD #304272)"
+        ]
+      },
+      {
+        "componentIndex": 11,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "WEST": 4
+        },
+        "primaryZone": "WEST",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Snyder 138 kV Substation (HIFLD #300990)",
+          "Brand 138 kV Substation (HIFLD #308905)",
+          "Snyder 138 kV Substation (HIFLD #309455)",
+          "Snyder 138 kV Substation (HIFLD #303402)"
+        ]
+      },
+      {
+        "componentIndex": 12,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "NORTH": 4
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Quitman 138 kV Substation (HIFLD #301838)",
+          "Tap305368",
+          "Quitman 69 kV Substation (HIFLD #304475)",
+          "Quitman 138 kV Substation (HIFLD #304079)"
+        ]
+      },
+      {
+        "componentIndex": 13,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "SOUTH": 4
+        },
+        "primaryZone": "SOUTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Frio Town",
+          "South Batesville",
+          "North Batesville",
+          "Uvalde 138 kV Substation (HIFLD #308736)"
+        ]
+      },
+      {
+        "componentIndex": 14,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "WEST": 4
+        },
+        "primaryZone": "WEST",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Mason 69 kV Substation (HIFLD #305790)",
+          "Tap302626",
+          "Brady 69 kV Substation (HIFLD #301190)",
+          "Brady 69 kV Substation (HIFLD #308968)"
+        ]
+      },
+      {
+        "componentIndex": 15,
+        "nodeCount": 4,
+        "substationCount": 4,
+        "edgeCount": 3,
+        "zones": {
+          "NORTH": 4
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Colbert Substation",
+          "Seaway Substation",
+          "TXI Substation",
+          "Yuba Substation"
+        ]
+      }
+    ]
+  },
+  "yardBridgedSubstationGraph": {
+    "substationAndDcTieCount": 6218,
+    "colocated250mYardBridgesAdded": 2115,
+    "nonSingletonComponentsCount": 210,
+    "largestComponentNodeCount": 4588,
+    "largestComponentPctOfSubstations": 73.79,
+    "topComponents": [
+      {
+        "componentIndex": 1,
+        "nodeCount": 4588,
+        "substationCount": 4588,
+        "edgeCount": 6458,
+        "zones": {
+          "WEST": 601,
+          "NORTH": 1346,
+          "SOUTH": 988,
+          "HOUSTON": 913,
+          "PANHANDLE": 69,
+          "NON_ERCOT_MISO": 344,
+          "NON_ERCOT_SPP": 327
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 22556,
+        "sampleNodes": [
+          "Odessa EHV 345/138 kV Switching Station",
+          "Morgan Creek 345 kV Switching Station",
+          "Oncor Riverton 345/138 kV Delaware Basin Station",
+          "Venus 345 kV Switching Station",
+          "Kendall 345 kV Switching Station"
+        ]
+      },
+      {
+        "componentIndex": 2,
+        "nodeCount": 46,
+        "substationCount": 46,
+        "edgeCount": 61,
+        "zones": {
+          "NON_ERCOT_WECC": 46
+        },
+        "primaryZone": "NON_ERCOT_WECC",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Caliente",
+          "Montwood",
+          "Picante",
+          "Coyote",
+          "Diamond Head"
+        ]
+      },
+      {
+        "componentIndex": 3,
+        "nodeCount": 13,
+        "substationCount": 13,
+        "edgeCount": 13,
+        "zones": {
+          "SOUTH": 13
+        },
+        "primaryZone": "SOUTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Bluebonnet",
+          "Bastrop West",
+          "Wyldwood",
+          "Bluebonnet Substation",
+          "Bastrop West Substation"
+        ]
+      },
+      {
+        "componentIndex": 4,
+        "nodeCount": 9,
+        "substationCount": 9,
+        "edgeCount": 10,
+        "zones": {
+          "WEST": 9
+        },
+        "primaryZone": "WEST",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Snyder 138 kV Substation (HIFLD #300990)",
+          "Brand 138 kV Substation (HIFLD #308905)",
+          "Snyder 138 kV Substation (HIFLD #309455)",
+          "Snyder 138 kV Substation (HIFLD #303402)",
+          "Golden Switching Station"
+        ]
+      },
+      {
+        "componentIndex": 5,
+        "nodeCount": 9,
+        "substationCount": 9,
+        "edgeCount": 9,
+        "zones": {
+          "HOUSTON": 9
+        },
+        "primaryZone": "HOUSTON",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Eagle Lake 138 kV Substation (HIFLD #301707)",
+          "Eagle Lake 138 kV Substation (HIFLD #309222)",
+          "Tap307842",
+          "Tap308029",
+          "Eagle Lake 138 kV Substation (HIFLD #306708)"
+        ]
+      },
+      {
+        "componentIndex": 6,
+        "nodeCount": 9,
+        "substationCount": 9,
+        "edgeCount": 8,
+        "zones": {
+          "NORTH": 9
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Stephenville 138 kV Substation (HIFLD #302194)",
+          "Wright Substation",
+          "Stephenville 138 kV Substation (HIFLD #309006)",
+          "Tolar 138 kV Substation (HIFLD #303614)",
+          "Weatherford 138 kV Substation (HIFLD #309234)"
+        ]
+      },
+      {
+        "componentIndex": 7,
+        "nodeCount": 7,
+        "substationCount": 7,
+        "edgeCount": 6,
+        "zones": {
+          "NORTH": 7
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Commerce 69 kV Substation (HIFLD #300237)",
+          "Commerce 69 kV Substation (HIFLD #301459)",
+          "Commerce 345 kV Substation (HIFLD #300783)",
+          "Neylandville 138 kV Substation (HIFLD #306664)",
+          "Tap302465"
+        ]
+      },
+      {
+        "componentIndex": 8,
+        "nodeCount": 6,
+        "substationCount": 6,
+        "edgeCount": 5,
+        "zones": {
+          "NON_ERCOT_SPP": 4,
+          "NORTH": 2
+        },
+        "primaryZone": "NON_ERCOT_SPP",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Rocky Mound 138 kV Substation (HIFLD #301665)",
+          "Tap302420",
+          "Pittsburg 138 kV Substation (HIFLD #303578)",
+          "Mount Pleasant 138 kV Substation (HIFLD #304197)",
+          "Pittsburg 138 kV Substation (HIFLD #306061)"
+        ]
+      },
+      {
+        "componentIndex": 9,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 5,
+        "zones": {
+          "NORTH": 5
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Lone Oak 345 kV Substation (HIFLD #300444)",
+          "Tap305223",
+          "East Tawakoni 345 kV Substation (HIFLD #302230)",
+          "Cumby 138 kV Substation (HIFLD #305101)",
+          "Cumby 138 kV Substation (HIFLD #300897)"
+        ]
+      },
+      {
+        "componentIndex": 10,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 4,
+        "zones": {
+          "NORTH": 5
+        },
+        "primaryZone": "NORTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Holliday 138 kV Substation (HIFLD #300782)",
+          "Tap302488",
+          "Electra 69 kV Substation (HIFLD #308209)",
+          "Holliday 69 kV Substation (HIFLD #303233)",
+          "Holliday 138 kV Substation (HIFLD #309899)"
+        ]
+      },
+      {
+        "componentIndex": 11,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 4,
+        "zones": {
+          "WEST": 5
+        },
+        "primaryZone": "WEST",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "Wickett",
+          "Ward Gulf",
+          "Wickett Substation",
+          "Monahans 69 kV Substation (HIFLD #305651)",
+          "Goldsmith Amoco Substation"
+        ]
+      },
+      {
+        "componentIndex": 12,
+        "nodeCount": 5,
+        "substationCount": 5,
+        "edgeCount": 4,
+        "zones": {
+          "SOUTH": 5
+        },
+        "primaryZone": "SOUTH",
+        "totalCapacityMw": 0,
+        "sampleNodes": [
+          "College Station 138 kV Substation (HIFLD #304696)",
+          "Bryan 138 kV Substation (HIFLD #308681)",
+          "Texas A&M University Substation",
+          "Somerville 138 kV Substation (HIFLD #306876)",
+          "Snook Substation"
+        ]
+      }
+    ]
+  },
+  "crossSeamAndDcTies": {
+    "dcTieAssets": [
+      {
+        "id": "tx-dc-east",
+        "name": "East DC Tie (Monticello — Welsh)",
+        "ercotZone": "NORTH",
+        "voltageKv": 345,
+        "capacityMw": 600
+      },
+      {
+        "id": "tx-dc-north",
+        "name": "North DC Tie (Oklaunion)",
+        "ercotZone": "NORTH",
+        "voltageKv": 345,
+        "capacityMw": 220
+      },
+      {
+        "id": "tx-dc-laredo",
+        "name": "Laredo VFT DC Tie (ERCOT <-> CFE Mexico)",
+        "ercotZone": "SOUTH",
+        "voltageKv": 138,
+        "capacityMw": 100
+      },
+      {
+        "id": "tx-dc-railroad",
+        "name": "Railroad DC Tie (McAllen — Reynosa)",
+        "ercotZone": "SOUTH",
+        "voltageKv": 138,
+        "capacityMw": 150
+      },
+      {
+        "id": "tx-dc-eaglepass",
+        "name": "AEP Eagle Pass Asynchronous HVDC Tie (36 MW, ERCOT–CFE)",
+        "ercotZone": "SOUTH",
+        "voltageKv": 138,
+        "capacityMw": 36
+      },
+      {
+        "id": "tx-dc-southern-spirit",
+        "name": "Southern Spirit Transmission 3,000 MW ±525 kV HVDC Converter Terminal (Rusk Co. -> MISO/SERC)",
+        "ercotZone": "NORTH",
+        "voltageKv": 525,
+        "capacityMw": 3000
+      },
+      {
+        "id": "tx-dc-pecos-west",
+        "name": "Grid United Pecos West 1,500 MW HVDC Intertie (Pecos/Bakersfield -> El Paso WECC)",
+        "ercotZone": "WEST",
+        "voltageKv": 345,
+        "capacityMw": 1500
+      }
+    ],
+    "crossZoneCorridorsCount": 152,
+    "zonePairTransitions": {
+      "NORTH <-> WEST": 17,
+      "PANHANDLE <-> WEST": 11,
+      "HOUSTON <-> NORTH": 1,
+      "SOUTH <-> WEST": 10,
+      "HOUSTON <-> WEST": 2,
+      "NON_ERCOT_SPP <-> PANHANDLE": 17,
+      "NON_ERCOT_SPP <-> WEST": 7,
+      "HOUSTON <-> SOUTH": 21,
+      "NORTH <-> SOUTH": 22,
+      "NON_ERCOT_MISO <-> SOUTH": 3,
+      "HOUSTON <-> NON_ERCOT_MISO": 14,
+      "NON_ERCOT_MISO <-> NORTH": 8,
+      "NON_ERCOT_SPP <-> NORTH": 14,
+      "NON_ERCOT_MISO <-> NON_ERCOT_SPP": 1,
+      "NORTH <-> PANHANDLE": 4
+    },
+    "nonErcotSubgraphSummary": [
+      {
+        "zone": "NON_ERCOT_SPP",
+        "substationCount": 563,
+        "corridorCount": 327,
+        "corridorMva": 115310
+      },
+      {
+        "zone": "NON_ERCOT_MISO",
+        "substationCount": 439,
+        "corridorCount": 430,
+        "corridorMva": 152630
+      },
+      {
+        "zone": "NON_ERCOT_WECC",
+        "substationCount": 72,
+        "corridorCount": 61,
+        "corridorMva": 14200
+      }
+    ]
+  },
+  "voltageTierAudit": [
+    {
+      "tier": "765 kV",
+      "voltageKv": 765,
+      "corridorCount": 1,
+      "totalLengthKm": 595,
+      "totalRatingMva": 5500,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "500 kV",
+      "voltageKv": 500,
+      "corridorCount": 5,
+      "totalLengthKm": 158.56,
+      "totalRatingMva": 12000,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "345 kV",
+      "voltageKv": 345,
+      "corridorCount": 544,
+      "totalLengthKm": 26475.09,
+      "totalRatingMva": 666100,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "230 kV",
+      "voltageKv": 230,
+      "corridorCount": 100,
+      "totalLengthKm": 2468.13,
+      "totalRatingMva": 55000,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "161 kV",
+      "voltageKv": 161,
+      "corridorCount": 6,
+      "totalLengthKm": 35,
+      "totalRatingMva": 1680,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "138 kV",
+      "voltageKv": 138,
+      "corridorCount": 4010,
+      "totalLengthKm": 39349.31,
+      "totalRatingMva": 1122800,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 1
+    },
+    {
+      "tier": "115 kV",
+      "voltageKv": 115,
+      "corridorCount": 364,
+      "totalLengthKm": 4109.14,
+      "totalRatingMva": 72800,
+      "missingRatingMvaCount": 0,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    },
+    {
+      "tier": "gas_trunkline",
+      "voltageKv": null,
+      "corridorCount": 3,
+      "totalLengthKm": 2218,
+      "totalRatingMva": 7550,
+      "missingRatingMvaCount": 1,
+      "missingLengthKmCount": 0,
+      "unlinkedEndpointsCount": 0
+    }
+  ],
+  "derAndLoadLinkage": {
+    "totalDerAndLoads": 109,
+    "linkedCount": 109,
+    "unlinkedCount": 0,
+    "invalidFkCount": 0,
+    "linkCoveragePct": 100,
+    "totalLinkedMw": 66525
+  },
+  "residualGaps": {
+    "unlinkedCorridors": [
+      {
+        "id": "hifld-line-313879-81825",
+        "name": "Tap318001 — None (138 kV)",
+        "voltageKv": 138,
+        "ercotZone": "WEST",
+        "fromAssetId": "hifld-sub-309595",
+        "toAssetId": null
+      }
+    ],
+    "electricCorridorsMissingMva": [],
+    "gasCorridorsMissingMva": [
+      "corr-gas-php"
+    ]
+  }
+}

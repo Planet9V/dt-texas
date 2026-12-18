@@ -136,7 +136,9 @@ export const TEXAS_CAMERA_PRESETS: TexasCameraPreset[] = [
 
 export interface RuntimeMapsConfig {
   googleMapsEnabled: boolean;
-  googleMapsApiKey: string;
+  serverProxyMapsEnabled?: boolean;
+  eiaEnabled?: boolean;
+  geminiEnabled?: boolean;
 }
 
 interface GoogleMaps3DTwinProps {
@@ -388,12 +390,26 @@ const TexasEarth3DScene: React.FC<InnerMap3DSceneProps> = ({
     }
   };
 
-  // 3. 3D Transmission & Gas Corridors
+  // 3. 3D Transmission & Gas Corridors (prioritize 345kV+, CREZ, DC ties, gas trunklines)
+  const prioritizedCorridors = useMemo(() => {
+    if (!showCorridors) return [];
+    const prio = (c: TransmissionCorridor) => {
+      if (c.corridorType === 'crez_345kv') return 5;
+      if (c.corridorType === 'transmission_345kv' || (c.voltageKv ?? 0) >= 345) return 4;
+      if (c.corridorType === 'dc_tie' || c.corridorType === 'gas_trunkline') return 3;
+      if (c.corridorType === 'transmission_138kv' || (c.voltageKv ?? 0) >= 138) return 2;
+      return 1;
+    };
+    return [...corridors]
+      .sort((a, b) => prio(b) - prio(a) || (b.voltageKv ?? 0) - (a.voltageKv ?? 0))
+      .slice(0, 120);
+  }, [corridors, showCorridors]);
+
   useEffect(() => {
     const map3d = map3dElRef.current;
     if (!map3dReady || !map3d || !maps3dLib) return;
 
-    const visibleCorridors = showCorridors ? corridors.slice(0, 120) : [];
+    const visibleCorridors = prioritizedCorridors;
     const desiredIds = new Set(visibleCorridors.map((c) => c.id));
 
     for (const [id, entry] of Object.entries(corridorPolysRef.current)) {
@@ -447,7 +463,7 @@ const TexasEarth3DScene: React.FC<InnerMap3DSceneProps> = ({
         existing.sig = sig;
       }
     }
-  }, [map3dReady, maps3dLib, corridors, showCorridors]);
+  }, [map3dReady, maps3dLib, prioritizedCorridors]);
 
   // 4. 3D Fixed Assets (prioritize selected + top capacity/backbone assets so WebGL stays 60fps)
   const prioritizedAssets = useMemo(() => {
@@ -671,9 +687,10 @@ export const GoogleMaps3DTwin: React.FC<GoogleMaps3DTwinProps> = ({
       })
       .catch(() => {
         if (!cancelled) {
+          const hasClientKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
           setFetchedConfig({
-            googleMapsEnabled: Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY),
-            googleMapsApiKey: String(import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''),
+            googleMapsEnabled: hasClientKey,
+            serverProxyMapsEnabled: hasClientKey,
           });
           setConfigLoading(false);
         }
@@ -692,9 +709,8 @@ export const GoogleMaps3DTwin: React.FC<GoogleMaps3DTwinProps> = ({
   }, []);
 
   const effectiveConfig = runtimeConfig ?? fetchedConfig;
-  const apiKey =
-    effectiveConfig?.googleMapsApiKey ||
-    String(import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '');
+  const apiKey = String(import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '');
+  const serverProxyMapsEnabled = Boolean(effectiveConfig?.serverProxyMapsEnabled);
 
   const visibleAssets = useMemo(() => {
     return fixedAssets.filter((a) => {
@@ -805,7 +821,7 @@ export const GoogleMaps3DTwin: React.FC<GoogleMaps3DTwinProps> = ({
         </div>
       ) : (
         <div className="space-y-3">
-          {/* Crisp Banner explaining Keyless / WebGL2 Fallback Status */}
+          {/* Crisp Banner explaining Server Proxy / Keyless / WebGL2 Fallback Status */}
           <div className="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-zinc-900 border border-orange-500/35 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-start gap-2.5 max-w-2xl">
               {webglError || mapsLoadError ? (
@@ -819,19 +835,29 @@ export const GoogleMaps3DTwin: React.FC<GoogleMaps3DTwinProps> = ({
                     ? 'WebGL2 Unavailable — Instant SVG Vector Twin Fallback Active'
                     : mapsLoadError
                       ? 'Google Maps 3D Load Fallback Active'
-                      : 'Google Maps 3D Tiles Keyless Mode — SVG Vector Twin Fallback Active'}
+                      : serverProxyMapsEnabled
+                        ? 'Server Satellite Proxy Active (/api/maps/satellite/:assetId) — SVG Vector Twin Active'
+                        : 'Google Maps 3D Tiles Keyless Mode — SVG Vector Twin Fallback Active'}
                 </div>
                 <p className="text-[11px] text-zinc-300 leading-relaxed">
                   {webglError ||
-                    mapsLoadError || (
+                    mapsLoadError ||
+                    (serverProxyMapsEnabled ? (
                       <>
-                        Set <code className="text-orange-300">GOOGLE_MAPS_API_KEY</code> in{' '}
-                        <code className="text-zinc-200">.env</code> or Docker runtime environment
-                        (injected live via <code className="text-orange-300">/api/config</code>{' '}
-                        without rebuilding Vite static assets) to enable live{' '}
-                        <code className="text-zinc-200">gmp-map-3d</code> Photorealistic 3D Tiles.
+                        Server-side Google Maps Static Satellite caching is enabled securely via{' '}
+                        <code className="text-orange-300">/api/maps/satellite/:assetId</code>. Build
+                        with <code className="text-zinc-200">VITE_GOOGLE_MAPS_API_KEY</code> when
+                        enabling client-side <code className="text-zinc-200">gmp-map-3d</code> tiles,
+                        or open any preset directly in Google Earth 3D.
                       </>
-                    )}
+                    ) : (
+                      <>
+                        Set <code className="text-orange-300">GOOGLE_MAPS_API_KEY</code> (server
+                        satellite caching) or{' '}
+                        <code className="text-zinc-200">VITE_GOOGLE_MAPS_API_KEY</code> (client 3D
+                        tiles) to enable live photorealistic views.
+                      </>
+                    ))}
                 </p>
               </div>
             </div>

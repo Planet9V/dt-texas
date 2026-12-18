@@ -20,7 +20,8 @@
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f dt-texas-web",
-    "docker:rebuild": "docker compose build --no-cache && docker compose up -d"
+    "docker:rebuild": "docker compose build --no-cache && docker compose up -d",
+    "docker:local-rebuild": "npm run build && docker build --pull=false -f Dockerfile.local -t planet9v/dt-texas:latest . && docker compose up -d --no-build --force-recreate"
   },
   "dependencies": {
     "@vis.gl/react-google-maps": "^1.5.2",

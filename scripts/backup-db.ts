@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 import {
   checkForeignKeyIntegrity,
   DATA_DIR,
@@ -10,8 +11,9 @@ import {
 import type { CanonicalTableName } from '../src/types.ts';
 
 export const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
-const BACKUP_FILE_RE = /^texas_grid_backup_\d{8}_\d{6}\.json$/;
-const DEFAULT_RETENTION = 12;
+const GZIP_BACKUP_RE = /^texas_grid_backup_\d{8}_\d{6}\.json\.gz$/;
+const LEGACY_JSON_BACKUP_RE = /^texas_grid_backup_\d{8}_\d{6}\.json$/;
+const DEFAULT_RETENTION = 5;
 
 const CANONICAL_TABLE_ORDER: { name: CanonicalTableName; orderBy: string }[] = [
   { name: 'provenance_sources', orderBy: 'wave ASC, id ASC' },
@@ -42,7 +44,7 @@ export function exportDatabaseBackup(retainCount = DEFAULT_RETENTION) {
   const brokenFks = checkForeignKeyIntegrity(db);
   const snap = getDashboardSnapshot(db);
   const now = new Date();
-  const filename = `texas_grid_backup_${formatUtcTimestamp(now)}.json`;
+  const filename = `texas_grid_backup_${formatUtcTimestamp(now)}.json.gz`;
   const outPath = path.join(BACKUPS_DIR, filename);
 
   const tables: Record<string, Record<string, unknown>[]> = {};
@@ -70,6 +72,7 @@ export function exportDatabaseBackup(retainCount = DEFAULT_RETENTION) {
     metadata: {
       exportedAt: now.toISOString(),
       filename,
+      compression: 'gzip',
       schemaVersion: 1,
       canonicalTableCount: CANONICAL_TABLE_ORDER.length,
       totalCanonicalRows,
@@ -85,30 +88,43 @@ export function exportDatabaseBackup(retainCount = DEFAULT_RETENTION) {
     },
   };
 
-  fs.writeFileSync(outPath, JSON.stringify(payload, null, 2), 'utf8');
-  const sizeBytes = fs.statSync(outPath).size;
+  const jsonBuffer = Buffer.from(JSON.stringify(payload), 'utf8');
+  const gzBuffer = zlib.gzipSync(jsonBuffer, { level: 9 });
+  fs.writeFileSync(outPath, gzBuffer);
 
-  // Prune older backups, keeping the latest `retainCount` files
-  const allBackups = fs
+  const compressedBytes = fs.statSync(outPath).size;
+  const rawBytes = jsonBuffer.byteLength;
+
+  // Remove any legacy uncompressed .json backups so repo size stays small
+  const pruned: string[] = [];
+  for (const entry of fs.readdirSync(BACKUPS_DIR)) {
+    if (LEGACY_JSON_BACKUP_RE.test(entry)) {
+      fs.unlinkSync(path.join(BACKUPS_DIR, entry));
+      pruned.push(entry);
+    }
+  }
+
+  // Prune older .json.gz backups, keeping only the latest `retainCount` files
+  const allGzBackups = fs
     .readdirSync(BACKUPS_DIR)
-    .filter((name) => BACKUP_FILE_RE.test(name))
+    .filter((name) => GZIP_BACKUP_RE.test(name))
     .sort((a, b) => b.localeCompare(a));
 
-  const pruned: string[] = [];
-  for (const oldFile of allBackups.slice(retainCount)) {
+  for (const oldFile of allGzBackups.slice(retainCount)) {
     fs.unlinkSync(path.join(BACKUPS_DIR, oldFile));
     pruned.push(oldFile);
   }
 
-  const retainedCount = Math.min(allBackups.length, retainCount);
+  const retainedCount = Math.min(allGzBackups.length, retainCount);
   console.log(
-    `[backup-db] Exported ${filename} (${(sizeBytes / 1024).toFixed(1)} KB, ${totalCanonicalRows} canonical rows across 10 tables, brokenFks=${brokenFks}) | retained=${retainedCount}, pruned=${pruned.length}`
+    `[backup-db] Exported ${filename} (${(compressedBytes / 1024).toFixed(1)} KB gz / ${(rawBytes / 1024).toFixed(1)} KB raw, ${totalCanonicalRows} canonical rows across 10 tables, brokenFks=${brokenFks}) | retained=${retainedCount}, pruned=${pruned.length}`
   );
 
   return {
     filename,
     outPath,
-    sizeBytes,
+    sizeBytes: compressedBytes,
+    rawBytes,
     totalCanonicalRows,
     brokenFks,
     retainedCount,

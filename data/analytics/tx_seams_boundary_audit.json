@@ -1,0 +1,720 @@
+{
+  "generatedAt": "2026-12-18T13:26:53.430Z",
+  "asyncHvdcAndVftTies": {
+    "operationalCount": 5,
+    "operationalCapacityMw": 1106,
+    "operationalToSppMw": 820,
+    "operationalToCfeMexicoMw": 286,
+    "operationalToMisoMw": 0,
+    "operationalToWeccMw": 0,
+    "plannedCount": 2,
+    "plannedCapacityMw": 4500,
+    "postExpansionTotalMw": 5606,
+    "ties": [
+      {
+        "id": "tx-dc-east",
+        "name": "East DC Tie (Monticello — Welsh)",
+        "ercotZone": "NORTH",
+        "externalInterconnect": "SPP",
+        "county": "Titus",
+        "voltageKv": 345,
+        "capacityMw": 600,
+        "status": "operational",
+        "operator": "AEP / Oncor",
+        "lat": 33.089,
+        "lon": -94.961,
+        "connectedCorridorsCount": 1,
+        "connectedCorridorsMva": 600
+      },
+      {
+        "id": "tx-dc-north",
+        "name": "North DC Tie (Oklaunion)",
+        "ercotZone": "NORTH",
+        "externalInterconnect": "SPP",
+        "county": "Wilbarger",
+        "voltageKv": 345,
+        "capacityMw": 220,
+        "status": "operational",
+        "operator": "AEP Texas",
+        "lat": 34.0825,
+        "lon": -99.1775,
+        "connectedCorridorsCount": 1,
+        "connectedCorridorsMva": 280
+      },
+      {
+        "id": "tx-dc-railroad",
+        "name": "Railroad DC Tie (McAllen — Reynosa)",
+        "ercotZone": "SOUTH",
+        "externalInterconnect": "CFE_MEXICO",
+        "county": "Hidalgo",
+        "voltageKv": 138,
+        "capacityMw": 150,
+        "status": "operational",
+        "operator": "Sharyland Utilities",
+        "lat": 26.1325,
+        "lon": -98.268,
+        "connectedCorridorsCount": 1,
+        "connectedCorridorsMva": 1650
+      },
+      {
+        "id": "tx-dc-laredo",
+        "name": "Laredo VFT DC Tie (ERCOT <-> CFE Mexico)",
+        "ercotZone": "SOUTH",
+        "externalInterconnect": "CFE_MEXICO",
+        "county": "Webb",
+        "voltageKv": 138,
+        "capacityMw": 100,
+        "status": "operational",
+        "operator": "AEP Texas",
+        "lat": 27.5512,
+        "lon": -99.4892,
+        "connectedCorridorsCount": 0,
+        "connectedCorridorsMva": 0
+      },
+      {
+        "id": "tx-dc-eaglepass",
+        "name": "AEP Eagle Pass Asynchronous HVDC Tie (36 MW, ERCOT–CFE)",
+        "ercotZone": "SOUTH",
+        "externalInterconnect": "CFE_MEXICO",
+        "county": "Maverick",
+        "voltageKv": 138,
+        "capacityMw": 36,
+        "status": "operational",
+        "operator": "AEP Texas / CENACE",
+        "lat": 28.7091,
+        "lon": -100.4995,
+        "connectedCorridorsCount": 1,
+        "connectedCorridorsMva": 280
+      },
+      {
+        "id": "tx-dc-southern-spirit",
+        "name": "Southern Spirit Transmission 3,000 MW ±525 kV HVDC Converter Terminal (Rusk Co. -> MISO/SERC)",
+        "ercotZone": "NORTH",
+        "externalInterconnect": "MISO_SERC",
+        "county": "Rusk",
+        "voltageKv": 525,
+        "capacityMw": 3000,
+        "status": "planned",
+        "operator": "Pattern Energy / Garland Power & Light (TX Link)",
+        "lat": 32.2575,
+        "lon": -94.5749,
+        "connectedCorridorsCount": 0,
+        "connectedCorridorsMva": 0
+      },
+      {
+        "id": "tx-dc-pecos-west",
+        "name": "Grid United Pecos West 1,500 MW HVDC Intertie (Pecos/Bakersfield -> El Paso WECC)",
+        "ercotZone": "WEST",
+        "externalInterconnect": "WECC",
+        "county": "Pecos",
+        "voltageKv": 345,
+        "capacityMw": 1500,
+        "status": "planned",
+        "operator": "Grid United Texas LLC",
+        "lat": 30.9791,
+        "lon": -102.2714,
+        "connectedCorridorsCount": 0,
+        "connectedCorridorsMva": 0
+      }
+    ]
+  },
+  "nonErcotSeams": [
+    {
+      "zone": "NON_ERCOT_SPP",
+      "interconnection": "SPP",
+      "primaryUtilities": [
+        "Xcel Energy / SPS",
+        "AEP SWEPCO",
+        "Golden Spread EC",
+        "North Plains / Greenbelt EC"
+      ],
+      "substationCount": 563,
+      "substationsByKv": {
+        "69 kV": 189,
+        "345 kV": 55,
+        "115 kV": 172,
+        "138 kV": 86,
+        "230 kV": 61
+      },
+      "ehvSubstationsGe230Kv": 116,
+      "subtransSharePctLe115Kv": 64.1,
+      "generationCount": 69,
+      "totalGenerationMw": 19202.5,
+      "generationMwByFuel": {
+        "natural_gas": 9343.2,
+        "coal": 3367.8,
+        "wind": 4451.6,
+        "solar": 459.2,
+        "bess": 842.7,
+        "gas_power": 738
+      },
+      "corridorCount": 327,
+      "corridorTotalMva": 115310,
+      "corridorTotalKm": 4903.21,
+      "borderAdjacentCrossZoneCorridorsCount": 39,
+      "derAndLflCount": 2,
+      "derAndLflMw": 465,
+      "topSeamSubstations": [
+        {
+          "id": "hifld-sub-304114",
+          "name": "Potter County",
+          "county": "Potter",
+          "voltageKv": 345,
+          "connectedMva": 5350
+        },
+        {
+          "id": "hifld-sub-307466",
+          "name": "Lone Star 69 kV Substation (HIFLD #307466)",
+          "county": "Morris",
+          "voltageKv": 69,
+          "connectedMva": 4800
+        },
+        {
+          "id": "hifld-sub-300907",
+          "name": "Tuco",
+          "county": "Hale",
+          "voltageKv": 345,
+          "connectedMva": 4750
+        },
+        {
+          "id": "hifld-sub-305549",
+          "name": "Hitchland",
+          "county": "Hansford",
+          "voltageKv": 345,
+          "connectedMva": 4600
+        },
+        {
+          "id": "hifld-sub-301367",
+          "name": "Plant X",
+          "county": "Lamb",
+          "voltageKv": 230,
+          "connectedMva": 4300
+        },
+        {
+          "id": "hifld-sub-302147",
+          "name": "Nichols",
+          "county": "Potter",
+          "voltageKv": 230,
+          "connectedMva": 3750
+        },
+        {
+          "id": "hifld-sub-300750",
+          "name": "Ogallala",
+          "county": "Castro",
+          "voltageKv": 345,
+          "connectedMva": 3600
+        },
+        {
+          "id": "hifld-sub-301602",
+          "name": "Aj Swope",
+          "county": "Potter",
+          "voltageKv": 345,
+          "connectedMva": 3600
+        },
+        {
+          "id": "hifld-sub-306655",
+          "name": "Windmill",
+          "county": "Deaf Smith",
+          "voltageKv": 345,
+          "connectedMva": 3600
+        },
+        {
+          "id": "osm-sub-w464627704",
+          "name": "Beaver County Substation",
+          "county": "Ochiltree",
+          "voltageKv": 345,
+          "connectedMva": 3600
+        }
+      ],
+      "activeConstraints": [
+        {
+          "id": "con-panhandle-wildfire-epss",
+          "name": "Panhandle High-Wind Prairie Wildfire Ignition & EPSS Outage Tradeoff",
+          "severity": "critical",
+          "limitMw": 4600
+        },
+        {
+          "id": "con-non-ercot-4iou-seam-jurisdiction",
+          "name": "Non-ERCOT 4-IOU Seam Perimeter (Entergy MISO, SPS SPP, SWEPCO SPP, EPE WECC — 1.3M Customers)",
+          "severity": "medium",
+          "limitMw": 17000
+        },
+        {
+          "id": "con-tx-coop-gt-split-iso-seams",
+          "name": "Texas Co-op G&T Split-RTO Seams (STEC, GSEC ERCOT/SPP, ETEC ERCOT/SPP/MISO)",
+          "severity": "medium",
+          "limitMw": 4200
+        },
+        {
+          "id": "con-tx-wildfire-35k-poles-covered-cond",
+          "name": "Panhandle Wildfire Hardening (Smokehouse Creek 1.058M Ac, 35k/Yr Pole Audits & EPSS/PSPS)",
+          "severity": "critical",
+          "limitMw": 4200
+        }
+      ]
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "interconnection": "MISO",
+      "primaryUtilities": [
+        "Entergy Texas",
+        "East Texas Electric Coop (ETEC)",
+        "Deep East Texas EC",
+        "Sam Rayburn G&T"
+      ],
+      "substationCount": 439,
+      "substationsByKv": {
+        "138 kV": 308,
+        "69 kV": 74,
+        "230 kV": 43,
+        "345 kV": 6,
+        "500 kV": 4,
+        "115 kV": 4
+      },
+      "ehvSubstationsGe230Kv": 53,
+      "subtransSharePctLe115Kv": 17.8,
+      "generationCount": 31,
+      "totalGenerationMw": 11255.1,
+      "generationMwByFuel": {
+        "solar": 1280.8,
+        "natural_gas": 8599.6,
+        "cooling_reservoir": 159.7,
+        "gas_ccgt": 1215
+      },
+      "corridorCount": 430,
+      "corridorTotalMva": 152630,
+      "corridorTotalKm": 4146.14,
+      "borderAdjacentCrossZoneCorridorsCount": 26,
+      "derAndLflCount": 3,
+      "derAndLflMw": 1065,
+      "topSeamSubstations": [
+        {
+          "id": "hifld-sub-306010",
+          "name": "Hartburg",
+          "county": "Newton",
+          "voltageKv": 500,
+          "connectedMva": 10150
+        },
+        {
+          "id": "hifld-sub-303768",
+          "name": "Deweyville 500 kV Substation (HIFLD #303768)",
+          "county": "Newton",
+          "voltageKv": 500,
+          "connectedMva": 7480
+        },
+        {
+          "id": "hifld-sub-304498",
+          "name": "Port Arthur 230 kV Substation (HIFLD #304498)",
+          "county": "Orange",
+          "voltageKv": 230,
+          "connectedMva": 5820
+        },
+        {
+          "id": "hifld-sub-302876",
+          "name": "Vfw Park",
+          "county": "Jefferson",
+          "voltageKv": 230,
+          "connectedMva": 4130
+        },
+        {
+          "id": "hifld-sub-307475",
+          "name": "Cypress",
+          "county": "Hardin",
+          "voltageKv": 500,
+          "connectedMva": 4070
+        },
+        {
+          "id": "hifld-sub-307033",
+          "name": "Kolbs",
+          "county": "Jefferson",
+          "voltageKv": 230,
+          "connectedMva": 3590
+        },
+        {
+          "id": "hifld-sub-306340",
+          "name": "Groves 69 kV Substation (HIFLD #306340)",
+          "county": "Jefferson",
+          "voltageKv": 69,
+          "connectedMva": 3580
+        },
+        {
+          "id": "hifld-sub-305817",
+          "name": "Leach",
+          "county": "Newton",
+          "voltageKv": 69,
+          "connectedMva": 2960
+        },
+        {
+          "id": "hifld-sub-306761",
+          "name": "Port Acres Bulk",
+          "county": "Jefferson",
+          "voltageKv": 230,
+          "connectedMva": 2800
+        },
+        {
+          "id": "hifld-sub-303744",
+          "name": "Willis 138 kV Substation (HIFLD #303744)",
+          "county": "Montgomery",
+          "voltageKv": 138,
+          "connectedMva": 2520
+        }
+      ],
+      "activeConstraints": [
+        {
+          "id": "con-tx-glo-bayou-bend-ccus-compression",
+          "name": "Texas GLO Offshore CO2 Leasing & Bayou Bend CCUS (20–25 Mtpa) Compressor Load Gate",
+          "severity": "medium",
+          "limitMw": 300
+        }
+      ]
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "interconnection": "WECC",
+      "primaryUtilities": [
+        "El Paso Electric",
+        "Rio Grande Electric Coop"
+      ],
+      "substationCount": 72,
+      "substationsByKv": {
+        "345 kV": 6,
+        "115 kV": 41,
+        "69 kV": 22,
+        "230 kV": 2,
+        "138 kV": 1
+      },
+      "ehvSubstationsGe230Kv": 8,
+      "subtransSharePctLe115Kv": 87.5,
+      "generationCount": 16,
+      "totalGenerationMw": 3644.3,
+      "generationMwByFuel": {
+        "solar": 542.6,
+        "natural_gas": 2851.7,
+        "bess": 250
+      },
+      "corridorCount": 61,
+      "corridorTotalMva": 14200,
+      "corridorTotalKm": 588.82,
+      "borderAdjacentCrossZoneCorridorsCount": 0,
+      "derAndLflCount": 2,
+      "derAndLflMw": 1500,
+      "topSeamSubstations": [
+        {
+          "id": "hifld-sub-301139",
+          "name": "Picante",
+          "county": "El Paso",
+          "voltageKv": 345,
+          "connectedMva": 3200
+        },
+        {
+          "id": "hifld-sub-310484",
+          "name": "Newman",
+          "county": "El Paso",
+          "voltageKv": 345,
+          "connectedMva": 3000
+        },
+        {
+          "id": "hifld-sub-300107",
+          "name": "Caliente",
+          "county": "El Paso",
+          "voltageKv": 345,
+          "connectedMva": 2000
+        },
+        {
+          "id": "hifld-sub-309097",
+          "name": "Cromo",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 1600
+        },
+        {
+          "id": "hifld-sub-301347",
+          "name": "Lane",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 800
+        },
+        {
+          "id": "hifld-sub-309833",
+          "name": "Austin North",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 800
+        },
+        {
+          "id": "hifld-sub-303202",
+          "name": "Dyer",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 600
+        },
+        {
+          "id": "hifld-sub-304077",
+          "name": "Montoya",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 600
+        },
+        {
+          "id": "hifld-sub-306017",
+          "name": "Coyote",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 600
+        },
+        {
+          "id": "hifld-sub-306322",
+          "name": "Leo",
+          "county": "El Paso",
+          "voltageKv": 115,
+          "connectedMva": 600
+        }
+      ],
+      "activeConstraints": [
+        {
+          "id": "con-non-ercot-iou-85pct-ll-tariff-gate",
+          "name": "Non-ERCOT Texas IOU Large-Load Tariffs (SWEPCO 58796, EPE 60363, SPS & Entergy 85–90% Minimum Demand)",
+          "severity": "medium",
+          "limitMw": 3500
+        }
+      ]
+    }
+  ],
+  "borderOverlapCorridors": {
+    "totalCrossSeamCorridors": 64,
+    "byZonePair": {
+      "NON_ERCOT_SPP <-> PANHANDLE": {
+        "count": 17,
+        "totalMva": 9230
+      },
+      "NON_ERCOT_SPP <-> WEST": {
+        "count": 7,
+        "totalMva": 2450
+      },
+      "NON_ERCOT_MISO <-> SOUTH": {
+        "count": 3,
+        "totalMva": 1760
+      },
+      "HOUSTON <-> NON_ERCOT_MISO": {
+        "count": 14,
+        "totalMva": 3920
+      },
+      "NON_ERCOT_MISO <-> NORTH": {
+        "count": 8,
+        "totalMva": 3080
+      },
+      "NON_ERCOT_SPP <-> NORTH": {
+        "count": 14,
+        "totalMva": 10360
+      },
+      "NON_ERCOT_MISO <-> NON_ERCOT_SPP": {
+        "count": 1,
+        "totalMva": 280
+      }
+    },
+    "sampleCorridors": [
+      {
+        "id": "hifld-line-300528-82296",
+        "name": "Miami Wind — Gray (345 kV)",
+        "voltageKv": 345,
+        "ratingMva": 1200,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-301054-82750",
+        "name": "Tap310855 — Pringle (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "PANHANDLE",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-310246-81538",
+        "name": "Tap310665 — Tuco (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "WEST",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-301250-82928",
+        "name": "Crockett — Grimes (345 kV)",
+        "voltageKv": 345,
+        "ratingMva": 1200,
+        "fromZone": "NON_ERCOT_MISO",
+        "toZone": "SOUTH"
+      },
+      {
+        "id": "hifld-line-302601-84058",
+        "name": "Tap310707 — Hutchinson County (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "PANHANDLE",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-302891-84309",
+        "name": "Gosling — Alden (138 kV)",
+        "voltageKv": 138,
+        "ratingMva": 280,
+        "fromZone": "HOUSTON",
+        "toZone": "NON_ERCOT_MISO"
+      },
+      {
+        "id": "hifld-line-301916-83486",
+        "name": "Wheeler — Grapevine (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-306648-87426",
+        "name": "Crosby — Dayton Bulk (138 kV)",
+        "voltageKv": 138,
+        "ratingMva": 280,
+        "fromZone": "HOUSTON",
+        "toZone": "NON_ERCOT_MISO"
+      },
+      {
+        "id": "hifld-line-306897-87628",
+        "name": "Tap305125 — Pantex North (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-306995-87710",
+        "name": "Tule Canyon — Ogallala (345 kV)",
+        "voltageKv": 345,
+        "ratingMva": 1200,
+        "fromZone": "PANHANDLE",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-305942-86822",
+        "name": "Harrington — Tap310855 (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-304781-85860",
+        "name": "Nichols — Grapevine (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-305293-86276",
+        "name": "Ogallala — Tule Canyon (345 kV)",
+        "voltageKv": 345,
+        "ratingMva": 1200,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-309643-89936",
+        "name": "Tap302718 — Tap310585 (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-309854-90104",
+        "name": "Hutchinson County — Tap310855 (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-308893-89309",
+        "name": "Alibates — Aj Swope (345 kV)",
+        "voltageKv": 345,
+        "ratingMva": 1200,
+        "fromZone": "PANHANDLE",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-307811-88393",
+        "name": "Gosling — Conroe Bulk (138 kV)",
+        "voltageKv": 138,
+        "ratingMva": 280,
+        "fromZone": "HOUSTON",
+        "toZone": "NON_ERCOT_MISO"
+      },
+      {
+        "id": "hifld-line-311633-91542",
+        "name": "Jones — Tuco (230 kV)",
+        "voltageKv": 230,
+        "ratingMva": 550,
+        "fromZone": "WEST",
+        "toZone": "NON_ERCOT_SPP"
+      },
+      {
+        "id": "hifld-line-312190-92007",
+        "name": "Tap307944 — Tap302575 (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "NON_ERCOT_SPP",
+        "toZone": "PANHANDLE"
+      },
+      {
+        "id": "hifld-line-305688-80003",
+        "name": "Unknown303664 — Tap308062 (115 kV)",
+        "voltageKv": 115,
+        "ratingMva": 200,
+        "fromZone": "NON_ERCOT_MISO",
+        "toZone": "NORTH"
+      }
+    ]
+  },
+  "resilienceGaps": [
+    {
+      "gapId": "seam-gap-zero-miso-wecc-ops",
+      "seam": "ERCOT <-> MISO / WECC",
+      "severity": "critical",
+      "title": "Zero Operational Async Ties Between ERCOT and MISO/WECC Texas Seams",
+      "quantifiedMetric": "1106 MW operational total (0 MW MISO, 0 MW WECC) vs. 4500 MW planned",
+      "engineeringSummary": "Operational ERCOT DC ties total only 1,106 MW (820 MW to SPP + 286 MW to CFE Mexico), providing <1.3% emergency import cover during winter freezes. Neither Entergy TX (MISO) nor El Paso Electric (WECC) has any energized link to ERCOT until Southern Spirit (3,000 MW ±525 kV) and Pecos West (1,500 MW) enter service."
+    },
+    {
+      "gapId": "seam-gap-cfe-border-138kv",
+      "seam": "ERCOT <-> CFE Mexico",
+      "severity": "high",
+      "title": "Cross-Border CFE Mexico 138 kV Tie Exposure & Jurisdictional Constraints",
+      "quantifiedMetric": "286 MW across 3 single-station ties (Laredo 100 MW, Railroad 150 MW, Eagle Pass 36 MW)",
+      "engineeringSummary": "All three Texas–Mexico ties operate at 138 kV under DOE Presidential Permits and dual ERCOT/CENACE dispatch protocols, limiting high-capacity transfer during simultaneous South Texas Valley import GTC stress and Northern Mexico heat domes."
+    },
+    {
+      "gapId": "seam-gap-spp-subtrans-wildfire",
+      "seam": "NON_ERCOT_SPP (Panhandle / East TX)",
+      "severity": "high",
+      "title": "High 69/115 kV Radial Exposure & Panhandle Wildfire / CREZ Seam Overlap",
+      "quantifiedMetric": "64.1% of SPP TX substations at <=115 kV (563 subs, 19,202.5 MW gen)",
+      "engineeringSummary": "Over 60% of Texas SPP substations operate on 69/115 kV rural prairie networks facing Smokehouse Creek-class wildfire/PSPS shutoff exposure while physically traversing counties shared with ERCOT Panhandle 345 kV CREZ wind collectors."
+    },
+    {
+      "gapId": "seam-gap-miso-coastal-lng",
+      "seam": "NON_ERCOT_MISO (Entergy Texas)",
+      "severity": "critical",
+      "title": "Golden Triangle Hurricane Surge & Heavy Industrial/LNG Load Concentration",
+      "quantifiedMetric": "152,630 MVA across 430 corridors serving 1065 MW LNG/H2 export load",
+      "engineeringSummary": "Entergy Texas operates 500/230/138 kV coastal corridors feeding Jefferson/Orange petrochemical and LNG export hubs (Golden Pass, Port Arthur, HyVelocity H2) with zero ERCOT emergency tie during Gulf hurricanes or MISO South transmission islanding."
+    },
+    {
+      "gapId": "seam-gap-wecc-elpaso-island",
+      "seam": "NON_ERCOT_WECC (El Paso / Hudspeth)",
+      "severity": "high",
+      "title": "Isolated Far-West Texas WECC Island & Hyperscale AI Load Surge",
+      "quantifiedMetric": "72 subs, 3644.3 MW local gen vs. 1500 MW Meta/Ft. Bliss AI cluster",
+      "engineeringSummary": "El Paso Electric serves Far-West Texas via 345/115 kV WECC corridors physically isolated from ERCOT West. Rapid 1,000 MW AI data center growth elevates reserve dependency on remote New Mexico/Arizona WECC imports until the 1,500 MW Pecos West HVDC link is built."
+    }
+  ]
+}

@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T03:12:01.735Z",
+  "generatedAt": "2026-12-18T13:31:42.048Z",
   "kpis": {
-    "totalWords": 1840,
-    "completedBranches": 8,
-    "totalBranches": 40,
-    "canonicalEntities": 512,
+    "totalWords": 83722,
+    "completedBranches": 244,
+    "totalBranches": 252,
+    "canonicalEntities": 21579,
     "tableCount": 10,
-    "liveWebCitations": 19,
-    "uniqueUrls": 19,
+    "liveWebCitations": 262,
+    "uniqueUrls": 226,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
-    "openSourceTotalityPct": 82,
-    "proprietaryBoundaryPct": 18,
+    "openSourceTotalityPct": 81,
+    "proprietaryBoundaryPct": 19,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 12,
-    "generationCount": 205,
-    "dataCentersCount": 6,
-    "corridorsCount": 10,
-    "cascadeArcsCount": 6
+    "substationsCount": 6218,
+    "generationCount": 1718,
+    "dataCentersCount": 39,
+    "corridorsCount": 5033,
+    "cascadeArcsCount": 142
   },
   "coverageByDomain": [
     {
@@ -26,200 +26,205 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 364,
-      "entities": 10,
-      "citations": 2,
-      "completedBranches": 1,
+      "words": 8168,
+      "entities": 273,
+      "citations": 24,
+      "completedBranches": 24,
       "targetBranches": 4,
       "targetEntities": 30,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-thermal",
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 298,
-      "entities": 24,
-      "citations": 1,
-      "completedBranches": 1,
+      "words": 7265,
+      "entities": 793,
+      "citations": 23,
+      "completedBranches": 20,
       "targetBranches": 4,
       "targetEntities": 45,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-renewables",
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 328,
-      "entities": 389,
-      "citations": 2,
-      "completedBranches": 2,
+      "words": 6451,
+      "entities": 2469,
+      "citations": 20,
+      "completedBranches": 20,
       "targetBranches": 4,
       "targetEntities": 60,
-      "completionPct": 50,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-transmission",
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 261,
-      "entities": 37,
-      "citations": 3,
-      "completedBranches": 1,
+      "words": 11437,
+      "entities": 17477,
+      "citations": 34,
+      "completedBranches": 32,
       "targetBranches": 4,
       "targetEntities": 50,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-distribution",
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "shortName": "TDSP & AMI",
-      "words": 235,
-      "entities": 11,
-      "citations": 2,
-      "completedBranches": 1,
+      "words": 7868,
+      "entities": 46,
+      "citations": 26,
+      "completedBranches": 24,
       "targetBranches": 4,
       "targetEntities": 35,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-der-vpp",
       "code": "D06",
       "name": "DER, Rooftop Solar, VPPs & Microgrids",
       "shortName": "DER & VPPs",
-      "words": 0,
-      "entities": 0,
-      "citations": 1,
-      "completedBranches": 0,
+      "words": 3886,
+      "entities": 31,
+      "citations": 17,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 30,
-      "completionPct": 0,
-      "gapPriority": "critical"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-datacenters",
       "code": "D07",
       "name": "Data Centers & Large Flexible Loads",
       "shortName": "Data Centers & LFL",
-      "words": 191,
-      "entities": 11,
-      "citations": 1,
-      "completedBranches": 1,
+      "words": 4780,
+      "entities": 59,
+      "citations": 16,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 40,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-cross-infra",
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 0,
-      "entities": 0,
-      "citations": 1,
-      "completedBranches": 0,
+      "words": 9969,
+      "entities": 50,
+      "citations": 31,
+      "completedBranches": 30,
       "targetBranches": 4,
       "targetEntities": 30,
-      "completionPct": 0,
-      "gapPriority": "critical"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-geospatial",
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 0,
-      "entities": 0,
-      "citations": 1,
-      "completedBranches": 0,
+      "words": 6886,
+      "entities": 21,
+      "citations": 17,
+      "completedBranches": 18,
       "targetBranches": 4,
       "targetEntities": 50,
-      "completionPct": 0,
-      "gapPriority": "critical"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-telemetry",
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 163,
-      "entities": 11,
-      "citations": 3,
-      "completedBranches": 1,
+      "words": 6322,
+      "entities": 30,
+      "citations": 21,
+      "completedBranches": 18,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 25,
-      "gapPriority": "high"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-resilience",
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 0,
-      "entities": 0,
-      "citations": 1,
-      "completedBranches": 0,
+      "words": 5735,
+      "entities": 30,
+      "citations": 16,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 0,
-      "gapPriority": "critical"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-tech-sim",
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "shortName": "Tech & Simulation",
-      "words": 0,
-      "entities": 0,
-      "citations": 1,
-      "completedBranches": 0,
+      "words": 4955,
+      "entities": 38,
+      "citations": 17,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 0,
-      "gapPriority": "critical"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     }
   ],
   "tableDistribution": [
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 219
+      "count": 7963
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 219
-    },
-    {
-      "table": "provenance_sources",
-      "label": "provenance_sources",
-      "count": 19
+      "count": 7963
     },
     {
       "table": "transmission_corridors",
       "label": "transmission_corridors",
-      "count": 10
+      "count": 5033
     },
     {
-      "table": "org_and_osint_entities",
-      "label": "org_and_osint_entities",
-      "count": 10
+      "table": "provenance_sources",
+      "label": "provenance_sources",
+      "count": 262
+    },
+    {
+      "table": "infra_constraints",
+      "label": "infra_constraints",
+      "count": 142
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 9
+      "count": 109
+    },
+    {
+      "table": "org_and_osint_entities",
+      "label": "org_and_osint_entities",
+      "count": 87
     },
     {
       "table": "telemetry_streams",
@@ -232,11 +237,6 @@
       "count": 7
     },
     {
-      "table": "infra_constraints",
-      "label": "infra_constraints",
-      "count": 6
-    },
-    {
       "table": "outage_and_stress_events",
       "label": "outage_and_stress_events",
       "count": 4
@@ -247,7 +247,7 @@
       "wave": 1,
       "label": "W1: Grid & OSINT Foundation",
       "words": 1158,
-      "entities": 76,
+      "entities": 804,
       "citations": 11,
       "completedBranches": 4,
       "totalBranches": 4
@@ -256,7 +256,7 @@
       "wave": 2,
       "label": "W2: Thermal & Nuclear Fleet",
       "words": 682,
-      "entities": 411,
+      "entities": 1653,
       "citations": 8,
       "completedBranches": 4,
       "totalBranches": 4
@@ -264,51 +264,555 @@
     {
       "wave": 3,
       "label": "W3: Wind, Solar & BESS",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1619,
+      "entities": 39,
+      "citations": 6,
+      "completedBranches": 4,
       "totalBranches": 4
     },
     {
       "wave": 4,
       "label": "W4: Transmission & Substations",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1327,
+      "entities": 23,
+      "citations": 6,
+      "completedBranches": 4,
       "totalBranches": 4
     },
     {
       "wave": 5,
       "label": "W5: Distribution & Smart Meters",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1528,
+      "entities": 23,
+      "citations": 4,
+      "completedBranches": 4,
       "totalBranches": 4
     },
     {
       "wave": 6,
       "label": "W6: DER, VPPs & Solar API",
-      "words": 0,
-      "entities": 6,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1535,
+      "entities": 1057,
+      "citations": 4,
+      "completedBranches": 4,
       "totalBranches": 4
     },
     {
       "wave": 7,
       "label": "W7: Data Centers & LFL Queue",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1470,
+      "entities": 12,
+      "citations": 4,
+      "completedBranches": 4,
       "totalBranches": 4
     },
     {
       "wave": 8,
       "label": "W8: Gas, Water & Cross-Infra",
+      "words": 1353,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 9,
+      "label": "W9: Google Imagery & Classifier",
+      "words": 725,
+      "entities": 17373,
+      "citations": 1,
+      "completedBranches": 2,
+      "totalBranches": 2
+    },
+    {
+      "wave": 10,
+      "label": "W10: Outages & Resilience Replay",
+      "words": 675,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 2,
+      "totalBranches": 2
+    },
+    {
+      "wave": 11,
+      "label": "W11: Tech Stack & Sim Bridges",
+      "words": 676,
+      "entities": 2,
+      "citations": 3,
+      "completedBranches": 2,
+      "totalBranches": 2
+    },
+    {
+      "wave": 12,
+      "label": "W12: Gap Audit & Ground-Truth",
+      "words": 656,
+      "entities": 0,
+      "citations": 2,
+      "completedBranches": 2,
+      "totalBranches": 2
+    },
+    {
+      "wave": 13,
+      "label": "Wave 13",
+      "words": 1462,
+      "entities": 14,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 14,
+      "label": "Wave 14",
+      "words": 1297,
+      "entities": 10,
+      "citations": 5,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 15,
+      "label": "Wave 15",
+      "words": 1088,
+      "entities": 10,
+      "citations": 5,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 16,
+      "label": "Wave 16",
+      "words": 941,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 17,
+      "label": "Wave 17",
+      "words": 1034,
+      "entities": 12,
+      "citations": 3,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 18,
+      "label": "Wave 18",
+      "words": 920,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 19,
+      "label": "Wave 19",
+      "words": 856,
+      "entities": 5,
+      "citations": 3,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 20,
+      "label": "Wave 20",
+      "words": 787,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 21,
+      "label": "Wave 21",
+      "words": 804,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 22,
+      "label": "Wave 22",
+      "words": 664,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 23,
+      "label": "Wave 23",
+      "words": 639,
+      "entities": 53,
+      "citations": 5,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 24,
+      "label": "Wave 24",
+      "words": 632,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 25,
+      "label": "Wave 25",
+      "words": 625,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 26,
+      "label": "Wave 26",
+      "words": 602,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 27,
+      "label": "Wave 27",
+      "words": 585,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 28,
+      "label": "Wave 28",
+      "words": 596,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 29,
+      "label": "Wave 29",
+      "words": 551,
+      "entities": 7,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 30,
+      "label": "Wave 30",
+      "words": 1792,
+      "entities": 10,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 31,
+      "label": "Wave 31",
+      "words": 1722,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 32,
+      "label": "Wave 32",
+      "words": 1748,
+      "entities": 10,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 33,
+      "label": "Wave 33",
+      "words": 1812,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 34,
+      "label": "Wave 34",
+      "words": 1775,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 35,
+      "label": "Wave 35",
+      "words": 1667,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 36,
+      "label": "Wave 36",
+      "words": 1658,
+      "entities": 7,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 37,
+      "label": "Wave 37",
+      "words": 1667,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 38,
+      "label": "Wave 38",
+      "words": 1615,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 39,
+      "label": "Wave 39",
+      "words": 1640,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 40,
+      "label": "Wave 40",
+      "words": 1634,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 41,
+      "label": "Wave 41",
+      "words": 1629,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 42,
+      "label": "Wave 42",
+      "words": 1633,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 43,
+      "label": "Wave 43",
+      "words": 1625,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 44,
+      "label": "Wave 44",
+      "words": 1637,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 45,
+      "label": "Wave 45",
+      "words": 1637,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 46,
+      "label": "Wave 46",
+      "words": 1643,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 47,
+      "label": "Wave 47",
+      "words": 1627,
+      "entities": 5,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 48,
+      "label": "Wave 48",
+      "words": 1637,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 49,
+      "label": "Wave 49",
+      "words": 1617,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 50,
+      "label": "Wave 50",
+      "words": 1616,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 51,
+      "label": "Wave 51",
+      "words": 1647,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 52,
+      "label": "Wave 52",
+      "words": 1626,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 53,
+      "label": "Wave 53",
+      "words": 1626,
+      "entities": 2,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 54,
+      "label": "Wave 54",
+      "words": 1626,
+      "entities": 2,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 55,
+      "label": "Wave 55",
+      "words": 1620,
+      "entities": 2,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 56,
+      "label": "Wave 56",
+      "words": 1622,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 57,
+      "label": "Wave 57",
+      "words": 1627,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 58,
+      "label": "Wave 58",
+      "words": 1605,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 59,
+      "label": "Wave 59",
+      "words": 1623,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 60,
+      "label": "Wave 60",
+      "words": 1615,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 61,
+      "label": "Wave 61",
+      "words": 1631,
+      "entities": 3,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 62,
+      "label": "Wave 62",
+      "words": 1662,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 63,
+      "label": "Wave 63",
+      "words": 1674,
+      "entities": 4,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 64,
+      "label": "Wave 64",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -316,172 +820,509 @@
       "totalBranches": 4
     },
     {
-      "wave": 9,
-      "label": "W9: Google Imagery & Classifier",
+      "wave": 65,
+      "label": "Wave 65",
       "words": 0,
       "entities": 0,
       "citations": 0,
       "completedBranches": 0,
-      "totalBranches": 2
-    },
-    {
-      "wave": 10,
-      "label": "W10: Outages & Resilience Replay",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
-      "totalBranches": 2
-    },
-    {
-      "wave": 11,
-      "label": "W11: Tech Stack & Sim Bridges",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
-      "totalBranches": 2
-    },
-    {
-      "wave": 12,
-      "label": "W12: Gap Audit & Ground-Truth",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
-      "totalBranches": 2
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 18,
-      "count": 4,
+      "pct": 2,
+      "count": 7,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 41,
-      "count": 9,
+      "pct": 36,
+      "count": 115,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 23,
-      "count": 5,
+      "pct": 43,
+      "count": 138,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
-      "pct": 18,
-      "count": 4,
+      "pct": 19,
+      "count": 62,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "b3_1",
-      "code": "B3.1",
-      "title": "Permian Basin & West Texas Oilfield Electrification + Substation Expansion",
-      "domainName": "Transmission Lines & Substations",
-      "wave": 3,
-      "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 3 automated 2-hour collector"
-    },
-    {
-      "branchId": "b3_2",
-      "code": "B3.2",
-      "title": "ERCOT ADER Pilot, Tesla VPP, Base Power & Residential DER Aggregations",
-      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
-      "wave": 3,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 3 automated 2-hour collector"
-    },
-    {
-      "branchId": "b3_3",
-      "code": "B3.3",
-      "title": "Natural Gas-Electric Coupling: Waha, Katy & Permian Pipeline Criticality",
-      "domainName": "Gas-Electric, Water & Cooling",
-      "wave": 3,
+      "branchId": "custom_1797600448649",
+      "code": "C64.25",
+      "title": "Texas AI Data Center 800 V DC Rack Distribution, Solid-State Transformers (SST) & IEEE 1453 Sub-Cycle Flicker Mitigation",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 64,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 3 automated 2-hour collector"
+      "reason": "Queued for Wave 64 automated 2-hour collector"
     },
     {
-      "branchId": "b3_4",
-      "code": "B3.4",
-      "title": "Google Maps 3D Tiles, Satellite & Street View Facility Classification Batch 1",
-      "domainName": "Google Maps/Earth Imagery & Classifier",
-      "wave": 3,
-      "targetTable": "imagery_and_views",
-      "reason": "Queued for Wave 3 automated 2-hour collector"
+      "branchId": "custom_1797600448553",
+      "code": "C64.70",
+      "title": "Texas Real-Time Hardware-in-the-Loop (RTDS / OPAL-RT) Protection & Microgrid Controller Co-Simulation Testbeds (TAMU / UT / ERCOT)",
+      "domainName": "Tech Stack, Vendors & Sim Bridges",
+      "wave": 64,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 64 automated 2-hour collector"
     },
     {
-      "branchId": "b4_1",
-      "code": "B4.1",
-      "title": "DFW Metroplex Data Center Corridor (Dallas, Richardson, Garland, Fort Worth, Red Oak)",
-      "domainName": "Data Centers & Large Flexible Loads",
-      "wave": 4,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 4 automated 2-hour collector"
-    },
-    {
-      "branchId": "b4_2",
-      "code": "B4.2",
-      "title": "West Texas & Abilene Giga-Scale AI Campus Cluster (Stargate / Lancium / Crusoe)",
-      "domainName": "Data Centers & Large Flexible Loads",
-      "wave": 4,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 4 automated 2-hour collector"
-    },
-    {
-      "branchId": "b4_3",
-      "code": "B4.3",
-      "title": "ERCOT Generic Transmission Constraints (GTCs) & Synchronous Condenser Fleet",
+      "branchId": "custom_1797600448783",
+      "code": "C64.83",
+      "title": "Texas Gulf Coast Refinery, Petrochemical Cracker & CHP Turbine Islanding Boundaries Under ERCOT 25% UFLS Steps",
       "domainName": "Outages, GTCs & Resilience Replay",
-      "wave": 4,
+      "wave": 64,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 4 automated 2-hour collector"
+      "reason": "Queued for Wave 64 automated 2-hour collector"
     },
     {
-      "branchId": "b4_4",
-      "code": "B4.4",
-      "title": "Smart Meter Texas (AMI) Data Architecture, 15-Min Intervals & Han/V2G Interfaces",
-      "domainName": "Distribution, TDSPs & Smart Meters",
-      "wave": 4,
-      "targetTable": "telemetry_streams",
-      "reason": "Queued for Wave 4 automated 2-hour collector"
+      "branchId": "custom_1797600448717",
+      "code": "C64.91",
+      "title": "ERCOT ADER Phase 3 & Phase 4 (ADESR) Aggregated DER Telemetry (500 MW Cap, V2G Fleets, Base Power & Nodal Shift-Factor Dispatch)",
+      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
+      "wave": 64,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 64 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701771",
+      "code": "C65.19",
+      "title": "Texas Dynamic Line Rating (DLR) Ice-Sag & Wind-Cooling LiDAR/EM Sensors (LineVision / Ampacimon) Integrated Into ERCOT SCED",
+      "domainName": "Tech Stack, Vendors & Sim Bridges",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701983",
+      "code": "C65.28",
+      "title": "Texas PMU / PTP Timing Holdover Resilience (GPS Anti-Spoofing, Rubidium Atomic Clocks) & Synchrophasor State-Estimator Bad-Data Rejection",
+      "domainName": "Live Telemetry & Grid Operations",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701847",
+      "code": "C65.31",
+      "title": "Texas Hyperscale AI Training Cluster All-Reduce Step-Load Transients (500+ MW/s) & Co-Located LFP BESS Sub-Cycle Power Conditioning",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797600701916",
+      "code": "C65.68",
+      "title": "All-Texas Seam-County (SPP / MISO / WECC / ERCOT) Substation Service Boundaries, Parcel Screening & Google Solar API Rooftop Capacity",
+      "domainName": "Google Maps/Earth Imagery & Classifier",
+      "wave": 65,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 65 automated 2-hour collector"
     }
   ],
   "waveRuns": [
     {
-      "id": "run-w2-1797563521715",
-      "waveNumber": 2,
+      "id": "run-w63-1797600407004",
+      "waveNumber": 63,
       "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:12:01.703Z",
-      "completedAt": "2026-12-18T03:12:01.715Z",
-      "branchesCompleted": 0,
-      "wordsAdded": 0,
-      "entitiesAdded": 318,
-      "citationsAdded": 0,
+      "startedAt": "2026-12-18T13:26:44.640Z",
+      "completedAt": "2026-12-18T13:26:47.004Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1674,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
       "brokenFks": 0,
-      "summary": "Bulk USGS USPVDB All-Texas utility-scale solar PV collection (>= 5 MW): 159 facilities across WEST, SOUTH, NORTH, HOUSTON, NON_ERCOT_MISO, PANHANDLE, NON_ERCOT_WECC."
+      "summary": "Wave 63 All-Texas Seams, Non-ERCOT IOU Data Center Tariffs, Form CI-D Winter Gas-Electric & Satellite TIR Classification (244/244 branches): SPP/MISO/WECC LCC & MMC-VSC HVDC + PST dynamic bridges, SWEPCO (58796)/EPE (60363)/SPS/Entergy Large-Load 85–90% ratchets, RRC Form CI-D (§3.65) feeder-saturation & dual-feed Permian substations, and 8–14 um Landsat TIR + Sentinel-1/2 substation/cooling-pond verification."
     },
     {
-      "id": "run-inaugural-w1-w2",
-      "waveNumber": 2,
-      "triggerType": "inaugural",
-      "startedAt": "2026-12-18T02:38:43.804Z",
-      "completedAt": "2026-12-18T02:38:43.804Z",
-      "branchesCompleted": 8,
-      "wordsAdded": 1840,
-      "entitiesAdded": 144,
-      "citationsAdded": 19,
+      "id": "run-w62-1797600404024",
+      "waveNumber": 62,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:41.737Z",
+      "completedAt": "2026-12-18T13:26:44.024Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1662,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
       "brokenFks": 0,
-      "summary": "Inaugural Texas Energy Digital Twin baseline: 12 domains, 40-branch Wave 1-12 plan, 8 completed foundation dossiers, verified nuclear/gas/wind/solar/BESS/substation/DC-tie/data-center fixed assets, and Google Earth KML export."
+      "summary": "Wave 62 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 240/240 branches): IEC 61850-9-2/61869-9 Digital Substations & IEEE 1588 PTP, High-Load-Factor (85–95% HLF) AI Curtailment & SOFC+BESS Prime Power (55–90d deploy), 105–112 °F Heat-Dome CT/CCGT Inlet Chilling & Condenser Backpressure Derates, and Panhandle/Permian Wind Lidar Wake-Steering & 50 km Inter-Project Shadowing."
+    },
+    {
+      "id": "run-w61-1797600401033",
+      "waveNumber": 61,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:38.846Z",
+      "completedAt": "2026-12-18T13:26:41.033Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1631,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 61 4-Domain Balance (dom-datacenters, dom-tech-sim, dom-resilience, dom-geospatial -> 236/236 branches): Data center backup (TCEQ §106.511 / Ch. 117 / EPA Tier 4 Final + HVO), ERCOT probabilistic SERVM (5,500+ runs / LOLE / EUE), NERC TPL-007 GMD/GIC (75 A/phase) 345 kV neutral blocking, and I-35/DFW urban duct-bank undergrounding (1.27x routing & soil thermal derating)."
+    },
+    {
+      "id": "run-w60-1797600397606",
+      "waveNumber": 60,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T13:26:35.012Z",
+      "completedAt": "2026-12-18T13:26:37.606Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1615,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 60 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 232/232 branches): 30–60 Hz PMU mode-metering & POD/PSS damping, ERCOT BTM co-located data center SB 6 netting & minimum TCOS, mobile substations & EEI SpareConnect 345/138 kV spares, and FEMA 500-year coastal floodplain substation elevation auditing."
+    },
+    {
+      "id": "run-w59-1797585742159",
+      "waveNumber": 59,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:22:18.792Z",
+      "completedAt": "2026-12-18T09:22:22.159Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1623,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 59 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 228/228 branches): ERCOT SCUC/RUC/SCED MIP & look-ahead solver architecture, DLC/immersion closed-loop dry-cooler water elimination, Smokehouse Creek 1.058M-ac wildfire hardening (35k/yr poles & 120 mi covered conductor), and Permian 80,000 km2 Sentinel-1 InSAR (~13 cm Pecos) + satellite methane plumes."
+    },
+    {
+      "id": "run-w58-1797585559771",
+      "waveNumber": 58,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:19:17.300Z",
+      "completedAt": "2026-12-18T09:19:19.771Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1605,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 58 4-Domain Balance (dom-tech-sim, dom-datacenters, dom-resilience, dom-geospatial -> 224/224 branches): ERCOT DWG/SSWG PSS/E-TSAT-PSCAD co-simulation bridges, West TX GW AI microgrids & NOGRR 282 (eff. Aug 1, 2026) ride-through, 150 mph coastal steel H-frames & non-wood CAIDI ROI, and aerial LiDAR + UV corona + radiometric IR drone substation inspection."
+    },
+    {
+      "id": "run-w57-1797585556106",
+      "waveNumber": 57,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:19:12.912Z",
+      "completedAt": "2026-12-18T09:19:16.106Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1627,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 57 Public Endowment Leases, ERCOT 4CP/Ice Storage, Permian Produced-Water MVR & Texas Domestic Content/FEOC (220/220 branches): UT Lands 2.1M ac + GLO PSF (52.9 GW), ERCOT 4CP 15-min summer shifting / ice banks / 12CP proposal, Delaware/Midland produced-water MVR desalination (~90% electricity share), and IRA §48E/45X FEOC + Hempstead/Brenham/Taylor grid manufacturing."
+    },
+    {
+      "id": "run-w56-1797585082525",
+      "waveNumber": 56,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:11:20.457Z",
+      "completedAt": "2026-12-18T09:11:22.525Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1622,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 56 Salt-Cavern Gas Storage, Black-Start EOP-005, Offshore GLO CCUS & NERC CIP-013/007 (216/216 branches): RRC GSD Jan 2026 salt-cavern withdrawal hydraulics (Bammel, Spindletop, Tres Palacios, Moss Bluff), ERCOT EOP-005 Black-Start cranking paths (explicit CEII redaction), GLO 271k-acre & Bayou Bend 140k-acre offshore CO2 hubs, and NERC CIP-013/007/015 supply-chain & substation INSM."
+    },
+    {
+      "id": "run-w55-1797585079604",
+      "waveNumber": 55,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:11:17.492Z",
+      "completedAt": "2026-12-18T09:11:19.604Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1620,
+      "entitiesAdded": 2,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 55 Institutional HPC (TACC Horizon 20 MW), HTLS Reconductoring (1.8–2.2x), Gas Pipeline Turboexpanders ($30M/yr) & ERCOT 4-Sec AGC/SE Topology (212/212 branches): TACC Horizon Nov 2026 liquid-cooled GB200 cluster at Sabey Round Rock, ACCC/ACCR/ACSS reconductoring without CCN delay, Permian/Katy/Waha pressure-letdown turboexpanders, and ERCOT §2.2.4.2 4-sec AGC & SE topology-error detection."
+    },
+    {
+      "id": "run-w54-1797584651263",
+      "waveNumber": 54,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:04:09.133Z",
+      "completedAt": "2026-12-18T09:04:11.263Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1626,
+      "entitiesAdded": 2,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 54 REP/POLR §25.43/§25.107, Heavy-Duty EV Depots, 765 kV Schnabel/Breaker Fault Limits & Texas Agrivoltaics/Soiling (208/208 branches): POLR mass-transition & Nov 2026 §25.107 collateral, I-35/I-10/Port Houston 1–15 MW EV depot make-ready, 765 kV Schnabel rail autotransformer transport & 63–80 kA breakers, and Texas solar sheep-grazing agrivoltaics + West TX dust soiling."
+    },
+    {
+      "id": "run-w53-1797584648124",
+      "waveNumber": 53,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:04:05.703Z",
+      "completedAt": "2026-12-18T09:04:08.124Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1626,
+      "entitiesAdded": 2,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 53 Co-Located AI BTM vs Sleeved PPAs, Underground HVDC Soil/ROW, IEEE 738 DLR/Order 881 & Gulf Blue Ammonia/CCS (204/204 branches): FERC EL24-148 vs PURA §39.169 / Project Kilby 2.67 GW, 345/500 kV XLPE soil resistivity & TxDOT ROW trenching, IEEE 738 DLR (10–40% uplift) & OPGW-DTS telemetry, and Baytown 1M tpy Blue Ammonia + 896/1,200 MW NGCC CCS compressors."
+    },
+    {
+      "id": "run-w52-1797584128263",
+      "waveNumber": 52,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:55:26.194Z",
+      "completedAt": "2026-12-18T08:55:28.263Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1626,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 52 Centennial Milestone (200/200 branches): Direct-to-Chip Liquid/Immersion AI Cooling (PUE 1.08–1.15, 83.9% water cut), ERCOT 100 GW·s Critical Inertia Floor + 250 ms FFR (59.85 Hz) + GFM Virtual Inertia, TCEQ NOx Attainment (30 TAC §117.8100 CEMS & SCR 10-min peakers), and TDSP Hosting Maps + IEEE 1547-2018 Volt-VAR (<1%/s ramp damping)."
+    },
+    {
+      "id": "run-w51-1797584125421",
+      "waveNumber": 51,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:55:23.217Z",
+      "completedAt": "2026-12-18T08:55:25.421Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1647,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 51 Post-RTC+B ASDCs, Muni/Co-op Solar+BESS, Panhandle Icing/EPSS & Grid Twin Calibration (196/196 branches): ERCOT RTC+B 5-min virtual offer curves & ASDCs, CPS Energy (1,600+ MW solar / 470 MW BESS) + Austin Energy (12.89c VoS / 40 MW Base) + CoServ (100 MW) + GVEC (50 MW), Panhandle 345 kV icing/galloping & EPSS fast-trip, and EIA-860M/EIA-930/HIFLD/OSM/NREL ReEDS calibration benchmarks."
+    },
+    {
+      "id": "run-w50-1797584122414",
+      "waveNumber": 50,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:55:20.247Z",
+      "completedAt": "2026-12-18T08:55:22.414Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1616,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 50 Milestone (192/192 branches): Texas Legislative Energy Stack (HB 1500 / SB 2627 / SB 6 / HB 2555), Micro-Nuclear Pipeline (Dow Seadrift Xe-100, ACU Natura MSR-1 Jul/Sep 2026, Texas A&M RELLIS Oct 2026, Oklo Groves), Distributed Solar+Battery Buyback (Austin 9.91c VoS, Oncor $9k, REP VPP & BYOD thermostats), and TxDOT ROW / 43 TAC §21.36(b) Multi-Utility Co-Location."
+    },
+    {
+      "id": "run-w49-1797584119258",
+      "waveNumber": 49,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:55:16.827Z",
+      "completedAt": "2026-12-18T08:55:19.258Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1617,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 49 Airport/Port Microgrids, STATCOM/SVC/SynCon WSCR, SARA/MORA Winter Adequacy & AMI Wi-SUN/Last-Gasp (188/188 branches): DFW/IAH/AUS & Port Houston 5–50 MW terminal electrification, Panhandle WSCR >= 1.5 SynCon/SVC/STATCOM vs GFM BESS, SARA/MORA zero-sunset winter EUE & NERC GADS cold-weather codes, and 10M+ AMI Wi-SUN/Zigbee §25.130 PKI & last-gasp architecture."
+    },
+    {
+      "id": "run-w48-1797583504045",
+      "waveNumber": 48,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:45:02.072Z",
+      "completedAt": "2026-12-18T08:45:04.045Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1637,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 48 LTLF/HEV Elasticity, Permian/Eagle Ford Oilfield, Potomac IMM PNM & HB 2555 Resiliency Plans (184/184 branches): ERCOT 466.5 GW queue vs CDR 2028 negative reserve margin & HEV elasticity, 5–25 MW Permian/Eagle Ford pumpjack & compressor substations, Potomac IMM 2025 PNM (~$79k vs $105k CONE) / ORDC 57-hr collapse / 22-hr upper tail, and HB 2555 / Project 55849 Oncor $3.0B & CenterPoint $5.0B resiliency plans."
+    },
+    {
+      "id": "run-w47-1797583501210",
+      "waveNumber": 47,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:44:59.322Z",
+      "completedAt": "2026-12-18T08:45:01.210Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1627,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 47 H2-Capable CCGTs, South-to-Central 345 kV, BESS NFPA 855/UL 9540A & Co-op G&T Networks (180/180 branches): Entergy OCAPS 1,215 MW M501JAC H2 co-firing & Baytown/Port Arthur SMR-CCUS, STP–Hillje / Fayette–Lytton / CPS 345 kV loop autotransformers, NFPA 855 / UL 9540A / FM 4882 BESS fire safety, and STEC/GSEC/ETEC/Brazos/LCRA split ERCOT/SPP/MISO co-op G&Ts."
+    },
+    {
+      "id": "run-w46-1797583498571",
+      "waveNumber": 46,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:44:56.681Z",
+      "completedAt": "2026-12-18T08:44:58.571Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1643,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 46 Gulf Crackers/ASUs, HB 4492 Brazos/Rayburn Securitization, Coastal Surge/GIS Hardening & ERCOT GIS Queue Governance (176/176 branches): Dow/Formosa/Linde/Air Liquide ASU CLR vs cracker NCLR coupling, HB 4492 Subchapter M $800M & N $2.1B securitization, USACE 15-ft Texas City floodwall & 15–25 ft GIS substation elevation, and ERCOT Planning Guide §5 GIS queue / SGIA security / restudy governance."
+    },
+    {
+      "id": "run-w45-1797583495834",
+      "waveNumber": 45,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:44:53.473Z",
+      "completedAt": "2026-12-18T08:44:55.833Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1637,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 45 Coastal Bend 345 kV, ECRS Ramps, OMS/CIM/MultiSpeak & Coal Brownfield 345 kV Reuse (172/172 branches): AEP TX Lon Hill–White Point 345 kV & salt-fog hardening, ERCOT 41.9 GW solar ramps / ECRS 10-min / DC-coupled clipping, IEC 61968 CIM vs NRECA MultiSpeak ADMS/OMS interoperability, and 19.0 GW coal brownfield 345 kV POI reuse (W A Parish, Martin Lake, Fayette, Coleto Creek, San Miguel)."
+    },
+    {
+      "id": "run-w44-1797582888703",
+      "waveNumber": 44,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:34:47.075Z",
+      "completedAt": "2026-12-18T08:34:48.703Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1637,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 44 CBD Vaults, SB 3 Water Utilities, Solar+BESS Hybrids & CRR/HB 4492 Securitization (168/168 branches): Houston/DFW/Austin/SA spot-network vaults & network protectors, PUCT Project 52299 / TWC §13.1396 critical water utility EPPs, 3,069.5 MW co-located solar+BESS DC/AC-coupled hybrids (NPRR 1014 / 48E), and ERCOT CRR/PTP basis hedging + HB 4492 PURA §39.606 securitization."
+    },
+    {
+      "id": "run-w43-1797582886394",
+      "waveNumber": 43,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:34:44.716Z",
+      "completedAt": "2026-12-18T08:34:46.394Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1625,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 43 Semiconductor SEMI F47, Texas–Mexico CFE BLTs, Gas-Steam vs LM6000/TxEF & ERCOT SE/RTCA Loop (164/164 branches): Samsung Taylor / TI Sherman SEMI F47 + dual-345 kV + UPW, CFE 286 MW ties + Brownsville/Matamoros BLTs + DOE Presidential Permits, 20.9 GW legacy gas-steam (W A Parish/Braunig/Stryker Creek) vs LM6000/TxEF 5.7 GW, and ERCOT Bulletin 1171 SE/RTCA/VSAT/TSAT -> SCED telemetry loop."
+    },
+    {
+      "id": "run-w42-1797582884013",
+      "waveNumber": 42,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:34:42.255Z",
+      "completedAt": "2026-12-18T08:34:44.013Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1633,
+      "entitiesAdded": 3,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 42 SB 6 §25.194, Public GIS/CEII Perimeter, Non-ERCOT Seam IOUs & Hail/Wake Mitigation (160/160 branches): SB 6 (§25.194 Oct 8 2026, $50k/MW security, 20% forfeiture, 10 GW 25–74.9 MW RFIs), NAIP/HIFLD/Google Solar 3D vs CEII boundary, Entergy TX (500k MISO) / Xcel SPS (270k SPP) / SWEPCO / EPE (WECC), and 73% solar hail losses (60° stow & 3.2 mm glass) + West/Panhandle wind wake/repowering."
+    },
+    {
+      "id": "run-w41-1797582881440",
+      "waveNumber": 41,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:34:39.761Z",
+      "completedAt": "2026-12-18T08:34:41.440Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1629,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 41 Delaware 345/765 kV, NPRR 1108 MDPROC, TCOS/4CP & HyVelocity H2Hub (156/156 branches): Oncor $202.2M Delaware Basin Stages 3–4 (Riverton–Drill Hole & Sand Lake–Riverton) + Stage 5, ERCOT NPRR 1108 MDPROC 105% seasonal outage cap + §25.55 CWCC audits, TCOS postage-stamp (§25.192 / Project 48377) + 4CP, and DOE HyVelocity Gulf Coast H2Hub (240 MTPD Duval, 175 MTPD Harris, 160 MTPD e-methanol, 70–90 GW RRC 2050 demand)."
+    },
+    {
+      "id": "run-w40-1797582215903",
+      "waveNumber": 40,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:33.679Z",
+      "completedAt": "2026-12-18T08:23:35.903Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1634,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 40 Reliability Standard, BTM Microgrids, PMU/SSCI & LDES/BOEM Milestone (152/152 branches): PUCT Project 54584 CONE/VOLL & TxEF ($120k/$80k CBG), Enchanted Rock BTM RaaS microgrids & §25.52 continuity, ERCOT PMU C37.118 / 10–30 Hz SSCI / Odessa NOGRR 245 / IEEE 2800, and Bethel CAES / Form Iron-Air / Sage EGS + BOEM Aug 2026 OCS-G 37334 rescission."
+    },
+    {
+      "id": "run-w39-1797582212631",
+      "waveNumber": 39,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:30.454Z",
+      "completedAt": "2026-12-18T08:23:32.631Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1640,
+      "entitiesAdded": 4,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 39 CREZ/DLR/PSTs, RRC §3.65 Form CI-D, Gulf Coast CHP/QF & All-Texas GIS Reconciliation (148/148 branches): Panhandle/West CREZ 345 kV constraints + DLR/PST/ACCC, RRC 16 TAC §3.65 Form CI-D & PUCT §25.52(h)/§25.55 gas-electric rules, Mont Belvieu/Baytown/Deer Park/Corpus Christi CHP/QF exports (NCLR 2.5–4 GW actual vs 10+ GW), and HIFLD/OSM/EIA-860M 254-county GIS reconciliation."
+    },
+    {
+      "id": "run-w38-1797582209234",
+      "waveNumber": 38,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:23:26.802Z",
+      "completedAt": "2026-12-18T08:23:29.234Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1615,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 38 DRRS, ADER Phase 2–3, Permian Produced-Water & LRGV Reinforcements (144/144 branches): ERCOT HB 1500 / NPRR 1235 DRRS & 4-hr BESS qualification, PUCT Project 53911 ADER Phase 3.2/3.3 (500 MW energy / 100 MW AS), Permian produced-water & Delaware Basin 4.2->17.2 GW load surge, and LRGV 345 kV / Chalybe 138 kV / STATCOM reinforcements (Dockets 58408/60534)."
+    },
+    {
+      "id": "run-w37-1797581841769",
+      "waveNumber": 37,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:17:20.344Z",
+      "completedAt": "2026-12-18T08:17:21.768Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1667,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 37 ERS/CLR ICCP, CIP-005/010 DNP3 SAv5, Texas HVDC/VFT Seams & Nuclear Fleet (140/140 branches): ERCOT ERS (§25.507, ERS-10/30) vs CLR 2–4s ICCP telemetry (99.5% avail, 72h soak), NERC CIP-005/CIP-010 ESP & DNP3 SAv5 (3–6 mo firmware cycle), 1,106 MW operational + 4,500 MW proposed HVDC/VFT ties under FPA §§210/211, and Comanche Peak (2050/2053) + STP (4,960 MW) nuclear fleet & 345 kV GDC-17 contingencies."
+    },
+    {
+      "id": "run-w36-1797581839673",
+      "waveNumber": 36,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:17:18.346Z",
+      "completedAt": "2026-12-18T08:17:19.673Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1658,
+      "entitiesAdded": 7,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 36 Summer 2026 91.1 GW Peak, CenterPoint ADMS/IGSD, RRC Class VI Primacy & 15 Bcf/d LNG/SPP Seams (136/136 branches): July 22 2026 91.1 GW peak (0 conservation appeals, 11,980 MW BESS), Oct 2026 41.9 GW solar / 21.5 GW BESS + Batch Zero/TCEQ pause, CenterPoint ADMS/FLISR/IGSD (1,500 feeders/240 subs), RRC Dec 2025 Class VI primacy + ExxonMobil 16 MTA / Calpine Baytown 2 MTA CCS, and Gulf Coast 15 Bcf/d LNG + SPP Markets+/EDAM seams."
+    },
+    {
+      "id": "run-w35-1797581837508",
+      "waveNumber": 35,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:17:16.065Z",
+      "completedAt": "2026-12-18T08:17:17.508Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1667,
+      "entitiesAdded": 5,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 35 AMI/SMT, Freeport e-LNG, FFSS/Oncor & CIP-014-4/EOP-005 (132/132 branches): Smart Meter Texas 96-interval/day & Project 47472 GBC vs DMD, Freeport LNG 675 MW (9x75 MW GE synchronous motors, 15.3->20.4 MTPA) + Schnabel railcar transformer bottlenecks, ERCOT FFSS Docket 56000 & Oncor Set 1/2 $2.363B (25RPG040/042), and FERC-approved NERC CIP-014-4 (Oct 1 2028) + CIP-012-2 (Jul 1 2026) + EOP-005."
+    },
+    {
+      "id": "run-w34-1797581072950",
+      "waveNumber": 34,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:04:30.477Z",
+      "completedAt": "2026-12-18T08:04:32.949Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1775,
+      "entitiesAdded": 6,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 34 core twin gap-fill (128/128 branches): NOGRR 245 repowering & hail-stow trackers, TxGIO/StratMap LiDAR + NAIP + 6-inch imagery fusion, EIA-930 seam reconciliation, and open-source co-simulation stack (HELICS/TAMU/MATPOWER/OpenDSS/PyPSA-USA)."
     }
   ]
 }

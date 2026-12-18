@@ -1,0 +1,160 @@
+{
+  "generatedAt": "2026-12-18T13:26:54.474Z",
+  "eia930LiveTelemetryReadiness": {
+    "telemetryFilePresent": true,
+    "lastAttemptAt": "2026-12-18T13:23:13.430Z",
+    "liveStatus": "http_error",
+    "httpStatus": 403,
+    "errorCode": "API_KEY_INVALID",
+    "respondentsConfiguredCount": 4,
+    "ercoHourlyPointsCached": 0,
+    "fallbackCoverageReadyPct": 100
+  },
+  "jan2025BatteryTaxonomySummary": {
+    "effectiveDate": "2025-01-01",
+    "operationalBessMwTotal": 20572.9,
+    "operationalBessMwhImputedTotal": 34375.6,
+    "pipelineBessMwTotal": 24994.2,
+    "ercotShareOfOperationalBessPct": 100,
+    "legacyOthMisclassificationEliminated": true
+  },
+  "intertieAndSeamSummary": {
+    "operationalAsyncHvdcVftMw": 1106,
+    "plannedAsyncHvdcMw": 4500,
+    "postExpansionAsyncHvdcMw": 5606,
+    "operationalDcTieIds": [
+      {
+        "id": "tx-dc-east",
+        "name": "East DC Tie (Monticello — Welsh)",
+        "capacityMw": 600,
+        "targetSeam": "SPP"
+      },
+      {
+        "id": "tx-dc-north",
+        "name": "North DC Tie (Oklaunion)",
+        "capacityMw": 220,
+        "targetSeam": "SPP"
+      },
+      {
+        "id": "tx-dc-laredo",
+        "name": "Laredo VFT DC Tie (ERCOT <-> CFE Mexico)",
+        "capacityMw": 100,
+        "targetSeam": "CFE Mexico"
+      },
+      {
+        "id": "tx-dc-railroad",
+        "name": "Railroad DC Tie (McAllen — Reynosa)",
+        "capacityMw": 150,
+        "targetSeam": "CFE Mexico"
+      },
+      {
+        "id": "tx-dc-eaglepass",
+        "name": "AEP Eagle Pass Asynchronous HVDC Tie (36 MW, ERCOT–CFE)",
+        "capacityMw": 36,
+        "targetSeam": "CFE Mexico"
+      }
+    ],
+    "plannedDcTieIds": [
+      {
+        "id": "tx-dc-southern-spirit",
+        "name": "Southern Spirit Transmission 3,000 MW ±525 kV HVDC Converter Terminal (Rusk Co. -> MISO/SERC)",
+        "capacityMw": 3000,
+        "targetSeam": "MISO/SERC"
+      },
+      {
+        "id": "tx-dc-pecos-west",
+        "name": "Grid United Pecos West 1,500 MW HVDC Intertie (Pecos/Bakersfield -> El Paso WECC)",
+        "capacityMw": 1500,
+        "targetSeam": "WECC (EPE)"
+      }
+    ],
+    "totalCrossSeamBoundaryCorridors": 65,
+    "totalCrossSeamThermalMva": 31680
+  },
+  "byBalancingAuthority": [
+    {
+      "baCode": "ERCO",
+      "baName": "Electric Reliability Council of Texas (ERCOT)",
+      "interconnection": "ERCOT",
+      "coveredZones": [
+        "NORTH",
+        "HOUSTON",
+        "WEST",
+        "SOUTH",
+        "PANHANDLE"
+      ],
+      "operationalGenMw": 246646.6,
+      "pipelineGenMw": 95050.6,
+      "operationalBessMw": 20572.9,
+      "operationalBessMwhImputed": 34375.6,
+      "pipelineBessMw": 23901.5,
+      "jan2025Eia930BatTaxonomyActive": true,
+      "asyncDcTieOperationalMw": 1106,
+      "asyncDcTiePlannedMw": 4500,
+      "crossSeamCorridorsCount": 64,
+      "crossSeamThermalMva": 31400,
+      "pseudoTieAndDynamicScheduleRiskFlag": true,
+      "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+    },
+    {
+      "baCode": "SWPP",
+      "baName": "Southwest Power Pool (Xcel SPS / AEP SWEPCO Texas)",
+      "interconnection": "Eastern (SPP)",
+      "coveredZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "operationalGenMw": 16810,
+      "pipelineGenMw": 2392.5,
+      "operationalBessMw": 0,
+      "operationalBessMwhImputed": 0,
+      "pipelineBessMw": 842.7,
+      "jan2025Eia930BatTaxonomyActive": true,
+      "asyncDcTieOperationalMw": 0,
+      "asyncDcTiePlannedMw": 0,
+      "crossSeamCorridorsCount": 39,
+      "crossSeamThermalMva": 22320,
+      "pseudoTieAndDynamicScheduleRiskFlag": true,
+      "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+    },
+    {
+      "baCode": "MISO",
+      "baName": "Midcontinent ISO (Entergy Texas / East TX Seam)",
+      "interconnection": "Eastern (MISO)",
+      "coveredZones": [
+        "NON_ERCOT_MISO"
+      ],
+      "operationalGenMw": 8811.8,
+      "pipelineGenMw": 1228.3,
+      "operationalBessMw": 0,
+      "operationalBessMwhImputed": 0,
+      "pipelineBessMw": 0,
+      "jan2025Eia930BatTaxonomyActive": true,
+      "asyncDcTieOperationalMw": 0,
+      "asyncDcTiePlannedMw": 0,
+      "crossSeamCorridorsCount": 26,
+      "crossSeamThermalMva": 9040,
+      "pseudoTieAndDynamicScheduleRiskFlag": true,
+      "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+    },
+    {
+      "baCode": "EPE",
+      "baName": "El Paso Electric (Far West Texas WECC)",
+      "interconnection": "Western (WECC)",
+      "coveredZones": [
+        "NON_ERCOT_WECC"
+      ],
+      "operationalGenMw": 3042.1,
+      "pipelineGenMw": 602.2,
+      "operationalBessMw": 0,
+      "operationalBessMwhImputed": 0,
+      "pipelineBessMw": 250,
+      "jan2025Eia930BatTaxonomyActive": true,
+      "asyncDcTieOperationalMw": 0,
+      "asyncDcTiePlannedMw": 0,
+      "crossSeamCorridorsCount": 0,
+      "crossSeamThermalMva": 0,
+      "pseudoTieAndDynamicScheduleRiskFlag": false,
+      "liveTelemetryStatus": "FALLBACK_CALIBRATED_SYNTHETIC"
+    }
+  ]
+}

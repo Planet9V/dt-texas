@@ -1,0 +1,227 @@
+{
+  "generatedAt": "2026-12-18T13:26:57.507Z",
+  "statewideTotals": {
+    "territoriesAudited": 7,
+    "totalRetailCustomers": 10085000,
+    "competitiveChoiceCustomers": 8175000,
+    "competitiveChoiceSharePct": 81.1,
+    "noieCustomers": 1910000,
+    "nonErcotRegulatedCustomers": 0,
+    "totalErcotPolrEligiblePeakMw": 61300,
+    "estimatedPolrMassTransitionReserveCustomers": 367875,
+    "recommendedSystemRepLiquidityBufferUsdM": 132.4,
+    "retailAndRepOrgEntitiesTracked": 32
+  },
+  "byRetailRegime": [
+    {
+      "regime": "COMPETITIVE_CHOICE_ERCOT_POLR",
+      "territoriesCount": 4,
+      "customersCount": 8175000,
+      "customerSharePct": 81.1,
+      "peakLoadMw": 61300
+    },
+    {
+      "regime": "NOIE_MUNICIPAL_OR_COOP",
+      "territoriesCount": 3,
+      "customersCount": 1910000,
+      "customerSharePct": 18.9,
+      "peakLoadMw": 11200
+    },
+    {
+      "regime": "NON_ERCOT_REGULATED_IOU",
+      "territoriesCount": 0,
+      "customersCount": 0,
+      "customerSharePct": 0,
+      "peakLoadMw": 0
+    }
+  ],
+  "byZone": [
+    {
+      "zone": "NORTH",
+      "competitiveChoiceCustomers": 4000000,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 4000000,
+      "competitiveChoiceSharePct": 100,
+      "totalPeakLoadMw": 29500,
+      "retailAndCommercialLflMw": 15672
+    },
+    {
+      "zone": "HOUSTON",
+      "competitiveChoiceCustomers": 3075000,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 3075000,
+      "competitiveChoiceSharePct": 100,
+      "totalPeakLoadMw": 24400,
+      "retailAndCommercialLflMw": 10869
+    },
+    {
+      "zone": "SOUTH",
+      "competitiveChoiceCustomers": 1100000,
+      "noieCustomers": 1910000,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 3010000,
+      "competitiveChoiceSharePct": 36.5,
+      "totalPeakLoadMw": 18600,
+      "retailAndCommercialLflMw": 15577
+    },
+    {
+      "zone": "WEST",
+      "competitiveChoiceCustomers": 0,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 0,
+      "competitiveChoiceSharePct": 0,
+      "totalPeakLoadMw": 0,
+      "retailAndCommercialLflMw": 19052
+    },
+    {
+      "zone": "PANHANDLE",
+      "competitiveChoiceCustomers": 0,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 0,
+      "competitiveChoiceSharePct": 0,
+      "totalPeakLoadMw": 0,
+      "retailAndCommercialLflMw": 2325
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "competitiveChoiceCustomers": 0,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 0,
+      "competitiveChoiceSharePct": 0,
+      "totalPeakLoadMw": 0,
+      "retailAndCommercialLflMw": 1500
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "competitiveChoiceCustomers": 0,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 0,
+      "competitiveChoiceSharePct": 0,
+      "totalPeakLoadMw": 0,
+      "retailAndCommercialLflMw": 1065
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "competitiveChoiceCustomers": 0,
+      "noieCustomers": 0,
+      "nonErcotRegulatedCustomers": 0,
+      "totalCustomers": 0,
+      "competitiveChoiceSharePct": 0,
+      "totalPeakLoadMw": 0,
+      "retailAndCommercialLflMw": 465
+    }
+  ],
+  "territories": [
+    {
+      "id": "dist-oncor",
+      "utilityName": "Oncor Electric Delivery",
+      "utilityType": "TDSP",
+      "ercotZone": "NORTH",
+      "retailRegime": "COMPETITIVE_CHOICE_ERCOT_POLR",
+      "customersCount": 4000000,
+      "statewideCustomerSharePct": 39.7,
+      "smartMetersCount": 3980000,
+      "peakLoadMw": 29500,
+      "estimatedPolrAtRiskCustomers": 180000,
+      "recommendedRepLiquidityBufferUsdM": 63.7,
+      "winterUnhedgedSpikeScore": 95.1,
+      "polrReadinessTier": "HIGH_POLR_MASS_TRANSITION_EXPOSURE"
+    },
+    {
+      "id": "dist-centerpoint",
+      "utilityName": "CenterPoint Energy Houston Electric",
+      "utilityType": "TDSP",
+      "ercotZone": "HOUSTON",
+      "retailRegime": "COMPETITIVE_CHOICE_ERCOT_POLR",
+      "customersCount": 2800000,
+      "statewideCustomerSharePct": 27.8,
+      "smartMetersCount": 2790000,
+      "peakLoadMw": 21800,
+      "estimatedPolrAtRiskCustomers": 126000,
+      "recommendedRepLiquidityBufferUsdM": 47.1,
+      "winterUnhedgedSpikeScore": 81.2,
+      "polrReadinessTier": "HIGH_POLR_MASS_TRANSITION_EXPOSURE"
+    },
+    {
+      "id": "dist-aep-tx",
+      "utilityName": "AEP Texas (Central & North)",
+      "utilityType": "TDSP",
+      "ercotZone": "SOUTH",
+      "retailRegime": "COMPETITIVE_CHOICE_ERCOT_POLR",
+      "customersCount": 1100000,
+      "statewideCustomerSharePct": 10.9,
+      "smartMetersCount": 1090000,
+      "peakLoadMw": 7400,
+      "estimatedPolrAtRiskCustomers": 49500,
+      "recommendedRepLiquidityBufferUsdM": 16,
+      "winterUnhedgedSpikeScore": 55.3,
+      "polrReadinessTier": "HIGH_POLR_MASS_TRANSITION_EXPOSURE"
+    },
+    {
+      "id": "dist-cps-energy",
+      "utilityName": "CPS Energy",
+      "utilityType": "MUNI",
+      "ercotZone": "SOUTH",
+      "retailRegime": "NOIE_MUNICIPAL_OR_COOP",
+      "customersCount": 950000,
+      "statewideCustomerSharePct": 9.4,
+      "smartMetersCount": 940000,
+      "peakLoadMw": 5600,
+      "estimatedPolrAtRiskCustomers": 0,
+      "recommendedRepLiquidityBufferUsdM": 0,
+      "winterUnhedgedSpikeScore": 24,
+      "polrReadinessTier": "EXEMPT_NOIE_OR_REGULATED_IOU"
+    },
+    {
+      "id": "dist-austin-energy",
+      "utilityName": "Austin Energy",
+      "utilityType": "MUNI",
+      "ercotZone": "SOUTH",
+      "retailRegime": "NOIE_MUNICIPAL_OR_COOP",
+      "customersCount": 550000,
+      "statewideCustomerSharePct": 5.5,
+      "smartMetersCount": 548000,
+      "peakLoadMw": 3150,
+      "estimatedPolrAtRiskCustomers": 0,
+      "recommendedRepLiquidityBufferUsdM": 0,
+      "winterUnhedgedSpikeScore": 24,
+      "polrReadinessTier": "EXEMPT_NOIE_OR_REGULATED_IOU"
+    },
+    {
+      "id": "dist-pec",
+      "utilityName": "Pedernales Electric Cooperative (PEC)",
+      "utilityType": "COOP",
+      "ercotZone": "SOUTH",
+      "retailRegime": "NOIE_MUNICIPAL_OR_COOP",
+      "customersCount": 410000,
+      "statewideCustomerSharePct": 4.1,
+      "smartMetersCount": 408000,
+      "peakLoadMw": 2450,
+      "estimatedPolrAtRiskCustomers": 0,
+      "recommendedRepLiquidityBufferUsdM": 0,
+      "winterUnhedgedSpikeScore": 24,
+      "polrReadinessTier": "EXEMPT_NOIE_OR_REGULATED_IOU"
+    },
+    {
+      "id": "dist-tnmp",
+      "utilityName": "Texas-New Mexico Power (TNMP)",
+      "utilityType": "TDSP",
+      "ercotZone": "HOUSTON",
+      "retailRegime": "COMPETITIVE_CHOICE_ERCOT_POLR",
+      "customersCount": 275000,
+      "statewideCustomerSharePct": 2.7,
+      "smartMetersCount": 272000,
+      "peakLoadMw": 2600,
+      "estimatedPolrAtRiskCustomers": 12375,
+      "recommendedRepLiquidityBufferUsdM": 5.6,
+      "winterUnhedgedSpikeScore": 46.7,
+      "polrReadinessTier": "MODERATE_POLR_BUFFER"
+    }
+  ]
+}

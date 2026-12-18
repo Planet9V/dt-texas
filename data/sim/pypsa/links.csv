@@ -1,0 +1,5 @@
+name,bus0,bus1,carrier,p_nom,length
+"corr-dc-east-link","bus-tx-coal-martinlake","bus-tx-dc-east",DC,600,95
+"corr-gas-gcx-whistler","bus-tx-gashub-waha","bus-tx-gashub-aguadulce",gas,5050,740
+"corr-gas-matterhorn","bus-tx-gashub-waha","bus-tx-gashub-katy",gas,2500,788
+"corr-gas-php","bus-tx-gashub-waha","bus-tx-gashub-katy",gas,18000,690

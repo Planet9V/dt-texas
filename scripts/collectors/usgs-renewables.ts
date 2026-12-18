@@ -1,46 +1,41 @@
 /**
- * Live USGS Renewables Collector for Texas (USWTDB Wind & USPVDB Solar)
- * Aggregates real turbine/solar records from USGS open REST endpoints into canonical dt-texas fixed_assets.
+ * Live USGS USWTDB Renewables Collector for All-Texas Wind Farms (>= 5 MW)
+ * Aggregates verified turbine coordinates from USGS USWTDB REST API into project-level
+ * fixedAssets across ERCOT + SPP/MISO/WECC and outputs a validated WaveIngestPayload JSON
+ * file into data/incoming/ (never writes directly to SQLite).
  */
-import { buildGoogleLinks, getDb, writeDashboardSnapshot } from '../../server/db.ts';
-import { exportGeospatialArtifacts } from '../export-kml.ts';
+import type { WaveIngestPayload } from '../run-wave.ts';
+import {
+  classifyTexasZone,
+  cleanCounty,
+  fetchWithRetry,
+  isWithinTexasBounds,
+  roundCoord,
+  slugify,
+  writeIncomingPayload,
+} from './tx-geo-utils.ts';
 
 interface UsgsWindRow {
-  p_name: string;
-  t_county: string;
+  p_name: string | null;
+  t_county: string | null;
   p_cap: number | null;
   p_tnum: number | null;
   t_hh: number | null;
   t_rd: number | null;
+  p_year: number | null;
   ylat: number;
   xlong: number;
 }
 
-function inferZone(lat: number, lon: number): string {
-  if (lat > 34.0 && lon < -100.0) return 'PANHANDLE';
-  if (lon < -99.5) return 'WEST';
-  if (lat < 29.8 && lon > -96.4) return 'HOUSTON';
-  if (lat < 30.5) return 'SOUTH';
-  return 'NORTH';
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 42);
-}
-
-export async function collectUsgsTexasWind(limitProjects = 25) {
+export async function collectUsgsTexasWind(minMw = 5) {
   const url =
-    'https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&p_cap=gte.150&select=p_name,t_county,p_cap,p_tnum,t_hh,t_rd,ylat,xlong&limit=2500';
-  console.log(`[usgs-collector] Fetching live Texas wind projects from ${url}...`);
-  const resp = await fetch(url, { headers: { Accept: 'application/json' } });
+    `https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&p_cap=gte.${minMw}&select=p_name,t_county,p_cap,p_tnum,t_hh,t_rd,p_year,ylat,xlong&limit=25000`;
+  console.log(`[usgs-wind] Fetching live Texas wind turbines (>= ${minMw} MW) from ${url}...`);
+
+  const resp = await fetchWithRetry(url, { headers: { Accept: 'application/json' } }, { timeoutMs: 45000 });
   if (!resp.ok) throw new Error(`USGS USWTDB HTTP ${resp.status}`);
   const rows = (await resp.json()) as UsgsWindRow[];
 
-  // Group individual turbines into canonical wind farm projects
   const projects = new Map<
     string,
     {
@@ -53,111 +48,84 @@ export async function collectUsgsTexasWind(limitProjects = 25) {
       count: number;
       hh: number | null;
       rd: number | null;
+      year: number | null;
     }
   >();
 
   for (const r of rows) {
-    if (!r.p_name || !r.ylat || !r.xlong) continue;
+    if (!r.p_name || !Number.isFinite(r.ylat) || !Number.isFinite(r.xlong)) continue;
     const key = r.p_name.trim();
     const cur = projects.get(key) || {
       name: key,
-      county: (r.t_county || 'Unknown').replace(/\s+County$/i, ''),
-      capMw: r.p_cap || 0,
-      turbines: r.p_tnum || 0,
+      county: cleanCounty(r.t_county),
+      capMw: Number(r.p_cap || 0),
+      turbines: Number(r.p_tnum || 0),
       latSum: 0,
       lonSum: 0,
       count: 0,
       hh: r.t_hh,
       rd: r.t_rd,
+      year: r.p_year,
     };
     cur.latSum += r.ylat;
     cur.lonSum += r.xlong;
     cur.count += 1;
-    if ((r.p_cap || 0) > cur.capMw) cur.capMw = r.p_cap || 0;
+    if ((r.p_cap || 0) > cur.capMw) cur.capMw = Number(r.p_cap || 0);
     projects.set(key, cur);
   }
 
-  const topProjects = Array.from(projects.values())
-    .sort((a, b) => b.capMw - a.capMw)
-    .slice(0, limitProjects);
+  const fixedAssets: NonNullable<WaveIngestPayload['fixedAssets']> = [];
+  const zoneCounts: Record<string, number> = {};
 
-  const db = getDb();
-  const upsertAsset = db.prepare(`
-    INSERT OR IGNORE INTO fixed_assets
-      (id, name, category, ercot_zone, county, lat, lon, voltage_kv, capacity_mw, capacity_mwh, fuel_or_subtype, operator, status, classification_tags, google_earth_url, street_view_url, source_id, branch_id, wave, notes)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  const upsertImagery = db.prepare(`
-    INSERT OR IGNORE INTO imagery_and_views
-      (id, asset_id, asset_name, view_type, lat, lon, heading_deg, tilt_deg, range_m, google_maps_url, google_earth_url, street_view_url, detected_features, classification_confidence, verification_status, source_id, branch_id, wave)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  for (const p of Array.from(projects.values()).sort((a, b) => b.capMw - a.capMw)) {
+    if (p.count === 0 || p.capMw < minMw) continue;
+    const lat = roundCoord(p.latSum / p.count, 5);
+    const lon = roundCoord(p.lonSum / p.count, 5);
+    if (!isWithinTexasBounds(lat, lon)) continue;
 
-  let inserted = 0;
-  for (const p of topProjects) {
-    const lat = Number((p.latSum / p.count).toFixed(5));
-    const lon = Number((p.lonSum / p.count).toFixed(5));
-    const id = `usgs-wind-${slugify(p.name)}`;
-    const zone = inferZone(lat, lon);
-    const links = buildGoogleLinks(lat, lon, 2400);
-    const tags = JSON.stringify(['wind_turbines', 'usgs_uswtdb_verified', 'onshore_wind']);
+    const zone = classifyTexasZone({ county: p.county, lat, lon });
+    zoneCounts[zone] = (zoneCounts[zone] || 0) + 1;
+    const branchId = zone.startsWith('NON_ERCOT_') ? 'b6_1' : 'b2_1';
+    const id = `usgs-wind-${slugify(p.name, 40)}`;
 
-    const info = upsertAsset.run(
+    fixedAssets.push({
       id,
-      p.name,
-      'wind',
-      zone,
-      p.county,
+      name: p.name,
+      category: 'wind',
+      ercotZone: zone,
+      county: p.county,
       lat,
       lon,
-      345,
-      p.capMw,
-      null,
-      `Onshore Wind (${p.turbines || p.count} Turbines · HH ${p.hh ?? '?'}m / RD ${p.rd ?? '?'}m)`,
-      'USGS USWTDB Registered Operator',
-      'operational',
-      tags,
-      links.googleEarthUrl,
-      links.streetViewUrl,
-      'src-usgs-uswtdb',
-      'b2_1',
-      2,
-      `Live-ingested from USGS USWTDB API (${p.count} turbine coordinates averaged for farm centroid).`
-    );
-    if (info.changes > 0) {
-      inserted += 1;
-      upsertImagery.run(
-        `img-${id}`,
-        id,
-        p.name,
-        'google_3d_tiles',
-        lat,
-        lon,
-        20,
-        45,
-        2400,
-        links.googleMapsUrl,
-        links.googleEarthUrl,
-        links.streetViewUrl,
-        tags,
-        0.95,
-        'verified_coords',
-        'src-google-maps',
-        'b2_1',
-        2
-      );
-    }
+      voltageKv: p.capMw >= 150 ? 345 : 138,
+      capacityMw: Number(p.capMw.toFixed(2)),
+      capacityMwh: null,
+      fuelOrSubtype: `Onshore Wind (${p.turbines || p.count} Turbines · HH ${p.hh ?? '?'}m / RD ${p.rd ?? '?'}m)`,
+      operator: 'USGS USWTDB Registered Operator',
+      status: 'operational',
+      classificationTags: ['wind_turbines', 'usgs_uswtdb_verified', 'onshore_wind'],
+      sourceId: 'src-usgs-uswtdb',
+      branchId,
+      notes: `USGS USWTDB project centroid averaged from ${p.count} turbine coordinates (COD ${p.year ?? '?'}).`,
+    });
   }
 
-  writeDashboardSnapshot(db);
-  exportGeospatialArtifacts();
-  console.log(`[usgs-collector] Processed ${topProjects.length} TX wind farms; inserted ${inserted} new canonical assets.`);
-  return { processed: topProjects.length, inserted };
+  const payload: WaveIngestPayload = {
+    waveNumber: 2,
+    triggerType: 'manual_swarm',
+    summary: `Bulk USGS USWTDB All-Texas wind farm collection (>= ${minMw} MW): ${fixedAssets.length} wind projects across ${Object.keys(zoneCounts).join(', ')}.`,
+    fixedAssets,
+  };
+
+  const written = writeIncomingPayload('usgs_uswtdb', payload);
+  console.log(
+    `[usgs-wind] Collected ${written.assetCount} TX wind projects (>= ${minMw} MW) across ${JSON.stringify(zoneCounts)} -> ${written.filename}`
+  );
+  return written;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   collectUsgsTexasWind().catch((err) => {
-    console.error('[usgs-collector] Error:', err.message);
+    console.error('[usgs-wind] Error:', err);
     process.exit(1);
   });
 }

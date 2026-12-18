@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-18T13:26:54.086Z",
+  "totalLayers": 5,
+  "totalPlacemarksAcrossLayers": 5633,
+  "totalBytesAcrossLayers": 5012808,
+  "allValidKmlEnvelopes": true,
+  "layers": [
+    {
+      "layerKey": "layer_01",
+      "filename": "layer_01_nuclear_thermal_gas.kml",
+      "relativePath": "data/geo/layer_01_nuclear_thermal_gas.kml",
+      "documentName": "TX Layer 01 — Nuclear, Thermal Gas/Coal/Hydro & Gas Spine",
+      "placemarkCount": 450,
+      "pointCount": 447,
+      "lineStringCount": 3,
+      "bytes": 429681,
+      "kilobytes": 419.6,
+      "categoriesOrZonesSummary": {
+        "natural_gas": 405,
+        "coal": 14,
+        "cooling_reservoir": 17,
+        "nuclear": 8,
+        "gas_hub": 3,
+        "gas_trunkline": 3
+      },
+      "validKmlEnvelope": true
+    },
+    {
+      "layerKey": "layer_02",
+      "filename": "layer_02_wind_solar_bess_caes.kml",
+      "relativePath": "data/geo/layer_02_wind_solar_bess_caes.kml",
+      "documentName": "TX Layer 02 — Wind, Solar, BESS, CAES & Geothermal",
+      "placemarkCount": 1293,
+      "pointCount": 1293,
+      "lineStringCount": 0,
+      "bytes": 1202062,
+      "kilobytes": 1173.9,
+      "categoriesOrZonesSummary": {
+        "wind": 282,
+        "solar": 585,
+        "bess": 424,
+        "other_gen": 2
+      },
+      "validKmlEnvelope": true
+    },
+    {
+      "layerKey": "layer_03",
+      "filename": "layer_03_ehv_345kv_765kv_hvdc.kml",
+      "relativePath": "data/geo/layer_03_ehv_345kv_765kv_hvdc.kml",
+      "documentName": "TX Layer 03 — EHV >=230 kV Substations, 345/765 kV Lines & HVDC Ties",
+      "placemarkCount": 1524,
+      "pointCount": 874,
+      "lineStringCount": 650,
+      "bytes": 1307748,
+      "kilobytes": 1277.1,
+      "categoriesOrZonesSummary": {
+        "dc_tie": 7,
+        "345kV_sub": 720,
+        "230kV_sub": 140,
+        "500kV_sub": 4,
+        "765kV_sub": 3,
+        "765kV_line": 1,
+        "345kV_line": 544,
+        "230kV_line": 100,
+        "500kV_line": 5
+      },
+      "validKmlEnvelope": true
+    },
+    {
+      "layerKey": "layer_04",
+      "filename": "layer_04_datacenters_ai_lfl_der.kml",
+      "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
+      "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
+      "placemarkCount": 180,
+      "pointCount": 180,
+      "lineStringCount": 0,
+      "bytes": 184895,
+      "kilobytes": 180.6,
+      "categoriesOrZonesSummary": {
+        "industrial_load": 35,
+        "ai_datacenter": 24,
+        "ai_cluster": 6,
+        "hyperscale_dc": 10,
+        "rooftop_solar_cluster": 5,
+        "ev_hub": 5,
+        "rooftop_solar_vpp": 1,
+        "ev_fleet": 1,
+        "crypto_lfl": 5,
+        "crypto_clr": 1,
+        "commercial_microgrid": 4,
+        "microgrid": 1,
+        "ev_depot_v2g": 1,
+        "ader_vpp": 8,
+        "vpp_der": 2,
+        "linked_poi_substation": 71
+      },
+      "validKmlEnvelope": true
+    },
+    {
+      "layerKey": "layer_05",
+      "filename": "layer_05_non_ercot_seams_spp_miso_wecc.kml",
+      "relativePath": "data/geo/layer_05_non_ercot_seams_spp_miso_wecc.kml",
+      "documentName": "TX Layer 05 — Non-ERCOT Seams (SPP, MISO, WECC) & Async DC Ties",
+      "placemarkCount": 2186,
+      "pointCount": 1204,
+      "lineStringCount": 982,
+      "bytes": 1888422,
+      "kilobytes": 1844.2,
+      "categoriesOrZonesSummary": {
+        "NON_ERCOT_SPP": 959,
+        "NON_ERCOT_MISO": 900,
+        "NON_ERCOT_WECC": 149,
+        "SOUTH": 9,
+        "NORTH": 49,
+        "WEST": 55,
+        "PANHANDLE": 48,
+        "HOUSTON": 10,
+        "industrial_load": 5,
+        "ai_datacenter": 2
+      },
+      "validKmlEnvelope": true
+    }
+  ]
+}

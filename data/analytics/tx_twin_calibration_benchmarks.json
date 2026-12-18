@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-18T13:26:56.890Z",
+  "overallCalibrationReadiness": {
+    "overallGrade": "CALIBRATED_EXCELLENT",
+    "meanAbsoluteFuelParityDeviationPct": 4.2,
+    "coordinateCompletenessPct": 100,
+    "countyCoverageCount": 254,
+    "countyCoveragePct": 100,
+    "zonesRepresentedCount": 8,
+    "totalFixedAssets": 7963,
+    "totalCorridors": 5033,
+    "totalDerAndLoads": 109
+  },
+  "ercotFuelMixParity": [
+    {
+      "fuelGroup": "Natural Gas",
+      "ercotCorpusOperationalMw": 80038.6,
+      "ercotCorpusPipelineMw": 21882.8,
+      "allTexasOperationalMw": 96684.4,
+      "referenceAnchorMw": 92500,
+      "referenceSource": "ERCOT CDR / EIA-860M Thermal",
+      "parityDeviationPct": -13.5,
+      "pipelineToOperationalRatio": 0.27,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "fuelGroup": "Solar",
+      "ercotCorpusOperationalMw": 57247.5,
+      "ercotCorpusPipelineMw": 37674.6,
+      "allTexasOperationalMw": 58406.5,
+      "referenceAnchorMw": 55000,
+      "referenceSource": "ERCOT 2026 Solar Fleet (CDR/GIS)",
+      "parityDeviationPct": 4.1,
+      "pipelineToOperationalRatio": 0.66,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "fuelGroup": "Wind",
+      "ercotCorpusOperationalMw": 49727.1,
+      "ercotCorpusPipelineMw": 6651.7,
+      "allTexasOperationalMw": 54178.6,
+      "referenceAnchorMw": 48500,
+      "referenceSource": "ERCOT 2026 Wind Fleet (CDR/GIS)",
+      "parityDeviationPct": 2.5,
+      "pipelineToOperationalRatio": 0.13,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "fuelGroup": "BESS",
+      "ercotCorpusOperationalMw": 19831.6,
+      "ercotCorpusPipelineMw": 23901.5,
+      "allTexasOperationalMw": 19831.6,
+      "referenceAnchorMw": 20500,
+      "referenceSource": "ERCOT Oct 2026 Operational BESS (20.5-21.5 GW)",
+      "parityDeviationPct": -3.3,
+      "pipelineToOperationalRatio": 1.21,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "fuelGroup": "Coal",
+      "ercotCorpusOperationalMw": 13378.9,
+      "ercotCorpusPipelineMw": 0,
+      "allTexasOperationalMw": 15630.7,
+      "referenceAnchorMw": 13600,
+      "referenceSource": "ERCOT Operational Coal/Lignite",
+      "parityDeviationPct": -1.6,
+      "pipelineToOperationalRatio": 0,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "fuelGroup": "Nuclear",
+      "ercotCorpusOperationalMw": 5138.6,
+      "ercotCorpusPipelineMw": 4790,
+      "allTexasOperationalMw": 5138.6,
+      "referenceAnchorMw": 5150,
+      "referenceSource": "Comanche Peak (2.4 GW) + STP (2.56 GW) + Dual-Unit",
+      "parityDeviationPct": -0.2,
+      "pipelineToOperationalRatio": 0.93,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    }
+  ],
+  "structuralTopologyBenchmarks": [
+    {
+      "benchmarkKey": "tx_substations_total",
+      "label": "All-Texas Substations (HIFLD + OSM Dedup)",
+      "observedValue": 6211,
+      "referenceAnchorValue": 6200,
+      "unit": "substations",
+      "parityDeviationPct": 0.2,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "benchmarkKey": "tx_345kv_ehv_hubs",
+      "label": "All-Texas >= 345 kV EHV Substations",
+      "observedValue": 727,
+      "referenceAnchorValue": 720,
+      "unit": "hubs",
+      "parityDeviationPct": 1,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "benchmarkKey": "tx_electric_corridors",
+      "label": "All-Texas Electric Transmission Corridors",
+      "observedValue": 5030,
+      "referenceAnchorValue": 5000,
+      "unit": "corridors",
+      "parityDeviationPct": 0.6,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "benchmarkKey": "ercot_operational_dc_ties",
+      "label": "ERCOT Operational Async DC/VFT Interties",
+      "observedValue": 1106,
+      "referenceAnchorValue": 1106,
+      "unit": "MW",
+      "parityDeviationPct": 0,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    },
+    {
+      "benchmarkKey": "tx_254_county_coverage",
+      "label": "Texas 254-County Polygon Coverage",
+      "observedValue": 254,
+      "referenceAnchorValue": 254,
+      "unit": "counties",
+      "parityDeviationPct": 0,
+      "calibrationGrade": "CALIBRATED_EXCELLENT"
+    }
+  ],
+  "seamZoneCalibration": [
+    {
+      "zone": "NORTH",
+      "substationsCount": 1729,
+      "corridorsCount": 1696,
+      "operationalGenMw": 73885.2,
+      "pipelineGenMw": 20634.7,
+      "derAndLflMw": 15672
+    },
+    {
+      "zone": "HOUSTON",
+      "substationsCount": 1000,
+      "corridorsCount": 782,
+      "operationalGenMw": 55528.8,
+      "pipelineGenMw": 13902.9,
+      "derAndLflMw": 10869
+    },
+    {
+      "zone": "WEST",
+      "substationsCount": 1105,
+      "corridorsCount": 558,
+      "operationalGenMw": 52819.2,
+      "pipelineGenMw": 19790.7,
+      "derAndLflMw": 19052
+    },
+    {
+      "zone": "SOUTH",
+      "substationsCount": 1192,
+      "corridorsCount": 1108,
+      "operationalGenMw": 54987.8,
+      "pipelineGenMw": 18184.8,
+      "derAndLflMw": 15577
+    },
+    {
+      "zone": "PANHANDLE",
+      "substationsCount": 111,
+      "corridorsCount": 68,
+      "operationalGenMw": 9425.5,
+      "pipelineGenMw": 22537.5,
+      "derAndLflMw": 2325
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "substationsCount": 563,
+      "corridorsCount": 327,
+      "operationalGenMw": 16810,
+      "pipelineGenMw": 2392.5,
+      "derAndLflMw": 465
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "substationsCount": 439,
+      "corridorsCount": 430,
+      "operationalGenMw": 8811.8,
+      "pipelineGenMw": 2443.3,
+      "derAndLflMw": 1065
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "substationsCount": 72,
+      "corridorsCount": 61,
+      "operationalGenMw": 3042.1,
+      "pipelineGenMw": 602.2,
+      "derAndLflMw": 1500
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "generatedAt": "2026-12-18T13:26:53.724Z",
+  "corpusTotals": {
+    "domainsCount": 12,
+    "domainsAt100Pct": 12,
+    "branchesCount": 244,
+    "completedBranchesCount": 244,
+    "totalWords": 83722,
+    "avgWordsPerBranch": 343,
+    "totalBranchEntities": 21317,
+    "totalCitations": 308,
+    "provenanceSourcesCount": 262,
+    "distinctHostnamesCount": 134,
+    "maxWaveNumber": 63
+  },
+  "domainBalance": [
+    {
+      "domainId": "dom-governance",
+      "code": "D01",
+      "name": "Grid Governance, ERCOT & OSINT",
+      "targetBranches": 4,
+      "actualBranches": 24,
+      "completedBranches": 24,
+      "branchCompletionPct": 100,
+      "totalWords": 8168,
+      "avgWordsPerBranch": 340,
+      "totalBranchEntities": 273,
+      "totalCitations": 34,
+      "provenanceSourcesCount": 24
+    },
+    {
+      "domainId": "dom-thermal",
+      "code": "D02",
+      "name": "Thermal & Nuclear Generation",
+      "targetBranches": 4,
+      "actualBranches": 20,
+      "completedBranches": 20,
+      "branchCompletionPct": 100,
+      "totalWords": 7265,
+      "avgWordsPerBranch": 363,
+      "totalBranchEntities": 793,
+      "totalCitations": 28,
+      "provenanceSourcesCount": 23
+    },
+    {
+      "domainId": "dom-renewables",
+      "code": "D03",
+      "name": "Wind, Solar & Grid-Scale BESS",
+      "targetBranches": 4,
+      "actualBranches": 20,
+      "completedBranches": 20,
+      "branchCompletionPct": 100,
+      "totalWords": 6451,
+      "avgWordsPerBranch": 323,
+      "totalBranchEntities": 2469,
+      "totalCitations": 27,
+      "provenanceSourcesCount": 20
+    },
+    {
+      "domainId": "dom-transmission",
+      "code": "D04",
+      "name": "Transmission Lines & Substations",
+      "targetBranches": 4,
+      "actualBranches": 32,
+      "completedBranches": 32,
+      "branchCompletionPct": 100,
+      "totalWords": 11437,
+      "avgWordsPerBranch": 357,
+      "totalBranchEntities": 17477,
+      "totalCitations": 48,
+      "provenanceSourcesCount": 34
+    },
+    {
+      "domainId": "dom-distribution",
+      "code": "D05",
+      "name": "Distribution, TDSPs & Smart Meters",
+      "targetBranches": 4,
+      "actualBranches": 24,
+      "completedBranches": 24,
+      "branchCompletionPct": 100,
+      "totalWords": 7868,
+      "avgWordsPerBranch": 328,
+      "totalBranchEntities": 46,
+      "totalCitations": 28,
+      "provenanceSourcesCount": 26
+    },
+    {
+      "domainId": "dom-der-vpp",
+      "code": "D06",
+      "name": "DER, Rooftop Solar, VPPs & Microgrids",
+      "targetBranches": 4,
+      "actualBranches": 14,
+      "completedBranches": 14,
+      "branchCompletionPct": 100,
+      "totalWords": 3886,
+      "avgWordsPerBranch": 278,
+      "totalBranchEntities": 31,
+      "totalCitations": 18,
+      "provenanceSourcesCount": 17
+    },
+    {
+      "domainId": "dom-datacenters",
+      "code": "D07",
+      "name": "Data Centers & Large Flexible Loads",
+      "targetBranches": 4,
+      "actualBranches": 14,
+      "completedBranches": 14,
+      "branchCompletionPct": 100,
+      "totalWords": 4780,
+      "avgWordsPerBranch": 341,
+      "totalBranchEntities": 59,
+      "totalCitations": 18,
+      "provenanceSourcesCount": 16
+    },
+    {
+      "domainId": "dom-cross-infra",
+      "code": "D08",
+      "name": "Gas-Electric, Water & Cooling",
+      "targetBranches": 4,
+      "actualBranches": 30,
+      "completedBranches": 30,
+      "branchCompletionPct": 100,
+      "totalWords": 9969,
+      "avgWordsPerBranch": 332,
+      "totalBranchEntities": 50,
+      "totalCitations": 34,
+      "provenanceSourcesCount": 31
+    },
+    {
+      "domainId": "dom-geospatial",
+      "code": "D09",
+      "name": "Google Maps/Earth Imagery & Classifier",
+      "targetBranches": 4,
+      "actualBranches": 18,
+      "completedBranches": 18,
+      "branchCompletionPct": 100,
+      "totalWords": 6886,
+      "avgWordsPerBranch": 383,
+      "totalBranchEntities": 21,
+      "totalCitations": 15,
+      "provenanceSourcesCount": 17
+    },
+    {
+      "domainId": "dom-telemetry",
+      "code": "D10",
+      "name": "Live Telemetry & Grid Operations",
+      "targetBranches": 4,
+      "actualBranches": 18,
+      "completedBranches": 18,
+      "branchCompletionPct": 100,
+      "totalWords": 6322,
+      "avgWordsPerBranch": 351,
+      "totalBranchEntities": 30,
+      "totalCitations": 24,
+      "provenanceSourcesCount": 21
+    },
+    {
+      "domainId": "dom-resilience",
+      "code": "D11",
+      "name": "Outages, GTCs & Resilience Replay",
+      "targetBranches": 4,
+      "actualBranches": 16,
+      "completedBranches": 16,
+      "branchCompletionPct": 100,
+      "totalWords": 5735,
+      "avgWordsPerBranch": 358,
+      "totalBranchEntities": 30,
+      "totalCitations": 20,
+      "provenanceSourcesCount": 16
+    },
+    {
+      "domainId": "dom-tech-sim",
+      "code": "D12",
+      "name": "Tech Stack, Vendors & Sim Bridges",
+      "targetBranches": 4,
+      "actualBranches": 14,
+      "completedBranches": 14,
+      "branchCompletionPct": 100,
+      "totalWords": 4955,
+      "avgWordsPerBranch": 354,
+      "totalBranchEntities": 38,
+      "totalCitations": 14,
+      "provenanceSourcesCount": 17
+    }
+  ],
+  "provenanceDiversity": {
+    "byTier": {
+      "live_open_api": 7,
+      "regulatory_filing": 138,
+      "public_portal_gis": 115,
+      "proprietary_ceii": 2
+    },
+    "keyInstitutionalDomains": {
+      "ercot.com": 44,
+      "puc.texas.gov": 25,
+      "eia.gov": 5,
+      "usgs.gov": 2,
+      "ferc.gov": 3,
+      "nerc.com": 0,
+      "rrc.texas.gov": 5,
+      "tceq.texas.gov": 2,
+      "sec.gov / investor IR": 6,
+      "energy.gov / regulations.gov / .gov": 81,
+      "tamu.edu / utexas.edu / .edu": 9,
+      "potomaceconomics / epri / ieee": 4
+    },
+    "topHostnames": [
+      {
+        "hostname": "ercot.com",
+        "count": 42,
+        "publishers": [
+          "ERCOT",
+          "ERCOT / PUCT",
+          "ERCOT System Planning",
+          "ERCOT / PUCT Project No. 55718 & 55999"
+        ]
+      },
+      {
+        "hostname": "energy.gov",
+        "count": 10,
+        "publishers": [
+          "U.S. Department of Energy / CenterPoint SRP / PUCT OEGP",
+          "U.S. Department of Energy / Pattern Energy / Grid United",
+          "U.S. DOE / U.S. NRC (Release 26-083) / PUCT TxEF / CPV",
+          "U.S. Department of Energy / CenterPoint Energy"
+        ]
+      },
+      {
+        "hostname": "ftp.puc.texas.gov",
+        "count": 10,
+        "publishers": [
+          "Public Utility Commission of Texas",
+          "PUCT / Reed Smith / Energy Solutions",
+          "PUCT Biennial Report / Seeking Alpha",
+          "PUCT Biennial Report / Project 48377"
+        ]
+      },
+      {
+        "hostname": "puc.texas.gov",
+        "count": 8,
+        "publishers": [
+          "Public Utility Commission of Texas",
+          "Public Utility Commission of Texas (PUCT)",
+          "Public Utility Commission of Texas / Gattis Law / Sierra Club TX (Sept 2026)",
+          "ASCE / IEEE Underground Distribution & Texas TDSP Resiliency Filings"
+        ]
+      },
+      {
+        "hostname": "interchange.puc.texas.gov",
+        "count": 7,
+        "publishers": [
+          "ERCOT / PUCT",
+          "PUCT / SPP / Wikipedia Texas Power Stations",
+          "PUCT Interchange / AEP Texas / STEC / ERCOT Approved NPRRs",
+          "PUCT Interchange / AEP Texas / Sharyland / WSP"
+        ]
+      },
+      {
+        "hostname": "eia.gov",
+        "count": 5,
+        "publishers": [
+          "U.S. EIA",
+          "U.S. Energy Information Administration (EIA)",
+          "U.S. Department of Energy / FERC / EIA Texas Energy Profile",
+          "U.S. Energy Information Administration"
+        ]
+      },
+      {
+        "hostname": "keentelengineering.com",
+        "count": 5,
+        "publishers": [
+          "ERCOT / Texas RE / Keentel Engineering",
+          "IEEE / Sandia National Laboratories / NREL / INL",
+          "Keentel Engineering / NERC / IEEE",
+          "Keentel Engineering (Aug 2026) / ESIG / Energy-Solutions (Dec 2026) / MATE Solar"
+        ]
+      },
+      {
+        "hostname": "rrc.texas.gov",
+        "count": 5,
+        "publishers": [
+          "Railroad Commission of Texas",
+          "Railroad Commission of Texas (RRC) / Occidental 1PointFive / OGJ",
+          "ERCOT / Railroad Commission of Texas / Texas State Auditor Office",
+          "Railroad Commission of Texas / FERC-NERC"
+        ]
+      },
+      {
+        "hostname": "electricgrids.engr.tamu.edu",
+        "count": 4,
+        "publishers": [
+          "Texas A&M University",
+          "Texas A&M University / NREL / EPRI",
+          "dt-texas Reliability & Simulation Lab",
+          "Texas A&M Electric Grid Test Case Repository / DOE HELICS / NREL"
+        ]
+      },
+      {
+        "hostname": "sec.gov",
+        "count": 4,
+        "publishers": [
+          "U.S. SEC EDGAR / Riot Platforms",
+          "U.S. SEC EDGAR / Oncor / CenterPoint Energy",
+          "enCore Energy Corp (SEC Form 10-Q / 10-K)",
+          "CenterPoint Energy Inc. (SEC Form 10-K)"
+        ]
+      },
+      {
+        "hostname": "comptroller.texas.gov",
+        "count": 3,
+        "publishers": [
+          "Texas Comptroller / Office of the Texas Governor / VLSI",
+          "Texas Comptroller / Dallas Innovates / SueDataCenters (Nov–Dec 2026)",
+          "Texas Comptroller / PUCT §25.194"
+        ]
+      },
+      {
+        "hostname": "docs.nlr.gov",
+        "count": 3,
+        "publishers": [
+          "NREL / DOE / PyPSA-USA",
+          "NREL / American Farmland Trust / Texas Tribune",
+          "National Renewable Energy Laboratory (NREL)"
+        ]
+      },
+      {
+        "hostname": "energy-solutions.co",
+        "count": 3,
+        "publishers": [
+          "Energy Solutions / Relae",
+          "Energy Solutions / SenseNet",
+          "Energy Solutions / Cambridge Press"
+        ]
+      },
+      {
+        "hostname": "esig.energy",
+        "count": 3,
+        "publishers": [
+          "ESIG / ERCOT / Crescent Power Market Tracker (Mar 2026)",
+          "ESIG / ERCOT / Energy Solutions",
+          "ESIG / Mate Solar"
+        ]
+      },
+      {
+        "hostname": "ferc.gov",
+        "count": 3,
+        "publishers": [
+          "FERC / NERC",
+          "FERC / ERCOT / TDSPs",
+          "FERC / MMCG Invest / EIA-930"
+        ]
+      },
+      {
+        "hostname": "gr1d.us",
+        "count": 3,
+        "publishers": [
+          "GR1D / Modo Energy / ERCOT Oct 2026 / Texas Power Cost",
+          "GR1D / NREL PVRW / VDE Americas",
+          "GR1D / ERCOT RTC+B Overview"
+        ]
+      },
+      {
+        "hostname": "hifld-geoplatform.opendata.arcgis.com",
+        "count": 3,
+        "publishers": [
+          "DHS / ORNL HIFLD",
+          "dt-texas Collector Pipeline (tx-county-audit.ts & tx-topology-linker.ts)",
+          "DHS ORNL HIFLD / USGS / OpenStreetMap"
+        ]
+      },
+      {
+        "hostname": "potomaceconomics.com",
+        "count": 3,
+        "publishers": [
+          "Potomac Economics (IMM) / ERCOT / Texas Commercial Plans",
+          "Potomac Economics (ERCOT IMM) / U.S. DOE NETL",
+          "Potomac Economics (ERCOT IMM)"
+        ]
+      },
+      {
+        "hostname": "researchgate.net",
+        "count": 3,
+        "publishers": [
+          "UT Austin BEG / Science Advances",
+          "IEEE Access / Keentel Engineering",
+          "Frontiers in Sustainability / ASCE / FEMA"
+        ]
+      },
+      {
+        "hostname": "ashrae.org",
+        "count": 2,
+        "publishers": [
+          "ASHRAE / Texas Water Development Board",
+          "ASHRAE / CASRAI"
+        ]
+      },
+      {
+        "hostname": "centerpointenergy.com",
+        "count": 2,
+        "publishers": [
+          "CenterPoint Energy Houston Electric / PUCT",
+          "CenterPoint Energy / Houston Chronicle / Texas Tribune"
+        ]
+      },
+      {
+        "hostname": "crusoe.ai",
+        "count": 2,
+        "publishers": [
+          "Crusoe Energy / Lancium",
+          "Crusoe Energy / Texas Public Policy Foundation / NFM Consulting"
+        ]
+      },
+      {
+        "hostname": "developers.google.com",
+        "count": 2,
+        "publishers": [
+          "Google Maps Platform",
+          "DHS HIFLD / TxGIO / Google Maps Platform"
+        ]
+      },
+      {
+        "hostname": "energy.usgs.gov",
+        "count": 2,
+        "publishers": [
+          "USGS / LBNL / ACP",
+          "USGS / LBNL"
+        ]
+      },
+      {
+        "hostname": "energycapitalhtx.com",
+        "count": 2,
+        "publishers": [
+          "ENKI / Energy Capital HTX / Enchanted Rock",
+          "Sage Geosystems / Energy Capital HTX (Aug 2026) / Enki AI"
+        ]
+      }
+    ],
+    "topCitedSourcesByLinkedRecords": [
+      {
+        "sourceId": "src-hifld-grid",
+        "publisher": "DHS / ORNL HIFLD",
+        "hostname": "hifld-geoplatform.opendata.arcgis.com",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 9493
+      },
+      {
+        "sourceId": "src-osm-power",
+        "publisher": "OpenStreetMap Contributors",
+        "hostname": "openinframap.org",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 1716
+      },
+      {
+        "sourceId": "src-eia-860",
+        "publisher": "U.S. EIA",
+        "hostname": "eia.gov",
+        "tier": "live_open_api",
+        "linkedAssetsAndCorridors": 1517
+      },
+      {
+        "sourceId": "src-usgs-uspvdb",
+        "publisher": "USGS / LBNL",
+        "hostname": "energy.usgs.gov",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 163
+      },
+      {
+        "sourceId": "src-usgs-uswtdb",
+        "publisher": "USGS / LBNL / ACP",
+        "hostname": "energy.usgs.gov",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 30
+      },
+      {
+        "sourceId": "src-tx-dc-market-dec2026",
+        "publisher": "DataX Connect / ExecGraph / ROC Telecom / DataCenterIndex (Dec 2026)",
+        "hostname": "dataxconnect.com",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 19
+      },
+      {
+        "sourceId": "src-tx-dc-permits-2026",
+        "publisher": "Texas Comptroller / Dallas Innovates / SueDataCenters (Nov–Dec 2026)",
+        "hostname": "comptroller.texas.gov",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 7
+      },
+      {
+        "sourceId": "src-ercot-lfl",
+        "publisher": "ERCOT",
+        "hostname": "ercot.com",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 6
+      },
+      {
+        "sourceId": "src-ercot-pbrp",
+        "publisher": "ERCOT / PUCT Project No. 55718 & 55999",
+        "hostname": "ercot.com",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 6
+      },
+      {
+        "sourceId": "src-ercot-gtc",
+        "publisher": "ERCOT",
+        "hostname": "ercot.com",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 5
+      },
+      {
+        "sourceId": "src-dcmap-dfw",
+        "publisher": "USDataMap / Texas Comptroller of Public Accounts",
+        "hostname": "dcmap.us",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 5
+      },
+      {
+        "sourceId": "src-txef-awards-dec26",
+        "publisher": "Public Utility Commission of Texas (TxEF Online)",
+        "hostname": "txenergyfund.texas.gov",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 5
+      },
+      {
+        "sourceId": "src-puct-txef",
+        "publisher": "Public Utility Commission of Texas (PUCT)",
+        "hostname": "puc.texas.gov",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 4
+      },
+      {
+        "sourceId": "src-ader-phase3",
+        "publisher": "ERCOT / PUCT Project No. 53911",
+        "hostname": "ercot.com",
+        "tier": "regulatory_filing",
+        "linkedAssetsAndCorridors": 4
+      },
+      {
+        "sourceId": "src-taylor-345kv",
+        "publisher": "City of Taylor / Oncor Electric Delivery",
+        "hostname": "taylortx.gov",
+        "tier": "public_portal_gis",
+        "linkedAssetsAndCorridors": 4
+      }
+    ]
+  },
+  "geospatialAndFkQualityGates": {
+    "fixedAssetsCount": 7963,
+    "corridorsCount": 5033,
+    "derAndLoadsCount": 109,
+    "imageryViewsCount": 7963,
+    "nullCoordinatesCount": 0,
+    "outOfTexasBoundsCount": 0,
+    "brokenAssetSourceOrBranchFk": 0,
+    "brokenCorridorAssetFk": 0,
+    "brokenDerSubstationFk": 0,
+    "sameSourceExactCoordSameCategoryCount": 29,
+    "exactSameCoordSameCategorySamples": [
+      {
+        "idA": "hifld-sub-301120",
+        "idB": "hifld-sub-308392",
+        "name": "Mont Belvieu 138 kV Substation (HIFLD #308392)",
+        "sourceId": "src-hifld-grid"
+      },
+      {
+        "idA": "tx-nuc-stp",
+        "idB": "eia-6251-nuclear",
+        "name": "South Texas Project",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "tx-gas-freestone",
+        "idB": "eia-55226-natural_gas",
+        "name": "Freestone Energy Center",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-55795-wind",
+        "idB": "eia-55796-wind",
+        "name": "Woodward Mountain I",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-58027-solar",
+        "idB": "eia-58068-solar",
+        "name": "SunE CPS1 LLC",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-57865-natural_gas",
+        "idB": "eia-58835-natural_gas",
+        "name": "Elk Station",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-60210-wind",
+        "idB": "eia-60366-wind",
+        "name": "Old Settler Wind",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-64259-solar",
+        "idB": "eia-64260-solar",
+        "name": "BPL Sol Solar LLC",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-65661-solar",
+        "idB": "eia-65662-solar",
+        "name": "Vancourt Solar Interconnections",
+        "sourceId": "src-eia-860"
+      },
+      {
+        "idA": "eia-68587-solar",
+        "idB": "eia-68588-solar",
+        "name": "Swift Air Solar III",
+        "sourceId": "src-eia-860"
+      }
+    ],
+    "allGatesPassed": true
+  }
+}

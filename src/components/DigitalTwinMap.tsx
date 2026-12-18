@@ -7,16 +7,26 @@ import {
   Eye,
   Globe2,
   Layers,
+  Map as MapIcon,
   MapPin,
 } from 'lucide-react';
-import type { DerAndLoad, FixedAsset, InfraConstraint, TransmissionCorridor } from '../types.ts';
+import type {
+  DerAndLoad,
+  FixedAsset,
+  InfraConstraint,
+  ResearchDomain,
+  TransmissionCorridor,
+} from '../types.ts';
 import { GoogleMaps3DTwin, type RuntimeMapsConfig } from './GoogleMaps3DTwin.tsx';
+import { TexasCountyExplorer } from './TexasCountyExplorer.tsx';
 
 interface DigitalTwinMapProps {
   fixedAssets: FixedAsset[];
   corridors: TransmissionCorridor[];
   derAndLoads: DerAndLoad[];
   constraints: InfraConstraint[];
+  domains?: ResearchDomain[];
+  onRefresh?: () => void;
 }
 
 // Project Texas WGS84 (lat 25.7..36.6, lon -106.7..-93.4) cleanly to SVG viewport 960x760
@@ -84,9 +94,13 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   corridors,
   derAndLoads,
   constraints,
+  domains = [],
+  onRefresh,
 }) => {
-  const [mapMode, setMapMode] = useState<'vector' | '3d-tiles'>('vector');
+  const [mapMode, setMapMode] = useState<'vector' | '3d-tiles' | 'counties'>('vector');
   const [showCorridors, setShowCorridors] = useState(true);
+  const [corridorVoltageMode, setCorridorVoltageMode] = useState<'345kv' | '138kv' | 'all'>('345kv');
+  const [assetDensityMode, setAssetDensityMode] = useState<'backbone' | 'all'>('backbone');
   const [showDataCenters, setShowDataCenters] = useState(true);
   const [showSubstations, setShowSubstations] = useState(true);
   const [showGeneration, setShowGeneration] = useState(true);
@@ -104,10 +118,10 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
       })
       .catch(() => {
         if (!cancelled) {
-          const fallbackKey = String(import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '');
+          const hasClientKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
           setRuntimeConfig({
-            googleMapsEnabled: Boolean(fallbackKey),
-            googleMapsApiKey: fallbackKey,
+            googleMapsEnabled: hasClientKey,
+            serverProxyMapsEnabled: hasClientKey,
           });
         }
       });
@@ -125,7 +139,27 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
     );
   }, []);
 
-  const visibleAssets = useMemo(() => {
+  const visibleCorridors = useMemo(() => {
+    if (!showCorridors) return [];
+    return corridors.filter((c) => {
+      if (zoneFilter !== 'ALL' && c.ercotZone !== zoneFilter) return false;
+      if (corridorVoltageMode === 'all') return true;
+      const kv = c.voltageKv ?? 0;
+      if (corridorVoltageMode === '138kv') {
+        return kv >= 138 || c.corridorType === 'gas_trunkline' || c.corridorType === 'dc_tie' || c.corridorType === 'crez_345kv';
+      }
+      // '345kv' backbone + gas trunklines + DC ties
+      return (
+        kv >= 345 ||
+        c.corridorType === 'crez_345kv' ||
+        c.corridorType === 'transmission_345kv' ||
+        c.corridorType === 'gas_trunkline' ||
+        c.corridorType === 'dc_tie'
+      );
+    });
+  }, [corridors, showCorridors, zoneFilter, corridorVoltageMode]);
+
+  const filteredAssetsAll = useMemo(() => {
     return fixedAssets.filter((a) => {
       if (zoneFilter !== 'ALL' && a.ercotZone !== zoneFilter) return false;
       const isSub = a.category === 'substation' || a.category === 'dc_tie' || a.category === 'gas_hub';
@@ -135,13 +169,30 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
     });
   }, [fixedAssets, zoneFilter, showSubstations, showGeneration]);
 
+  const visibleAssets = useMemo(() => {
+    if (assetDensityMode === 'all' || filteredAssetsAll.length <= 450) {
+      return filteredAssetsAll;
+    }
+    // Backbone mode keeps 60fps when bulk ingestion reaches 6,500+ assets:
+    // keep selected asset, nuclear/dc_tie/gas_hub, substations >=138kV (capped), and generation >=50MW
+    const selectedId = selectedAsset?.id;
+    const backbone = filteredAssetsAll.filter((a) => {
+      if (a.id === selectedId) return true;
+      if (a.category === 'nuclear' || a.category === 'dc_tie' || a.category === 'gas_hub') return true;
+      if (a.category === 'substation') return (a.voltageKv ?? 0) >= 138 || a.wave <= 2;
+      return (a.capacityMw ?? 0) >= 50 || a.wave <= 2;
+    });
+    return backbone.length > 900 ? backbone.slice(0, 900) : backbone;
+  }, [filteredAssetsAll, assetDensityMode, selectedAsset]);
+
   const visibleLoads = useMemo(() => {
     if (!showDataCenters) return [];
     return derAndLoads.filter((l) => zoneFilter === 'ALL' || l.ercotZone === zoneFilter);
   }, [derAndLoads, showDataCenters, zoneFilter]);
 
-  const googleKey =
-    runtimeConfig?.googleMapsApiKey || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
+  const hasClientMapsKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
+  const hasServerProxyMaps = Boolean(runtimeConfig?.serverProxyMapsEnabled || hasClientMapsKey);
+  const googleKey = hasClientMapsKey || hasServerProxyMaps;
 
   const svgMapCanvas = (
     <div className="relative rounded-xl bg-[#070709] border border-white/10 overflow-hidden">
@@ -206,11 +257,11 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             })}
 
             {/* Transmission & Gas Corridors */}
-            {showCorridors &&
-              corridors.map((c) => {
+            {visibleCorridors.map((c) => {
                 const [x1, y1] = project(c.fromLat, c.fromLon);
                 const [x2, y2] = project(c.toLat, c.toLon);
                 const isGas = c.corridorType === 'gas_trunkline';
+                const isLowV = (c.voltageKv ?? 345) < 345 && !isGas && c.corridorType !== 'dc_tie';
                 return (
                   <line
                     key={c.id}
@@ -218,10 +269,18 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke={isGas ? '#fb7185' : c.corridorType === 'crez_345kv' ? '#38bdf8' : '#ff6b00'}
-                    strokeWidth={isGas ? 2 : 2.5}
+                    stroke={
+                      isGas
+                        ? '#fb7185'
+                        : c.corridorType === 'crez_345kv'
+                          ? '#38bdf8'
+                          : isLowV
+                            ? '#fb923c'
+                            : '#ff6b00'
+                    }
+                    strokeWidth={isGas ? 2 : isLowV ? 1.1 : 2.3}
                     strokeDasharray={isGas ? '6 4' : undefined}
-                    strokeOpacity={0.72}
+                    strokeOpacity={isLowV ? 0.35 : 0.72}
                   />
                 );
               })}
@@ -231,7 +290,16 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
               const [x, y] = project(a.lat, a.lon);
               const color = CAT_COLORS[a.category] || '#ff6b00';
               const isSelected = selectedAsset?.id === a.id;
-              const radius = a.category === 'nuclear' ? 8 : a.category === 'substation' ? 6 : 5.5;
+              const radius =
+                a.category === 'nuclear'
+                  ? 8
+                  : a.category === 'substation'
+                    ? (a.voltageKv ?? 0) >= 345
+                      ? 5.5
+                      : 3.5
+                    : visibleAssets.length > 600
+                      ? 3.8
+                      : 5.5;
               return (
                 <g
                   key={a.id}
@@ -244,7 +312,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                   {isSelected && (
                     <circle cx={x} cy={y} r={radius + 6} fill="none" stroke="#ffffff" strokeWidth="1.5" />
                   )}
-                  <circle cx={x} cy={y} r={radius} fill={color} stroke="#09090b" strokeWidth="1.4" />
+                  <circle cx={x} cy={y} r={radius} fill={color} stroke="#09090b" strokeWidth="1.1" />
                 </g>
               );
             })}
@@ -302,6 +370,85 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
         </div>
   );
 
+  const modeToggleGroup = (
+    <div
+      role="group"
+      aria-label="Map render mode"
+      className="inline-flex flex-wrap items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
+    >
+      <button
+        type="button"
+        data-testid="map-mode-vector"
+        onClick={() => setMapMode('vector')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === 'vector' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <Globe2 className="w-3.5 h-3.5" />
+        Vector Twin
+      </button>
+      <button
+        type="button"
+        data-testid="map-mode-3d-tiles"
+        onClick={() => setMapMode('3d-tiles')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === '3d-tiles' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <Box className="w-3.5 h-3.5" />
+        Google Maps 3D Tiles
+        {googleKey && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+      </button>
+      <button
+        type="button"
+        data-testid="map-mode-counties"
+        onClick={() => setMapMode('counties')}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
+          mapMode === 'counties' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
+        }`}
+      >
+        <MapIcon className="w-3.5 h-3.5" />
+        254-County Explorer
+      </button>
+    </div>
+  );
+
+  if (mapMode === 'counties') {
+    return (
+      <div className="space-y-4">
+        <div className="tx-card p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
+              <MapIcon className="w-4 h-4 text-orange-400" />
+              Texas Energy Geospatial Digital Twin — All-Texas 254-County Rollup &amp; Gap Queue
+            </h2>
+            <p className="text-[11px] text-zinc-500">
+              Aggregate density across all 254 counties &amp; 8 ERCOT/SPP/MISO/WECC zones, or switch back to Vector Twin / 3D Tiles.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {modeToggleGroup}
+            <a
+              href="/api/geo/kml"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ff6b00] hover:bg-[#ff7f24] text-xs font-semibold text-white"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Open in Google Earth (.kml)
+            </a>
+          </div>
+        </div>
+
+        <TexasCountyExplorer
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          derAndLoads={derAndLoads}
+          domains={domains}
+          onBranchQueued={onRefresh}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
       {/* Left: Interactive Texas Geospatial Map */}
@@ -314,41 +461,12 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             </h2>
             <p className="text-[11px] text-zinc-500">
               {googleKey
-                ? 'Google Maps Platform key detected (/api/config) — 3D Photorealistic Tiles & Satellite enabled.'
-                : 'Offline High-Precision Vector Twin active (add GOOGLE_MAPS_API_KEY in .env / Docker for live 3D Earth Tiles; Google Earth KML & deep links work immediately).'}
+                ? 'Google Maps Platform proxy detected (/api/config) — Satellite caching & 3D presets enabled.'
+                : 'Offline High-Precision Vector Twin active (add GOOGLE_MAPS_API_KEY in .env / Docker for live satellite caching; Google Earth KML & deep links work immediately).'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {/* Vector Twin vs Google Maps 3D Tiles Toggle */}
-            <div
-              role="group"
-              aria-label="Map render mode"
-              className="inline-flex items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
-            >
-              <button
-                type="button"
-                data-testid="map-mode-vector"
-                onClick={() => setMapMode('vector')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
-                  mapMode === 'vector' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <Globe2 className="w-3.5 h-3.5" />
-                Vector Twin
-              </button>
-              <button
-                type="button"
-                data-testid="map-mode-3d-tiles"
-                onClick={() => setMapMode('3d-tiles')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
-                  mapMode === '3d-tiles' ? 'tx-pill-active' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <Box className="w-3.5 h-3.5" />
-                Google Maps 3D Tiles
-                {googleKey && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
-              </button>
-            </div>
+            {modeToggleGroup}
 
             <a
               href="/api/geo/kml"
@@ -361,51 +479,100 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
         </div>
 
         {/* Layer Controls */}
-        <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
-          <button
-            type="button"
-            onClick={() => setShowCorridors((v) => !v)}
-            className={`px-2.5 py-1 rounded-md ${showCorridors ? 'tx-pill-active' : 'tx-pill-idle'}`}
-          >
-            345kV / Gas Corridors ({corridors.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowGeneration((v) => !v)}
-            className={`px-2.5 py-1 rounded-md ${showGeneration ? 'tx-pill-active' : 'tx-pill-idle'}`}
-          >
-            Generation &amp; BESS ({fixedAssets.filter((a) => a.category !== 'substation' && a.category !== 'dc_tie' && a.category !== 'gas_hub').length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowSubstations((v) => !v)}
-            className={`px-2.5 py-1 rounded-md ${showSubstations ? 'tx-pill-active' : 'tx-pill-idle'}`}
-          >
-            Substations &amp; DC Ties
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowDataCenters((v) => !v)}
-            className={`px-2.5 py-1 rounded-md ${showDataCenters ? 'tx-pill-active' : 'tx-pill-idle'}`}
-          >
-            Data Centers &amp; DER/VPPs ({derAndLoads.length})
-          </button>
-          <select
-            value={zoneFilter}
-            onChange={(e) => setZoneFilter(e.target.value)}
-            aria-label="Filter by Texas grid zone"
-            className="ml-auto px-2.5 py-1 rounded-md bg-zinc-950 border border-white/10 text-zinc-200 text-xs"
-          >
-            <option value="ALL">All Texas Zones</option>
-            <option value="NORTH">NORTH (DFW)</option>
-            <option value="HOUSTON">HOUSTON</option>
-            <option value="WEST">WEST (Permian / Abilene)</option>
-            <option value="SOUTH">SOUTH (Austin / SA / Valley)</option>
-            <option value="PANHANDLE">PANHANDLE</option>
-            <option value="NON_ERCOT_SPP">SPP (Panhandle / East TX)</option>
-            <option value="NON_ERCOT_MISO">MISO (Entergy TX)</option>
-            <option value="NON_ERCOT_WECC">WECC (El Paso)</option>
-          </select>
+        <div className="space-y-2 mb-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowCorridors((v) => !v)}
+              className={`px-2.5 py-1 rounded-md ${showCorridors ? 'tx-pill-active' : 'tx-pill-idle'}`}
+            >
+              Corridors ({visibleCorridors.length}/{corridors.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowGeneration((v) => !v)}
+              className={`px-2.5 py-1 rounded-md ${showGeneration ? 'tx-pill-active' : 'tx-pill-idle'}`}
+            >
+              Generation &amp; BESS ({fixedAssets.filter((a) => a.category !== 'substation' && a.category !== 'dc_tie' && a.category !== 'gas_hub').length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowSubstations((v) => !v)}
+              className={`px-2.5 py-1 rounded-md ${showSubstations ? 'tx-pill-active' : 'tx-pill-idle'}`}
+            >
+              Substations &amp; DC Ties
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDataCenters((v) => !v)}
+              className={`px-2.5 py-1 rounded-md ${showDataCenters ? 'tx-pill-active' : 'tx-pill-idle'}`}
+            >
+              Data Centers &amp; DER/VPPs ({derAndLoads.length})
+            </button>
+            <select
+              value={zoneFilter}
+              onChange={(e) => setZoneFilter(e.target.value)}
+              aria-label="Filter by Texas grid zone"
+              className="ml-auto px-2.5 py-1 rounded-md bg-zinc-950 border border-white/10 text-zinc-200 text-xs"
+            >
+              <option value="ALL">All Texas Zones</option>
+              <option value="NORTH">NORTH (DFW)</option>
+              <option value="HOUSTON">HOUSTON</option>
+              <option value="WEST">WEST (Permian / Abilene)</option>
+              <option value="SOUTH">SOUTH (Austin / SA / Valley)</option>
+              <option value="PANHANDLE">PANHANDLE</option>
+              <option value="NON_ERCOT_SPP">SPP (Panhandle / East TX)</option>
+              <option value="NON_ERCOT_MISO">MISO (Entergy TX)</option>
+              <option value="NON_ERCOT_WECC">WECC (El Paso)</option>
+            </select>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-zinc-500">Voltage Filter:</span>
+              {(
+                [
+                  { id: '345kv', label: '345 kV + Gas' },
+                  { id: '138kv', label: '138 kV+' },
+                  { id: 'all', label: 'All Voltages (69kV+)' },
+                ] as const
+              ).map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => setCorridorVoltageMode(v.id)}
+                  className={`px-2 py-0.5 rounded ${
+                    corridorVoltageMode === v.id
+                      ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                      : 'bg-zinc-950 text-zinc-400 border border-white/10 hover:text-zinc-200'
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="text-zinc-500">
+                Plotted: {visibleAssets.length}/{filteredAssetsAll.length} assets
+              </span>
+              {filteredAssetsAll.length > 450 && (
+                <button
+                  type="button"
+                  onClick={() => setAssetDensityMode((m) => (m === 'backbone' ? 'all' : 'backbone'))}
+                  className={`px-2 py-0.5 rounded ${
+                    assetDensityMode === 'all'
+                      ? 'bg-[#ff6b00]/20 text-orange-300 border border-orange-500/40'
+                      : 'bg-zinc-950 text-zinc-300 border border-white/10 hover:border-orange-500/40'
+                  }`}
+                >
+                  {assetDensityMode === 'backbone'
+                    ? `Show All ${filteredAssetsAll.length.toLocaleString()} Assets`
+                    : 'Backbone 60fps Mode'}
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Geospatial Viewport: Vector Twin OR Google Maps 3D Tiles */}

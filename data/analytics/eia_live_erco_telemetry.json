@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-18T13:23:13.430Z",
+  "status": "http_error",
+  "httpStatus": 403,
+  "errorCode": "API_KEY_INVALID",
+  "errorMessage": "An invalid api_key was supplied. Get one at https://api.eia.gov:443",
+  "respondentsQueried": [
+    "ERCO",
+    "SWPP",
+    "MISO",
+    "EPE"
+  ],
+  "endpoints": {
+    "regionData": "https://api.eia.gov/v2/electricity/rto/region-data/data/?frequency=hourly&data%5B0%5D=value&facets%5Brespondent%5D%5B%5D=ERCO&facets%5Brespondent%5D%5B%5D=SWPP&facets%5Brespondent%5D%5B%5D=MISO&facets%5Brespondent%5D%5B%5D=EPE&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=160",
+    "fuelTypeData": "https://api.eia.gov/v2/electricity/rto/fuel-type-data/data/?frequency=hourly&data%5B0%5D=value&facets%5Brespondent%5D%5B%5D=ERCO&facets%5Brespondent%5D%5B%5D=SWPP&facets%5Brespondent%5D%5B%5D=MISO&facets%5Brespondent%5D%5B%5D=EPE&sort%5B0%5D%5Bcolumn%5D=period&sort%5B0%5D%5Bdirection%5D=desc&length=240"
+  },
+  "latestByRespondent": {},
+  "ercoHourlySeries": [],
+  "ercoLatestFuelMix": null,
+  "ercoFuelMixSeries": []
+}
