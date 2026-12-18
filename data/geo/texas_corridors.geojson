@@ -1,0 +1,266 @@
+{
+  "type": "FeatureCollection",
+  "generatedAt": "2026-12-18T02:42:55.612Z",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.9165,
+            32.3372
+          ],
+          [
+            -97.1021,
+            32.4335
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-crez-west-dfw",
+        "name": "CREZ West-to-North 345 kV Double-Circuit (Morgan Creek -> Clear Crossing -> Venus)",
+        "corridorType": "crez_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2900,
+        "lengthKm": 345,
+        "owner": "Oncor / ETT",
+        "ercotZone": "WEST"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -101.351,
+            35.421
+          ],
+          [
+            -99.734,
+            33.1518
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-crez-panhandle",
+        "name": "CREZ Panhandle 345 kV Export Corridor (Carson -> Clear Crossing)",
+        "corridorType": "crez_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2400,
+        "lengthKm": 290,
+        "owner": "ETT / Sharyland",
+        "ercotZone": "PANHANDLE"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -102.3822,
+            31.8358
+          ],
+          [
+            -100.9165,
+            32.3372
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-permian-odessa",
+        "name": "Permian Basin 345 kV Trunk (Odessa EHV -> Morgan Creek)",
+        "corridorType": "transmission_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2100,
+        "lengthKm": 155,
+        "owner": "Oncor Electric Delivery",
+        "ercotZone": "WEST"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -96.254,
+            31.4256
+          ],
+          [
+            -95.7412,
+            30.0124
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-houston-import",
+        "name": "Houston Import Project 345 kV Spine (Limestone -> Zenith)",
+        "corridorType": "transmission_345kv",
+        "voltageKv": 345,
+        "ratingMva": 3100,
+        "lengthKm": 210,
+        "owner": "CenterPoint / Cross Texas / Garland",
+        "ercotZone": "HOUSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -97.1021,
+            32.4335
+          ],
+          [
+            -96.254,
+            31.4256
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-dfw-limestone",
+        "name": "North-Central 345 kV Backbone (Venus -> Limestone)",
+        "corridorType": "transmission_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2950,
+        "lengthKm": 140,
+        "owner": "Oncor Electric Delivery",
+        "ercotZone": "NORTH"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -100.9165,
+            32.3372
+          ],
+          [
+            -98.719,
+            29.882
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-crez-south",
+        "name": "CREZ West-to-Hill Country 345 kV (Morgan Creek -> Kendall)",
+        "corridorType": "crez_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2200,
+        "lengthKm": 330,
+        "owner": "LCRA TSC",
+        "ercotZone": "SOUTH"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -96.0481,
+            28.795
+          ],
+          [
+            -95.7412,
+            30.0124
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-stp-houston",
+        "name": "South Texas Nuclear 345 kV Corridor (STP -> W.A. Parish -> Zenith)",
+        "corridorType": "transmission_345kv",
+        "voltageKv": 345,
+        "ratingMva": 2600,
+        "lengthKm": 145,
+        "owner": "CenterPoint / AEP / CPS",
+        "ercotZone": "HOUSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -97.6012,
+            27.8124
+          ],
+          [
+            -98.268,
+            26.1325
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-valley-import",
+        "name": "Rio Grande Valley 345 kV Import Spine (Lon Hill -> Los Vientos -> Railroad DC)",
+        "corridorType": "transmission_345kv",
+        "voltageKv": 345,
+        "ratingMva": 1650,
+        "lengthKm": 195,
+        "owner": "AEP Texas / ETT",
+        "ercotZone": "SOUTH"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -94.5703,
+            32.2603
+          ],
+          [
+            -94.961,
+            33.089
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-dc-east-link",
+        "name": "East DC Tie 345 kV Interconnect (Martin Lake -> East DC Tie)",
+        "corridorType": "dc_tie",
+        "voltageKv": 345,
+        "ratingMva": 600,
+        "lengthKm": 95,
+        "owner": "AEP / Oncor",
+        "ercotZone": "NORTH"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -103.091,
+            31.268
+          ],
+          [
+            -95.8244,
+            29.7858
+          ]
+        ]
+      },
+      "properties": {
+        "id": "corr-gas-php",
+        "name": "Permian Highway / Gulf Coast Express Intrastate Gas Spine (Waha -> Katy)",
+        "corridorType": "gas_trunkline",
+        "voltageKv": null,
+        "ratingMva": null,
+        "lengthKm": 690,
+        "owner": "Kinder Morgan",
+        "ercotZone": "WEST"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1704 @@
+{
+  "type": "FeatureCollection",
+  "generatedAt": "2026-12-18T02:42:55.611Z",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.6344,
+          29.4828
+        ]
+      },
+      "properties": {
+        "id": "tx-gas-waparish",
+        "name": "W.A. Parish Generating Station",
+        "layer": "fixed_asset",
+        "category": "natural_gas",
+        "ercotZone": "HOUSTON",
+        "county": "Fort Bend",
+        "voltageKv": 345,
+        "capacityMw": 3653,
+        "capacityMwh": null,
+        "operator": "NRG Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.482800,-95.634400,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.482800,-95.634400"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.1021,
+          32.4335
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-venus",
+        "name": "Venus 345 kV Switching Station",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "NORTH",
+        "county": "Johnson",
+        "voltageKv": 345,
+        "capacityMw": 3400,
+        "capacityMwh": null,
+        "operator": "Oncor Electric Delivery",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.433500,-97.102100,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.433500,-97.102100"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.254,
+          31.4256
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-limestone",
+        "name": "Limestone 345 kV Switching Hub",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "NORTH",
+        "county": "Limestone",
+        "voltageKv": 345,
+        "capacityMw": 3200,
+        "capacityMwh": null,
+        "operator": "Oncor / CenterPoint",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.425600,-96.254000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.425600,-96.254000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.7412,
+          30.0124
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-zenith",
+        "name": "Zenith 345 kV Substation",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "voltageKv": 345,
+        "capacityMw": 3100,
+        "capacityMwh": null,
+        "operator": "CenterPoint Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@30.012400,-95.741200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.012400,-95.741200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.9165,
+          32.3372
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-morgancreek",
+        "name": "Morgan Creek 345 kV Switching Station",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "WEST",
+        "county": "Mitchell",
+        "voltageKv": 345,
+        "capacityMw": 2800,
+        "capacityMwh": null,
+        "operator": "Oncor Electric Delivery",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.337200,-100.916500,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.337200,-100.916500"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.0481,
+          28.795
+        ]
+      },
+      "properties": {
+        "id": "tx-nuc-stp",
+        "name": "South Texas Project (STP) Nuclear Generating Station",
+        "layer": "fixed_asset",
+        "category": "nuclear",
+        "ercotZone": "HOUSTON",
+        "county": "Matagorda",
+        "voltageKv": 345,
+        "capacityMw": 2560,
+        "capacityMwh": null,
+        "operator": "Constellation / CPS Energy / Austin Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@28.795000,-96.048100,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.795000,-96.048100"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.734,
+          33.1518
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-clearcrossing",
+        "name": "Clear Crossing 345 kV CREZ Station",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "WEST",
+        "county": "Haskell",
+        "voltageKv": 345,
+        "capacityMw": 2500,
+        "capacityMwh": null,
+        "operator": "Electric Transmission Texas (ETT)",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@33.151800,-99.734000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.151800,-99.734000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.3211,
+          29.3075
+        ]
+      },
+      "properties": {
+        "id": "tx-gas-calaveras",
+        "name": "Calaveras Power Station (Spruce / Braunig)",
+        "layer": "fixed_asset",
+        "category": "natural_gas",
+        "ercotZone": "SOUTH",
+        "county": "Bexar",
+        "voltageKv": 345,
+        "capacityMw": 2400,
+        "capacityMwh": null,
+        "operator": "CPS Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.307500,-98.321100,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.307500,-98.321100"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7853,
+          32.2981
+        ]
+      },
+      "properties": {
+        "id": "tx-nuc-comanche",
+        "name": "Comanche Peak Nuclear Power Plant",
+        "layer": "fixed_asset",
+        "category": "nuclear",
+        "ercotZone": "NORTH",
+        "county": "Somervell",
+        "voltageKv": 345,
+        "capacityMw": 2400,
+        "capacityMwh": null,
+        "operator": "Vistra Corp (Luminant)",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.298100,-97.785300,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.298100,-97.785300"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5703,
+          32.2603
+        ]
+      },
+      "properties": {
+        "id": "tx-coal-martinlake",
+        "name": "Martin Lake Steam Electric Station",
+        "layer": "fixed_asset",
+        "category": "coal",
+        "ercotZone": "NORTH",
+        "county": "Rusk",
+        "voltageKv": 345,
+        "capacityMw": 2250,
+        "capacityMwh": null,
+        "operator": "Vistra Corp (Luminant)",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.260300,-94.570300,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.260300,-94.570300"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.3822,
+          31.8358
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-odessa",
+        "name": "Odessa EHV 345/138 kV Switching Station",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "WEST",
+        "county": "Ector",
+        "voltageKv": 345,
+        "capacityMw": 2200,
+        "capacityMwh": null,
+        "operator": "Oncor Electric Delivery",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.835800,-102.382200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.835800,-102.382200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.719,
+          29.882
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-kendall",
+        "name": "Kendall 345 kV Switching Station",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "SOUTH",
+        "county": "Kendall",
+        "voltageKv": 345,
+        "capacityMw": 2100,
+        "capacityMwh": null,
+        "operator": "LCRA Transmission Services",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.882000,-98.719000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.882000,-98.719000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.9261,
+          29.7497
+        ]
+      },
+      "properties": {
+        "id": "tx-gas-cedarbayou",
+        "name": "Cedar Bayou Generating Station",
+        "layer": "fixed_asset",
+        "category": "natural_gas",
+        "ercotZone": "HOUSTON",
+        "county": "Chambers",
+        "voltageKv": 345,
+        "capacityMw": 2050,
+        "capacityMwh": null,
+        "operator": "NRG Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.749700,-94.926100,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.749700,-94.926100"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4847,
+          32.7628
+        ]
+      },
+      "properties": {
+        "id": "tx-gas-forney",
+        "name": "Forney Energy Center",
+        "layer": "fixed_asset",
+        "category": "natural_gas",
+        "ercotZone": "NORTH",
+        "county": "Kaufman",
+        "voltageKv": 345,
+        "capacityMw": 1912,
+        "capacityMwh": null,
+        "operator": "Vistra Corp",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.762800,-96.484700,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.762800,-96.484700"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.6012,
+          27.8124
+        ]
+      },
+      "properties": {
+        "id": "tx-sub-lonhill",
+        "name": "Lon Hill 345/138 kV Substation",
+        "layer": "fixed_asset",
+        "category": "substation",
+        "ercotZone": "SOUTH",
+        "county": "Nueces",
+        "voltageKv": 345,
+        "capacityMw": 1900,
+        "capacityMwh": null,
+        "operator": "AEP Texas",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@27.812400,-97.601200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.812400,-97.601200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.0542,
+          32.4294
+        ]
+      },
+      "properties": {
+        "id": "tx-gas-midlothian",
+        "name": "Midlothian Energy Facility",
+        "layer": "fixed_asset",
+        "category": "natural_gas",
+        "ercotZone": "NORTH",
+        "county": "Ellis",
+        "voltageKv": 345,
+        "capacityMw": 1650,
+        "capacityMwh": null,
+        "operator": "Vistra Corp",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.429400,-97.054200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.429400,-97.054200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.462,
+          33.591
+        ]
+      },
+      "properties": {
+        "id": "tx-solar-samson",
+        "name": "Samson Solar Energy Center",
+        "layer": "fixed_asset",
+        "category": "solar",
+        "ercotZone": "NORTH",
+        "county": "Lamar",
+        "voltageKv": 345,
+        "capacityMw": 1310,
+        "capacityMwh": null,
+        "operator": "Invenergy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@33.591000,-95.462000,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.591000,-95.462000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.6845,
+          26.4712
+        ]
+      },
+      "properties": {
+        "id": "tx-wind-losvientos",
+        "name": "Los Vientos Wind Power Project (I-V)",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "SOUTH",
+        "county": "Willacy",
+        "voltageKv": 345,
+        "capacityMw": 912,
+        "capacityMwh": null,
+        "operator": "Duke Energy / Brookfield",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@26.471200,-97.684500,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.471200,-97.684500"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.5389,
+          32.4414
+        ]
+      },
+      "properties": {
+        "id": "tx-wind-roscoe",
+        "name": "Roscoe Wind Farm Complex",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Nolan",
+        "voltageKv": 345,
+        "capacityMw": 781.5,
+        "capacityMwh": null,
+        "operator": "RWE Clean Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.441400,-100.538900,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.441400,-100.538900"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.015,
+          32.19
+        ]
+      },
+      "properties": {
+        "id": "tx-wind-horsehollow",
+        "name": "Horse Hollow Wind Energy Center",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Taylor",
+        "voltageKv": 345,
+        "capacityMw": 735.5,
+        "capacityMwh": null,
+        "operator": "NextEra Energy Resources",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.190000,-100.015000,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.190000,-100.015000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.901,
+          31.898
+        ]
+      },
+      "properties": {
+        "id": "tx-wind-westernspirit",
+        "name": "Capricorn Ridge Wind Farm",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Sterling",
+        "voltageKv": 345,
+        "capacityMw": 662.5,
+        "capacityMwh": null,
+        "operator": "NextEra Energy Resources",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.898000,-100.901000,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.898000,-100.901000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.961,
+          33.089
+        ]
+      },
+      "properties": {
+        "id": "tx-dc-east",
+        "name": "East DC Tie (Monticello — Welsh)",
+        "layer": "fixed_asset",
+        "category": "dc_tie",
+        "ercotZone": "NORTH",
+        "county": "Titus",
+        "voltageKv": 345,
+        "capacityMw": 600,
+        "capacityMwh": null,
+        "operator": "AEP / Oncor",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@33.089000,-94.961000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.089000,-94.961000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.64293,
+          31.80977
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-aviator-wind",
+        "name": "Aviator Wind",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Coke",
+        "voltageKv": 345,
+        "capacityMw": 525.02,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.809770,-100.642930,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.809770,-100.642930"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.1024,
+          29.3125
+        ]
+      },
+      "properties": {
+        "id": "tx-solar-aktina",
+        "name": "Aktina Renewable Power Project",
+        "layer": "fixed_asset",
+        "category": "solar",
+        "ercotZone": "HOUSTON",
+        "county": "Wharton",
+        "voltageKv": 345,
+        "capacityMw": 500,
+        "capacityMwh": null,
+        "operator": "Tokyo Gas / Hecate",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.312500,-96.102400,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.312500,-96.102400"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.2145,
+          31.3412
+        ]
+      },
+      "properties": {
+        "id": "tx-solar-roadrunner",
+        "name": "Roadrunner Solar Project",
+        "layer": "fixed_asset",
+        "category": "solar",
+        "ercotZone": "WEST",
+        "county": "Upton",
+        "voltageKv": 345,
+        "capacityMw": 497,
+        "capacityMwh": null,
+        "operator": "Enel Green Power",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.341200,-102.214500,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.341200,-102.214500"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.351,
+          35.421
+        ]
+      },
+      "properties": {
+        "id": "tx-wind-panhandle",
+        "name": "Panhandle Wind I & II Complex",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "PANHANDLE",
+        "county": "Carson",
+        "voltageKv": 345,
+        "capacityMw": 400,
+        "capacityMwh": null,
+        "operator": "Pattern Energy",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@35.421000,-101.351000,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.421000,-101.351000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.89527,
+          31.93101
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-capricorn-ridge",
+        "name": "Capricorn Ridge",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Coke",
+        "voltageKv": 345,
+        "capacityMw": 361.7,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.931010,-100.895270,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.931010,-100.895270"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.29153,
+          33.16842
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-azure-sky-wind-project",
+        "name": "Azure Sky Wind Project",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "NORTH",
+        "county": "Throckmorton",
+        "voltageKv": 345,
+        "capacityMw": 350.15,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@33.168420,-99.291530,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.168420,-99.291530"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.521,
+          31.8421
+        ]
+      },
+      "properties": {
+        "id": "tx-solar-oberon",
+        "name": "Oberon Solar + Storage (West TX)",
+        "layer": "fixed_asset",
+        "category": "solar",
+        "ercotZone": "WEST",
+        "county": "Ector",
+        "voltageKv": 345,
+        "capacityMw": 350,
+        "capacityMwh": null,
+        "operator": "Intersect Power",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.842100,-102.521000,220a,2200d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.842100,-102.521000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.96934,
+          32.61592
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-canyon-wind",
+        "name": "Canyon Wind",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Scurry",
+        "voltageKv": 345,
+        "capacityMw": 308.82,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.615920,-100.969340,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.615920,-100.969340"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.524,
+          31.3845
+        ]
+      },
+      "properties": {
+        "id": "tx-bess-rodeo",
+        "name": "Rodeo Ranch Energy Storage",
+        "layer": "fixed_asset",
+        "category": "bess",
+        "ercotZone": "WEST",
+        "county": "Reeves",
+        "voltageKv": 138,
+        "capacityMw": 300,
+        "capacityMwh": 600,
+        "operator": "Plus Power",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.384500,-103.524000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.384500,-103.524000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.9646,
+          31.93226
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-capricorn-ridge-expansion",
+        "name": "Capricorn Ridge expansion",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Sterling",
+        "voltageKv": 345,
+        "capacityMw": 298.5,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.932260,-100.964600,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.932260,-100.964600"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.46912,
+          34.57435
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bethel",
+        "name": "Bethel",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "PANHANDLE",
+        "county": "Castro",
+        "voltageKv": 345,
+        "capacityMw": 276,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@34.574350,-102.469120,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.574350,-102.469120"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.84177,
+          30.97253
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-big-sampson-wind",
+        "name": "Big Sampson Wind",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Crockett",
+        "voltageKv": 345,
+        "capacityMw": 270,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@30.972530,-101.841770,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.972530,-101.841770"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7052,
+          32.3988
+        ]
+      },
+      "properties": {
+        "id": "tx-bess-decordova",
+        "name": "DeCordova Energy Storage Facility",
+        "layer": "fixed_asset",
+        "category": "bess",
+        "ercotZone": "NORTH",
+        "county": "Hood",
+        "voltageKv": 345,
+        "capacityMw": 260,
+        "capacityMwh": 260,
+        "operator": "Vistra Corp",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.398800,-97.705200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.398800,-97.705200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.98865,
+          32.8925
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-amazon-wind-farm-texas",
+        "name": "Amazon Wind Farm Texas",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Scurry",
+        "voltageKv": 345,
+        "capacityMw": 253,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.892500,-100.988650,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.892500,-100.988650"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.55009,
+          32.98368
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-amadeus",
+        "name": "Amadeus",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Stonewall",
+        "voltageKv": 345,
+        "capacityMw": 250.12,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.983680,-100.550090,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.983680,-100.550090"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.51792,
+          28.25956
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-blackjack-creek",
+        "name": "Blackjack Creek",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "SOUTH",
+        "county": "Bee",
+        "voltageKv": 345,
+        "capacityMw": 240,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@28.259560,-97.517920,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.259560,-97.517920"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.2144,
+          32.34397
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-buffalo-gap-2",
+        "name": "Buffalo Gap 2",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Nolan",
+        "voltageKv": 345,
+        "capacityMw": 232.5,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.343970,-100.214400,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.343970,-100.214400"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.67513,
+          26.52256
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bruenning-s-breeze",
+        "name": "Bruenning's Breeze",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "SOUTH",
+        "county": "Willacy",
+        "voltageKv": 345,
+        "capacityMw": 228,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@26.522560,-97.675130,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.522560,-97.675130"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.1775,
+          34.0825
+        ]
+      },
+      "properties": {
+        "id": "tx-dc-north",
+        "name": "North DC Tie (Oklaunion)",
+        "layer": "fixed_asset",
+        "category": "dc_tie",
+        "ercotZone": "NORTH",
+        "county": "Wilbarger",
+        "voltageKv": 345,
+        "capacityMw": 220,
+        "capacityMwh": null,
+        "operator": "AEP Texas",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@34.082500,-99.177500,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.082500,-99.177500"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.58823,
+          27.17191
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-baffin",
+        "name": "Baffin",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "SOUTH",
+        "county": "Kenedy",
+        "voltageKv": 345,
+        "capacityMw": 202,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@27.171910,-97.588230,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.171910,-97.588230"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.55353,
+          34.17886
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-blue-summit-iii",
+        "name": "Blue Summit III",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Hardeman",
+        "voltageKv": 345,
+        "capacityMw": 200.2,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@34.178860,-99.553530,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.178860,-99.553530"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.31496,
+          35.19933
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-canadian-breaks",
+        "name": "Canadian Breaks",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "PANHANDLE",
+        "county": "Oldham",
+        "voltageKv": 345,
+        "capacityMw": 200.1,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@35.199330,-102.314960,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.199330,-102.314960"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.36929,
+          31.39451
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-castle-gap-wind",
+        "name": "Castle Gap Wind",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "NORTH",
+        "county": "Mills",
+        "voltageKv": 345,
+        "capacityMw": 196.8,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.394510,-98.369290,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.394510,-98.369290"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.59475,
+          31.76515
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bearkat-i",
+        "name": "Bearkat I",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Glasscock",
+        "voltageKv": 345,
+        "capacityMw": 196.65,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.765150,-101.594750,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.765150,-101.594750"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.19581,
+          32.94062
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-brazos-wind-repower",
+        "name": "Brazos Wind Repower",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Scurry",
+        "voltageKv": 345,
+        "capacityMw": 182.4,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.940620,-101.195810,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.940620,-101.195810"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.58033,
+          32.93195
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bull-creek",
+        "name": "Bull Creek",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Borden",
+        "voltageKv": 345,
+        "capacityMw": 180,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.931950,-101.580330,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.931950,-101.580330"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.83173,
+          31.16289
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-appaloosa-run",
+        "name": "Appaloosa Run",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Upton",
+        "voltageKv": 345,
+        "capacityMw": 174.84,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.162890,-101.831730,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.162890,-101.831730"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.19859,
+          32.30536
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-buffalo-gap-3",
+        "name": "Buffalo Gap 3",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Nolan",
+        "voltageKv": 345,
+        "capacityMw": 170.2,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.305360,-100.198590,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.305360,-100.198590"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.48521,
+          26.19277
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-cameron",
+        "name": "Cameron",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "SOUTH",
+        "county": "Cameron",
+        "voltageKv": 345,
+        "capacityMw": 165,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@26.192770,-97.485210,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.192770,-97.485210"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.6741,
+          31.75766
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bearkat-ii",
+        "name": "Bearkat II",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Glasscock",
+        "voltageKv": 345,
+        "capacityMw": 162.15,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.757660,-101.674100,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.757660,-101.674100"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.57871,
+          33.50355
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-bobcat-bluff",
+        "name": "Bobcat Bluff",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "NORTH",
+        "county": "Archer",
+        "voltageKv": 345,
+        "capacityMw": 162,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@33.503550,-98.578710,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.503550,-98.578710"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.32668,
+          32.94392
+        ]
+      },
+      "properties": {
+        "id": "usgs-wind-brazos-wind-ranch",
+        "name": "Brazos Wind Ranch",
+        "layer": "fixed_asset",
+        "category": "wind",
+        "ercotZone": "WEST",
+        "county": "Borden",
+        "voltageKv": 345,
+        "capacityMw": 160,
+        "capacityMwh": null,
+        "operator": "USGS USWTDB Registered Operator",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@32.943920,-101.326680,220a,2400d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.943920,-101.326680"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.268,
+          26.1325
+        ]
+      },
+      "properties": {
+        "id": "tx-dc-railroad",
+        "name": "Railroad DC Tie (McAllen — Reynosa)",
+        "layer": "fixed_asset",
+        "category": "dc_tie",
+        "ercotZone": "SOUTH",
+        "county": "Hidalgo",
+        "voltageKv": 138,
+        "capacityMw": 150,
+        "capacityMwh": null,
+        "operator": "Sharyland Utilities",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@26.132500,-98.268000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.132500,-98.268000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.231,
+          30.7485
+        ]
+      },
+      "properties": {
+        "id": "tx-bess-batcave",
+        "name": "Bat Cave Energy Storage",
+        "layer": "fixed_asset",
+        "category": "bess",
+        "ercotZone": "SOUTH",
+        "county": "Mason",
+        "voltageKv": 138,
+        "capacityMw": 100,
+        "capacityMwh": 100,
+        "operator": "Jupiter Power",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@30.748500,-99.231000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.748500,-99.231000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.4328,
+          29.1672
+        ]
+      },
+      "properties": {
+        "id": "tx-bess-gambit",
+        "name": "Gambit Energy Storage Park",
+        "layer": "fixed_asset",
+        "category": "bess",
+        "ercotZone": "HOUSTON",
+        "county": "Brazoria",
+        "voltageKv": 138,
+        "capacityMw": 100,
+        "capacityMwh": 200,
+        "operator": "Plus Power / Tesla",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.167200,-95.432800,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.167200,-95.432800"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.4892,
+          27.5512
+        ]
+      },
+      "properties": {
+        "id": "tx-dc-laredo",
+        "name": "Laredo VFT DC Tie (ERCOT <-> CFE Mexico)",
+        "layer": "fixed_asset",
+        "category": "dc_tie",
+        "ercotZone": "SOUTH",
+        "county": "Webb",
+        "voltageKv": 138,
+        "capacityMw": 100,
+        "capacityMwh": null,
+        "operator": "AEP Texas",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@27.551200,-99.489200,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.551200,-99.489200"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.8244,
+          29.7858
+        ]
+      },
+      "properties": {
+        "id": "tx-gashub-katy",
+        "name": "Katy Hub & Underground Gas Storage",
+        "layer": "fixed_asset",
+        "category": "gas_hub",
+        "ercotZone": "HOUSTON",
+        "county": "Waller",
+        "voltageKv": null,
+        "capacityMw": null,
+        "capacityMwh": null,
+        "operator": "Enstor / Kinder Morgan",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@29.785800,-95.824400,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.785800,-95.824400"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -103.091,
+          31.268
+        ]
+      },
+      "properties": {
+        "id": "tx-gashub-waha",
+        "name": "Waha Natural Gas Hub & Compression Complex",
+        "layer": "fixed_asset",
+        "category": "gas_hub",
+        "ercotZone": "WEST",
+        "county": "Pecos",
+        "voltageKv": null,
+        "capacityMw": null,
+        "capacityMwh": null,
+        "operator": "Energy Transfer / Kinder Morgan",
+        "status": "operational",
+        "googleEarthUrl": "https://earth.google.com/web/@31.268000,-103.091000,220a,950d,35y,0h,45t,0r",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.268000,-103.091000"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.81,
+          32.82
+        ]
+      },
+      "properties": {
+        "id": "load-der-dfw-solar",
+        "name": "DFW & Austin Distributed Rooftop Solar Aggregate (Smart Meter Texas)",
+        "layer": "der_and_load",
+        "category": "rooftop_solar_cluster",
+        "ercotZone": "NORTH",
+        "county": "Dallas",
+        "capacityMw": 2150,
+        "flexibleMw": 420,
+        "operator": "Distributed Residential/C&I",
+        "status": "energized"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.814,
+          32.532
+        ]
+      },
+      "properties": {
+        "id": "load-dc-dfw-redoak",
+        "name": "DFW South Hyperscale Cluster (Red Oak / Lancaster / Midlothian)",
+        "layer": "der_and_load",
+        "category": "hyperscale_dc",
+        "ercotZone": "NORTH",
+        "county": "Ellis",
+        "capacityMw": 1450,
+        "flexibleMw": 180,
+        "operator": "Google / Compass / DataBank / Vantage",
+        "status": "under_construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -99.782,
+          32.495
+        ]
+      },
+      "properties": {
+        "id": "load-dc-abilene-ai",
+        "name": "Abilene Giga-Scale AI Data Center Campus (Lancium / Stargate)",
+        "layer": "der_and_load",
+        "category": "ai_datacenter",
+        "ercotZone": "WEST",
+        "county": "Taylor",
+        "capacityMw": 1200,
+        "flexibleMw": 240,
+        "operator": "Lancium / Crusoe / Oracle-OpenAI",
+        "status": "under_construction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.668,
+          29.442
+        ]
+      },
+      "properties": {
+        "id": "load-dc-sanantonio",
+        "name": "San Antonio Westover Hills Cloud Campus Cluster",
+        "layer": "der_and_load",
+        "category": "hyperscale_dc",
+        "ercotZone": "SOUTH",
+        "county": "Bexar",
+        "capacityMw": 720,
+        "flexibleMw": 85,
+        "operator": "Microsoft / CyrusOne / Stream / AWS",
+        "status": "energized"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.064,
+          30.562
+        ]
+      },
+      "properties": {
+        "id": "load-lfl-rockdale",
+        "name": "Rockdale Large Flexible Load Facility (Riot / Bitdeer)",
+        "layer": "der_and_load",
+        "category": "crypto_lfl",
+        "ercotZone": "NORTH",
+        "county": "Milam",
+        "capacityMw": 700,
+        "flexibleMw": 650,
+        "operator": "Riot Platforms",
+        "status": "energized"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.312,
+          32.978
+        ]
+      },
+      "properties": {
+        "id": "load-dc-dfw-ftworth",
+        "name": "Alliance / Fort Worth Hyperscale Campus Cluster",
+        "layer": "der_and_load",
+        "category": "hyperscale_dc",
+        "ercotZone": "NORTH",
+        "county": "Tarrant",
+        "capacityMw": 680,
+        "flexibleMw": 95,
+        "operator": "Meta / QTS / Aligned",
+        "status": "energized"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.691,
+          29.839
+        ]
+      },
+      "properties": {
+        "id": "load-dc-houston-west",
+        "name": "Houston West / Katy Colocation & AI Campus Cluster",
+        "layer": "der_and_load",
+        "category": "hyperscale_dc",
+        "ercotZone": "HOUSTON",
+        "county": "Harris",
+        "capacityMw": 480,
+        "flexibleMw": 70,
+        "operator": "CyrusOne / Skybox / Digital Realty",
+        "status": "energized"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.617,
+          30.223
+        ]
+      },
+      "properties": {
+        "id": "load-vpp-tesla",
+        "name": "Tesla Electric Virtual Power Plant (ERCOT ADER Fleet)",
+        "layer": "der_and_load",
+        "category": "ader_vpp",
+        "ercotZone": "SOUTH",
+        "county": "Travis",
+        "capacityMw": 95,
+        "flexibleMw": 85,
+        "operator": "Tesla Energy",
+        "status": "pilot_active"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.72,
+          30.31
+        ]
+      },
+      "properties": {
+        "id": "load-vpp-basepower",
+        "name": "Base Power Distributed Residential Battery Network",
+        "layer": "der_and_load",
+        "category": "ader_vpp",
+        "ercotZone": "SOUTH",
+        "county": "Travis",
+        "capacityMw": 65,
+        "flexibleMw": 60,
+        "operator": "Base Power",
+        "status": "pilot_active"
+      }
+    }
+  ]
+}

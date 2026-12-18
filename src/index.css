@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --tx-orange: #ff6b00;
+  --tx-orange-soft: rgba(255, 107, 0, 0.16);
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: #09090b;
+  color: #f4f4f5;
+  margin: 0;
+  padding: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-card {
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.96) 0%, rgba(13, 13, 16, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+}
+
+.tx-card-glow {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.09) 0%, rgba(16, 16, 20, 0.98) 48%, rgba(13, 13, 16, 0.98) 100%);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  border-radius: 14px;
+}
+
+.tx-pill-active {
+  background-color: #ff6b00;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.28);
+}
+
+.tx-pill-idle {
+  background-color: rgba(24, 24, 29, 0.95);
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tx-pill-idle:hover {
+  color: #f4f4f5;
+  border-color: rgba(255, 107, 0, 0.4);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 0, 0.72);
+}

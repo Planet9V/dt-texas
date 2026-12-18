@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+data/texas_grid.db
+data/texas_grid.db-shm
+data/texas_grid.db-wal
+data/imagery_cache/
+*.log
+.DS_Store
