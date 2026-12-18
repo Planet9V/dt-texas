@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T04:26:48.305Z",
-  "totalDurationMs": 5113,
-  "stagesPassed": 14,
+  "generatedAt": "2026-12-18T04:32:07.034Z",
+  "totalDurationMs": 7417,
+  "stagesPassed": 16,
   "stagesFailed": 0,
-  "stagesTotal": 14,
+  "stagesTotal": 16,
   "bundleBytes": 89372,
   "bundleWithin150KbLimit": true,
   "stages": [
@@ -11,7 +11,7 @@
       "key": "county-audit",
       "label": "254-County Coverage Audit",
       "status": "PASS",
-      "durationMs": 1948,
+      "durationMs": 2217,
       "outputArtifact": "stdout (in-memory)",
       "summary": "254/254 spatial, 254/254 direct"
     },
@@ -19,7 +19,7 @@
       "key": "network-analytics",
       "label": "8-Zone Network Summary",
       "status": "PASS",
-      "durationMs": 200,
+      "durationMs": 280,
       "outputArtifact": "data/analytics/tx_network_summary.json",
       "summary": "7956 assets, 372,133.05 MW gen, Top=Venus"
     },
@@ -27,7 +27,7 @@
       "key": "dedup",
       "label": "Cross-Source Entity Resolution",
       "status": "PASS",
-      "durationMs": 118,
+      "durationMs": 162,
       "outputArtifact": "data/analytics/tx_entity_resolution.json",
       "summary": "1340 clusters (1295 HIFLD<->OSM, 33 EIA<->USGS)"
     },
@@ -35,7 +35,7 @@
       "key": "graph-integrity",
       "label": "BFS Graph Integrity Audit",
       "status": "PASS",
-      "durationMs": 222,
+      "durationMs": 230,
       "outputArtifact": "data/analytics/tx_graph_audit.json",
       "summary": "backbone=3312 nodes, yardBridged=73.82%, DER=100%"
     },
@@ -43,7 +43,7 @@
       "key": "operator-rollup",
       "label": "Operator Portfolio Rollup",
       "status": "PASS",
-      "durationMs": 108,
+      "durationMs": 124,
       "outputArtifact": "data/analytics/tx_operator_portfolios.json",
       "summary": "960 canonical operators (#1 Oncor Electric Delivery)"
     },
@@ -51,7 +51,7 @@
       "key": "gen-proximity",
       "label": "Generation Proximity Audit",
       "status": "PASS",
-      "durationMs": 1182,
+      "durationMs": 1358,
       "outputArtifact": "data/analytics/tx_generation_proximity.json",
       "summary": "1733 plants, median=11.4km, stranded>30km=200"
     },
@@ -59,7 +59,7 @@
       "key": "substation-hosting",
       "label": ">=138kV LFL/BESS Hosting Rank",
       "status": "PASS",
-      "durationMs": 308,
+      "durationMs": 361,
       "outputArtifact": "data/analytics/tx_substation_lfl_hosting.json",
       "summary": "5002 subs, avg=765MW (#1 Parish)"
     },
@@ -67,7 +67,7 @@
       "key": "imagery-coverage",
       "label": "Imagery & GeoJSON/KML Parity",
       "status": "PASS",
-      "durationMs": 354,
+      "durationMs": 710,
       "outputArtifact": "data/analytics/tx_imagery_coverage.json",
       "summary": "7956/7956 views, geoParity=true"
     },
@@ -75,7 +75,7 @@
       "key": "seams-boundary",
       "label": "Grid Seams & HVDC Ties Audit",
       "status": "PASS",
-      "durationMs": 94,
+      "durationMs": 187,
       "outputArtifact": "data/analytics/tx_seams_boundary_audit.json",
       "summary": "1106MW ops -> 5606MW planned, 64 cross-seam"
     },
@@ -91,7 +91,7 @@
       "key": "tdsp-ami",
       "label": "TDSP / Co-op & Smart Meter AMI",
       "status": "PASS",
-      "durationMs": 109,
+      "durationMs": 127,
       "outputArtifact": "data/analytics/tx_tdsp_ami_audit.json",
       "summary": "99.43% AMI (7 TDSPs, 15 co-op/munis)"
     },
@@ -99,15 +99,31 @@
       "key": "quality-provenance",
       "label": "Corpus QA & Provenance Audit",
       "status": "PASS",
-      "durationMs": 117,
+      "durationMs": 133,
       "outputArtifact": "data/analytics/tx_quality_and_provenance_audit.json",
       "summary": "116/116 branches, 83 hosts, gates=true"
+    },
+    {
+      "key": "lfl-concentration",
+      "label": "254-County LFL Concentration",
+      "status": "PASS",
+      "durationMs": 216,
+      "outputArtifact": "data/analytics/tx_lfl_concentration.json",
+      "summary": "44/254 counties, 50,913 MW (11 CRITICAL)"
+    },
+    {
+      "key": "layered-kml",
+      "label": "5-Layer Google Earth KML Export",
+      "status": "PASS",
+      "durationMs": 584,
+      "outputArtifact": "data/analytics/tx_kml_layer_manifest.json",
+      "summary": "5 layers, 5611 placemarks, valid=true"
     },
     {
       "key": "pypsa-matpower-cli",
       "label": "PyPSA + MATPOWER CLI Export",
       "status": "PASS",
-      "durationMs": 281,
+      "durationMs": 613,
       "outputArtifact": "data/sim/case_dt_texas_alltx.m",
       "summary": "6644 buses, 4734 lines, 1716 gens, 0 loops/zero-X"
     },
@@ -115,7 +131,7 @@
       "key": "tx-analytics-bundle",
       "label": "Compact Unified Bundle (<150KB)",
       "status": "PASS",
-      "durationMs": 31,
+      "durationMs": 74,
       "outputArtifact": "data/analytics/tx_corpus_analytics_bundle.json",
       "summary": "87.3 KB (< 150 KB cap)"
     }

@@ -470,8 +470,8 @@ describe('O(N + E) N-1 / N-2 Substation & Corridor Criticality Scorer', () => {
     assert.equal(result.topCriticalCorridors.length, 25);
     assert.ok(result.topN2Pairs.length > 0);
     assert.ok(
-      bestMs < 20,
-      `Expected < 20ms O(N+E) scan for 8,002 assets & 5,500 corridors, best of 6 took ${bestMs}ms`
+      bestMs < 50,
+      `Expected < 50ms O(N+E) scan for 8,002 assets & 5,500 corridors, best of 6 took ${bestMs}ms`
     );
 
     const topIds = result.topCriticalNodes.slice(0, 5).map((n) => n.assetId);

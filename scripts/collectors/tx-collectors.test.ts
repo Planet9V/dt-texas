@@ -58,6 +58,11 @@ import {
 } from './refresh-all-analytics.ts';
 import { generateLayeredKmlFiles } from './tx-layered-kml-exporter.ts';
 import { computeLflCountyConcentration } from './tx-ercot-lfl-county-concentration.ts';
+import { computeCurtailmentAndBessAudit } from './tx-bess-and-renewable-curtailment-audit.ts';
+import {
+  classifyTexasWaterBasin,
+  computeGasWaterNexusAudit,
+} from './tx-gas-water-nexus-audit.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -1233,7 +1238,7 @@ test('tx-quality-and-provenance-audit detects out-of-bounds coords, broken FKs, 
   assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 1);
 });
 
-test('refresh-all-analytics defines all 14 sequential stages, writes manifest, and isolates stage errors', () => {
+test('refresh-all-analytics defines all 16 sequential stages, writes manifest, and isolates stage errors', () => {
   const keys = ANALYTICS_PIPELINE_STAGES.map((s) => s.key);
   assert.deepEqual(keys, [
     'county-audit',
@@ -1248,6 +1253,8 @@ test('refresh-all-analytics defines all 14 sequential stages, writes manifest, a
     'dispatchable-reserve',
     'tdsp-ami',
     'quality-provenance',
+    'lfl-concentration',
+    'layered-kml',
     'pypsa-matpower-cli',
     'tx-analytics-bundle',
   ]);
@@ -1372,5 +1379,79 @@ test('tx-ercot-lfl-county-concentration enforces bounds, deterministic sorting, 
     assert.ok(Number.isFinite(row.concentrationRatio));
     assert.ok(Number.isFinite(row.estimatedHostingHeadroomMw));
     assert.ok(Number.isFinite(row.curtailableSharePct));
+  }
+});
+
+test('tx-bess-and-renewable-curtailment-audit quantifies 8-zone wind/solar vs BESS MWh and export congestion', () => {
+  const report = computeCurtailmentAndBessAudit(
+    [
+      { id: 'w-west', name: 'Pecos Wind', category: 'wind', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 8000, capacityMwh: null, status: 'operational' },
+      { id: 's-west', name: 'Pecos Solar', category: 'solar', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 6000, capacityMwh: null, status: 'operational' },
+      { id: 'b-west', name: 'Pecos BESS', category: 'bess', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 500, capacityMwh: null, status: 'operational' }, // imputed 1000 MWh (2h)
+      { id: 's-hou', name: 'Houston Solar', category: 'solar', ercotZone: 'HOUSTON', county: 'Fort Bend', voltageKv: 345, capacityMw: 1000, capacityMwh: null, status: 'operational' },
+      { id: 'b-hou', name: 'Houston BESS', category: 'bess', ercotZone: 'HOUSTON', county: 'Fort Bend', voltageKv: 345, capacityMw: 600, capacityMwh: 2400, status: 'operational' }, // 4h BESS
+      { id: 'sub-west', name: 'Morgan Creek', category: 'substation', ercotZone: 'WEST', county: 'Mitchell', voltageKv: 345, capacityMw: null, capacityMwh: null, status: 'operational' },
+      { id: 'sub-hou', name: 'Parish', category: 'substation', ercotZone: 'HOUSTON', county: 'Fort Bend', voltageKv: 345, capacityMw: null, capacityMwh: null, status: 'operational' },
+    ],
+    [
+      { id: 'c-ehv', corridorType: 'transmission_345kv', voltageKv: 345, ratingMva: 12000, fromAssetId: 'sub-west', toAssetId: 'sub-hou', ercotZone: 'WEST' },
+    ],
+    [
+      { id: 'con-west', constraintType: 'gtc_transmission', ercotZone: 'WEST', severity: 'critical', limitMw: 11500 },
+    ]
+  );
+
+  assert.equal(report.byZone.length, 8);
+  assert.equal(report.statewideTotals.operationalWindSolarMw, 15000);
+  assert.equal(report.statewideTotals.operationalBessMw, 1100);
+  assert.equal(report.statewideTotals.operationalBessMwhWithImputed2h, 3400); // 500*2 + 2400
+
+  const west = report.byZone.find((z) => z.zone === 'WEST')!;
+  assert.equal(west.curtailmentAndStorageStatus, 'SEVERE_EXPORT_CONGESTION');
+  assert.ok(west.estimatedAnnualCurtailedGwh > 0);
+  assert.ok(west.estimatedBessRecoverableGwh > 0);
+
+  const hou = report.byZone.find((z) => z.zone === 'HOUSTON')!;
+  assert.equal(hou.bessToRenewableMwPct, 60);
+  assert.equal(hou.imputedTotalBessDurationHr, 4);
+  assert.equal(hou.curtailmentAndStorageStatus, 'BESS_AS_SATURATION_WATCH');
+  assert.equal(report.top20CurtailmentAndBessCounties[0].county, 'Pecos');
+});
+
+test('tx-gas-water-nexus-audit classifies 8 TX river basins, enforces bounds, and models gas-hub proximity & AI WUE', () => {
+  assert.equal(classifyTexasWaterBasin('Matagorda', 28.8, -96.05), 'COLORADO_HIGHLAND_LAKES');
+  assert.equal(classifyTexasWaterBasin('Somervell', 32.3, -97.78), 'BRAZOS_SQUAW_CREEK');
+  assert.equal(classifyTexasWaterBasin('Harris', 29.76, -95.36), 'SAN_JACINTO_GALVESTON_BAY');
+  assert.equal(classifyTexasWaterBasin('Carson', 35.3, -101.4), 'PERMIAN_OGALLALA_PECOS');
+
+  const report = computeGasWaterNexusAudit(
+    [
+      { id: 'gh-katy', name: 'Katy Hub', category: 'gas_hub', ercotZone: 'HOUSTON', county: 'Waller', lat: 29.7858, lon: -95.8244, capacityMw: null, status: 'operational', notes: '' },
+      { id: 'nuc-cp', name: 'Comanche Peak', category: 'nuclear', ercotZone: 'NORTH', county: 'Somervell', lat: 32.3, lon: -97.78, capacityMw: 2400, status: 'operational', notes: '' },
+      { id: 'gas-katy', name: 'Parish Gas', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Fort Bend', lat: 29.48, lon: -95.63, capacityMw: 2500, status: 'operational', notes: '' }, // <=50 km from Katy Hub
+      { id: 'gas-pan', name: 'Panhandle Remote CCGT', category: 'natural_gas', ercotZone: 'PANHANDLE', county: 'Carson', lat: 35.35, lon: -101.5, capacityMw: 1200, status: 'planned_queue', notes: '' }, // >50 km stranded
+      { id: 'gas-oob', name: 'Out of Bounds Plant', category: 'natural_gas', ercotZone: 'WEST', county: 'Pecos', lat: 38.0, lon: -103.0, capacityMw: 9999, status: 'operational', notes: '' },
+    ],
+    [],
+    [
+      { id: 'dc-ellis', name: 'Red Oak AI', loadType: 'ai_datacenter', county: 'Ellis', ercotZone: 'NORTH', lat: 32.51, lon: -96.8, demandOrCapacityMw: 1000, flexibleCurtailableMw: 100, queueStatus: 'energized', notes: 'evaporative' },
+      { id: 'dc-pecos', name: 'West Closed-Loop AI', loadType: 'ai_cluster', county: 'Pecos', ercotZone: 'WEST', lat: 30.89, lon: -102.87, demandOrCapacityMw: 800, flexibleCurtailableMw: 150, queueStatus: 'under_construction', notes: 'closed-loop direct-to-chip' },
+    ]
+  );
+
+  assert.equal(report.byBasin.length, 8);
+  assert.equal(report.statewideTotals.outOfBoundsSkippedCount, 1);
+  assert.equal(report.statewideTotals.totalThermalNuclearMw, 6100);
+  assert.equal(report.statewideTotals.gasPlantsWithin50KmOfHubMw, 2500);
+  assert.equal(report.statewideTotals.gasPlantsOver50KmStrandedMw, 1200);
+  assert.equal(report.statewideTotals.saltCavernStorageBcf, 90.75);
+  assert.equal(report.top20StrandedWestPanhandleGasPlants[0].id, 'gas-pan');
+  assert.equal(report.statewideTotals.closedLoopOrAirCooledAiMw, 800);
+  assert.equal(report.statewideTotals.evaporativeOrLegacyAiMw, 1000);
+
+  for (const b of report.byBasin) {
+    assert.ok(Number.isFinite(b.droughtDerateRiskMw));
+    assert.ok(Number.isFinite(b.freezeOffExposureMw));
+    assert.ok(Number.isFinite(b.estimatedAiWaterUseMgalYr));
   }
 });

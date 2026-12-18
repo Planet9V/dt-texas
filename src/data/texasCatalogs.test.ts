@@ -91,8 +91,8 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
       assert.ok(orgIds.has(dep.orgNodeId), `Unknown orgNodeId on ${dep.id}`);
     }
 
-    // Confirm Wave 22–29 organizations & signals are searchable
-    const wave29Orgs = TEXAS_ORG_TREE.map((o) => `${o.id}:${o.name}:${o.scaleScope}:${o.mandate}`).join(' ');
+    // Confirm Wave 22–31 organizations & signals are searchable
+    const wave31Orgs = TEXAS_ORG_TREE.map((o) => `${o.id}:${o.name}:${o.scaleScope}:${o.mandate}`).join(' ');
     for (const needle of [
       'Meta',
       'El Paso',
@@ -108,14 +108,24 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
       'Highland Lakes',
       'Oyster Creek',
       'Bluebonnet',
+      'Childress',
+      'Long Mott',
+      '26-083',
+      '205.5 MW',
+      'CoServ',
+      'Formosa',
     ]) {
-      assert.ok(wave29Orgs.includes(needle), `Missing Wave 22–29 keyword '${needle}' in TEXAS_ORG_TREE`);
+      assert.ok(wave31Orgs.includes(needle), `Missing Wave 22–31 keyword '${needle}' in TEXAS_ORG_TREE`);
     }
 
     const saltSignals = filterTexasOsintSignals({ query: 'Moss Bluff' });
     assert.ok(saltSignals.length >= 1);
-    const auditSignals = filterTexasOsintSignals({ query: '108/108' });
+    const auditSignals = filterTexasOsintSignals({ query: '116/116' });
     assert.ok(auditSignals.length >= 1);
+    const powSignals = filterTexasOsintSignals({ query: '24 Hz' });
+    assert.ok(powSignals.length >= 1);
+    const baseSignals = filterTexasOsintSignals({ query: '500+ MWh' });
+    assert.ok(baseSignals.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -154,7 +164,7 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
   });
 });
 
-describe('Texas Technology Catalog Integrity (Waves 1–29)', () => {
+describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
   const sampleBranches: ResearchBranch[] = [
     {
       id: 'b2_2',
@@ -190,7 +200,7 @@ describe('Texas Technology Catalog Integrity (Waves 1–29)', () => {
     },
   ];
 
-  it('has unique IDs, valid subsystem references, citations & Wave 22–29 entries', () => {
+  it('has unique IDs, valid subsystem references, citations & Wave 22–31 entries', () => {
     assert.ok(RAW_TEXAS_TECHNOLOGIES.length >= 24);
     assert.ok(hasUniqueIds(RAW_TEXAS_TECHNOLOGIES), 'Duplicate ID detected in RAW_TEXAS_TECHNOLOGIES');
 
@@ -215,10 +225,12 @@ describe('Texas Technology Catalog Integrity (Waves 1–29)', () => {
     const catalog = buildTexasTechnologyCatalog(sampleBranches, { b2_2: 15, b8_3: 29 });
     assert.equal(catalog.length, RAW_TEXAS_TECHNOLOGIES.length);
 
-    const caesMatches = filterAndSortTexasTechnologies(catalog, { search: 'Bethel' });
-    assert.ok(caesMatches.length >= 1);
-    const vppMatches = filterAndSortTexasTechnologies(catalog, { search: 'V2G' });
-    assert.ok(vppMatches.length >= 1);
+    for (const term of ['Bethel', 'V2G', 'Long Mott', 'RTDS', 'PoW', 'ICCP', 'DRSP-Net', '205.5 MW', 'Childress']) {
+      assert.ok(
+        filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
+        `Expected Wave 22–31 tech search match for '${term}'`
+      );
+    }
   });
 
   it('computes dashboard analytics and generates valid CSV, Markdown & JSON exports', () => {

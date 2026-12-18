@@ -32,6 +32,8 @@ import { runSeamsBoundaryAudit } from './tx-seams-boundary-audit.ts';
 import { runDispatchableReserveAudit } from './tx-dispatchable-reserve-audit.ts';
 import { runTdspAndAmiLoadAudit } from './tx-tdsp-and-ami-load-audit.ts';
 import { runQualityAndProvenanceAudit } from './tx-quality-and-provenance-audit.ts';
+import { runLflCountyConcentrationAudit } from './tx-ercot-lfl-county-concentration.ts';
+import { runLayeredKmlExporter } from './tx-layered-kml-exporter.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -172,6 +174,24 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runQualityAndProvenanceAudit();
       return `${r.corpusTotals.completedBranchesCount}/${r.corpusTotals.branchesCount} branches, ${r.corpusTotals.distinctHostnamesCount} hosts, gates=${r.geospatialAndFkQualityGates.allGatesPassed}`;
+    },
+  },
+  {
+    key: 'lfl-concentration',
+    label: '254-County LFL Concentration',
+    outputArtifact: 'data/analytics/tx_lfl_concentration.json',
+    run: () => {
+      const r = runLflCountyConcentrationAudit();
+      return `${r.summary.countiesWithLflCount}/254 counties, ${r.summary.totalLflMw.toLocaleString()} MW (${r.summary.criticalConcentrationCountiesCount} CRITICAL)`;
+    },
+  },
+  {
+    key: 'layered-kml',
+    label: '5-Layer Google Earth KML Export',
+    outputArtifact: 'data/analytics/tx_kml_layer_manifest.json',
+    run: () => {
+      const m = runLayeredKmlExporter();
+      return `${m.totalLayers} layers, ${m.totalPlacemarksAcrossLayers} placemarks, valid=${m.allValidKmlEnvelopes}`;
     },
   },
   {

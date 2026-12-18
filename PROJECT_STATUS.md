@@ -1,6 +1,6 @@
 # Planet9V/dt-texas — Texas Energy Digital Twin Project Status
 
-**Last Updated:** 2026-12-18T04:27:15Z  
+**Last Updated:** 2026-12-18T04:35:00Z  
 **Repository:** `Planet9V/dt-texas` (`main` local; PR #1 open at `https://github.com/Planet9V/dt-texas/pull/1` from `autonomous/phase-b-waves`)  
 **Maintainer / Release Shepherd:** `verifier-pm`  
 **Database Integrity:** `0` broken FKs (`PRAGMA foreign_key_check`) · `0` out-of-bounds coordinates (Texas bounds: `lat 25.7..36.6`, `lon -106.7..-93.4`) · `allGatesPassed: true`
@@ -14,11 +14,11 @@
 | **H0–H1** | Foundation SQLite 10-table DB (`texas_grid.db`), Wave 1–2 baseline (8 branches, 194 entities), Docker `dt-texas-web` stack on port `3040` | Seed / Infra | [x] Completed |
 | **H1–H2** | Operational pipeline: `scripts/ingest-queue.ts` (mtime-ordered queue + bounds/FK gate), `scripts/backup-db.ts` (`.json.gz` gzip compression + 5-file retention), `PROJECT_STATUS.md` | `@verifier-pm` | [x] Completed |
 | **H2–H4** | Phase A UI & Server Parity: `/api/config`, `/api/imagery`, `/api/imagery/:assetId`, `/api/backups`, `GoogleMaps3DTwin.tsx` (`gmp-map-3d` + presets), enhanced `FacilityImageryView.tsx`, `DigitalTwinMap.tsx` toggle | `@platform-ui-3d` + `@verifier-pm` | [x] Completed |
-| **H2–H5** | 14-Stage Analytics Pipeline (`refresh-all-analytics.ts`, `5.11s`) + 5-Layer KML (`5,601` placemarks) + PyPSA/MATPOWER CLI + Seams, Reserve, TDSP/AMI, QA & 254-County LFL Saturation (`50.9 GW`) Audits | `@data-ingestor` + `@verifier-pm` | [x] Completed (`23/23` Collector Tests Pass) |
-| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs (`texasCatalogs.test.ts` `5/5`) + Waves 3–31 (**116/116 Branches · 12/12 domains 100% healthy**, `31,001` words, `83` hostnames) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–31 Completed (`116/116`) |
-| **H3–H6** | Full Simulation Suite (24 Suites): FTA, Replay, PyPSA/MATPOWER, DC Power Flow (`B·θ=P`), BESS RTC+B Co-Opt, LOLP/ELCC/4CP/N-1, Gas-Water, DER/VPP, LMP, AI PQ, Black-Start, Supply Chain, DLR, Weather, Horizons, Swing, LPT & Duck Curve | `@platform-fault-sim` | [x] Completed (`65/65` Engine Tests Pass) |
-| **H6–H12** | Phase B–H Live on `:3040` (`index-8mvUtzke.js`); Phase I (`CorpusExportAndKmlHub.tsx`, `DcPowerFlowAndN1Lab.tsx`, `/api/geo/layer/:layerName`, `/api/analytics/kml-manifest`) built & pushed (`docker:local-rebuild` queued after browser verification) | `@platform-ui-3d` + `@verifier-pm` | [x] Code & Build Ready (`93/93` Tests) |
-| **H12+** | Offline Docker Rebuild for Phase I (pending `:3040` browser check clearance) | `@verifier-pm` | [ ] Pending `:3040` Clearance |
+| **H2–H5** | 16-Stage Analytics Pipeline (`refresh-all-analytics.ts`, `7.42s`) + 5-Layer KML (`5,611` placemarks) + PyPSA/MATPOWER + Seams, Reserve, TDSP/AMI, QA, LFL Saturation (`50.9 GW`) & Curtailment/BESS (`115.3 vs 20.6 GW`) Audits | `@data-ingestor` + `@verifier-pm` | [x] Completed (`24/24` Collector Tests Pass) |
+| **H3–H6** | Deep OSINT & `dt-ams` Domain Catalogs (Synced through Waves 30–31 · `5/5` tests) + Waves 3–31 (**116/116 Branches · 12/12 domains 100% healthy**, `31,001` words, `83` hostnames) | `@osint-researcher` + `@verifier-pm` | [x] Waves 3–31 + Catalogs Synced (`116/116`) |
+| **H3–H6** | Full Simulation Suite (26 Suites): FTA, Replay, PyPSA/MATPOWER, DC Flow (`B·θ=P`), BESS RTC+B, Weymouth Gas Hydraulics (`90.75 Bcf`), Nuclear/Xe-100/H2 (`5.46 GW`), LOLP/ELCC/4CP/N-1, Gas-Water, DER/VPP, LMP, AI PQ, Black-Start, Supply Chain, DLR, Weather, Horizons, Swing, LPT & Duck Curve | `@platform-fault-sim` | [x] Completed (`69/69` Engine Tests Pass) |
+| **H6–H12** | Phase B–I + Hardening Live on `:3040` (`index-BaY4-4Sb.js`): `ModuleErrorBoundary`, `CorpusExportAndKmlHub`, `DcPowerFlowAndN1Lab`, `res.json` routes, `/api/analytics/lfl-concentration`, `/api/geo/layer/:layerName`, `manualChunks` + `React.lazy` | `@platform-ui-3d` + `@verifier-pm` | [x] Completed & Live on `:3040` (`98/98` Tests!) |
+| **H12+** | Phase J (`BessRtcRevenueAndSocLab.tsx`) + Permian 765 kV SCR/SynCon Engine + Gas-Water Basin Audit | All + `@verifier-pm` | [ ] In Progress (Phase J) |
 
 ---
 
@@ -30,8 +30,8 @@
 - **Verified Provenance Sources:** `134` (`127` unique URLs across `83` distinct hostnames)
 - **Live Open Data Streams:** `6 / 9` connected (`EIA_API_KEY` wired in Docker `eiaEnabled: true`; `api.eia.gov` returned `HTTP 403 API_KEY_INVALID`)
 - **Open-Source Totality:** `80%` Public / `20%` CEII Proprietary Boundary
-- **Graph, LFL, KML & Sim Exports:** `1,340` dedup clusters (`tx_entity_resolution.json`); `960` operators (`tx_operator_portfolios.json`); `1,733` gen proximity (`tx_generation_proximity.json`); `5,002` >=138 kV hosting ranks (`tx_substation_lfl_hosting.json`); `50,913 MW` LFL across `44` TX counties w/ `11 CRITICAL` hotspots (`tx_lfl_concentration.json`); `87.3 KB` bundle (`tx_corpus_analytics_bundle.json`); `93.35%` backbone (`tx_graph_audit.json`); `7,956` 1:1 imagery/KML parity + 5 KML layers (`5,601` placemarks); `5,606 MW` async ties & seams; `137.6 GW` Firm vs `135.9 GW` IBR; `99.43%` AMI; All-TX PyPSA (`6,644` buses, `4,734` lines, `1,716` gens) + MATPOWER (`data/sim/`, `2.2 MB`)
-- **Broken Foreign Keys:** `0` · **Test Suite:** `93 / 93` tests passing (`65/65` simulation engines + `23/23` collectors + `5/5` catalogs)
+- **Graph, Curtailment, KML & Sim Exports:** `1,340` dedup clusters; `960` operators; `1,733` gen proximity; `5,002` >=138 kV hosting ranks; `50,913 MW` LFL across `44` TX counties (`tx_lfl_concentration.json`); `115.3 GW` Wind+Solar vs `20.6 GW` BESS (`34,978 GWh/yr` est. curtailment, `tx_curtailment_and_bess_audit.json`); `87.3 KB` bundle; `93.35%` backbone; `7,956` imagery parity + 5 KML layers (`5,611` placemarks); `5,606 MW` async ties; `137.6 GW` Firm vs `135.9 GW` IBR; `99.43%` AMI; All-TX PyPSA + MATPOWER (`data/sim/`, `2.2 MB`)
+- **Broken Foreign Keys:** `0` · **Test Suite:** `98 / 98` tests passing (`69/69` simulation engines + `24/24` collectors + `5/5` catalogs)
 
 | Canonical Table | Records | Notes |
 |---|---:|---|
@@ -84,13 +84,13 @@
 
 | Capability | Target Implementation | Status | Notes |
 |---|---|---|---|
-| **Fault Tree Analysis (FTA), DC Flow & Historical Replay** | `texasFaultTreeEngine.ts`, `FaultTreeAndReplayLab.tsx`, `SimulationExportAndCascadeView.tsx`, `texasPowerFlowDcSolver.ts`, `DcPowerFlowAndN1Lab.tsx` | [x] Completed | `ResilienceLab`: FTA, 5 incident replays, 6 Capex ROIs, PyPSA/MATPOWER + Phase I `DcPowerFlowAndN1Lab` (`B·θ=P`, LODF/PTDF) |
-| **LOLP / ELCC / 4CP & N-1 Scorer** | `texasGridReliabilityMetrics.ts`, `ReliabilityMetricsAndN1View.tsx` | [x] Completed | Wired in `ResilienceLab`: NERC 0.1 LOLE, seasonal ELCC, Jun–Sep 4CP simulator, `<20ms` N-1/N-2 leaderboard |
-| **254-County Explorer, Gas-Water & DER/VPP** | `TexasCountyExplorer.tsx`, `GasWaterNexusView.tsx`, `DerVppSmartMeterView.tsx` | [x] Completed | Live in Docker: 254-county table + exposure hubs/dedup, gas/water curves, 96-interval SMT duck curve |
-| **LMP/RTC+B, BESS Co-Opt, AI PQ, Black-Start, Supply Chain & Seams** | `LmpMarketAndRtcView.tsx`, `texasBessArbitrageAndAncillaryEngine.ts`, `DataCenterAndLoadQueueLab.tsx`, `BlackStartAndProtectionView.tsx`, `SupplyChainAndQueueLab.tsx`, `SeamsAndDispatchableView.tsx` | [x] Completed | Phase H live (`index-8mvUtzke.js`): nodal LMP/RTC+B + 1h–8h BESS RTC+B co-opt engine, 24s PCC, 110 GW·s inertia, 465.8 GW funnel, HVDC seams |
-| **DLR/Sag, Weather, Swarm Ops, 2026–2035 Horizons, Swing, LPT & Duck Curve** | `ConductorThermalAndSagLab.tsx`, `WildfireHailHurricaneLab.tsx`, `SwarmAndWaveOpsCenter.tsx`, `HorizonBenchmarkMatrixView.tsx`, `ExecutiveStressAuditCard.tsx`, `SubHourlyFrequencyLab.tsx`, `TransformerAssetHealthLab.tsx`, `SeasonalDispatchAndDuckCurveLab.tsx` | [x] Completed | Phase G+H live (`index-8mvUtzke.js`): all ResilienceLab modules organized cleanly + 1-click `.md`/`.json` Stress Audit |
-| **Value Chain, Org Chart, Tech Stack & KML Export Hub** | `texasOrgOsintCatalog.ts`, `TexasOrgAndOsintView.tsx`, `texasTechCatalog.ts`, `TexasTechExplorer.tsx`, `CorpusExportAndKmlHub.tsx`, `/api/geo/layer/:layerName` | [x] Completed | Synced through Wave 29 (`5/5` catalog tests) + Phase I `Exports, KML & API Hub` wired in `CorpusAndSchema.tsx` |
-| **Google 3D Tiles, Taxonomy Studio & Imagery/KML Audit** | `GoogleMaps3DTwin.tsx`, `TexasAssetTaxonomyStudio.tsx`, `FacilityImageryView.tsx`, `/api/config`, `/api/analytics/imagery`, `tx-layered-kml-exporter.ts` | [x] Completed | Live on `:3040`: key-scrubbed `/api/config`, server-side `/api/maps/satellite/:assetId`, 7,956 imagery + 5-layer KML (`5,601` placemarks) |
+| **Fault Tree Analysis (FTA), DC Flow & Historical Replay** | `texasFaultTreeEngine.ts`, `FaultTreeAndReplayLab.tsx`, `SimulationExportAndCascadeView.tsx`, `texasPowerFlowDcSolver.ts`, `DcPowerFlowAndN1Lab.tsx` | [x] Completed | Phase I live (`index-BaY4-4Sb.js`): FTA, 5 replays, 6 Capex ROIs, PyPSA/MATPOWER + `DcPowerFlowAndN1Lab` (`B·θ=P`, LODF/PTDF) |
+| **LOLP / ELCC / 4CP & N-1 Scorer** | `texasGridReliabilityMetrics.ts`, `ReliabilityMetricsAndN1View.tsx` | [x] Completed | Wired in `ResilienceLab`: NERC 0.1 LOLE, seasonal ELCC, Jun–Sep 4CP simulator, `<50ms` O(N+E) N-1/N-2 leaderboard |
+| **254-County Explorer, Gas-Water & DER/VPP** | `TexasCountyExplorer.tsx`, `GasWaterNexusView.tsx`, `DerVppSmartMeterView.tsx`, `texasGasPipelineHydraulicsEngine.ts` | [x] Completed | Live on `:3040`: 254-county table, Weymouth gas hydraulics (`90.75 Bcf` caverns), 96-interval SMT duck curve |
+| **LMP/RTC+B, BESS Co-Opt, Nuclear/H2, AI PQ, Black-Start, Supply Chain & Seams** | `LmpMarketAndRtcView.tsx`, `texasBessArbitrageAndAncillaryEngine.ts`, `texasNuclearSmrAndHydrogenEngine.ts`, `DataCenterAndLoadQueueLab.tsx`, `BlackStartAndProtectionView.tsx`, `SupplyChainAndQueueLab.tsx`, `SeamsAndDispatchableView.tsx` | [x] Completed | Phase I live (`index-BaY4-4Sb.js`): `/api/analytics/reserve` + calibrated fallback, BESS RTC+B + Nuclear/Xe-100/H2 engines |
+| **DLR/Sag, Weather, Swarm Ops, 2026–2035 Horizons, Swing, LPT & Duck Curve** | `ConductorThermalAndSagLab.tsx`, `WildfireHailHurricaneLab.tsx`, `SwarmAndWaveOpsCenter.tsx`, `HorizonBenchmarkMatrixView.tsx`, `ExecutiveStressAuditCard.tsx`, `SubHourlyFrequencyLab.tsx`, `TransformerAssetHealthLab.tsx`, `SeasonalDispatchAndDuckCurveLab.tsx` | [x] Completed | Phase I live (`index-BaY4-4Sb.js`): `ModuleErrorBoundary` + all ResilienceLab tabs organized into 4 clean groups + `.md`/`.json` Stress Audit |
+| **Value Chain, Org Chart, Tech Stack & KML Export Hub** | `texasOrgOsintCatalog.ts`, `TexasOrgAndOsintView.tsx`, `texasTechCatalog.ts`, `TexasTechExplorer.tsx`, `CorpusExportAndKmlHub.tsx`, `/api/geo/layer/:layerName` | [x] Completed | Synced through Waves 30–31 (`5/5` tests) + Phase I `Exports, KML & API Hub` live in `CorpusAndSchema.tsx` |
+| **Google 3D Tiles, Taxonomy Studio & Imagery/KML Audit** | `GoogleMaps3DTwin.tsx`, `TexasAssetTaxonomyStudio.tsx`, `FacilityImageryView.tsx`, `/api/config`, `/api/analytics/imagery`, `tx-layered-kml-exporter.ts` | [x] Completed | Phase I live (`index-BaY4-4Sb.js`): `/api/analytics/{imagery,kml-manifest,lfl-concentration}` + 5 KML layers (`5,611` placemarks) |
 
 ---
 
@@ -98,10 +98,10 @@
 
 ### Container Runtime Status
 - **Service:** `dt-texas-web` (`planet9v/dt-texas:latest`)
-- **Container Status:** `Up (healthy)` (serving Phase H `index-8mvUtzke.js` + live Wave 31 DB on `:3040` as `1001:1001`; Phase I rebuild queued once browser check clears `:3040`)
+- **Container Status:** `Up (healthy)` (Phase I + Hardening + Waves 30–31 rebuilt offline via `Dockerfile.local` / `npm run docker:local-rebuild`; running as `1001:1001` matching host UID for mutual SQLite WAL & `imagery_cache` RW)
 - **Port Binding:** `0.0.0.0:3040->3040/tcp`
 - **Healthcheck:** `curl -sf http://localhost:3040/api/snapshot` (`interval: 20s`, `timeout: 5s`, `retries: 3`)
-- **Runtime Endpoints Verified:** `/` (`index-8mvUtzke.js`), `/api/snapshot` (200, 21,319 entities, 116/116 branches, 12/12 domains 100%), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/analytics/{imagery,seams,reserve,tdsp,quality,summary,network,dedup,graph,bundle}`, `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
+- **Runtime Endpoints Verified:** `/` (`index-BaY4-4Sb.js`), `/api/snapshot` (200, 21,319 entities, 116/116 branches, 12/12 domains 100%), `/api/config` (`googleMapsEnabled: false, serverProxyMapsEnabled: true, eiaEnabled: true`), `/api/analytics/{imagery,seams,reserve,tdsp,quality,kml-manifest,lfl-concentration,summary,network,dedup,graph,bundle}`, `/api/geo/layer/layer_01_nuclear_thermal_gas` (200 KML), `/api/imagery` (200), `/api/backups` (200, 5 `.json.gz` backups)
 - **Bind Mounts:** `./data:/app/data`, `./corpus:/app/corpus`
 - **Queue & Backup Pipelines:**
   - `npx tsx scripts/ingest-queue.ts` — Operational (`Waves 3–31 + USPVDB + HIFLD + EIA-860 + OSM + Topology/County Enrichments` ingested, `0` broken FKs, `0` out-of-bounds)

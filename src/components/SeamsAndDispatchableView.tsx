@@ -281,6 +281,145 @@ const FALLBACK_SEAMS: SeamsAuditPayload = {
   ],
 };
 
+const FALLBACK_RESERVES: DispatchableReservePayload = {
+  statewideTotals: {
+    totalGenerationFacilities: 1735,
+    operationalFirmMw: 137621.5,
+    operationalIbrMw: 135905.95,
+    operationalTotalMw: 273527.45,
+    operationalIbrSharePct: 49.7,
+    underConstructionMw: 34594.1,
+    plannedQueueMw: 62678.5,
+    totalPipelineMw: 97272.6,
+    pipelineFirmMw: 28838.9,
+    pipelineIbrMw: 68433.7,
+    estimatedStatewidePeakLoadMw: 98763,
+    statewideFirmToLoadRatio: 1.39,
+  },
+  byZone: [
+    {
+      zone: 'PANHANDLE',
+      tdspBaselineLoadMw: 1850,
+      estimatedPeakLoadMw: 1896.3,
+      operationalFirmMw: 0,
+      operationalIbrMw: 9425.5,
+      operationalTotalMw: 9425.5,
+      pipelineFirmMw: 16147.3,
+      pipelineIbrMw: 6390.2,
+      pipelineTotalMw: 22537.5,
+      ibrShareOfOperationalPct: 100,
+      firmToPeakLoadRatio: 0,
+      totalGenToPeakLoadRatio: 4.97,
+      synchronousInertiaStatus: 'CRITICAL_INERTIA_DEFICIT',
+    },
+    {
+      zone: 'WEST',
+      tdspBaselineLoadMw: 10400,
+      estimatedPeakLoadMw: 11783,
+      operationalFirmMw: 3518.2,
+      operationalIbrMw: 49301,
+      operationalTotalMw: 52819.2,
+      pipelineFirmMw: 5047.7,
+      pipelineIbrMw: 14742,
+      pipelineTotalMw: 19789.7,
+      ibrShareOfOperationalPct: 93.3,
+      firmToPeakLoadRatio: 0.3,
+      totalGenToPeakLoadRatio: 4.48,
+      synchronousInertiaStatus: 'CRITICAL_INERTIA_DEFICIT',
+    },
+    {
+      zone: 'SOUTH',
+      tdspBaselineLoadMw: 18600,
+      estimatedPeakLoadMw: 19225.3,
+      operationalFirmMw: 28620.8,
+      operationalIbrMw: 25622,
+      operationalTotalMw: 54242.8,
+      pipelineFirmMw: 2547.6,
+      pipelineIbrMw: 15637.2,
+      pipelineTotalMw: 18184.8,
+      ibrShareOfOperationalPct: 47.2,
+      firmToPeakLoadRatio: 1.49,
+      totalGenToPeakLoadRatio: 2.82,
+      synchronousInertiaStatus: 'ELEVATED_IBR_WATCH',
+    },
+    {
+      zone: 'NORTH',
+      tdspBaselineLoadMw: 29500,
+      estimatedPeakLoadMw: 30543.8,
+      operationalFirmMw: 41046.5,
+      operationalIbrMw: 32838.75,
+      operationalTotalMw: 73885.25,
+      pipelineFirmMw: 613.4,
+      pipelineIbrMw: 20021.3,
+      pipelineTotalMw: 20634.7,
+      ibrShareOfOperationalPct: 44.4,
+      firmToPeakLoadRatio: 1.34,
+      totalGenToPeakLoadRatio: 2.42,
+      synchronousInertiaStatus: 'SYNCHRONOUS_SURPLUS',
+    },
+    {
+      zone: 'NON_ERCOT_SPP',
+      tdspBaselineLoadMw: 4200,
+      estimatedPeakLoadMw: 4316.3,
+      operationalFirmMw: 11161.2,
+      operationalIbrMw: 4910.8,
+      operationalTotalMw: 16072,
+      pipelineFirmMw: 1549.8,
+      pipelineIbrMw: 842.7,
+      pipelineTotalMw: 2392.5,
+      ibrShareOfOperationalPct: 30.6,
+      firmToPeakLoadRatio: 2.59,
+      totalGenToPeakLoadRatio: 3.72,
+      synchronousInertiaStatus: 'SYNCHRONOUS_SURPLUS',
+    },
+    {
+      zone: 'HOUSTON',
+      tdspBaselineLoadMw: 24400,
+      estimatedPeakLoadMw: 25048.3,
+      operationalFirmMw: 42131.1,
+      operationalIbrMw: 13097.7,
+      operationalTotalMw: 55228.8,
+      pipelineFirmMw: 2465.8,
+      pipelineIbrMw: 9437.1,
+      pipelineTotalMw: 11902.9,
+      ibrShareOfOperationalPct: 23.7,
+      firmToPeakLoadRatio: 1.68,
+      totalGenToPeakLoadRatio: 2.2,
+      synchronousInertiaStatus: 'SYNCHRONOUS_SURPLUS',
+    },
+    {
+      zone: 'NON_ERCOT_WECC',
+      tdspBaselineLoadMw: 2150,
+      estimatedPeakLoadMw: 2150,
+      operationalFirmMw: 2851.7,
+      operationalIbrMw: 190.4,
+      operationalTotalMw: 3042.1,
+      pipelineFirmMw: 0,
+      pipelineIbrMw: 602.2,
+      pipelineTotalMw: 602.2,
+      ibrShareOfOperationalPct: 6.3,
+      firmToPeakLoadRatio: 1.33,
+      totalGenToPeakLoadRatio: 1.41,
+      synchronousInertiaStatus: 'SYNCHRONOUS_SURPLUS',
+    },
+    {
+      zone: 'NON_ERCOT_MISO',
+      tdspBaselineLoadMw: 3800,
+      estimatedPeakLoadMw: 3800,
+      operationalFirmMw: 8292,
+      operationalIbrMw: 519.8,
+      operationalTotalMw: 8811.8,
+      pipelineFirmMw: 467.3,
+      pipelineIbrMw: 761,
+      pipelineTotalMw: 1228.3,
+      ibrShareOfOperationalPct: 5.9,
+      firmToPeakLoadRatio: 2.18,
+      totalGenToPeakLoadRatio: 2.32,
+      synchronousInertiaStatus: 'SYNCHRONOUS_SURPLUS',
+    },
+  ],
+};
+
 export interface SeamsAndDispatchableViewProps {
   seamsAudit?: SeamsAuditPayload | null;
   reserveAudit?: DispatchableReservePayload | null;
@@ -305,11 +444,11 @@ export const SeamsAndDispatchableView: React.FC<SeamsAndDispatchableViewProps> =
         .catch(() => {});
     }
     if (!propReserves) {
-      fetch('/api/analytics/bundle')
+      fetch('/api/analytics/reserve')
         .then((r) => (r.ok ? r.json() : null))
-        .then((d: { dispatchableReserveSummary?: DispatchableReservePayload | null } | null) => {
-          if (!cancelled && d?.dispatchableReserveSummary) {
-            setFetchedReserves(d.dispatchableReserveSummary);
+        .then((d: DispatchableReservePayload | null) => {
+          if (!cancelled && d?.byZone) {
+            setFetchedReserves(d);
           }
         })
         .catch(() => {});
@@ -320,7 +459,7 @@ export const SeamsAndDispatchableView: React.FC<SeamsAndDispatchableViewProps> =
   }, [propSeams, propReserves]);
 
   const seams = propSeams ?? fetchedSeams ?? FALLBACK_SEAMS;
-  const reserves = propReserves ?? fetchedReserves;
+  const reserves = propReserves ?? fetchedReserves ?? FALLBACK_RESERVES;
 
   const ties = seams.asyncHvdcAndVftTies;
   const zoneRows = useMemo(() => reserves?.byZone ?? [], [reserves]);

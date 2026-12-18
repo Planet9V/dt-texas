@@ -29,6 +29,14 @@ async function startServer() {
 
   const app = express();
   app.use(express.json({ limit: '5mb' }));
+  app.use((req, res, next) => {
+    res.on('finish', () => {
+      if (res.statusCode >= 400) {
+        console.warn(`[dt-texas-http] ${req.method} ${req.path} -> ${res.statusCode}`);
+      }
+    });
+    next();
+  });
 
   // 1. Intelligence Dashboard deterministic snapshot
   app.get('/api/snapshot', (_req, res) => {
@@ -116,7 +124,7 @@ async function startServer() {
     }
     try {
       res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
+      return res.json(JSON.parse(fs.readFileSync(p, 'utf8')));
     } catch (err) {
       return res.status(500).json({ error: String(err) });
     }
@@ -390,19 +398,23 @@ async function startServer() {
     });
   });
 
+  const serveAnalyticsJson = (file: string, missingMsg: string) => {
+    return (_req: express.Request, res: express.Response) => {
+      const p = path.join(DATA_DIR, 'analytics', file);
+      if (!fs.existsSync(p)) {
+        return res.status(404).json({ available: false, error: missingMsg });
+      }
+      try {
+        res.setHeader('Cache-Control', 'public, max-age=120');
+        return res.json(JSON.parse(fs.readFileSync(p, 'utf8')));
+      } catch (err) {
+        return res.status(500).json({ error: String(err) });
+      }
+    };
+  };
+
   // 4f. Dedicated Network & Top-50 Substation Exposure Analytics (data/analytics/tx_network_summary.json)
-  app.get('/api/analytics/network', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_network_summary.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_network_summary.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/network', serveAnalyticsJson('tx_network_summary.json', 'tx_network_summary.json not generated yet'));
 
   // 4g. Dedicated Cross-Source Entity Resolution Clusters (data/analytics/tx_entity_resolution.json)
   app.get('/api/analytics/dedup', (req, res) => {
@@ -411,11 +423,6 @@ async function startServer() {
       return res.status(404).json({ available: false, error: 'tx_entity_resolution.json not generated yet' });
     }
     try {
-      const limitParam = req.query.limit ? Number(req.query.limit) : null;
-      if (!limitParam || Number.isNaN(limitParam) || limitParam <= 0) {
-        res.setHeader('Cache-Control', 'public, max-age=120');
-        return res.sendFile(p);
-      }
       const parsed = JSON.parse(fs.readFileSync(p, 'utf8')) as {
         generatedAt?: string;
         thresholdMeters?: number;
@@ -425,6 +432,11 @@ async function startServer() {
         renewableClusters?: unknown[];
         otherClusters?: unknown[];
       };
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      const limitParam = req.query.limit ? Number(req.query.limit) : null;
+      if (!limitParam || Number.isNaN(limitParam) || limitParam <= 0) {
+        return res.json(parsed);
+      }
       return res.json({
         generatedAt: parsed.generatedAt,
         thresholdMeters: parsed.thresholdMeters,
@@ -440,102 +452,28 @@ async function startServer() {
   });
 
   // 4h. Dedicated Graph Topology & 8-Zone Voltage Tier Audit (data/analytics/tx_graph_audit.json)
-  app.get('/api/analytics/graph', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_graph_audit.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_graph_audit.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/graph', serveAnalyticsJson('tx_graph_audit.json', 'tx_graph_audit.json not generated yet'));
 
   // 4i. Unified <150 KB Corpus Analytics Bundle (operators, stranded gen, LFL/BESS hosting)
-  app.get('/api/analytics/bundle', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_corpus_analytics_bundle.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_corpus_analytics_bundle.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/bundle', serveAnalyticsJson('tx_corpus_analytics_bundle.json', 'tx_corpus_analytics_bundle.json not generated yet'));
 
   // 4j. Visual Imagery, URL Parity & Top-100 Flagship Satellite Queue (data/analytics/tx_imagery_coverage.json)
-  app.get('/api/analytics/imagery', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_imagery_coverage.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_imagery_coverage.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/imagery', serveAnalyticsJson('tx_imagery_coverage.json', 'tx_imagery_coverage.json not generated yet'));
 
   // 4k. Non-ERCOT Seams & Async HVDC Ties Audit (data/analytics/tx_seams_boundary_audit.json)
-  app.get('/api/analytics/seams', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_seams_boundary_audit.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_seams_boundary_audit.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/seams', serveAnalyticsJson('tx_seams_boundary_audit.json', 'tx_seams_boundary_audit.json not generated yet'));
 
   // 4l. 8-Zone Dispatchable Firm vs IBR Reserve Audit (data/analytics/tx_dispatchable_reserve_audit.json)
-  app.get('/api/analytics/reserve', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_dispatchable_reserve_audit.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_dispatchable_reserve_audit.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/reserve', serveAnalyticsJson('tx_dispatchable_reserve_audit.json', 'tx_dispatchable_reserve_audit.json not generated yet'));
 
   // 4m. TDSP Smart Meter AMI & Co-op/Muni Audit (data/analytics/tx_tdsp_ami_audit.json)
-  app.get('/api/analytics/tdsp', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_tdsp_ami_audit.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_tdsp_ami_audit.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/tdsp', serveAnalyticsJson('tx_tdsp_ami_audit.json', 'tx_tdsp_ami_audit.json not generated yet'));
 
   // 4n. Quality Gates & Provenance Diversity Audit (data/analytics/tx_quality_and_provenance_audit.json)
-  app.get('/api/analytics/quality', (_req, res) => {
-    const p = path.join(DATA_DIR, 'analytics', 'tx_quality_and_provenance_audit.json');
-    if (!fs.existsSync(p)) {
-      return res.status(404).json({ available: false, error: 'tx_quality_and_provenance_audit.json not generated yet' });
-    }
-    try {
-      res.setHeader('Cache-Control', 'public, max-age=120');
-      return res.sendFile(p);
-    } catch (err) {
-      return res.status(500).json({ error: String(err) });
-    }
-  });
+  app.get('/api/analytics/quality', serveAnalyticsJson('tx_quality_and_provenance_audit.json', 'tx_quality_and_provenance_audit.json not generated yet'));
+
+  // 4o. County LFL & AI Data Center Concentration Audit (data/analytics/tx_lfl_concentration.json)
+  app.get('/api/analytics/lfl-concentration', serveAnalyticsJson('tx_lfl_concentration.json', 'tx_lfl_concentration.json not generated yet'));
 
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
