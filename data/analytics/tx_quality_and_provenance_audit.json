@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T04:41:40.224Z",
+  "generatedAt": "2026-12-18T08:05:19.309Z",
   "corpusTotals": {
     "domainsCount": 12,
     "domainsAt100Pct": 12,
-    "branchesCount": 124,
-    "completedBranchesCount": 120,
-    "totalWords": 32749,
-    "avgWordsPerBranch": 264,
-    "totalBranchEntities": 21195,
-    "totalCitations": 198,
-    "provenanceSourcesCount": 138,
-    "distinctHostnamesCount": 85,
-    "maxWaveNumber": 33
+    "branchesCount": 128,
+    "completedBranchesCount": 128,
+    "totalWords": 36336,
+    "avgWordsPerBranch": 284,
+    "totalBranchEntities": 21209,
+    "totalCitations": 207,
+    "provenanceSourcesCount": 146,
+    "distinctHostnamesCount": 88,
+    "maxWaveNumber": 34
   },
   "domainBalance": [
     {
@@ -20,13 +20,13 @@
       "name": "Grid Governance, ERCOT & OSINT",
       "targetBranches": 4,
       "actualBranches": 14,
-      "completedBranches": 13,
+      "completedBranches": 14,
       "branchCompletionPct": 100,
-      "totalWords": 3561,
-      "avgWordsPerBranch": 254,
-      "totalBranchEntities": 261,
-      "totalCitations": 23,
-      "provenanceSourcesCount": 13
+      "totalWords": 4039,
+      "avgWordsPerBranch": 289,
+      "totalBranchEntities": 263,
+      "totalCitations": 24,
+      "provenanceSourcesCount": 14
     },
     {
       "domainId": "dom-thermal",
@@ -47,14 +47,14 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "targetBranches": 4,
-      "actualBranches": 9,
-      "completedBranches": 9,
+      "actualBranches": 10,
+      "completedBranches": 10,
       "branchCompletionPct": 100,
-      "totalWords": 1862,
-      "avgWordsPerBranch": 207,
-      "totalBranchEntities": 2459,
-      "totalCitations": 18,
-      "provenanceSourcesCount": 9
+      "totalWords": 2350,
+      "avgWordsPerBranch": 235,
+      "totalBranchEntities": 2461,
+      "totalCitations": 19,
+      "provenanceSourcesCount": 10
     },
     {
       "domainId": "dom-transmission",
@@ -76,13 +76,13 @@
       "name": "Distribution, TDSPs & Smart Meters",
       "targetBranches": 4,
       "actualBranches": 12,
-      "completedBranches": 11,
+      "completedBranches": 12,
       "branchCompletionPct": 100,
-      "totalWords": 2503,
-      "avgWordsPerBranch": 209,
-      "totalBranchEntities": 34,
-      "totalCitations": 17,
-      "provenanceSourcesCount": 13
+      "totalWords": 2944,
+      "avgWordsPerBranch": 245,
+      "totalBranchEntities": 35,
+      "totalCitations": 18,
+      "provenanceSourcesCount": 14
     },
     {
       "domainId": "dom-der-vpp",
@@ -118,41 +118,41 @@
       "name": "Gas-Electric, Water & Cooling",
       "targetBranches": 4,
       "actualBranches": 15,
-      "completedBranches": 14,
+      "completedBranches": 15,
       "branchCompletionPct": 100,
-      "totalWords": 3401,
-      "avgWordsPerBranch": 227,
-      "totalBranchEntities": 28,
-      "totalCitations": 17,
-      "provenanceSourcesCount": 15
+      "totalWords": 3856,
+      "avgWordsPerBranch": 257,
+      "totalBranchEntities": 32,
+      "totalCitations": 19,
+      "provenanceSourcesCount": 16
     },
     {
       "domainId": "dom-geospatial",
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "targetBranches": 4,
-      "actualBranches": 6,
-      "completedBranches": 6,
+      "actualBranches": 7,
+      "completedBranches": 7,
       "branchCompletionPct": 100,
-      "totalWords": 1993,
-      "avgWordsPerBranch": 332,
-      "totalBranchEntities": 13,
-      "totalCitations": 8,
-      "provenanceSourcesCount": 5
+      "totalWords": 2428,
+      "avgWordsPerBranch": 347,
+      "totalBranchEntities": 15,
+      "totalCitations": 9,
+      "provenanceSourcesCount": 6
     },
     {
       "domainId": "dom-telemetry",
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "targetBranches": 4,
-      "actualBranches": 7,
-      "completedBranches": 7,
+      "actualBranches": 8,
+      "completedBranches": 8,
       "branchCompletionPct": 100,
-      "totalWords": 1812,
-      "avgWordsPerBranch": 259,
-      "totalBranchEntities": 19,
-      "totalCitations": 13,
-      "provenanceSourcesCount": 10
+      "totalWords": 2245,
+      "avgWordsPerBranch": 281,
+      "totalBranchEntities": 20,
+      "totalCitations": 14,
+      "provenanceSourcesCount": 11
     },
     {
       "domainId": "dom-resilience",
@@ -160,59 +160,69 @@
       "name": "Outages, GTCs & Resilience Replay",
       "targetBranches": 4,
       "actualBranches": 9,
-      "completedBranches": 8,
+      "completedBranches": 9,
       "branchCompletionPct": 100,
-      "totalWords": 2455,
-      "avgWordsPerBranch": 273,
-      "totalBranchEntities": 22,
-      "totalCitations": 12,
-      "provenanceSourcesCount": 8
+      "totalWords": 2893,
+      "avgWordsPerBranch": 321,
+      "totalBranchEntities": 23,
+      "totalCitations": 13,
+      "provenanceSourcesCount": 9
     },
     {
       "domainId": "dom-tech-sim",
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "targetBranches": 4,
-      "actualBranches": 6,
-      "completedBranches": 6,
+      "actualBranches": 7,
+      "completedBranches": 7,
       "branchCompletionPct": 100,
-      "totalWords": 1664,
-      "avgWordsPerBranch": 277,
-      "totalBranchEntities": 31,
-      "totalCitations": 7,
-      "provenanceSourcesCount": 9
+      "totalWords": 2083,
+      "avgWordsPerBranch": 298,
+      "totalBranchEntities": 32,
+      "totalCitations": 8,
+      "provenanceSourcesCount": 10
     }
   ],
   "provenanceDiversity": {
     "byTier": {
-      "live_open_api": 6,
-      "regulatory_filing": 67,
-      "public_portal_gis": 63,
+      "live_open_api": 7,
+      "regulatory_filing": 70,
+      "public_portal_gis": 67,
       "proprietary_ceii": 2
     },
     "keyInstitutionalDomains": {
-      "ercot.com": 20,
+      "ercot.com": 23,
       "puc.texas.gov": 7,
-      "eia.gov": 4,
+      "eia.gov": 5,
       "usgs.gov": 2,
       "ferc.gov": 2,
       "nerc.com": 0,
       "rrc.texas.gov": 4,
       "tceq.texas.gov": 1,
       "sec.gov / investor IR": 6,
-      "energy.gov / regulations.gov / .gov": 38,
-      "tamu.edu / utexas.edu / .edu": 5,
+      "energy.gov / regulations.gov / .gov": 40,
+      "tamu.edu / utexas.edu / .edu": 6,
       "potomaceconomics / epri / ieee": 2
     },
     "topHostnames": [
       {
         "hostname": "ercot.com",
-        "count": 19,
+        "count": 22,
         "publishers": [
           "ERCOT",
           "ERCOT / PUCT",
           "ERCOT System Planning",
           "ERCOT / PUCT Project No. 55718 & 55999"
+        ]
+      },
+      {
+        "hostname": "eia.gov",
+        "count": 5,
+        "publishers": [
+          "U.S. EIA",
+          "U.S. Energy Information Administration (EIA)",
+          "U.S. Department of Energy / FERC / EIA Texas Energy Profile",
+          "U.S. Energy Information Administration"
         ]
       },
       {
@@ -226,12 +236,13 @@
         ]
       },
       {
-        "hostname": "eia.gov",
+        "hostname": "electricgrids.engr.tamu.edu",
         "count": 4,
         "publishers": [
-          "U.S. EIA",
-          "U.S. Energy Information Administration (EIA)",
-          "U.S. Department of Energy / FERC / EIA Texas Energy Profile"
+          "Texas A&M University",
+          "Texas A&M University / NREL / EPRI",
+          "dt-texas Reliability & Simulation Lab",
+          "Texas A&M Electric Grid Test Case Repository / DOE HELICS / NREL"
         ]
       },
       {
@@ -261,15 +272,6 @@
           "U.S. SEC EDGAR / Oncor / CenterPoint Energy",
           "enCore Energy Corp (SEC Form 10-Q / 10-K)",
           "CenterPoint Energy Inc. (SEC Form 10-K)"
-        ]
-      },
-      {
-        "hostname": "electricgrids.engr.tamu.edu",
-        "count": 3,
-        "publishers": [
-          "Texas A&M University",
-          "Texas A&M University / NREL / EPRI",
-          "dt-texas Reliability & Simulation Lab"
         ]
       },
       {
@@ -395,6 +397,13 @@
         ]
       },
       {
+        "hostname": "1pointfive.com",
+        "count": 1,
+        "publishers": [
+          "1PointFive (Oxy) / BlackRock / Solar Builder / Energy Solutions"
+        ]
+      },
+      {
         "hostname": "aeptransmission.com",
         "count": 1,
         "publishers": [
@@ -406,13 +415,6 @@
         "count": 1,
         "publishers": [
           "NOAA / NWS"
-        ]
-      },
-      {
-        "hostname": "barrioenergy.com",
-        "count": 1,
-        "publishers": [
-          "Barrio Energy / City of Denton / PUC Interchange"
         ]
       }
     ],
@@ -525,10 +527,10 @@
     ]
   },
   "geospatialAndFkQualityGates": {
-    "fixedAssetsCount": 7958,
+    "fixedAssetsCount": 7959,
     "corridorsCount": 5033,
-    "derAndLoadsCount": 101,
-    "imageryViewsCount": 7958,
+    "derAndLoadsCount": 102,
+    "imageryViewsCount": 7959,
     "nullCoordinatesCount": 0,
     "outOfTexasBoundsCount": 0,
     "brokenAssetSourceOrBranchFk": 0,

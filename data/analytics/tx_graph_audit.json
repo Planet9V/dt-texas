@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T04:41:37.874Z",
+  "generatedAt": "2026-12-18T08:05:16.496Z",
   "rawCorridorGraph": {
-    "totalAssetNodes": 7958,
-    "substationAndDcTieNodes": 6216,
+    "totalAssetNodes": 7959,
+    "substationAndDcTieNodes": 6217,
     "totalCorridors": 5033,
     "fullyLinkedCorridors": 5032,
     "partiallyUnlinkedCorridors": 1,
     "nonSingletonComponentsCount": 69,
-    "isolatedSingletonsCount": 4410,
+    "isolatedSingletonsCount": 4411,
     "largestComponentNodeCount": 3312,
     "largestComponentEdgeCount": 4552,
     "largestComponentShareOfLinkedNodesPct": 93.35,
@@ -286,11 +286,11 @@
     ]
   },
   "yardBridgedSubstationGraph": {
-    "substationAndDcTieCount": 6216,
+    "substationAndDcTieCount": 6217,
     "colocated250mYardBridgesAdded": 2115,
     "nonSingletonComponentsCount": 210,
     "largestComponentNodeCount": 4588,
-    "largestComponentPctOfSubstations": 73.81,
+    "largestComponentPctOfSubstations": 73.8,
     "topComponents": [
       {
         "componentIndex": 1,
@@ -691,12 +691,12 @@
     }
   ],
   "derAndLoadLinkage": {
-    "totalDerAndLoads": 101,
-    "linkedCount": 101,
+    "totalDerAndLoads": 102,
+    "linkedCount": 102,
     "unlinkedCount": 0,
     "invalidFkCount": 0,
     "linkCoveragePct": 100,
-    "totalLinkedMw": 62730
+    "totalLinkedMw": 62895
   },
   "residualGaps": {
     "unlinkedCorridors": [

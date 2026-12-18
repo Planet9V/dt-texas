@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T04:41:37.536Z",
+  "generatedAt": "2026-12-18T08:05:16.095Z",
   "totals": {
-    "fixedAssets": 7958,
+    "fixedAssets": 7959,
     "corridors": 5033,
-    "derAndLoads": 101,
+    "derAndLoads": 102,
     "totalGenerationMw": 372583.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 54413,
+    "totalAiLflMw": 54578,
     "coveredCounties": 254
   },
   "zones": [
@@ -135,8 +135,8 @@
     {
       "zone": "WEST",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1508,
-      "substationCount": 1104,
+      "fixedAssetsCount": 1509,
+      "substationCount": 1105,
       "dcTieCount": 1,
       "gasHubCount": 1,
       "generatorFacilitiesCount": 402,
@@ -159,8 +159,8 @@
           "mw": 8595.9
         },
         "substation": {
-          "count": 1104,
-          "mw": 7500
+          "count": 1105,
+          "mw": 7919
         },
         "gas_hub": {
           "count": 1,
@@ -186,10 +186,10 @@
       "corridorCount": 560,
       "corridorTotalMva": 237900,
       "corridorTotalKm": 14514.63,
-      "derAndLflCount": 13,
-      "derAndLflMw": 18037,
-      "aiDatacenterLflMw": 18037,
-      "flexibleCurtailableMw": 2875
+      "derAndLflCount": 14,
+      "derAndLflMw": 18202,
+      "aiDatacenterLflMw": 18202,
+      "flexibleCurtailableMw": 2920
     },
     {
       "zone": "SOUTH",

@@ -61,6 +61,9 @@ import { SubHourlyFrequencyLab } from './SubHourlyFrequencyLab.tsx';
 import { TransformerAssetHealthLab } from './TransformerAssetHealthLab.tsx';
 import { SeasonalDispatchAndDuckCurveLab } from './SeasonalDispatchAndDuckCurveLab.tsx';
 import { DcPowerFlowAndN1Lab } from './DcPowerFlowAndN1Lab.tsx';
+import { BessRtcRevenueAndSocLab } from './BessRtcRevenueAndSocLab.tsx';
+import { GasPipelineAndNuclearH2Lab } from './GasPipelineAndNuclearH2Lab.tsx';
+import { Permian765KvAndBlackStartLab } from './Permian765KvAndBlackStartLab.tsx';
 import { generateTexasStressAuditBundle } from '../utils/texasScenarioStressReportExporter.ts';
 
 export interface LiveErcotData {
@@ -381,7 +384,10 @@ export type ResilienceLabTab =
   | 'subhourly-freq'
   | 'lpt-health'
   | 'duck-curve'
-  | 'dc-powerflow';
+  | 'dc-powerflow'
+  | 'bess-rtcb'
+  | 'gas-nuclear-h2'
+  | 'permian-blackstart';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -477,6 +483,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'blackstart', label: 'Inertia, SCR & Black-Start', icon: Zap },
         { id: 'subhourly-freq', label: '0.1s Sub-Hourly Frequency', icon: Activity },
         { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
+        { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
       ],
     },
     {
@@ -486,6 +493,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'lpt-health', label: 'LPT Asset Health & DGA', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
+        { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
       ],
     },
     {
@@ -494,6 +502,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
         { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
+        { id: 'bess-rtcb', label: 'BESS & RTC+B Arbitrage', icon: BatteryCharging },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
       ],
@@ -528,7 +537,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
           <div className="max-w-3xl">
             <div className="text-[11px] font-mono uppercase text-orange-400 flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5" />
-              TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — 16 SPECIALIZED ENGINEERING &amp; RESILIENCE LABS
+              TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — 20 SPECIALIZED ENGINEERING &amp; RESILIENCE LABS
             </div>
             <h2 className="text-xl font-bold text-white mt-1" style={{ fontFamily: 'var(--font-display)' }}>
               ERCOT Resilience, Fault Tree Analysis &amp; Multi-Sector Simulation Lab
@@ -895,6 +904,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       )}
 
       {labTab === 'duck-curve' && <SeasonalDispatchAndDuckCurveLab />}
+
+      {labTab === 'bess-rtcb' && <BessRtcRevenueAndSocLab />}
+
+      {labTab === 'gas-nuclear-h2' && <GasPipelineAndNuclearH2Lab />}
+
+      {labTab === 'permian-blackstart' && <Permian765KvAndBlackStartLab />}
 
       {labTab === 'dc-powerflow' && (
         <DcPowerFlowAndN1Lab

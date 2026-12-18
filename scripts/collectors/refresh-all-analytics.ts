@@ -34,6 +34,10 @@ import { runTdspAndAmiLoadAudit } from './tx-tdsp-and-ami-load-audit.ts';
 import { runQualityAndProvenanceAudit } from './tx-quality-and-provenance-audit.ts';
 import { runLflCountyConcentrationAudit } from './tx-ercot-lfl-county-concentration.ts';
 import { runLayeredKmlExporter } from './tx-layered-kml-exporter.ts';
+import { runBessAndRenewableCurtailmentAudit } from './tx-bess-and-renewable-curtailment-audit.ts';
+import { runGasWaterNexusAudit } from './tx-gas-water-nexus-audit.ts';
+import { runQueueDropoutAndTefAudit } from './tx-ercot-queue-dropout-and-tef-audit.ts';
+import { runTransmissionBottleneckAndGtcAudit } from './tx-transmission-bottleneck-and-gtc-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -192,6 +196,42 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const m = runLayeredKmlExporter();
       return `${m.totalLayers} layers, ${m.totalPlacemarksAcrossLayers} placemarks, valid=${m.allValidKmlEnvelopes}`;
+    },
+  },
+  {
+    key: 'curtailment-bess',
+    label: 'Wind/Solar Curtailment & BESS Saturation',
+    outputArtifact: 'data/analytics/tx_curtailment_and_bess_audit.json',
+    run: () => {
+      const r = runBessAndRenewableCurtailmentAudit();
+      return `W+S=${r.statewideTotals.operationalWindSolarMw.toLocaleString()}MW vs BESS=${r.statewideTotals.operationalBessMw.toLocaleString()}MW (${r.statewideTotals.bessToRenewableMwPct}%), curtailed=${r.statewideTotals.estimatedAnnualCurtailedGwh.toLocaleString()}GWh/yr`;
+    },
+  },
+  {
+    key: 'gas-water-nexus',
+    label: 'Gas-Electric & Cooling-Water Basin Nexus',
+    outputArtifact: 'data/analytics/tx_gas_water_nexus_audit.json',
+    run: () => {
+      const r = runGasWaterNexusAudit();
+      return `${r.statewideTotals.totalThermalNuclearFacilities} thermal plants, drought=${r.statewideTotals.droughtDerateRiskMw.toLocaleString()}MW, freezeOff=${r.statewideTotals.freezeOffExposureMw.toLocaleString()}MW, AI water=${r.statewideTotals.estimatedTotalAiWaterMgalYr.toLocaleString()}Mgal/yr`;
+    },
+  },
+  {
+    key: 'queue-tef',
+    label: 'Queue Attrition, TxEF & SB 6 Security Audit',
+    outputArtifact: 'data/analytics/tx_queue_and_tef_audit.json',
+    run: () => {
+      const r = runQueueDropoutAndTefAudit();
+      return `pipeline=${r.generationQueueSummary.totalPipelineMw.toLocaleString()}MW (attrition ${r.generationQueueSummary.overallPipelineAttritionPct}%), TxEF=${r.txefAudit.totalTxefMw.toLocaleString()}MW, LPT backlog=${r.ehvTransformerSupplyBacklog.totalEhvTransformerBacklogMva.toLocaleString()}MVA`;
+    },
+  },
+  {
+    key: 'transmission-gtc',
+    label: 'Transmission Bottleneck & GTC Interfaces',
+    outputArtifact: 'data/analytics/tx_transmission_gtc_audit.json',
+    run: () => {
+      const r = runTransmissionBottleneckAndGtcAudit();
+      return `${r.networkTotals.electricCorridorsAudited} corridors, radial=${r.networkTotals.statewideRadialSpurSharePct}%, ${r.networkTotals.interZoneInterfacesCount} inter-zone pairs, ${r.canonicalGtcInterfaces.length} GTCs`;
     },
   },
   {

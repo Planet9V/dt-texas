@@ -310,7 +310,7 @@ name,bus,carrier,p_nom,max_hours,efficiency_store,efficiency_dispatch,marginal_c
 "store-eia-69253-bess-uc","bus-hifld-sub-300136",bess,10,2.00,0.92,0.92,18
 "store-eia-69255-bess","bus-hifld-sub-307990",bess,200,1.00,0.92,0.92,18
 "store-eia-69277-bess-uc","bus-hifld-sub-306136",bess,150,2.00,0.92,0.92,18
-"store-eia-69286-bess","bus-hifld-sub-303802",bess,125,2.00,0.92,0.92,18
+"store-eia-69286-bess","bus-tx-sub-blu-lacy-765",bess,125,2.00,0.92,0.92,18
 "store-eia-69295-bess-uc","bus-hifld-sub-307924",bess,235.9,2.00,0.92,0.92,18
 "store-eia-69296-bess","bus-hifld-sub-310195",bess,10,2.51,0.92,0.92,18
 "store-eia-69297-bess","bus-eia-64804-natural_gas",bess,10,2.51,0.92,0.92,18

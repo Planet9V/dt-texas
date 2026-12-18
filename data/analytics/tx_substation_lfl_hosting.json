@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T04:41:39.499Z",
+  "generatedAt": "2026-12-18T08:05:18.489Z",
   "summary": {
-    "evaluatedSubstationsGe138Kv": 5003,
+    "evaluatedSubstationsGe138Kv": 5004,
     "avgEstimatedHostingHeadroomMw": 744,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
-        "substationsCount": 866,
+        "substationsCount": 867,
         "avgHeadroomMw": 15,
         "maxHeadroomMw": 2088,
         "gtcPenaltyMw": 1460
@@ -2626,8 +2626,8 @@
       "nearbyGenCount25Km": 16,
       "dispatchableGen25KmMw": 1762.1,
       "renewableGen25KmMw": 979.8,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 2720,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 2885,
       "gtcPenaltyMw": 2635,
       "activeZoneConstraints": [
         "con-gtc-west-export",
@@ -2638,7 +2638,7 @@
         "con-ercot-west-lmp-bifurcation"
       ],
       "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 408,
+      "lflHostingScore": 383.2,
       "gfmBessSitingScore": 5456.9
     },
     {
@@ -3417,8 +3417,8 @@
       "nearbyGenCount25Km": 24,
       "dispatchableGen25KmMw": 1781,
       "renewableGen25KmMw": 1496.2,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 2720,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 2885,
       "gtcPenaltyMw": 1460,
       "activeZoneConstraints": [
         "con-gtc-west-export",
@@ -3429,7 +3429,7 @@
         "con-ercot-west-lmp-bifurcation"
       ],
       "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 430.5,
+      "lflHostingScore": 405.7,
       "gfmBessSitingScore": 4027.7
     }
   ],

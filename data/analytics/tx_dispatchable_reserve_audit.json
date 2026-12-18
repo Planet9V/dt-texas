@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:41:39.991Z",
+  "generatedAt": "2026-12-18T08:05:19.049Z",
   "statewideTotals": {
     "totalGenerationFacilities": 1735,
     "operationalFirmMw": 137621.5,
@@ -134,7 +134,7 @@
       "zone": "WEST",
       "tdspBaselineLoadMw": 10400,
       "energizedAndActiveLflMw": 5532,
-      "queuedLflMw": 12505,
+      "queuedLflMw": 12670,
       "estimatedPeakLoadMw": 11783,
       "operationalFirmMw": 3518.2,
       "operationalIbrMw": 49301,

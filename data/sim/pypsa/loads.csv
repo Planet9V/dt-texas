@@ -6,6 +6,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-dc-aws-comanche","bus-tx-nuc-comanche",1200,1200,ai_cluster
 "load-dc-aws-delvalle-austin","bus-hifld-sub-300027",450,45,ai_datacenter
 "load-dc-bastrop-spacex-edgeconnex","bus-hifld-sub-302193",750,100,ai_datacenter
+"load-dc-centerpoint-houston-12gw","bus-hifld-sub-300005",3500,525,ai_datacenter
 "load-dc-compass-redoak","bus-tx-sub-venus",360,45,hyperscale_dc
 "load-dc-crow-stemmons-dallas","bus-hifld-sub-300074",245,25,ai_datacenter
 "load-dc-crusoe-abilene-p2","bus-tx-sub-morgancreek",900,150,ai_cluster
@@ -47,6 +48,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-der-solar-dsm-austin-dfw","bus-hifld-sub-300028",485,120,rooftop_solar_vpp
 "load-ev-bucees-wharton","bus-tx-gas-waparish",6,2,ev_hub
 "load-ev-capmetro-solar-depot","bus-hifld-sub-300027",18,12,ev_hub
+"load-ev-dallas-robotaxi-nevi","bus-hifld-sub-300074",85,25,ev_fleet
 "load-ev-giga-megacharger","bus-tx-sub-kendall",48,18,ev_hub
 "load-ev-roysecity-i30","bus-tx-sub-venus",5,1,ev_hub
 "load-ind-aws-eagle-boling-wharton","bus-hifld-sub-302284",600,60,ai_datacenter
@@ -75,6 +77,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-riogrande-lng-brownsville","bus-hifld-sub-300296",480,40,industrial_load
 "load-ind-samsung-taylor","bus-tx-sub-taylor-muscovy",580,45,industrial_load
 "load-ind-smackover-franklin","bus-hifld-sub-301757",110,20,industrial_load
+"load-ind-stratos-phase2-thermal","bus-hifld-sub-300550",165,45,industrial_load
 "load-ind-texascity-tnmp-petrochem","bus-hifld-sub-300541",620,145,industrial_load
 "load-ind-ti-sherman-smfab","bus-tx-gas-rayburn2",480,20,industrial_load
 "load-ind-tsmc-brazos","bus-hifld-sub-300915",650,30,industrial_load

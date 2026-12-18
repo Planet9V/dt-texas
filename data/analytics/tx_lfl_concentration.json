@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T04:41:40.320Z",
+  "generatedAt": "2026-12-18T08:05:19.416Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithLflCount": 44,
-    "totalLflProjects": 75,
-    "totalLflMw": 54413,
+    "totalLflProjects": 76,
+    "totalLflMw": 54578,
     "activeEnergizedLflMw": 15451,
-    "queuedOrConstructionLflMw": 38962,
+    "queuedOrConstructionLflMw": 39127,
     "aiHyperscaleMw": 37815,
-    "industrialCryptoMw": 16598,
-    "flexibleCurtailableMw": 10570,
+    "industrialCryptoMw": 16763,
+    "flexibleCurtailableMw": 10615,
     "curtailableSharePct": 19.4,
     "criticalConcentrationCountiesCount": 12,
     "highConcentrationCountiesCount": 18,
@@ -34,11 +34,11 @@
       },
       "WEST": {
         "countiesWithLfl": 8,
-        "lflProjectsCount": 13,
-        "totalLflMw": 18037,
+        "lflProjectsCount": 14,
+        "totalLflMw": 18202,
         "activeEnergizedLflMw": 5532,
-        "queuedOrConstructionLflMw": 12505,
-        "flexibleCurtailableMw": 2875
+        "queuedOrConstructionLflMw": 12670,
+        "flexibleCurtailableMw": 2920
       },
       "SOUTH": {
         "countiesWithLfl": 12,
@@ -244,6 +244,51 @@
     },
     {
       "rank": 5,
+      "county": "Ector",
+      "primaryZone": "WEST",
+      "lflProjectsCount": 3,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 2885,
+      "totalLflMw": 2885,
+      "aiHyperscaleOnlyMw": 2500,
+      "industrialCryptoLflMw": 385,
+      "flexibleCurtailableMw": 355,
+      "curtailableSharePct": 12.3,
+      "substationsGe138KvCount": 63,
+      "substations345KvPlusCount": 13,
+      "linkedCorridorsCount": 65,
+      "linkedCorridorMva": 32260,
+      "localOperationalGenMw": 3814.6,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.26,
+      "saturationRiskCorridorsCount": 2,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-microsoft-chevron-permian",
+          "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
+          "loadType": "ai_datacenter",
+          "mw": 2500,
+          "queueStatus": "planned"
+        },
+        {
+          "id": "load-ind-oxy-stratos-dac",
+          "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+          "loadType": "industrial_load",
+          "mw": 220,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-ind-stratos-phase2-thermal",
+          "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+          "loadType": "industrial_load",
+          "mw": 165,
+          "queueStatus": "under_construction"
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "county": "Shackelford",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -276,44 +321,6 @@
           "name": "Vantage Data Centers Frontier Mega-Campus (1.4 GW IT / 2.0 GW Gross, Shackelford Co.)",
           "loadType": "ai_cluster",
           "mw": 1400,
-          "queueStatus": "under_construction"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "county": "Ector",
-      "primaryZone": "WEST",
-      "lflProjectsCount": 2,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 2720,
-      "totalLflMw": 2720,
-      "aiHyperscaleOnlyMw": 2500,
-      "industrialCryptoLflMw": 220,
-      "flexibleCurtailableMw": 310,
-      "curtailableSharePct": 11.4,
-      "substationsGe138KvCount": 62,
-      "substations345KvPlusCount": 12,
-      "linkedCorridorsCount": 65,
-      "linkedCorridorMva": 32260,
-      "localOperationalGenMw": 3814.6,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.24,
-      "saturationRiskCorridorsCount": 2,
-      "saturationTier": "CRITICAL_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-microsoft-chevron-permian",
-          "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-          "loadType": "ai_datacenter",
-          "mw": 2500,
-          "queueStatus": "planned"
-        },
-        {
-          "id": "load-ind-oxy-stratos-dac",
-          "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
-          "loadType": "industrial_load",
-          "mw": 220,
           "queueStatus": "under_construction"
         }
       ]
@@ -1196,6 +1203,51 @@
     },
     {
       "rank": 5,
+      "county": "Ector",
+      "primaryZone": "WEST",
+      "lflProjectsCount": 3,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 2885,
+      "totalLflMw": 2885,
+      "aiHyperscaleOnlyMw": 2500,
+      "industrialCryptoLflMw": 385,
+      "flexibleCurtailableMw": 355,
+      "curtailableSharePct": 12.3,
+      "substationsGe138KvCount": 63,
+      "substations345KvPlusCount": 13,
+      "linkedCorridorsCount": 65,
+      "linkedCorridorMva": 32260,
+      "localOperationalGenMw": 3814.6,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.26,
+      "saturationRiskCorridorsCount": 2,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-microsoft-chevron-permian",
+          "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
+          "loadType": "ai_datacenter",
+          "mw": 2500,
+          "queueStatus": "planned"
+        },
+        {
+          "id": "load-ind-oxy-stratos-dac",
+          "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+          "loadType": "industrial_load",
+          "mw": 220,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-ind-stratos-phase2-thermal",
+          "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+          "loadType": "industrial_load",
+          "mw": 165,
+          "queueStatus": "under_construction"
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "county": "Shackelford",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -1228,44 +1280,6 @@
           "name": "Vantage Data Centers Frontier Mega-Campus (1.4 GW IT / 2.0 GW Gross, Shackelford Co.)",
           "loadType": "ai_cluster",
           "mw": 1400,
-          "queueStatus": "under_construction"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "county": "Ector",
-      "primaryZone": "WEST",
-      "lflProjectsCount": 2,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 2720,
-      "totalLflMw": 2720,
-      "aiHyperscaleOnlyMw": 2500,
-      "industrialCryptoLflMw": 220,
-      "flexibleCurtailableMw": 310,
-      "curtailableSharePct": 11.4,
-      "substationsGe138KvCount": 62,
-      "substations345KvPlusCount": 12,
-      "linkedCorridorsCount": 65,
-      "linkedCorridorMva": 32260,
-      "localOperationalGenMw": 3814.6,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.24,
-      "saturationRiskCorridorsCount": 2,
-      "saturationTier": "CRITICAL_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-microsoft-chevron-permian",
-          "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-          "loadType": "ai_datacenter",
-          "mw": 2500,
-          "queueStatus": "planned"
-        },
-        {
-          "id": "load-ind-oxy-stratos-dac",
-          "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
-          "loadType": "industrial_load",
-          "mw": 220,
           "queueStatus": "under_construction"
         }
       ]

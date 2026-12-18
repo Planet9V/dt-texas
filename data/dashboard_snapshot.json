@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T08:02:28.666Z",
+  "generatedAt": "2026-12-18T08:09:25.275Z",
   "kpis": {
-    "totalWords": 34561,
-    "completedBranches": 124,
-    "totalBranches": 124,
-    "canonicalEntities": 21345,
+    "totalWords": 36336,
+    "completedBranches": 128,
+    "totalBranches": 132,
+    "canonicalEntities": 21355,
     "tableCount": 10,
-    "liveWebCitations": 142,
-    "uniqueUrls": 135,
+    "liveWebCitations": 146,
+    "uniqueUrls": 137,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 80,
@@ -18,7 +18,7 @@
     "generationCount": 1716,
     "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 53
+    "cascadeArcsCount": 56
   },
   "coverageByDomain": [
     {
@@ -54,10 +54,10 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 1862,
-      "entities": 2459,
-      "citations": 9,
-      "completedBranches": 9,
+      "words": 2350,
+      "entities": 2461,
+      "citations": 10,
+      "completedBranches": 10,
       "targetBranches": 4,
       "targetEntities": 60,
       "completionPct": 100,
@@ -138,10 +138,10 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 1993,
-      "entities": 13,
-      "citations": 5,
-      "completedBranches": 6,
+      "words": 2428,
+      "entities": 15,
+      "citations": 6,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -152,10 +152,10 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 1812,
-      "entities": 19,
-      "citations": 10,
-      "completedBranches": 7,
+      "words": 2245,
+      "entities": 20,
+      "citations": 11,
+      "completedBranches": 8,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -180,10 +180,10 @@
       "code": "D12",
       "name": "Tech Stack, Vendors & Sim Bridges",
       "shortName": "Tech & Simulation",
-      "words": 1664,
-      "entities": 31,
-      "citations": 9,
-      "completedBranches": 6,
+      "words": 2083,
+      "entities": 32,
+      "citations": 10,
+      "completedBranches": 7,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -209,7 +209,7 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 142
+      "count": 146
     },
     {
       "table": "der_and_loads",
@@ -219,12 +219,12 @@
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 77
+      "count": 80
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 53
+      "count": 56
     },
     {
       "table": "telemetry_streams",
@@ -539,40 +539,108 @@
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
+    },
+    {
+      "wave": 34,
+      "label": "Wave 34",
+      "words": 1775,
+      "entities": 6,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 35,
+      "label": "Wave 35",
+      "words": 0,
+      "entities": 0,
+      "citations": 0,
+      "completedBranches": 0,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 3,
-      "count": 6,
+      "pct": 4,
+      "count": 7,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 37,
-      "count": 65,
+      "count": 67,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 40,
-      "count": 69,
+      "pct": 39,
+      "count": 70,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 20,
-      "count": 34,
+      "count": 35,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [],
+  "nextRecommendedGaps": [
+    {
+      "branchId": "custom_1797581365196",
+      "code": "C35.39",
+      "title": "NERC CIP-014-4 Physical Security Risk Assessments (R1/R2) & ERCOT Annual Black-Start Drills (EOP-005)",
+      "domainName": "Outages, GTCs & Resilience Replay",
+      "wave": 35,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 35 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797581364990",
+      "code": "C35.65",
+      "title": "Freeport LNG 675 MW Electric-Drive Compression, 46-Month TX Large-Load Queue & Custom EHV Transformer Transport",
+      "domainName": "Data Centers & Large Flexible Loads",
+      "wave": 35,
+      "targetTable": "der_and_loads",
+      "reason": "Queued for Wave 35 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797581364875",
+      "code": "C35.90",
+      "title": "Smart Meter Texas (SMT) 15-Min Portal, Green Button Connect vs. Download My Data & ESI ID API",
+      "domainName": "Distribution, TDSPs & Smart Meters",
+      "wave": 35,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 35 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797581365094",
+      "code": "C35.94",
+      "title": "ERCOT Firm Fuel Supply Service (FFSS, Docket 56000 / NPRR 1169/1275/1281) & Oncor Set 1/2 $2.363B (25RPG040/042)",
+      "domainName": "Grid Governance, ERCOT & OSINT",
+      "wave": 35,
+      "targetTable": "infra_constraints",
+      "reason": "Queued for Wave 35 automated 2-hour collector"
+    }
+  ],
   "waveRuns": [
+    {
+      "id": "run-w34-1797581072950",
+      "waveNumber": 34,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:04:30.477Z",
+      "completedAt": "2026-12-18T08:04:32.949Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1775,
+      "entitiesAdded": 6,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 34 core twin gap-fill (128/128 branches): NOGRR 245 repowering & hail-stow trackers, TxGIO/StratMap LiDAR + NAIP + 6-inch imagery fusion, EIA-930 seam reconciliation, and open-source co-simulation stack (HELICS/TAMU/MATPOWER/OpenDSS/PyPSA-USA)."
+    },
     {
       "id": "run-w33-1797580948612",
       "waveNumber": 33,
@@ -949,19 +1017,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 8 OSINT & Engineering Deep-Dive: Major Genco/TDSP SEC 10-K Capex OSINT (b8_1), EHV Substation & Switchyard Visual Classification Taxonomy (b8_2), Open Power System Simulation Bridges [TAMU ACTIVSg2000, PyPSA-USA, OpenDSS] (b8_3), and Multi-Hazard Weather Replay [Smokehouse Creek 2024, Uri 2021, Beryl 2024, Summer 2023] (b8_4)."
-    },
-    {
-      "id": "run-w7-1797564168412",
-      "waveNumber": 7,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:22:48.010Z",
-      "completedAt": "2026-12-18T03:22:48.412Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1470,
-      "entitiesAdded": 12,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 7 OSINT & Engineering Deep-Dive: PUCT Texas Energy Fund (TxEF) specific site builds, counties & OEMs (b7_1), ERCOT 765 kV STEP super-grid corridors & autotransformers (b7_2), TxDOT NEVI Phase 1/2 EV fast-charging & Buc-ee's/Tesla hubs (b7_3), and Texas Grid Tech Stack vendors & IEEE standards (b7_4)."
     }
   ]
 }

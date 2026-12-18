@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T04:41:39.193Z",
+  "generatedAt": "2026-12-18T08:05:18.104Z",
   "summary": {
     "totalGenerationAssets": 1733,
     "totalGenerationMw": 370535.05,
-    "ehvHubsCount": 730,
+    "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 75,
+    "aiLflTargetsCount": 76,
     "medianDistTo345KvKm": 11.39,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 328,
-    "within15KmOfAiLflMw": 76574.4
+    "within15KmOfAiLflCount": 332,
+    "within15KmOfAiLflMw": 76975.8
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -5635,11 +5635,11 @@
         "distKm": 190.41
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 127.33
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 115.51
       },
       "ehvRemoteOver30Km": false
     },
@@ -6708,11 +6708,11 @@
         "distKm": 190.58
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 127.57
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 115.73
       },
       "ehvRemoteOver30Km": false
     },
@@ -7462,11 +7462,11 @@
         "distKm": 97.95
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 28.19
+        "demandMw": 165,
+        "distKm": 16.74
       },
       "ehvRemoteOver30Km": false
     },
@@ -7491,11 +7491,11 @@
         "distKm": 101.58
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 30.34
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 20.22
       },
       "ehvRemoteOver30Km": false
     },
@@ -8535,11 +8535,11 @@
         "distKm": 95.19
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 25.97
+        "demandMw": 165,
+        "distKm": 14.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -9869,11 +9869,11 @@
         "distKm": 115.54
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 60.64
+        "demandMw": 165,
+        "distKm": 47.82
       },
       "ehvRemoteOver30Km": false
     },
@@ -10333,11 +10333,11 @@
         "distKm": 113.7
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 57.99
+        "demandMw": 165,
+        "distKm": 45.16
       },
       "ehvRemoteOver30Km": false
     },
@@ -10594,11 +10594,11 @@
         "distKm": 196.3
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 132.01
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 120.67
       },
       "ehvRemoteOver30Km": false
     },
@@ -12740,11 +12740,11 @@
         "distKm": 111.67
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 58.65
+        "demandMw": 165,
+        "distKm": 45.88
       },
       "ehvRemoteOver30Km": false
     },
@@ -12885,11 +12885,11 @@
         "distKm": 64.03
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 32.22
+        "demandMw": 165,
+        "distKm": 28.27
       },
       "ehvRemoteOver30Km": false
     },
@@ -13030,11 +13030,11 @@
         "distKm": 64.52
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 32.81
+        "demandMw": 165,
+        "distKm": 28.56
       },
       "ehvRemoteOver30Km": false
     },
@@ -13204,11 +13204,11 @@
         "distKm": 112.31
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 57.07
+        "demandMw": 165,
+        "distKm": 44.25
       },
       "ehvRemoteOver30Km": false
     },
@@ -15959,11 +15959,11 @@
         "distKm": 119.3
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 70.2
+        "demandMw": 165,
+        "distKm": 57.47
       },
       "ehvRemoteOver30Km": false
     },
@@ -16655,11 +16655,11 @@
         "distKm": 207.1
       },
       "nearestAiLfl": {
-        "id": "load-ag-ogallala-irrigation",
-        "name": "Texas High Plains Ogallala Center-Pivot Irrigation Cluster (Hale / Lubbock Co.)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 320,
-        "distKm": 140.84
+        "demandMw": 165,
+        "distKm": 132.62
       },
       "ehvRemoteOver30Km": false
     },
@@ -24166,11 +24166,11 @@
         "distKm": 123.65
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 72.68
+        "demandMw": 165,
+        "distKm": 59.88
       },
       "ehvRemoteOver30Km": false
     },
@@ -24978,11 +24978,11 @@
         "distKm": 81.79
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 33.62
+        "demandMw": 165,
+        "distKm": 23.33
       },
       "ehvRemoteOver30Km": false
     },
@@ -30778,11 +30778,11 @@
         "distKm": 134.82
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 70.16
+        "demandMw": 165,
+        "distKm": 58.02
       },
       "ehvRemoteOver30Km": true
     },
@@ -31068,11 +31068,11 @@
         "distKm": 65.4
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 32.83
+        "demandMw": 165,
+        "distKm": 28.23
       },
       "ehvRemoteOver30Km": false
     },
@@ -31329,11 +31329,11 @@
         "distKm": 135.45
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 70.18
+        "demandMw": 165,
+        "distKm": 58.14
       },
       "ehvRemoteOver30Km": true
     },
@@ -36839,11 +36839,11 @@
         "distKm": 101.58
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 30.34
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 20.22
       },
       "ehvRemoteOver30Km": false
     },
@@ -37071,11 +37071,11 @@
         "distKm": 81.79
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 33.62
+        "demandMw": 165,
+        "distKm": 23.33
       },
       "ehvRemoteOver30Km": false
     },
@@ -37912,11 +37912,11 @@
         "distKm": 194.33
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 131.68
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 119.79
       },
       "ehvRemoteOver30Km": false
     },
@@ -38173,11 +38173,11 @@
         "distKm": 87.13
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 20.51
+        "demandMw": 165,
+        "distKm": 7.68
       },
       "ehvRemoteOver30Km": false
     },
@@ -38202,11 +38202,11 @@
         "distKm": 86.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 20.67
+        "demandMw": 165,
+        "distKm": 7.85
       },
       "ehvRemoteOver30Km": false
     },
@@ -44379,11 +44379,11 @@
         "distKm": 67.33
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 19.4
+        "demandMw": 165,
+        "distKm": 17.2
       },
       "ehvRemoteOver30Km": false
     },
@@ -44872,11 +44872,11 @@
         "distKm": 120.71
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 49.74
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 39.63
       },
       "ehvRemoteOver30Km": false
     },
@@ -45017,11 +45017,11 @@
         "distKm": 124.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 64.84
+        "demandMw": 165,
+        "distKm": 52.16
       },
       "ehvRemoteOver30Km": false
     },
@@ -45046,11 +45046,11 @@
         "distKm": 83.95
       },
       "nearestAiLfl": {
-        "id": "load-ind-oxy-stratos-dac",
-        "name": "Oxy / 1PointFive STRATOS Direct Air Capture Complex (Ector Co., 500k tpy CO2)",
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 18.3
+        "demandMw": 165,
+        "distKm": 5.7
       },
       "ehvRemoteOver30Km": false
     },
@@ -45249,11 +45249,11 @@
         "distKm": 126.28
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-chevron-permian",
-        "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 2500,
-        "distKm": 56.1
+        "id": "load-ind-stratos-phase2-thermal",
+        "name": "Stratos DAC Calciner Parasitic Thermal/Electric & Class VI Compression Expansion (Ector Co.)",
+        "loadType": "industrial_load",
+        "demandMw": 165,
+        "distKm": 45.6
       },
       "ehvRemoteOver30Km": false
     },

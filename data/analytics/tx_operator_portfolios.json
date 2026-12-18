@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T04:41:38.014Z",
-  "totalDistinctCanonicalOperators": 960,
+  "generatedAt": "2026-12-18T08:05:16.628Z",
+  "totalDistinctCanonicalOperators": 961,
   "unattributedGenericPool": {
     "assetCount": 4833,
     "generationMw": 28920.95,
@@ -17,9 +17,9 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 2319,
+      "totalEntities": 2320,
       "generationFacilities": 1,
-      "substationAndDcTieCount": 348,
+      "substationAndDcTieCount": 349,
       "corridorCount": 1949,
       "derAndLflCount": 21,
       "totalGenerationMw": 317,

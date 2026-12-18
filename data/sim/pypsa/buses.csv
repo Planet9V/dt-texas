@@ -6614,6 +6614,7 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-sub-ajo-345-ssr",345,AC,-97.78960,26.92720,US-TX,SOUTH
 "bus-tx-sub-alibates",345,AC,-101.67170,35.58200,US-TX,PANHANDLE
 "bus-tx-sub-bearkat",345,AC,-101.51200,31.84100,US-TX,WEST
+"bus-tx-sub-blu-lacy-765",765,AC,-97.79320,27.67450,US-TX,SOUTH
 "bus-tx-sub-childress-hyper-345",230,AC,-100.22700,34.41950,US-TX,PANHANDLE
 "bus-tx-sub-clearcrossing",345,AC,-99.73400,33.15180,US-TX,WEST
 "bus-tx-sub-cowpen",345,AC,-102.89270,31.59430,US-TX,WEST
@@ -6637,6 +6638,7 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-sub-silverleaf",345,AC,-103.09280,31.85760,US-TX,WEST
 "bus-tx-sub-solstice",765,AC,-102.87900,30.89200,US-TX,WEST
 "bus-tx-sub-stinnett-sps",115,AC,-101.44200,35.84000,US-TX,NON_ERCOT_SPP
+"bus-tx-sub-stratos-goldsmith-345",345,AC,-102.61200,31.95800,US-TX,WEST
 "bus-tx-sub-taylor-muscovy",345,AC,-97.43420,30.56650,US-TX,NORTH
 "bus-tx-sub-texascity-coastal",138,AC,-94.90160,29.38150,US-TX,HOUSTON
 "bus-tx-sub-tulecanyon",345,AC,-101.76850,34.53560,US-TX,PANHANDLE

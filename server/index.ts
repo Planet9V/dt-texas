@@ -475,6 +475,18 @@ async function startServer() {
   // 4o. County LFL & AI Data Center Concentration Audit (data/analytics/tx_lfl_concentration.json)
   app.get('/api/analytics/lfl-concentration', serveAnalyticsJson('tx_lfl_concentration.json', 'tx_lfl_concentration.json not generated yet'));
 
+  // 4p. Curtailment & BESS saturation audit (data/analytics/tx_curtailment_and_bess_audit.json)
+  app.get('/api/analytics/curtailment', serveAnalyticsJson('tx_curtailment_and_bess_audit.json', 'tx_curtailment_and_bess_audit.json not generated yet'));
+
+  // 4q. Gas-electric & cooling-water basin nexus audit (data/analytics/tx_gas_water_nexus_audit.json)
+  app.get('/api/analytics/gas-water', serveAnalyticsJson('tx_gas_water_nexus_audit.json', 'tx_gas_water_nexus_audit.json not generated yet'));
+
+  // 4r. Queue attrition, TxEF & LPT backlog audit (data/analytics/tx_queue_and_tef_audit.json)
+  app.get('/api/analytics/queue-tef', serveAnalyticsJson('tx_queue_and_tef_audit.json', 'tx_queue_and_tef_audit.json not generated yet'));
+
+  // 4s. Transmission bottleneck & GTC audit (data/analytics/tx_transmission_gtc_audit.json)
+  app.get('/api/analytics/transmission-gtc', serveAnalyticsJson('tx_transmission_gtc_audit.json', 'tx_transmission_gtc_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

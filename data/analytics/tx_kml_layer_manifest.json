@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T04:41:40.587Z",
+  "generatedAt": "2026-12-18T08:05:19.708Z",
   "totalLayers": 5,
-  "totalPlacemarksAcrossLayers": 5615,
-  "totalBytesAcrossLayers": 4993531,
+  "totalPlacemarksAcrossLayers": 5618,
+  "totalBytesAcrossLayers": 4996675,
   "allValidKmlEnvelopes": true,
   "layers": [
     {
@@ -48,14 +48,14 @@
       "filename": "layer_03_ehv_345kv_765kv_hvdc.kml",
       "relativePath": "data/geo/layer_03_ehv_345kv_765kv_hvdc.kml",
       "documentName": "TX Layer 03 — EHV >=230 kV Substations, 345/765 kV Lines & HVDC Ties",
-      "placemarkCount": 1522,
-      "pointCount": 872,
+      "placemarkCount": 1523,
+      "pointCount": 873,
       "lineStringCount": 650,
-      "bytes": 1305553,
-      "kilobytes": 1275,
+      "bytes": 1306646,
+      "kilobytes": 1276,
       "categoriesOrZonesSummary": {
         "dc_tie": 7,
-        "345kV_sub": 719,
+        "345kV_sub": 720,
         "230kV_sub": 139,
         "500kV_sub": 4,
         "765kV_sub": 3,
@@ -71,13 +71,13 @@
       "filename": "layer_04_datacenters_ai_lfl_der.kml",
       "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
       "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
-      "placemarkCount": 168,
-      "pointCount": 168,
+      "placemarkCount": 170,
+      "pointCount": 170,
       "lineStringCount": 0,
-      "bytes": 172183,
-      "kilobytes": 168.1,
+      "bytes": 174234,
+      "kilobytes": 170.2,
       "categoriesOrZonesSummary": {
-        "industrial_load": 29,
+        "industrial_load": 30,
         "ai_datacenter": 24,
         "ai_cluster": 6,
         "hyperscale_dc": 10,
@@ -92,7 +92,7 @@
         "ev_depot_v2g": 1,
         "ader_vpp": 6,
         "vpp_der": 2,
-        "linked_poi_substation": 67
+        "linked_poi_substation": 68
       },
       "validKmlEnvelope": true
     },

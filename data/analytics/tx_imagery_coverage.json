@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T04:41:39.850Z",
+  "generatedAt": "2026-12-18T08:05:18.902Z",
   "parity": {
-    "fixedAssetsCount": 7958,
-    "imageryViewsCount": 7958,
-    "derAndLoadsCount": 101,
+    "fixedAssetsCount": 7959,
+    "imageryViewsCount": 7959,
+    "derAndLoadsCount": 102,
     "corridorsCount": 5033,
     "missingImageryRows": 0,
     "orphanedImageryRows": 0,
     "cachedPngCount": 0,
     "verificationStatusBreakdown": {
-      "verified_coords": 7958
+      "verified_coords": 7959
     }
   },
   "urlAndCoordinateValidation": {
@@ -40,8 +40,8 @@
       "validUrlPct": 100
     },
     "WEST": {
-      "fixedAssets": 1508,
-      "imageryViews": 1508,
+      "fixedAssets": 1509,
+      "imageryViews": 1509,
       "cachedPngs": 0,
       "validUrlPct": 100
     },
@@ -76,13 +76,13 @@
   },
   "geoArtifactsParity": {
     "assetsGeojsonExists": true,
-    "assetsGeojsonTotal": 8059,
-    "assetsGeojsonFixedAssets": 7958,
-    "assetsGeojsonDerAndLoads": 101,
+    "assetsGeojsonTotal": 8061,
+    "assetsGeojsonFixedAssets": 7959,
+    "assetsGeojsonDerAndLoads": 102,
     "corridorsGeojsonExists": true,
     "corridorsGeojsonTotal": 5033,
     "kmlExists": true,
-    "kmlPlacemarksTotal": 13092,
+    "kmlPlacemarksTotal": 13094,
     "matchesSqliteAssets": true,
     "matchesSqliteCorridors": true,
     "matchesKmlTotal": true
@@ -1484,6 +1484,23 @@
     },
     {
       "rank": 83,
+      "id": "tx-sub-stratos-goldsmith-345",
+      "entityType": "fixed_asset",
+      "name": "Stratos DAC / Swift Air Solar 345 kV Ector County Coupling Hub",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "lat": 31.958,
+      "lon": -102.612,
+      "capacityOrDemandMw": 419,
+      "recommendedZoom": 16,
+      "priorityScore": 1120,
+      "cachedOnDisk": false,
+      "googleEarthUrl": "https://earth.google.com/web/@31.958000,-102.612000,220a,1100d,35y,0h,45t,0r",
+      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.958000,-102.612000"
+    },
+    {
+      "rank": 84,
       "id": "tx-sub-taylor-muscovy",
       "entityType": "fixed_asset",
       "name": "Oncor Taylor / Williamson 345 kV Fab & Data Center Hub",
@@ -1500,7 +1517,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.566500,-97.434200"
     },
     {
-      "rank": 84,
+      "rank": 85,
       "id": "tx-sub-tulecanyon",
       "entityType": "fixed_asset",
       "name": "Tule Canyon 345 kV CREZ Switching & SynCon Hub",
@@ -1517,7 +1534,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.535600,-101.768500"
     },
     {
-      "rank": 85,
+      "rank": 86,
       "id": "tx-sub-venus",
       "entityType": "fixed_asset",
       "name": "Venus 345 kV Switching Station",
@@ -1534,7 +1551,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.433500,-97.102100"
     },
     {
-      "rank": 86,
+      "rank": 87,
       "id": "tx-sub-zenith",
       "entityType": "fixed_asset",
       "name": "Zenith 345 kV Substation",
@@ -1551,7 +1568,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.012400,-95.741200"
     },
     {
-      "rank": 87,
+      "rank": 88,
       "id": "tx-gas-stec-braesbayou",
       "entityType": "fixed_asset",
       "name": "STEC Braes Bayou Fast-Start Gas Station (384 MW, Fort Bend Co.)",
@@ -1568,7 +1585,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.480300,-95.620300"
     },
     {
-      "rank": 88,
+      "rank": 89,
       "id": "tx-gas-stec-brotman",
       "entityType": "fixed_asset",
       "name": "STEC Brotman Fast-Start Gas Station (384 MW, Brazoria Co.)",
@@ -1585,7 +1602,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.364100,-95.435100"
     },
     {
-      "rank": 89,
+      "rank": 90,
       "id": "tx-gas-timmerman",
       "entityType": "fixed_asset",
       "name": "LCRA Timmerman Power Station Units 1 & 2 (376 MW Wärtsilä, TxEF CBG)",
@@ -1602,7 +1619,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=29.875000,-97.807000"
     },
     {
-      "rank": 90,
+      "rank": 91,
       "id": "tx-wind-panhandle",
       "entityType": "fixed_asset",
       "name": "Panhandle Wind I & II Complex",
@@ -1619,7 +1636,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.421000,-101.351000"
     },
     {
-      "rank": 91,
+      "rank": 92,
       "id": "tx-solar-oberon",
       "entityType": "fixed_asset",
       "name": "Oberon Solar + Storage (West TX)",
@@ -1636,7 +1653,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.842100,-102.521000"
     },
     {
-      "rank": 92,
+      "rank": 93,
       "id": "tx-geo-sage-sanmiguel",
       "entityType": "fixed_asset",
       "name": "Sage Geosystems & San Miguel Pressure Geothermal Storage Pilot (Christine)",
@@ -1653,7 +1670,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.704200,-98.476700"
     },
     {
-      "rank": 93,
+      "rank": 94,
       "id": "load-dc-microsoft-chevron-permian",
       "entityType": "ai_lfl_campus",
       "name": "Microsoft / Chevron Permian BTM Co-Located AI & 2.5 GW Gas Hub (Ector Co.)",
@@ -1670,7 +1687,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=31.862000,-102.412000"
     },
     {
-      "rank": 94,
+      "rank": 95,
       "id": "tx-gas-gsec-antelope-elk-738mw",
       "entityType": "fixed_asset",
       "name": "Antelope Elk Energy Center (Golden Spread EC 738 MW South Plains Balancing)",
@@ -1687,7 +1704,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=33.833000,-101.842000"
     },
     {
-      "rank": 95,
+      "rank": 96,
       "id": "load-dc-gwranch-pecos",
       "entityType": "ai_lfl_campus",
       "name": "Pacifico Energy GW Ranch AI Campus (Fort Stockton)",
@@ -1704,7 +1721,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.890000,-102.878000"
     },
     {
-      "rank": 96,
+      "rank": 97,
       "id": "load-dc-iren-sweetwater-nolan",
       "entityType": "ai_lfl_campus",
       "name": "IREN Sweetwater 2,000 MW West Texas AI & Compute Hub (Nolan Co.)",
@@ -1721,7 +1738,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.392000,-100.382000"
     },
     {
-      "rank": 97,
+      "rank": 98,
       "id": "load-dc-powerhouse-grandprairie",
       "entityType": "ai_lfl_campus",
       "name": "Provident / PowerHouse Grand Prairie 768-Acre Campus (2,000 MW)",
@@ -1738,7 +1755,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.625000,-97.022000"
     },
     {
-      "rank": 98,
+      "rank": 99,
       "id": "tx-sub-childress-hyper-345",
       "entityType": "fixed_asset",
       "name": "Childress Clean Campus 345/230 kV Interconnect Switchyard (Lancium / Crusoe)",
@@ -1755,7 +1772,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.419500,-100.227000"
     },
     {
-      "rank": 99,
+      "rank": 100,
       "id": "tx-sub-lapalma",
       "entityType": "fixed_asset",
       "name": "AEP Texas La Palma 138 kV SVC & Brownsville Corridor Hub",
@@ -1770,23 +1787,6 @@
       "cachedOnDisk": false,
       "googleEarthUrl": "https://earth.google.com/web/@26.159000,-97.705000,220a,1100d,35y,0h,45t,0r",
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=26.159000,-97.705000"
-    },
-    {
-      "rank": 100,
-      "id": "tx-sub-motley-matador",
-      "entityType": "fixed_asset",
-      "name": "Matador / Roaring Springs 138 kV Panhandle Collector Anchor (Motley County)",
-      "category": "substation",
-      "ercotZone": "PANHANDLE",
-      "county": "Motley",
-      "lat": 34.011,
-      "lon": -100.822,
-      "capacityOrDemandMw": null,
-      "recommendedZoom": 16,
-      "priorityScore": 920,
-      "cachedOnDisk": false,
-      "googleEarthUrl": "https://earth.google.com/web/@34.011000,-100.822000,220a,1100d,35y,0h,45t,0r",
-      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=34.011000,-100.822000"
     }
   ]
 }

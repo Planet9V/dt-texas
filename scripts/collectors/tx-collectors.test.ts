@@ -65,6 +65,15 @@ import {
 } from './tx-gas-water-nexus-audit.ts';
 import { computeQueueDropoutAndTefAudit } from './tx-ercot-queue-dropout-and-tef-audit.ts';
 import { computeTransmissionBottleneckAndGtcAudit } from './tx-transmission-bottleneck-and-gtc-audit.ts';
+import {
+  computeEia930SeamReconciliation,
+  mapZoneToEiaBa,
+} from './tx-eia930-seam-hourly-reconciliation-audit.ts';
+import { computeOwnershipAndSupplyChainAudit } from './tx-facility-ownership-and-supplychain-audit.ts';
+import {
+  classifyCountyHazardWeights,
+  computeCountyHazardExposureAudit,
+} from './tx-county-weather-and-hazard-exposure-audit.ts';
 
 function buildSyntheticZip(files: Record<string, string>): Buffer {
   const locals: Buffer[] = [];
@@ -1240,7 +1249,7 @@ test('tx-quality-and-provenance-audit detects out-of-bounds coords, broken FKs, 
   assert.equal(qa.geospatialAndFkQualityGates.sameSourceExactCoordSameCategoryCount, 1);
 });
 
-test('refresh-all-analytics defines all 16 sequential stages, writes manifest, and isolates stage errors', () => {
+test('refresh-all-analytics defines all 20 sequential stages, writes manifest, and isolates stage errors', () => {
   const keys = ANALYTICS_PIPELINE_STAGES.map((s) => s.key);
   assert.deepEqual(keys, [
     'county-audit',
@@ -1257,6 +1266,10 @@ test('refresh-all-analytics defines all 16 sequential stages, writes manifest, a
     'quality-provenance',
     'lfl-concentration',
     'layered-kml',
+    'curtailment-bess',
+    'gas-water-nexus',
+    'queue-tef',
+    'transmission-gtc',
     'pypsa-matpower-cli',
     'tx-analytics-bundle',
   ]);
@@ -1534,4 +1547,79 @@ test('tx-transmission-bottleneck-and-gtc-audit computes inter-zone N-1 MVA, radi
   assert.equal(westNorth.n1LargestLineMva, 5500);
   assert.equal(westNorth.n1RemainingMva, 3600);
   assert.equal(report.top25N1Chokepoints[0].corridorId, 'c-step');
+});
+
+test('tx-eia930-seam-hourly-reconciliation-audit reconciles 4 BAs, Jan 2025 BAT taxonomy, and HVDC ties', () => {
+  assert.equal(mapZoneToEiaBa('NORTH'), 'ERCO');
+  assert.equal(mapZoneToEiaBa('NON_ERCOT_SPP'), 'SWPP');
+  assert.equal(mapZoneToEiaBa('NON_ERCOT_MISO'), 'MISO');
+  assert.equal(mapZoneToEiaBa('NON_ERCOT_WECC'), 'EPE');
+
+  const report = computeEia930SeamReconciliation({
+    assets: [
+      { id: 'bess-west', name: 'West BESS', category: 'bess', ercotZone: 'WEST', capacityMw: 500, capacityMwh: 1000, status: 'operational' },
+      { id: 'bess-spp', name: 'SPP BESS', category: 'bess', ercotZone: 'NON_ERCOT_SPP', capacityMw: 150, capacityMwh: null, status: 'under_construction' },
+      { id: 'sub-ercot', name: 'Venus', category: 'substation', ercotZone: 'NORTH', capacityMw: null, capacityMwh: null, status: 'operational' },
+      { id: 'sub-spp', name: 'Welsh', category: 'substation', ercotZone: 'NON_ERCOT_SPP', capacityMw: null, capacityMwh: null, status: 'operational' },
+      { id: 'tx-dc-east', name: 'East DC Tie', category: 'dc_tie', ercotZone: 'NORTH', capacityMw: 600, capacityMwh: null, status: 'operational' },
+      { id: 'tx-dc-ss', name: 'Southern Spirit HVDC (MISO/SERC)', category: 'dc_tie', ercotZone: 'NORTH', capacityMw: 3000, capacityMwh: null, status: 'planned' },
+    ],
+    corridors: [
+      { id: 'c-seam', name: 'Monticello - Welsh DC Tie', corridorType: 'dc_tie', voltageKv: 345, ratingMva: 600, fromAssetId: 'sub-ercot', toAssetId: 'sub-spp', ercotZone: 'NORTH' },
+    ],
+    eiaTelemetry: {
+      generatedAt: '2026-12-18T08:00:00Z',
+      status: 'http_error',
+      httpStatus: 403,
+      errorCode: 'API_KEY_INVALID',
+      respondentsQueried: ['ERCO', 'SWPP', 'MISO', 'EPE'],
+      ercoHourlySeries: [],
+    },
+  });
+
+  assert.equal(report.byBalancingAuthority.length, 4);
+  assert.equal(report.jan2025BatteryTaxonomySummary.effectiveDate, '2025-01-01');
+  assert.equal(report.jan2025BatteryTaxonomySummary.operationalBessMwTotal, 500);
+  assert.equal(report.jan2025BatteryTaxonomySummary.pipelineBessMwTotal, 150);
+  assert.equal(report.jan2025BatteryTaxonomySummary.ercotShareOfOperationalBessPct, 100);
+  assert.equal(report.intertieAndSeamSummary.operationalAsyncHvdcVftMw, 600);
+  assert.equal(report.intertieAndSeamSummary.plannedAsyncHvdcMw, 3000);
+  assert.equal(report.intertieAndSeamSummary.postExpansionAsyncHvdcMw, 3600);
+  assert.equal(report.intertieAndSeamSummary.totalCrossSeamBoundaryCorridors, 1);
+  assert.equal(report.eia930LiveTelemetryReadiness.httpStatus, 403);
+  assert.equal(report.eia930LiveTelemetryReadiness.fallbackCoverageReadyPct, 100);
+});
+
+test('tx-facility-ownership-and-supplychain-audit computes bounded HHI, parent portfolios, and TDSP stewardship', () => {
+  const report = computeOwnershipAndSupplyChainAudit(
+    [
+      { id: 'g1', name: 'Comanche Peak', category: 'nuclear', ercotZone: 'NORTH', county: 'Somervell', voltageKv: 345, capacityMw: 2400, operator: 'Luminant Generation Co LLC', status: 'operational' },
+      { id: 'g2', name: 'Martin Lake', category: 'coal', ercotZone: 'NORTH', county: 'Rusk', voltageKv: 345, capacityMw: 1600, operator: 'Vistra Corp', status: 'operational' },
+      { id: 'g3', name: 'Parish Gas', category: 'natural_gas', ercotZone: 'HOUSTON', county: 'Fort Bend', voltageKv: 345, capacityMw: 4000, operator: 'NRG Texas Power LLC', status: 'operational' },
+      { id: 'g4', name: 'Generic Wind', category: 'wind', ercotZone: 'WEST', county: 'Pecos', voltageKv: 345, capacityMw: 1000, operator: 'USGS USWTDB Registered Operator', status: 'operational' },
+      { id: 's1', name: 'Venus 345', category: 'substation', ercotZone: 'NORTH', county: 'Ellis', voltageKv: 345, capacityMw: null, operator: 'Oncor Electric Delivery', status: 'operational' },
+      { id: 's2', name: 'Generic Sub', category: 'substation', ercotZone: 'NORTH', county: 'Dallas', voltageKv: 138, capacityMw: null, operator: 'HIFLD TX Transmission Grid', status: 'operational' },
+    ],
+    [
+      { id: 'c1', owner: 'Oncor Electric Delivery', ratingMva: 2400, fromAssetId: 's1', toAssetId: 's2', ercotZone: 'NORTH' },
+    ]
+  );
+
+  // Vistra/Luminant = 4000 MW (50%), NRG = 4000 MW (50%) -> HHI = 50^2 + 50^2 = 5000 (HIGHLY_CONCENTRATED)
+  assert.equal(report.statewideGenerationHhi.attributedOperationalGenMw, 8000);
+  assert.equal(report.statewideGenerationHhi.unattributedGenericGenMw, 1000);
+  assert.equal(report.statewideGenerationHhi.statewideHhiScore, 5000);
+  assert.equal(report.statewideGenerationHhi.hhiMarketStructure, 'HIGHLY_CONCENTRATED');
+  assert.ok(report.statewideGenerationHhi.statewideHhiScore >= 0 && report.statewideGenerationHhi.statewideHhiScore <= 10000);
+
+  for (const z of report.byZoneHhi) {
+    assert.ok(z.hhiScore >= 0 && z.hhiScore <= 10000);
+    assert.ok(Number.isFinite(z.topOwnerSharePct));
+  }
+
+  assert.equal(report.tdspSubstationStewardship.attributedSubstationsCount, 1);
+  assert.equal(report.tdspSubstationStewardship.unattributedGenericSubstationsCount, 1);
+  assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].tdspOrUtility, 'Oncor Electric Delivery');
+  assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].ehv345PlusHubsCount, 1);
+  assert.equal(report.tdspSubstationStewardship.top20TdspStewards[0].corridorThermalMva, 2400);
 });

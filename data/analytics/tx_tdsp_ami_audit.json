@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:41:40.104Z",
+  "generatedAt": "2026-12-18T08:05:19.182Z",
   "totals": {
     "distributionZonesCount": 7,
     "totalTdspCustomers": 10085000,
@@ -25,7 +25,7 @@
       "registeredDerMw": 1450,
       "derPenetrationPctOfPeak": 4.92,
       "serviceAreaSqKm": 138000,
-      "ownedSubstationsCount": 348,
+      "ownedSubstationsCount": 349,
       "ownedGenerationMw": 317,
       "ownedCorridorsCount": 1949,
       "ownedCorridorsMva": 789420,

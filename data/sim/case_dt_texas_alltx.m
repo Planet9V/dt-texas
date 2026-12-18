@@ -1,7 +1,7 @@
 function mpc = case_dt_texas_alltx
 % MATPOWER Case File exported by Planet9V/dt-texas
 % Convention: TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA
-% Generated: 2026-12-18T04:32:06.822Z
+% Generated: 2026-12-18T08:05:20.358Z
 
 mpc.version = '2';
 mpc.baseMVA = 100;
@@ -6621,35 +6621,37 @@ mpc.bus = [
   7613 1 0.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Ajo 345 kV Series-Compensated PoW / DFR SSO Monitoring Station (South TX)
   7614 2 0.00 0.00 0 0 5 1.000 0.000 345 1 1.06 0.94; % Alibates 345 kV CREZ Switching & Synchronous Condenser Hub
   7615 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Bearkat 345 kV Switching & SynCon Hub
-  7616 1 0.00 0.00 0 0 5 1.000 0.000 230 1 1.06 0.94; % Childress Clean Campus 345/230 kV Interconnect Switchyard (Lancium / Crusoe)
-  7617 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Clear Crossing 345 kV CREZ Station
-  7618 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % TNMP Cowpen 345/138 kV Station
-  7619 1 0.00 0.00 0 0 6 1.000 0.000 115 1 1.06 0.94; % Canadian / Hemphill County SPP 115 kV Rural & Gas-Processing Sub (North Plains EC)
-  7620 1 0.00 0.00 0 0 4 1.000 0.000 765 1 1.06 0.94; % CPS Energy Howard 765/345 kV Substation
-  7621 1 0.00 0.00 0 0 8 1.000 0.000 115 1 1.06 0.94; % RGEC / El Paso Electric North Bliss 50 MVA Tie Substation (Hudspeth / WECC)
-  7622 1 720.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Kendall 345 kV Switching Station
-  7623 1 0.00 0.00 0 0 4 1.000 0.000 138 1 1.06 0.94; % AEP Texas La Palma 138 kV SVC & Brownsville Corridor Hub
-  7624 1 700.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Limestone 345 kV Switching Hub
-  7625 1 0.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Lon Hill 345/138 kV Substation
-  7626 1 0.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)
-  7627 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Morgan Creek 345 kV Switching Station
-  7628 1 0.00 0.00 0 0 5 1.000 0.000 138 1 1.06 0.94; % Matador / Roaring Springs 138 kV Panhandle Collector Anchor (Motley County)
-  7629 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Odessa EHV 345/138 kV Switching Station
-  7630 1 0.00 0.00 0 0 4 1.000 0.000 138 1 1.06 0.94; % AEP Texas Pharr 138 kV Static VAR Compensator (SVC) Dynamic Voltage Hub
-  7631 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Reiter 345 kV Switching & 350 MVAr SynCon Hub
-  7632 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Riverton 345/138 kV Delaware Basin Station
-  7633 1 0.00 0.00 0 0 7 1.000 0.000 138 1 1.06 0.94; % Deep East Texas EC San Augustine & Sabine Corridor Operations Hub (MISO/SPP Seam)
-  7634 1 0.00 0.00 0 0 3 1.000 0.000 69 1 1.06 0.94; % Sanderson / Trans-Pecos 69/138 kV Grid Anchor (Terrell County)
-  7635 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Sand Lake 765/345/138 kV Substation
-  7636 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % TNMP Silverleaf 345/138 kV Permian Station
-  7637 1 0.00 0.00 0 0 3 1.000 0.000 765 1 1.06 0.94; % AEP Texas Solstice 765/345/138 kV Permian Hub
-  7638 1 0.00 0.00 0 0 6 1.000 0.000 115 1 1.06 0.94; % Stinnett / Panhandle Wildfire Corridor Reference Node (Hutchinson Co., SPP)
-  7639 1 0.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Oncor Taylor / Williamson 345 kV Fab & Data Center Hub
-  7640 1 0.00 0.00 0 0 2 1.000 0.000 138 1 1.06 0.94; % Texas City / Galveston Bay Hardened Coastal 138 kV Hub (Surge Protected)
-  7641 2 0.00 0.00 0 0 5 1.000 0.000 345 1 1.06 0.94; % Tule Canyon 345 kV CREZ Switching & SynCon Hub
-  7642 1 1365.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Venus 345 kV Switching Station
-  7643 1 0.00 0.00 0 0 6 1.000 0.000 69 1 1.06 0.94; % Wellington / Eastern Panhandle Substation (Collingsworth County, SPP)
-  7644 1 480.00 0.00 0 0 2 1.000 0.000 345 1 1.06 0.94; % Zenith 345 kV Substation
+  7616 2 0.00 0.00 0 0 4 1.000 0.000 765 1 1.06 0.94; % Blu Lacy 765 kV STEP Eastern Backbone Substation (Driscoll / Nueces Co.)
+  7617 1 0.00 0.00 0 0 5 1.000 0.000 230 1 1.06 0.94; % Childress Clean Campus 345/230 kV Interconnect Switchyard (Lancium / Crusoe)
+  7618 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Clear Crossing 345 kV CREZ Station
+  7619 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % TNMP Cowpen 345/138 kV Station
+  7620 1 0.00 0.00 0 0 6 1.000 0.000 115 1 1.06 0.94; % Canadian / Hemphill County SPP 115 kV Rural & Gas-Processing Sub (North Plains EC)
+  7621 1 0.00 0.00 0 0 4 1.000 0.000 765 1 1.06 0.94; % CPS Energy Howard 765/345 kV Substation
+  7622 1 0.00 0.00 0 0 8 1.000 0.000 115 1 1.06 0.94; % RGEC / El Paso Electric North Bliss 50 MVA Tie Substation (Hudspeth / WECC)
+  7623 1 720.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Kendall 345 kV Switching Station
+  7624 1 0.00 0.00 0 0 4 1.000 0.000 138 1 1.06 0.94; % AEP Texas La Palma 138 kV SVC & Brownsville Corridor Hub
+  7625 1 700.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Limestone 345 kV Switching Hub
+  7626 1 0.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Lon Hill 345/138 kV Substation
+  7627 1 0.00 0.00 0 0 4 1.000 0.000 345 1 1.06 0.94; % Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)
+  7628 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Morgan Creek 345 kV Switching Station
+  7629 1 0.00 0.00 0 0 5 1.000 0.000 138 1 1.06 0.94; % Matador / Roaring Springs 138 kV Panhandle Collector Anchor (Motley County)
+  7630 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Odessa EHV 345/138 kV Switching Station
+  7631 1 0.00 0.00 0 0 4 1.000 0.000 138 1 1.06 0.94; % AEP Texas Pharr 138 kV Static VAR Compensator (SVC) Dynamic Voltage Hub
+  7632 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Reiter 345 kV Switching & 350 MVAr SynCon Hub
+  7633 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Riverton 345/138 kV Delaware Basin Station
+  7634 1 0.00 0.00 0 0 7 1.000 0.000 138 1 1.06 0.94; % Deep East Texas EC San Augustine & Sabine Corridor Operations Hub (MISO/SPP Seam)
+  7635 1 0.00 0.00 0 0 3 1.000 0.000 69 1 1.06 0.94; % Sanderson / Trans-Pecos 69/138 kV Grid Anchor (Terrell County)
+  7636 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Oncor Sand Lake 765/345/138 kV Substation
+  7637 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % TNMP Silverleaf 345/138 kV Permian Station
+  7638 1 0.00 0.00 0 0 3 1.000 0.000 765 1 1.06 0.94; % AEP Texas Solstice 765/345/138 kV Permian Hub
+  7639 1 0.00 0.00 0 0 6 1.000 0.000 115 1 1.06 0.94; % Stinnett / Panhandle Wildfire Corridor Reference Node (Hutchinson Co., SPP)
+  7640 1 0.00 0.00 0 0 3 1.000 0.000 345 1 1.06 0.94; % Stratos DAC / Swift Air Solar 345 kV Ector County Coupling Hub
+  7641 1 0.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Oncor Taylor / Williamson 345 kV Fab & Data Center Hub
+  7642 1 0.00 0.00 0 0 2 1.000 0.000 138 1 1.06 0.94; % Texas City / Galveston Bay Hardened Coastal 138 kV Hub (Surge Protected)
+  7643 2 0.00 0.00 0 0 5 1.000 0.000 345 1 1.06 0.94; % Tule Canyon 345 kV CREZ Switching & SynCon Hub
+  7644 1 1365.00 0.00 0 0 1 1.000 0.000 345 1 1.06 0.94; % Venus 345 kV Switching Station
+  7645 1 0.00 0.00 0 0 6 1.000 0.000 69 1 1.06 0.94; % Wellington / Eastern Panhandle Substation (Collingsworth County, SPP)
+  7646 1 480.00 0.00 0 0 2 1.000 0.000 345 1 1.06 0.94; % Zenith 345 kV Substation
 ];
 
 %% generator data
@@ -6929,7 +6931,7 @@ mpc.gen = [
   5453 202.02 0 129.87 -101.01 1.000 100 1 288.60 0.00 0 0 0 0 0 0 0 23.09 0 0 0; % Miami Wind Energy Center
   7137 180.11 0 115.79 -90.05 1.000 100 1 257.30 0.00 0 0 0 0 0 0 0 20.58 0 0 0; % Wake Wind Energy Center
   6853 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 16.00 0 0 0; % Longhorn Wind
-  7641 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 16.00 0 0 0; % TX Hereford Wind
+  7643 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 16.00 0 0 0; % TX Hereford Wind
   5722 112.70 0 72.45 -56.35 1.000 100 1 161.00 0.00 0 0 0 0 0 0 0 12.88 0 0 0; % Spinning Spur Wind II
   7614 135.80 0 87.30 -67.90 1.000 100 1 194.00 0.00 0 0 0 0 0 0 0 15.52 0 0 0; % Spinning Spur Wind III
   1161 419.58 0 269.73 -209.79 1.000 100 1 599.40 149.85 0 0 0 0 0 0 0 35.96 0 0 0; % Elk Station
@@ -6937,7 +6939,7 @@ mpc.gen = [
   4156 77.00 0 49.50 -38.50 1.000 100 1 110.00 0.00 0 0 0 0 0 0 0 8.80 0 0 0; % Keechi Wind
   1163 10.78 0 6.93 -5.39 1.000 100 1 15.40 3.85 0 0 0 0 0 0 0 0.92 0 0 0; % Rentech Nitrogen Pasadena Cogeneration
   1164 2.94 0 1.89 -1.47 1.000 100 1 4.20 1.05 0 0 0 0 0 0 0 0.25 0 0 0; % Ameresco Dallas LLC
-  7641 161.28 0 103.68 -80.64 1.000 100 1 230.40 0.00 0 0 0 0 0 0 0 18.43 0 0 0; % Mariah del Norte
+  7643 161.28 0 103.68 -80.64 1.000 100 1 230.40 0.00 0 0 0 0 0 0 0 18.43 0 0 0; % Mariah del Norte
   1459 142.80 0 91.80 -71.40 1.000 100 1 204.00 0.00 0 0 0 0 0 0 0 16.32 0 0 0; % 1370 Shannon
   3245 140.70 0 90.45 -70.35 1.000 100 1 201.00 0.00 0 0 0 0 0 0 0 16.08 0 0 0; % Stella Wind Farm
   2369 159.60 0 102.60 -79.80 1.000 100 1 228.00 0.00 0 0 0 0 0 0 0 18.24 0 0 0; % Bruennings Breeze Wind Farm
@@ -6951,7 +6953,7 @@ mpc.gen = [
   7123 73.50 0 47.25 -36.75 1.000 100 1 105.00 0.00 0 0 0 0 0 0 0 10.50 0 0 0; % Alamo 6
   7329 70.00 0 45.00 -35.00 1.000 100 1 100.00 0.00 0 0 0 0 0 0 0 10.00 0 0 0; % OCI Alamo 7 LLC
   1459 47.32 0 30.42 -23.66 1.000 100 1 67.60 0.00 0 0 0 0 0 0 0 5.41 0 0 0; % Windthorst-2
-  7641 201.60 0 129.60 -100.80 1.000 100 1 288.00 0.00 0 0 0 0 0 0 0 23.04 0 0 0; % Changing Winds [Planned]
+  7643 201.60 0 129.60 -100.80 1.000 100 1 288.00 0.00 0 0 0 0 0 0 0 23.04 0 0 0; % Changing Winds [Planned]
   2868 56.00 0 36.00 -28.00 1.000 100 1 80.00 0.00 0 0 0 0 0 0 0 6.40 0 0 0; % Lorenzo Wind
   7067 108.78 0 69.93 -54.39 1.000 100 1 155.40 0.00 0 0 0 0 0 0 0 12.43 0 0 0; % Fluvanna
   6864 185.85 0 119.48 -92.92 1.000 100 1 265.50 0.00 0 0 0 0 0 0 0 21.24 0 0 0; % Goodnight
@@ -6965,7 +6967,7 @@ mpc.gen = [
   2868 14.00 0 9.00 -7.00 1.000 100 1 20.00 0.00 0 0 0 0 0 0 0 1.60 0 0 0; % Pleasant Hill Wind Energy Project
   7257 140.07 0 90.05 -70.03 1.000 100 1 200.10 0.00 0 0 0 0 0 0 0 16.01 0 0 0; % Logans Gap Wind LLC
   4665 197.61 0 127.04 -98.80 1.000 100 1 282.30 0.00 0 0 0 0 0 0 0 22.58 0 0 0; % Palo Duro Wind
-  7641 209.79 0 134.87 -104.89 1.000 100 1 299.70 0.00 0 0 0 0 0 0 0 23.98 0 0 0; % TX Jumbo Road Wind
+  7643 209.79 0 134.87 -104.89 1.000 100 1 299.70 0.00 0 0 0 0 0 0 0 23.98 0 0 0; % TX Jumbo Road Wind
   1167 3.08 0 1.98 -1.54 1.000 100 1 4.40 1.10 0 0 0 0 0 0 0 0.26 0 0 0; % Nelson Gardens Landfill Gas to Energy
   5232 54.60 0 35.10 -27.30 1.000 100 1 78.00 0.00 0 0 0 0 0 0 0 6.24 0 0 0; % Sendero
   2985 66.71 0 42.88 -33.35 1.000 100 1 95.30 0.00 0 0 0 0 0 0 0 7.62 0 0 0; % San Roman Wind I, LLC
@@ -6975,7 +6977,7 @@ mpc.gen = [
   1168 861.84 0 554.04 -430.92 1.000 100 1 1231.20 307.80 0 0 0 0 0 0 0 73.87 0 0 0; % Wolf Hollow II
   1169 35.70 0 22.95 -17.85 1.000 100 1 51.00 12.75 0 0 0 0 0 0 0 3.06 0 0 0; % Sky Global Power One
   7136 145.04 0 93.24 -72.52 1.000 100 1 207.20 0.00 0 0 0 0 0 0 0 16.58 0 0 0; % Rattlesnake Den
-  7641 106.40 0 68.40 -53.20 1.000 100 1 152.00 0.00 0 0 0 0 0 0 0 12.16 0 0 0; % Easter [Under Construction]
+  7643 106.40 0 68.40 -53.20 1.000 100 1 152.00 0.00 0 0 0 0 0 0 0 12.16 0 0 0; % Easter [Under Construction]
   5496 137.69 0 88.52 -68.84 1.000 100 1 196.70 0.00 0 0 0 0 0 0 0 15.74 0 0 0; % Bearkat
   7166 112.00 0 72.00 -56.00 1.000 100 1 160.00 0.00 0 0 0 0 0 0 0 16.00 0 0 0; % RE Roserock
   7209 107.80 0 69.30 -53.90 1.000 100 1 154.00 0.00 0 0 0 0 0 0 0 15.40 0 0 0; % Buckthorn Westex
@@ -7014,7 +7016,7 @@ mpc.gen = [
   4787 112.00 0 72.00 -56.00 1.000 100 1 160.00 0.00 0 0 0 0 0 0 0 12.80 0 0 0; % Rattlesnake Power, LLC
   7018 10.78 0 6.93 -5.39 1.000 100 1 15.40 0.00 0 0 0 0 0 0 0 1.54 0 0 0; % Phantom Solar
   4382 21.00 0 13.50 -10.50 1.000 100 1 30.00 0.00 0 0 0 0 0 0 0 3.00 0 0 0; % Bluebell Solar
-  7641 114.10 0 73.35 -57.05 1.000 100 1 163.00 0.00 0 0 0 0 0 0 0 13.04 0 0 0; % Astra Wind Farm
+  7643 114.10 0 73.35 -57.05 1.000 100 1 163.00 0.00 0 0 0 0 0 0 0 13.04 0 0 0; % Astra Wind Farm
   7346 175.00 0 112.50 -87.50 1.000 100 1 250.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Willow Springs Wind Farm
   7065 177.10 0 113.85 -88.55 1.000 100 1 253.00 0.00 0 0 0 0 0 0 0 20.24 0 0 0; % Dermott Wind
   1176 700.00 0 450.00 -350.00 1.000 100 1 1000.00 250.00 0 0 0 0 0 0 0 60.00 0 0 0; % Montgomery County
@@ -7191,7 +7193,7 @@ mpc.gen = [
   4434 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Big Star Solar, LLC (Hybrid)
   4069 92.68 0 59.58 -46.34 1.000 100 1 132.40 0.00 0 0 0 0 0 0 0 13.24 0 0 0; % Elara Solar
   4499 7.00 0 4.50 -3.50 1.000 100 1 10.00 0.00 0 0 0 0 0 0 0 1.00 0 0 0; % Alexis Solar, LLC
-  7641 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 50.00 0 0 0; % Hecate Energy Frye Solar LLC
+  7643 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 50.00 0 0 0; % Hecate Energy Frye Solar LLC
   2127 359.80 0 231.30 -179.90 1.000 100 1 514.00 0.00 0 0 0 0 0 0 0 51.40 0 0 0; % Hecate Energy Harley Hand Solar LLC [Planned]
   2186 168.00 0 108.00 -84.00 1.000 100 1 240.00 0.00 0 0 0 0 0 0 0 24.00 0 0 0; % 7V Solar Ranch
   4261 142.45 0 91.58 -71.22 1.000 100 1 203.50 0.00 0 0 0 0 0 0 0 20.35 0 0 0; % AP Sunray LLC
@@ -7362,7 +7364,7 @@ mpc.gen = [
   3437 175.00 0 112.50 -87.50 1.000 100 1 250.00 0.00 0 0 0 0 0 0 0 25.00 0 0 0; % Sun Valley Solar Project
   5920 209.44 0 134.64 -104.72 1.000 100 1 299.20 0.00 0 0 0 0 0 0 0 23.94 0 0 0; % Limestone Wind Project
   4133 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Horizon Solar
-  7641 360.50 0 231.75 -180.25 1.000 100 1 515.00 0.00 0 0 0 0 0 0 0 51.50 0 0 0; % Renegade Solar Project (Dawn) [Planned]
+  7643 360.50 0 231.75 -180.25 1.000 100 1 515.00 0.00 0 0 0 0 0 0 0 51.50 0 0 0; % Renegade Solar Project (Dawn) [Planned]
   4372 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Shakes Solar
   2159 120.26 0 77.31 -60.13 1.000 100 1 171.80 0.00 0 0 0 0 0 0 0 13.74 0 0 0; % Appaloosa Run Wind
   1540 52.50 0 33.75 -26.25 1.000 100 1 75.00 -75.00 0 0 0 0 0 0 0 75.00 0 0 0; % Noria Hondo Solar (Hybrid) [Planned]
@@ -7370,7 +7372,7 @@ mpc.gen = [
   1297 338.80 0 217.80 -169.40 1.000 100 1 484.00 121.00 0 0 0 0 0 0 0 29.04 0 0 0; % Mark One Power Station
   1298 338.80 0 217.80 -169.40 1.000 100 1 484.00 121.00 0 0 0 0 0 0 0 29.04 0 0 0; % Brotman Power Station
   4858 133.00 0 85.50 -66.50 1.000 100 1 190.00 -190.00 0 0 0 0 0 0 0 190.00 0 0 0; % Cunningham Storage
-  7641 420.00 0 270.00 -210.00 1.000 100 1 600.00 0.00 0 0 0 0 0 0 0 60.00 0 0 0; % Hornet Solar (TX)
+  7643 420.00 0 270.00 -210.00 1.000 100 1 600.00 0.00 0 0 0 0 0 0 0 60.00 0 0 0; % Hornet Solar (TX)
   6855 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Dickens
   7125 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Hydra
   3352 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Paleo
@@ -7686,7 +7688,7 @@ mpc.gen = [
   5563 101.92 0 65.52 -50.96 1.000 100 1 145.60 0.00 0 0 0 0 0 0 0 14.56 0 0 0; % Wensowitch Solar Park [Planned]
   1065 67.20 0 43.20 -33.60 1.000 100 1 96.00 0.00 0 0 0 0 0 0 0 9.60 0 0 0; % Wittig Solar Park [Planned]
   1523 7.00 0 4.50 -3.50 1.000 100 1 10.00 -10.00 0 0 0 0 0 0 0 10.00 0 0 0; % Cedar Hill ESS [Planned]
-  7641 140.70 0 90.45 -70.35 1.000 100 1 201.00 0.00 0 0 0 0 0 0 0 20.10 0 0 0; % TX Nazareth Solar [Planned]
+  7643 140.70 0 90.45 -70.35 1.000 100 1 201.00 0.00 0 0 0 0 0 0 0 20.10 0 0 0; % TX Nazareth Solar [Planned]
   7005 112.70 0 72.45 -56.35 1.000 100 1 161.00 0.00 0 0 0 0 0 0 0 16.10 0 0 0; % Markum Solar Farm
   3099 54.11 0 34.78 -27.05 1.000 100 1 77.30 -77.30 0 0 0 0 0 0 0 77.30 0 0 0; % Cairos Solar and Storage [Planned]
   3099 107.31 0 68.99 -53.66 1.000 100 1 153.30 0.00 0 0 0 0 0 0 0 15.33 0 0 0; % Cairos Solar and Storage [Planned]
@@ -7708,7 +7710,7 @@ mpc.gen = [
   3258 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Bypass BESS
   2618 50.54 0 32.49 -25.27 1.000 100 1 72.20 -72.20 0 0 0 0 0 0 0 72.20 0 0 0; % Stampede Solar Hybrid
   2618 179.13 0 115.16 -89.56 1.000 100 1 255.90 0.00 0 0 0 0 0 0 0 25.59 0 0 0; % Stampede Solar Hybrid
-  7641 116.48 0 74.88 -58.24 1.000 100 1 166.40 0.00 0 0 0 0 0 0 0 13.31 0 0 0; % Hart Wind
+  7643 116.48 0 74.88 -58.24 1.000 100 1 166.40 0.00 0 0 0 0 0 0 0 13.31 0 0 0; % Hart Wind
   5368 105.00 0 67.50 -52.50 1.000 100 1 150.00 0.00 0 0 0 0 0 0 0 15.00 0 0 0; % Compadre Solar
   3731 157.57 0 101.30 -78.78 1.000 100 1 225.10 -225.10 0 0 0 0 0 0 0 225.10 0 0 0; % Bramble Energy Center [Planned]
   4814 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Cumbia Energy Center [Planned]
@@ -7750,8 +7752,8 @@ mpc.gen = [
   3974 6.93 0 4.46 -3.46 1.000 100 1 9.90 -9.90 0 0 0 0 0 0 0 9.90 0 0 0; % Tynan
   6855 70.00 0 45.00 -35.00 1.000 100 1 100.00 -100.00 0 0 0 0 0 0 0 100.00 0 0 0; % Burksol Energy Storage
   5634 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Cattlemen Solar II [Under Construction]
-  7641 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Hornet Solar II (TX) (Hybrid) [Planned]
-  7641 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Hornet Solar II (TX) (Hybrid) [Planned]
+  7643 140.00 0 90.00 -70.00 1.000 100 1 200.00 -200.00 0 0 0 0 0 0 0 200.00 0 0 0; % Hornet Solar II (TX) (Hybrid) [Planned]
+  7643 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Hornet Solar II (TX) (Hybrid) [Planned]
   3082 175.00 0 112.50 -87.50 1.000 100 1 250.00 -250.00 0 0 0 0 0 0 0 250.00 0 0 0; % Mystic Springs Renewable Energy (Hybrid) [Planned]
   3082 175.00 0 112.50 -87.50 1.000 100 1 250.00 0.00 0 0 0 0 0 0 0 25.00 0 0 0; % Mystic Springs Renewable Energy (Hybrid) [Planned]
   7495 105.00 0 67.50 -52.50 1.000 100 1 150.00 0.00 0 0 0 0 0 0 0 15.00 0 0 0; % Piney Woods Solar [Under Construction]
@@ -7789,8 +7791,8 @@ mpc.gen = [
   3154 140.00 0 90.00 -70.00 1.000 100 1 200.00 0.00 0 0 0 0 0 0 0 20.00 0 0 0; % Big Elm Solar
   2890 70.00 0 45.00 -35.00 1.000 100 1 100.00 -100.00 0 0 0 0 0 0 0 100.00 0 0 0; % Great Kiskadee Storage
   1588 280.98 0 180.63 -140.49 1.000 100 1 401.40 0.00 0 0 0 0 0 0 0 40.14 0 0 0; % Sequoia 1
-  7641 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 50.00 0 0 0; % IP Roman Solar [Planned]
-  7641 469.35 0 301.73 -234.67 1.000 100 1 670.50 0.00 0 0 0 0 0 0 0 53.64 0 0 0; % IP Roman Wind [Planned]
+  7643 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 50.00 0 0 0; % IP Roman Solar [Planned]
+  7643 469.35 0 301.73 -234.67 1.000 100 1 670.50 0.00 0 0 0 0 0 0 0 53.64 0 0 0; % IP Roman Wind [Planned]
   5453 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 50.00 0 0 0; % IP Meitner Solar [Planned]
   5453 350.00 0 225.00 -175.00 1.000 100 1 500.00 0.00 0 0 0 0 0 0 0 40.00 0 0 0; % IP Meitner Wind [Planned]
   3890 35.00 0 22.50 -17.50 1.000 100 1 50.00 0.00 0 0 0 0 0 0 0 5.00 0 0 0; % Gransolar Texas One, LLC
@@ -7956,7 +7958,7 @@ mpc.gen = [
   3885 105.00 0 67.50 -52.50 1.000 100 1 150.00 -150.00 0 0 0 0 0 0 0 150.00 0 0 0; % Gunnar Reliability Project [Under Construction]
   1376 21.00 0 13.50 -10.50 1.000 100 1 30.00 7.50 0 0 0 0 0 0 0 1.80 0 0 0; % NEWPP
   6727 77.63 0 49.91 -38.81 1.000 100 1 110.90 0.00 0 0 0 0 0 0 0 11.09 0 0 0; % Three W Solar
-  2932 87.50 0 56.25 -43.75 1.000 100 1 125.00 -125.00 0 0 0 0 0 0 0 125.00 0 0 0; % Project Lynx
+  7616 87.50 0 56.25 -43.75 1.000 100 1 125.00 -125.00 0 0 0 0 0 0 0 125.00 0 0 0; % Project Lynx
   6770 6.93 0 4.46 -3.46 1.000 100 1 9.90 0.00 0 0 0 0 0 0 0 0.99 0 0 0; % EDFR Bluebonnet
   4630 165.13 0 106.16 -82.56 1.000 100 1 235.90 -235.90 0 0 0 0 0 0 0 235.90 0 0 0; % Duffy BESS [Under Construction]
   5571 7.00 0 4.50 -3.50 1.000 100 1 10.00 -10.00 0 0 0 0 0 0 0 10.00 0 0 0; % BESS La Feria
@@ -8127,7 +8129,7 @@ mpc.gen = [
   4743 215.60 0 138.60 -107.80 1.000 100 1 308.00 0.00 0 0 0 0 0 0 0 30.80 0 0 0; % Gardner Draw Solar, LLC [Under Construction]
   6200 160.16 0 102.96 -80.08 1.000 100 1 228.80 0.00 0 0 0 0 0 0 0 22.88 0 0 0; % Waterloo Solar 1, LLC (TX) [Under Construction]
   5314 95.20 0 61.20 -47.60 1.000 100 1 136.00 0.00 0 0 0 0 0 0 0 13.60 0 0 0; % Skull Creek Solar [Under Construction]
-  7641 284.62 0 182.97 -142.31 1.000 100 1 406.60 0.00 0 0 0 0 0 0 0 40.66 0 0 0; % Tierra Blanco Solar [Under Construction]
+  7643 284.62 0 182.97 -142.31 1.000 100 1 406.60 0.00 0 0 0 0 0 0 0 40.66 0 0 0; % Tierra Blanco Solar [Under Construction]
   5902 175.00 0 112.50 -87.50 1.000 100 1 250.00 -250.00 0 0 0 0 0 0 0 250.00 0 0 0; % Mesa View [Under Construction]
   1390 1041.95 0 669.83 -520.98 1.000 100 1 1488.50 565.63 0 0 0 0 0 0 0 29.77 0 0 0; % J K Spruce
   1391 123.48 0 79.38 -61.74 1.000 100 1 176.40 44.10 0 0 0 0 0 0 0 10.58 0 0 0; % San Jacinto Steam Electric Station
@@ -8354,7 +8356,7 @@ mpc.gen = [
   4355 141.40 0 90.90 -70.70 1.000 100 1 202.00 0.00 0 0 0 0 0 0 0 16.16 0 0 0; % Baffin
   6837 137.66 0 88.49 -68.83 1.000 100 1 196.65 0.00 0 0 0 0 0 0 0 15.73 0 0 0; % Bearkat I
   6897 113.50 0 72.97 -56.75 1.000 100 1 162.15 0.00 0 0 0 0 0 0 0 12.97 0 0 0; % Bearkat II
-  7641 193.20 0 124.20 -96.60 1.000 100 1 276.00 0.00 0 0 0 0 0 0 0 22.08 0 0 0; % Bethel
+  7643 193.20 0 124.20 -96.60 1.000 100 1 276.00 0.00 0 0 0 0 0 0 0 22.08 0 0 0; % Bethel
   2227 189.00 0 121.50 -94.50 1.000 100 1 270.00 0.00 0 0 0 0 0 0 0 21.60 0 0 0; % Big Sampson Wind
   4279 168.00 0 108.00 -84.00 1.000 100 1 240.00 0.00 0 0 0 0 0 0 0 19.20 0 0 0; % Blackjack Creek
   1686 140.14 0 90.09 -70.07 1.000 100 1 200.20 0.00 0 0 0 0 0 0 0 16.02 0 0 0; % Blue Summit III
@@ -8376,18 +8378,18 @@ mpc.gen = [
 %% branch data
 % fbus tbus r x b rateA rateB rateC ratio angle status angmin angmax
 mpc.branch = [
-  7637 7620 0.00325 0.03101 2.261 5500 6050 6600 0 0 1 -360 360; % Howard–Solstice 765 kV Permian Import EHV Corridor (370 mi)
-  6863 7617 0.0078 0.07431 1.102 2400 2640 2880 0 0 1 -360 360; % CREZ Panhandle 345 kV Export Corridor (Carson -> Clear Crossing)
-  7627 7622 0.00887 0.08456 1.254 2200 2420 2640 0 0 1 -360 360; % CREZ West-to-Hill Country 345 kV (Morgan Creek -> Kendall)
-  7627 7642 0.00928 0.08841 1.311 2900 3190 3480 0 0 1 -360 360; % CREZ West-to-North 345 kV Double-Circuit (Morgan Creek -> Clear Crossing -> Venus)
-  7642 7624 0.00376 0.03587 0.532 2950 3245 3540 0 0 1 -360 360; % North-Central 345 kV Backbone (Venus -> Limestone)
-  7624 7644 0.00565 0.05381 0.798 3100 3410 3720 0 0 1 -360 360; % Houston Import Project 345 kV Spine (Limestone -> Zenith)
-  7632 7629 0.00524 0.04997 0.741 2400 2640 2880 0 0 1 -360 360; % Delaware Basin 345 kV Spine (Riverton–Sand Lake–Odessa EHV)
-  7629 7627 0.00417 0.03972 0.589 2100 2310 2520 0 0 1 -360 360; % Permian Basin 345 kV Trunk (Odessa EHV -> Morgan Creek)
-  7625 7623 0.00578 0.05509 0.817 2600 2860 3120 0 0 1 -360 360; % Lon Hill–Edinburg–La Palma 345/138 kV Valley Import Corridor
-  7612 7644 0.0039 0.03716 0.551 2600 2860 3120 0 0 1 -360 360; % South Texas Nuclear 345 kV Corridor (STP -> W.A. Parish -> Zenith)
-  7625 7579 0.00524 0.04997 0.741 1650 1815 1980 0 0 1 -360 360; % Rio Grande Valley 345 kV Import Spine (Lon Hill -> Los Vientos -> Railroad DC)
-  7639 7622 0.00113 0.01076 0.1596 2200 2420 2640 0 0 1 -360 360; % Oncor Taylor–Williamson 345 kV Fab & I-35 East–West Reinforcement
+  7638 7621 0.00325 0.03101 2.261 5500 6050 6600 0 0 1 -360 360; % Howard–Solstice 765 kV Permian Import EHV Corridor (370 mi)
+  6863 7618 0.0078 0.07431 1.102 2400 2640 2880 0 0 1 -360 360; % CREZ Panhandle 345 kV Export Corridor (Carson -> Clear Crossing)
+  7628 7623 0.00887 0.08456 1.254 2200 2420 2640 0 0 1 -360 360; % CREZ West-to-Hill Country 345 kV (Morgan Creek -> Kendall)
+  7628 7644 0.00928 0.08841 1.311 2900 3190 3480 0 0 1 -360 360; % CREZ West-to-North 345 kV Double-Circuit (Morgan Creek -> Clear Crossing -> Venus)
+  7644 7625 0.00376 0.03587 0.532 2950 3245 3540 0 0 1 -360 360; % North-Central 345 kV Backbone (Venus -> Limestone)
+  7625 7646 0.00565 0.05381 0.798 3100 3410 3720 0 0 1 -360 360; % Houston Import Project 345 kV Spine (Limestone -> Zenith)
+  7633 7630 0.00524 0.04997 0.741 2400 2640 2880 0 0 1 -360 360; % Delaware Basin 345 kV Spine (Riverton–Sand Lake–Odessa EHV)
+  7630 7628 0.00417 0.03972 0.589 2100 2310 2520 0 0 1 -360 360; % Permian Basin 345 kV Trunk (Odessa EHV -> Morgan Creek)
+  7626 7624 0.00578 0.05509 0.817 2600 2860 3120 0 0 1 -360 360; % Lon Hill–Edinburg–La Palma 345/138 kV Valley Import Corridor
+  7612 7646 0.0039 0.03716 0.551 2600 2860 3120 0 0 1 -360 360; % South Texas Nuclear 345 kV Corridor (STP -> W.A. Parish -> Zenith)
+  7626 7579 0.00524 0.04997 0.741 1650 1815 1980 0 0 1 -360 360; % Rio Grande Valley 345 kV Import Spine (Lon Hill -> Los Vientos -> Railroad DC)
+  7641 7623 0.00113 0.01076 0.1596 2200 2420 2640 0 0 1 -360 360; % Oncor Taylor–Williamson 345 kV Fab & I-35 East–West Reinforcement
   5405 1411 0.00844 0.04218 0.0227 280 308 336 0 0 1 -360 360; % Unknown150150 — Unknown300032 (138 kV)
   5989 5990 0.00548 0.02738 0.0147 280 308 336 0 0 1 -360 360; % Unknown118767 — Tap141988 (138 kV)
   5911 5989 0.00281 0.01404 0.0075 280 308 336 0 0 1 -360 360; % Tap141988 — Tap156269 (138 kV)
@@ -8522,7 +8524,7 @@ mpc.branch = [
   4175 1705 0.02962 0.14812 0.0796 280 308 336 0 0 1 -360 360; % Unknown306830 — Pearsall Power Plant (138 kV)
   1975 4398 0.00234 0.01169 0.0063 280 308 336 0 0 1 -360 360; % Souix — Alberta (138 kV)
   4087 3667 0.0014 0.00699 0.0038 280 308 336 0 0 1 -360 360; % North Alvin — Alvin Auto (138 kV)
-  7624 5044 0.0005 0.002 0.0005 280 308 336 0 0 1 -360 360; % Limestone — Unknown308971 (138 kV)
+  7625 5044 0.0005 0.002 0.0005 280 308 336 0 0 1 -360 360; % Limestone — Unknown308971 (138 kV)
   2243 2665 0.00142 0.00709 0.0106 550 605 660 0 0 1 -360 360; % Jones — Unknown303155 (230 kV)
   2940 3676 0.00113 0.00565 0.003 280 308 336 0 0 1 -360 360; % Irving Grant St — Norwood (138 kV)
   2285 4103 0.00184 0.00922 0.005 280 308 336 0 0 1 -360 360; % Fredricksburg Road — Buckeye (138 kV)
@@ -9166,7 +9168,7 @@ mpc.branch = [
   2216 2480 0.0019 0.00948 0.0051 280 308 336 0 0 1 -360 360; % Unknown302034 — Tap302700 (138 kV)
   4641 1590 0.00358 0.01788 0.0096 280 308 336 0 0 1 -360 360; % Tap307951 — Unknown300472 (138 kV)
   4536 7241 0.0064 0.032 0.0172 280 308 336 0 0 1 -360 360; % Unknown307698 — Unknown301217 (138 kV)
-  7627 1727 0.0005 0.002 0.0002 280 308 336 0 0 1 -360 360; % Morgan Creek — Unknown300812 (138 kV)
+  7628 1727 0.0005 0.002 0.0002 280 308 336 0 0 1 -360 360; % Morgan Creek — Unknown300812 (138 kV)
   4145 2083 0.00203 0.01015 0.0055 280 308 336 0 0 1 -360 360; % Port Acres Bulk — Unknown301713 (138 kV)
   2090 5106 0.00542 0.02711 0.0146 280 308 336 0 0 1 -360 360; % Henne — Comal (138 kV)
   1929 2468 0.00479 0.02394 0.0089 200 220 240 0 0 1 -360 360; % Herring — Tap302670 (115 kV)
