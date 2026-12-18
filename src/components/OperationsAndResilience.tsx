@@ -16,10 +16,24 @@ import {
   CloudLightning,
   Cpu,
   Flame,
+  GitBranch,
+  History,
+  Network,
   ShieldAlert,
+  Sliders,
   Zap,
 } from 'lucide-react';
-import type { DistributionZone, OutageStressEvent, TelemetryStream } from '../types.ts';
+import type {
+  DerAndLoad,
+  DistributionZone,
+  FixedAsset,
+  InfraConstraint,
+  OutageStressEvent,
+  TelemetryStream,
+  TransmissionCorridor,
+} from '../types.ts';
+import { FaultTreeAndReplayLab } from './FaultTreeAndReplayLab.tsx';
+import { SimulationExportAndCascadeView } from './SimulationExportAndCascadeView.tsx';
 
 export interface LiveErcotData {
   source: string;
@@ -173,7 +187,26 @@ export const OperationsCenter: React.FC<{
   );
 };
 
-export const ResilienceLab: React.FC<{ outageEvents: OutageStressEvent[] }> = ({ outageEvents }) => {
+export type ResilienceLabTab = 'what-if' | 'fta' | 'replay' | 'sim-graph';
+
+export interface ResilienceLabProps {
+  outageEvents: OutageStressEvent[];
+  fixedAssets?: FixedAsset[];
+  corridors?: TransmissionCorridor[];
+  derAndLoads?: DerAndLoad[];
+  distributionZones?: DistributionZone[];
+  infraConstraints?: InfraConstraint[];
+}
+
+export const ResilienceLab: React.FC<ResilienceLabProps> = ({
+  outageEvents,
+  fixedAssets = [],
+  corridors = [],
+  derAndLoads = [],
+  distributionZones = [],
+  infraConstraints = [],
+}) => {
+  const [labTab, setLabTab] = useState<ResilienceLabTab>('what-if');
   const [scenario, setScenario] = useState<'normal' | 'uri_freeze' | 'summer_heat' | 'sunset_ramp'>('summer_heat');
   const [dcSurgeGw, setDcSurgeGw] = useState<number>(4.5);
   const [derVppGw, setDerVppGw] = useState<number>(2.0);
@@ -230,205 +263,270 @@ export const ResilienceLab: React.FC<{ outageEvents: OutageStressEvent[] }> = ({
     };
   }, [scenario, dcSurgeGw, derVppGw, bessDispatchGw, lflCurtailPct]);
 
+  const RESILIENCE_TABS: { id: ResilienceLabTab; label: string; icon: React.FC<{ className?: string }> }[] = [
+    { id: 'what-if', label: 'What-If Grid Simulator', icon: Sliders },
+    { id: 'fta', label: 'Fault Tree Analysis (FTA)', icon: GitBranch },
+    { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
+    { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
+  ];
+
   return (
     <div className="space-y-4">
-      <div className="tx-card-glow p-5">
-        <div className="text-[11px] font-mono uppercase text-orange-400 flex items-center gap-1.5">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — DATA CENTERS · DER / VPP · SMART METERS · BESS
+      <div className="tx-card-glow p-5 space-y-4">
+        <div>
+          <div className="text-[11px] font-mono uppercase text-orange-400 flex items-center gap-1.5">
+            <ShieldAlert className="w-3.5 h-3.5" />
+            TEXAS GRID DIGITAL TWIN SIMULATION ENGINE — DATA CENTERS · DER / VPP · FAULT TREES · REPLAY ROI
+          </div>
+          <h2 className="text-xl font-bold text-white mt-1" style={{ fontFamily: 'var(--font-display)' }}>
+            ERCOT Resilience, Fault Tree Analysis &amp; Multi-Sector Simulation Lab
+          </h2>
+          <p className="text-xs text-zinc-400 mt-1">
+            Run ERCOT reserve margin stress tests, inspect probabilistic Minimal Cut Set Fault Trees (Uri Gas-Electric, West TX AI Voltage Ride-Through, Summer Sunset Ramp, Coastal Hurricane Beryl), replay historical events with Capex ROI mitigations, and export PyPSA/MATPOWER bus-branch networks.
+          </p>
         </div>
-        <h2 className="text-xl font-bold text-white mt-1" style={{ fontFamily: 'var(--font-display)' }}>
-          ERCOT Resilience &amp; Multi-Sector What-If Simulation Lab
-        </h2>
-        <p className="text-xs text-zinc-400 mt-1">
-          Test how hyperscale AI data center additions (+GW), Large Flexible Load curtailment, Smart Meter Texas DER/VPP demand response, and grid-scale BESS alter reserve margins during Texas extreme weather regimes.
-        </p>
+
+        {/* Sub-Tabs */}
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
+          {RESILIENCE_TABS.map((t) => {
+            const Icon = t.icon;
+            const active = labTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                data-testid={`resilience-tab-${t.id}`}
+                onClick={() => setLabTab(t.id)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition-all ${
+                  active ? 'tx-pill-active' : 'tx-pill-idle'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
-        {/* Controls */}
-        <div className="tx-card p-5 xl:col-span-5 space-y-4">
-          <div>
-            <label className="text-xs font-semibold text-zinc-300 block mb-2">
-              Stress Regime Preset (Historical Calibration)
-            </label>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                { id: 'summer_heat', label: 'Aug Heat Dome (85.5 GW)' },
-                { id: 'uri_freeze', label: 'Uri Freeze Cascade' },
-                { id: 'sunset_ramp', label: '7 PM Sunset Net-Load Ramp' },
-                { id: 'normal', label: 'Nominal Shoulder Day' },
-              ].map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setScenario(p.id as typeof scenario)}
-                  className={`p-2 rounded-lg text-left ${scenario === p.id ? 'tx-pill-active' : 'tx-pill-idle'}`}
-                >
-                  {p.label}
-                </button>
+      {labTab === 'what-if' && (
+        <>
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            {/* Controls */}
+            <div className="tx-card p-5 xl:col-span-5 space-y-4">
+              <div>
+                <label className="text-xs font-semibold text-zinc-300 block mb-2">
+                  Stress Regime Preset (Historical Calibration)
+                </label>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  {[
+                    { id: 'summer_heat', label: 'Aug Heat Dome (85.5 GW)' },
+                    { id: 'uri_freeze', label: 'Uri Freeze Cascade' },
+                    { id: 'sunset_ramp', label: '7 PM Sunset Net-Load Ramp' },
+                    { id: 'normal', label: 'Nominal Shoulder Day' },
+                  ].map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setScenario(p.id as typeof scenario)}
+                      className={`p-2 rounded-lg text-left ${scenario === p.id ? 'tx-pill-active' : 'tx-pill-idle'}`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-zinc-300 flex items-center gap-1">
+                      <Cpu className="w-3.5 h-3.5 text-red-400" /> New AI &amp; Hyperscale Data Center Load
+                    </span>
+                    <span className="font-mono text-red-300">+{dcSurgeGw.toFixed(1)} GW</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={15}
+                    step={0.5}
+                    value={dcSurgeGw}
+                    onChange={(e) => setDcSurgeGw(Number(e.target.value))}
+                    className="w-full accent-[#ff6b00]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-zinc-300 flex items-center gap-1">
+                      <Zap className="w-3.5 h-3.5 text-amber-400" /> LFL / Data Center Curtailment (CLR/4CP)
+                    </span>
+                    <span className="font-mono text-amber-300">{lflCurtailPct}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={85}
+                    step={5}
+                    value={lflCurtailPct}
+                    onChange={(e) => setLflCurtailPct(Number(e.target.value))}
+                    className="w-full accent-[#ff6b00]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-zinc-300 flex items-center gap-1">
+                      <Flame className="w-3.5 h-3.5 text-emerald-400" /> DER / ADER VPP + Smart Meter DR
+                    </span>
+                    <span className="font-mono text-emerald-400">-{derVppGw.toFixed(1)} GW</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={6}
+                    step={0.2}
+                    value={derVppGw}
+                    onChange={(e) => setDerVppGw(Number(e.target.value))}
+                    className="w-full accent-[#ff6b00]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-zinc-300 flex items-center gap-1">
+                      <BatteryCharging className="w-3.5 h-3.5 text-sky-400" /> Grid-Scale BESS Peak Dispatch
+                    </span>
+                    <span className="font-mono text-sky-300">+{bessDispatchGw.toFixed(1)} GW</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={14}
+                    step={0.5}
+                    value={bessDispatchGw}
+                    onChange={(e) => setBessDispatchGw(Number(e.target.value))}
+                    className="w-full accent-[#ff6b00]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Simulation Readout */}
+            <div className="tx-card p-5 xl:col-span-7 space-y-4">
+              <div
+                className={`p-3 rounded-xl border text-xs font-mono font-bold flex items-center justify-between ${
+                  sim.reserveMarginGw < 2.5
+                    ? 'bg-red-500/15 border-red-500/40 text-red-300'
+                    : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4" />
+                  {sim.eeaStatus}
+                </span>
+                <span>Est. Freq: {sim.estFrequency} Hz</span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                  <div className="text-[11px] text-zinc-400">Net Simulated Load</div>
+                  <div className="text-xl font-bold text-white tabular-nums">{sim.totalLoad} GW</div>
+                </div>
+                <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                  <div className="text-[11px] text-zinc-400">Available Supply + BESS</div>
+                  <div className="text-xl font-bold text-orange-400 tabular-nums">{sim.totalSupply} GW</div>
+                </div>
+                <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
+                  <div className="text-[11px] text-zinc-400">Operating Reserve Margin</div>
+                  <div
+                    className={`text-xl font-bold tabular-nums ${
+                      sim.reserveMarginGw < 2.5 ? 'text-red-400' : 'text-emerald-400'
+                    }`}
+                  >
+                    {sim.reserveMarginGw > 0 ? '+' : ''}
+                    {sim.reserveMarginGw} GW
+                  </div>
+                </div>
+              </div>
+
+              <div className="h-[190px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={sim.chart}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fill: '#a1a1aa', fontSize: 11 }} />
+                    <YAxis tick={{ fill: '#71717a', fontSize: 10 }} unit=" GW" />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#111115',
+                        border: '1px solid rgba(255,107,0,0.35)',
+                        borderRadius: 10,
+                        fontSize: 12,
+                      }}
+                    />
+                    <Bar dataKey="gw" radius={[4, 4, 0, 0]}>
+                      {sim.chart.map((c) => (
+                        <Cell key={c.name} fill={c.fill} />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+
+          {/* Historical Texas Grid Replay Archive */}
+          <div className="tx-card p-5">
+            <h3 className="text-sm font-bold text-white mb-3">
+              Grounded Historical Outage &amp; Stress Replay Archive ({outageEvents.length})
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {outageEvents.map((e) => (
+                <div key={e.id} className="p-4 rounded-xl bg-zinc-950 border border-white/10">
+                  <div className="flex justify-between text-[11px] font-mono text-orange-400">
+                    <span>
+                      {e.eventDate} · {e.durationHours}h
+                    </span>
+                    <span>{e.peakOutageMw.toLocaleString()} MW peak</span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white mt-1">{e.name}</h4>
+                  <p className="text-xs text-zinc-400 mt-1">{e.lessonsAndSimulationParams}</p>
+                </div>
               ))}
             </div>
           </div>
+        </>
+      )}
 
-          <div className="space-y-3 text-xs">
-            <div>
-              <div className="flex justify-between mb-1">
-                <span className="text-zinc-300 flex items-center gap-1">
-                  <Cpu className="w-3.5 h-3.5 text-red-400" /> New AI &amp; Hyperscale Data Center Load
-                </span>
-                <span className="font-mono text-red-300">+{dcSurgeGw.toFixed(1)} GW</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={15}
-                step={0.5}
-                value={dcSurgeGw}
-                onChange={(e) => setDcSurgeGw(Number(e.target.value))}
-                className="w-full accent-[#ff6b00]"
-              />
-            </div>
+      {labTab === 'fta' && (
+        <FaultTreeAndReplayLab
+          mode="fta"
+          outageEvents={outageEvents}
+          onModeChange={(next) => {
+            if (next === 'replay') setLabTab('replay');
+          }}
+        />
+      )}
 
-            <div>
-              <div className="flex justify-between mb-1">
-                <span className="text-zinc-300 flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" /> LFL / Data Center Curtailment (CLR/4CP)
-                </span>
-                <span className="font-mono text-amber-300">{lflCurtailPct}%</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={85}
-                step={5}
-                value={lflCurtailPct}
-                onChange={(e) => setLflCurtailPct(Number(e.target.value))}
-                className="w-full accent-[#ff6b00]"
-              />
-            </div>
+      {labTab === 'replay' && (
+        <FaultTreeAndReplayLab
+          mode="replay"
+          outageEvents={outageEvents}
+          onModeChange={(next) => {
+            if (next === 'fta') setLabTab('fta');
+          }}
+        />
+      )}
 
-            <div>
-              <div className="flex justify-between mb-1">
-                <span className="text-zinc-300 flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5 text-emerald-400" /> DER / ADER VPP + Smart Meter DR
-                </span>
-                <span className="font-mono text-emerald-400">-{derVppGw.toFixed(1)} GW</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={6}
-                step={0.2}
-                value={derVppGw}
-                onChange={(e) => setDerVppGw(Number(e.target.value))}
-                className="w-full accent-[#ff6b00]"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between mb-1">
-                <span className="text-zinc-300 flex items-center gap-1">
-                  <BatteryCharging className="w-3.5 h-3.5 text-sky-400" /> Grid-Scale BESS Peak Dispatch
-                </span>
-                <span className="font-mono text-sky-300">+{bessDispatchGw.toFixed(1)} GW</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={14}
-                step={0.5}
-                value={bessDispatchGw}
-                onChange={(e) => setBessDispatchGw(Number(e.target.value))}
-                className="w-full accent-[#ff6b00]"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Simulation Readout */}
-        <div className="tx-card p-5 xl:col-span-7 space-y-4">
-          <div
-            className={`p-3 rounded-xl border text-xs font-mono font-bold flex items-center justify-between ${
-              sim.reserveMarginGw < 2.5
-                ? 'bg-red-500/15 border-red-500/40 text-red-300'
-                : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-            }`}
-          >
-            <span className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" />
-              {sim.eeaStatus}
-            </span>
-            <span>Est. Freq: {sim.estFrequency} Hz</span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
-              <div className="text-[11px] text-zinc-400">Net Simulated Load</div>
-              <div className="text-xl font-bold text-white tabular-nums">{sim.totalLoad} GW</div>
-            </div>
-            <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
-              <div className="text-[11px] text-zinc-400">Available Supply + BESS</div>
-              <div className="text-xl font-bold text-orange-400 tabular-nums">{sim.totalSupply} GW</div>
-            </div>
-            <div className="p-3 rounded-xl bg-zinc-950 border border-white/10">
-              <div className="text-[11px] text-zinc-400">Operating Reserve Margin</div>
-              <div
-                className={`text-xl font-bold tabular-nums ${
-                  sim.reserveMarginGw < 2.5 ? 'text-red-400' : 'text-emerald-400'
-                }`}
-              >
-                {sim.reserveMarginGw > 0 ? '+' : ''}
-                {sim.reserveMarginGw} GW
-              </div>
-            </div>
-          </div>
-
-          <div className="h-[190px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={sim.chart}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: '#a1a1aa', fontSize: 11 }} />
-                <YAxis tick={{ fill: '#71717a', fontSize: 10 }} unit=" GW" />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#111115',
-                    border: '1px solid rgba(255,107,0,0.35)',
-                    borderRadius: 10,
-                    fontSize: 12,
-                  }}
-                />
-                <Bar dataKey="gw" radius={[4, 4, 0, 0]}>
-                  {sim.chart.map((c) => (
-                    <Cell key={c.name} fill={c.fill} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
-
-      {/* Historical Texas Grid Replay Archive */}
-      <div className="tx-card p-5">
-        <h3 className="text-sm font-bold text-white mb-3">
-          Grounded Historical Outage &amp; Stress Replay Archive ({outageEvents.length})
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {outageEvents.map((e) => (
-            <div key={e.id} className="p-4 rounded-xl bg-zinc-950 border border-white/10">
-              <div className="flex justify-between text-[11px] font-mono text-orange-400">
-                <span>
-                  {e.eventDate} · {e.durationHours}h
-                </span>
-                <span>{e.peakOutageMw.toLocaleString()} MW peak</span>
-              </div>
-              <h4 className="text-sm font-bold text-white mt-1">{e.name}</h4>
-              <p className="text-xs text-zinc-400 mt-1">{e.lessonsAndSimulationParams}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      {labTab === 'sim-graph' && (
+        <SimulationExportAndCascadeView
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          derAndLoads={derAndLoads}
+          distributionZones={distributionZones}
+          infraConstraints={infraConstraints}
+        />
+      )}
     </div>
   );
 };

@@ -1,0 +1,6 @@
+FROM dt-texas-base:local
+WORKDIR /app
+COPY --chown=node:node dist ./dist
+COPY --chown=node:node server ./server
+COPY --chown=node:node scripts ./scripts
+COPY --chown=node:node src/types.ts ./src/types.ts

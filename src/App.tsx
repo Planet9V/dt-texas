@@ -112,7 +112,12 @@ export default function App() {
               />
             )}
             {activeTab === 'imagery' && (
-              <FacilityImageryView imageryViews={corpus.imageryViews} />
+              <FacilityImageryView
+                imageryViews={corpus.imageryViews}
+                fixedAssets={corpus.fixedAssets}
+                derAndLoads={corpus.derAndLoads}
+                onJumpToResilienceFta={() => setActiveTab('resilience')}
+              />
             )}
             {activeTab === 'operations' && (
               <OperationsCenter
@@ -122,7 +127,14 @@ export default function App() {
               />
             )}
             {activeTab === 'resilience' && (
-              <ResilienceLab outageEvents={corpus.outageEvents} />
+              <ResilienceLab
+                outageEvents={corpus.outageEvents}
+                fixedAssets={corpus.fixedAssets}
+                corridors={corpus.corridors}
+                derAndLoads={corpus.derAndLoads}
+                distributionZones={corpus.distributionZones}
+                infraConstraints={corpus.infraConstraints}
+              />
             )}
           </>
         )}

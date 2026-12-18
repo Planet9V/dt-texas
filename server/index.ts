@@ -86,13 +86,14 @@ async function startServer() {
     res.sendFile(p);
   });
 
-  // 4b. Runtime client configuration (safe runtime injection for Docker without rebuilding Vite dist)
+  // 4b. Runtime client configuration (safe booleans only — never expose raw API keys in JSON)
   app.get('/api/config', (_req, res) => {
-    const googleMapsApiKey =
-      process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
+    const serverProxyMapsEnabled = Boolean(
+      process.env.GOOGLE_MAPS_API_KEY || process.env.VITE_GOOGLE_MAPS_API_KEY
+    );
     res.json({
-      googleMapsEnabled: Boolean(googleMapsApiKey),
-      googleMapsApiKey,
+      googleMapsEnabled: Boolean(process.env.VITE_GOOGLE_MAPS_API_KEY),
+      serverProxyMapsEnabled,
       eiaEnabled: Boolean(process.env.EIA_API_KEY),
       geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
     });
@@ -140,6 +141,81 @@ async function startServer() {
     });
   });
 
+  // 4c-2. Server-side Google Static Maps proxy (checks cache first, fetches & caches via server key)
+  app.get('/api/maps/satellite/:assetId', async (req, res) => {
+    const rawId = String(req.params.assetId || '');
+    if (!/^[a-zA-Z0-9_-]+$/.test(rawId)) {
+      return res.status(400).json({ available: false, error: 'Invalid assetId format' });
+    }
+    const cacheDir = path.join(DATA_DIR, 'imagery_cache');
+    const imgPath = path.join(cacheDir, `${rawId}_sat.png`);
+    if (fs.existsSync(imgPath)) {
+      try {
+        const stat = fs.statSync(imgPath);
+        if (stat.isFile() && stat.size > 0) {
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+          return res.sendFile(imgPath);
+        }
+      } catch {
+        // Continue to fetch attempt
+      }
+    }
+
+    const row =
+      (db.prepare('SELECT id, lat, lon FROM fixed_assets WHERE id = ?').get(rawId) as
+        | { id: string; lat: number; lon: number }
+        | undefined) ??
+      (db.prepare('SELECT id, lat, lon FROM der_and_loads WHERE id = ?').get(rawId) as
+        | { id: string; lat: number; lon: number }
+        | undefined);
+
+    if (!row) {
+      return res.status(404).json({ available: false, error: 'Asset not found' });
+    }
+
+    const apiKey = process.env.GOOGLE_MAPS_API_KEY || process.env.VITE_GOOGLE_MAPS_API_KEY || '';
+    if (!apiKey) {
+      return res.status(404).json({
+        available: false,
+        assetId: rawId,
+        message: 'Server GOOGLE_MAPS_API_KEY is not configured.',
+      });
+    }
+
+    try {
+      const satUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${row.lat},${row.lon}&zoom=16&size=640x400&maptype=satellite&key=${apiKey}`;
+      const resp = await fetch(satUrl, { signal: AbortSignal.timeout(6000) });
+      const contentType = resp.headers.get('content-type') || '';
+      if (!resp.ok || !contentType.startsWith('image/')) {
+        return res.status(502).json({
+          available: false,
+          assetId: rawId,
+          status: resp.status,
+          error: 'Google Static Maps upstream returned non-image response',
+        });
+      }
+      const buf = Buffer.from(await resp.arrayBuffer());
+      if (buf.length === 0) {
+        return res.status(502).json({ available: false, assetId: rawId, error: 'Empty image payload' });
+      }
+      fs.mkdirSync(cacheDir, { recursive: true });
+      fs.writeFileSync(imgPath, buf);
+      db.prepare('UPDATE imagery_and_views SET verification_status = ? WHERE asset_id = ?').run(
+        'imagery_cached',
+        rawId
+      );
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.send(buf);
+    } catch {
+      return res.status(503).json({
+        available: false,
+        assetId: rawId,
+        error: 'Server-side Static Maps proxy unreachable (use Earth 3D / Satellite deep links)',
+      });
+    }
+  });
+
   // 4d. List recent SQLite/JSON backups in ./data/backups/
   app.get('/api/backups', (_req, res) => {
     const backupsDir = path.join(DATA_DIR, 'backups');
@@ -149,12 +225,18 @@ async function startServer() {
     try {
       const entries = fs
         .readdirSync(backupsDir, { withFileTypes: true })
-        .filter((d) => d.isFile() && !d.name.startsWith('.'))
+        .filter(
+          (d) =>
+            d.isFile() &&
+            !d.name.startsWith('.') &&
+            (d.name.endsWith('.json') || d.name.endsWith('.json.gz'))
+        )
         .map((d) => {
           const full = path.join(backupsDir, d.name);
           const stat = fs.statSync(full);
           return {
             filename: d.name,
+            format: d.name.endsWith('.json.gz') ? 'json.gz' : 'json',
             sizeBytes: stat.size,
             createdAt: stat.mtime.toISOString(),
             mtimeMs: stat.mtimeMs,

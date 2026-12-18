@@ -6,5 +6,7 @@ data/texas_grid.db
 data/texas_grid.db-shm
 data/texas_grid.db-wal
 data/imagery_cache/
+data/geo/
+data/backups/
 *.log
 .DS_Store

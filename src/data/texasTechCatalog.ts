@@ -1,0 +1,1850 @@
+import type { ResearchBranch } from '../types.ts';
+
+export type TexasTechSubsystemId =
+  | 'iso-market-ems'
+  | 'transmission-ehv-hvdc'
+  | 'substation-scada-pmu'
+  | 'distribution-ami-adms'
+  | 'der-vpp-inverters'
+  | 'lfl-compute-microgrid'
+  | 'geospatial-sim-twin';
+
+export type TexasTechScope =
+  | 'Bulk Transmission (ERCOT/Seam)'
+  | 'Generation & Storage'
+  | 'Distribution & AMI'
+  | 'DER / VPP / Prosumer'
+  | 'Hyperscale / LFL';
+
+export type TexasTechLifecycleStatus =
+  | 'Active Production'
+  | 'Active Rollout'
+  | 'Legacy / Migrating';
+
+export type TexasTechEvidenceDepth = 'Deep' | 'Documented' | 'Emerging';
+
+export type TexasTechSortField =
+  | 'linkedRecords'
+  | 'name'
+  | 'subsystem'
+  | 'vendor'
+  | 'status'
+  | 'corpusMentions';
+
+export interface TexasTechSubsystemMeta {
+  id: TexasTechSubsystemId;
+  subsystemId: TexasTechSubsystemId;
+  subsystemLabel: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+  accentColor: string;
+}
+
+export interface TexasTechSpecs {
+  electricalOrPower: string;
+  commsOrInterface: string;
+  throughputOrCapacity: string;
+  latencyOrCadence: string;
+  redundancyOrFallback: string;
+  deploymentHorizon: string;
+}
+
+export interface RawTexasTechSpec {
+  id: string;
+  name: string;
+  layerId: TexasTechSubsystemId;
+  vendorOrStandard: string;
+  protocolOrSpec: string;
+  status: TexasTechLifecycleStatus;
+  modes: TexasTechScope[];
+  summary: string;
+  specs: TexasTechSpecs;
+  keySpecs: string[];
+  operationalRole: string;
+  resilienceNotes: string;
+  keywords: string[];
+  primaryBranchIds: string[];
+  isOpenStandard: boolean;
+  sampleCitations: Array<{ title: string; url: string }>;
+}
+
+export interface TexasTechnologyRecord extends RawTexasTechSpec {
+  subsystemId: TexasTechSubsystemId;
+  subsystemLabel: string;
+  layerLabel: string;
+  matchedBranchIds: string[];
+  matchedBranchCodes: string[];
+  matchedEntityCount: number;
+  corpusMentions: number;
+  citationCount: number;
+  evidenceDepth: TexasTechEvidenceDepth;
+}
+
+export const TEXAS_TECH_SUBSYSTEMS: TexasTechSubsystemMeta[] = [
+  {
+    id: 'iso-market-ems',
+    subsystemId: 'iso-market-ems',
+    subsystemLabel: 'ISO Market & EMS',
+    label: 'ISO Market Clearing, EMS & Real-Time Dispatch',
+    shortLabel: 'ISO & EMS',
+    description:
+      'ERCOT 5-minute Security-Constrained Economic Dispatch (SCED), Real-Time Co-optimization + Batteries (RTC+B), and Transmission Control Room EMS platforms.',
+    accentColor: '#ff6b00',
+  },
+  {
+    id: 'transmission-ehv-hvdc',
+    subsystemId: 'transmission-ehv-hvdc',
+    subsystemLabel: 'EHV & HVDC Grid',
+    label: '345/765 kV EHV Transmission, HVDC Ties & System Strength',
+    shortLabel: 'EHV & HVDC',
+    description:
+      'CREZ 345 kV corridors, Permian 765 kV STEP, asynchronous HVDC/VFT interconnections, and synchronous condensers stabilizing low-SCR zones.',
+    accentColor: '#38bdf8',
+  },
+  {
+    id: 'substation-scada-pmu',
+    subsystemId: 'substation-scada-pmu',
+    subsystemLabel: 'SCADA, PMU & CIP',
+    label: 'Substation Protection, Synchrophasors & NERC CIP OT',
+    shortLabel: 'SCADA & CIP',
+    description:
+      'IEEE C37.118 PMUs, DNP3/ICCP control-center telemetry, IEC 61850 digital bays, and NERC CIP Electronic Security Perimeters.',
+    accentColor: '#a855f7',
+  },
+  {
+    id: 'distribution-ami-adms',
+    subsystemId: 'distribution-ami-adms',
+    subsystemLabel: 'ADMS & Smart Meters',
+    label: 'Distribution ADMS, Smart Meter Texas & Feeder Automation',
+    shortLabel: 'ADMS & AMI',
+    description:
+      'TDSP ADMS/FLISR storm automation, Smart Meter Texas 15-min AMI architecture, Green Button Connect, and wildfire EPSS protection.',
+    accentColor: '#10b981',
+  },
+  {
+    id: 'der-vpp-inverters',
+    subsystemId: 'der-vpp-inverters',
+    subsystemLabel: 'DER, VPP & IBRs',
+    label: 'Smart Inverters, ADER VPPs & Grid-Forming BESS Controls',
+    shortLabel: 'DER & IBR',
+    description:
+      'IEEE 1547-2018, IEEE 2030.5, IEEE 2800-2022 ride-through, grid-forming LFP BESS inverters, and ERCOT ADER Phase 3 virtual power plants.',
+    accentColor: '#eab308',
+  },
+  {
+    id: 'lfl-compute-microgrid',
+    subsystemId: 'lfl-compute-microgrid',
+    subsystemLabel: 'AI LFL & Gas-Grid',
+    label: 'Hyperscale AI Flexible Loads, Microgrids & Gas-Electric Controls',
+    shortLabel: 'LFL & Gas',
+    description:
+      'ERCOT Large Load Curtailment Manager (LLCM), CLR 4CP load control, BTM turbine/liquid-cooling orchestration, and RRC §3.65 gas telemetry.',
+    accentColor: '#f43f5e',
+  },
+  {
+    id: 'geospatial-sim-twin',
+    subsystemId: 'geospatial-sim-twin',
+    subsystemLabel: '3D Twin & Simulators',
+    label: 'Geospatial 3D Mapping & Open Power System Simulators',
+    shortLabel: '3D & Sim',
+    description:
+      'Google Maps Photorealistic 3D Tiles, Google Solar API, PyPSA-USA, OpenDSS, and TAMU ACTIVSg2000 synthetic Texas network bridges.',
+    accentColor: '#06b6d4',
+  },
+];
+
+export const TEXAS_TECH_COMPARISON_PRESETS: Array<{
+  id: string;
+  label: string;
+  description: string;
+  techIds: string[];
+}> = [
+  {
+    id: 'preset-iso-ems',
+    label: 'ISO Market & EMS Core',
+    description: 'ERCOT MMS/SCED vs. RTC+B vs. Siemens Spectrum Power vs. GE Vernova GridOS',
+    techIds: [
+      'tx-tech-ercot-mms-sced',
+      'tx-tech-ercot-rtcb',
+      'tx-tech-siemens-spectrum',
+      'tx-tech-ge-vernova-ems',
+    ],
+  },
+  {
+    id: 'preset-standards-ibr',
+    label: 'Inverter & DER Comms (IEEE 1547 / 2030.5 / 2800)',
+    description: 'Distribution DER interconnect vs. VPP telemetry vs. Transmission IBR ride-through vs. GFM BESS',
+    techIds: [
+      'tx-tech-ieee1547',
+      'tx-tech-ieee2030-5',
+      'tx-tech-ieee2800',
+      'tx-tech-gfm-bess',
+    ],
+  },
+  {
+    id: 'preset-ehv-hvdc',
+    label: 'EHV Transmission (765 kV vs CREZ vs HVDC/VFT)',
+    description: 'Compare 765 kV STEP, 345 kV CREZ, HVDC DC Ties, Laredo VFT & Synchronous Condensers',
+    techIds: [
+      'tx-tech-765kv-step',
+      'tx-tech-crez-345kv',
+      'tx-tech-hvdc-dctie',
+      'tx-tech-laredo-vft',
+      'tx-tech-syncon-statcom',
+    ],
+  },
+  {
+    id: 'preset-sim-bridges',
+    label: 'Simulation & Digital Twin Stack',
+    description: 'PyPSA-USA vs. EPRI OpenDSS vs. TAMU ACTIVSg2000 vs. Google 3D/Solar API',
+    techIds: [
+      'tx-tech-pypsa-usa',
+      'tx-tech-opendss',
+      'tx-tech-tamu-activsg2000',
+      'tx-tech-google-3d-solar',
+    ],
+  },
+];
+
+export const RAW_TEXAS_TECHNOLOGIES: RawTexasTechSpec[] = [
+  // 1. ISO MARKET & EMS
+  {
+    id: 'tx-tech-ercot-mms-sced',
+    name: 'ERCOT Market Management System (MMS) & 5-Min SCED',
+    layerId: 'iso-market-ems',
+    vendorOrStandard: 'ERCOT / ABB-Hitachi / Custom Nodal MMS',
+    protocolOrSpec: 'Nodal Security-Constrained Economic Dispatch (SCED) · 15-Min SPP Settlement',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Core wholesale market clearing engine dispatching 1,250+ generation and controllable load resources every 5 minutes across 4 load zones and 10,000+ electrical buses.',
+    specs: {
+      electricalOrPower: 'Coordinated across 56–92 GW ERCOT system load · 345/138/69 kV security limits',
+      commsOrInterface: 'QSE XML/API submissions · ICCP telemetry · ERCOT MIS Public Dashboards',
+      throughputOrCapacity: '191,875 MW total installed capacity (Dec 2026) · 4,000+ settlement points',
+      latencyOrCadence: '5-minute SCED dispatch interval · 4-second AGC LFC · 15-min SPP',
+      redundancyOrFallback: 'Dual Taylor & Bastrop control rooms · RUC out-of-market commitment',
+      deploymentHorizon: 'Active Production (Nodal 2010–Present; RTC+B Upgraded Dec 2025)',
+    },
+    keySpecs: [
+      'Clears locational marginal prices (LMPs) respecting N-1 thermal limits and Generic Transmission Constraints',
+      'Enforces $5,000/MWh High System-Wide Offer Cap (HCAP) and Emergency Pricing Program floors',
+      'Publishes real-time 5-min fuel mix, supply/demand reserves, and 60-day SCED resource disclosures',
+    ],
+    operationalRole: 'Economic dispatch backbone of the competitive ERCOT energy-only wholesale electricity market.',
+    resilienceNotes: 'During extreme congestion or telemetry failure, falls back to operator-enforced GTCs and manual Reliability Unit Commitment.',
+    keywords: ['sced', 'mms', 'ercot', 'lmp', 'spp', 'settlement', 'nodal'],
+    primaryBranchIds: ['b1_1', 'b2_4', 'b7_4'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Real-Time Grid Dashboards', url: 'https://www.ercot.com/gridmktinfo/dashboards' },
+      { title: 'ERCOT Real-Time Settlement Point Prices', url: 'https://www.ercot.com/mktinfo/prices' },
+    ],
+  },
+  {
+    id: 'tx-tech-ercot-rtcb',
+    name: 'ERCOT Real-Time Co-optimization + Batteries (RTC+B)',
+    layerId: 'iso-market-ems',
+    vendorOrStandard: 'ERCOT / PUCT Project No. 48540',
+    protocolOrSpec: 'Single-Model ESR State-of-Charge · 5 Ancillary Service Demand Curves (ASDCs)',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage', 'DER / VPP / Prosumer'],
+    summary:
+      'Landmark market architecture launched December 5, 2025 that co-optimizes energy and five ancillary services every 5 minutes while modeling grid batteries as unified single devices tracking State of Charge.',
+    specs: {
+      electricalOrPower: '21,136 MW installed BESS (Dec 2026) + 160,098 MW queued ESRs',
+      commsOrInterface: 'SCED ESR 60-Day telemetry · Real-time SOC & ASDC offer curves',
+      throughputOrCapacity: 'Energy + Reg-Up, Reg-Down, RRS, ECRS, Non-Spin cleared simultaneously',
+      latencyOrCadence: '5-minute simultaneous energy + ancillary reserve re-optimization',
+      redundancyOrFallback: '5 Ancillary Service Demand Curves replace monolithic ORDC scarcity curve',
+      deploymentHorizon: 'Active Production (Go-Live Dec 5, 2025; 1-Yr Report Nov 2026)',
+    },
+    keySpecs: [
+      'Eliminates legacy split-device Combo-Model (Generator + Controllable Load) friction for BESS',
+      'Projected $2.5B–$6.4B annual energy cost savings; Year-1 median reserve prices $0.03–$0.62/MWh',
+      'Allows batteries, gas peakers, and flexible loads to toggle dynamically between energy and ECRS/RRS',
+    ],
+    operationalRole: 'Aligns Texas real-time reserve procurement with >21 GW of grid-scale battery storage and sunset ramps.',
+    resilienceNotes: 'Tracks minute-to-minute battery SOC sufficiency to prevent phantom ancillary reserves during multi-hour evening events.',
+    keywords: ['rtc+b', 'rtcb', 'state of charge', 'soc', 'asdc', 'ecrs', 'rrs', 'bess'],
+    primaryBranchIds: ['b6_3', 'b7_4'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Trending Topic: RTC+B', url: 'https://www.ercot.com/files/docs/2024/09/13/ERCOT-Trending-Topic-RTC-B.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-siemens-spectrum',
+    name: 'Siemens Energy Spectrum Power EMS / SCADA',
+    layerId: 'iso-market-ems',
+    vendorOrStandard: 'Siemens Energy',
+    protocolOrSpec: 'CIM (IEC 61970/61968) · State Estimator · Contingency Analysis · AGC',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Mission-critical ISO and TDSP Energy Management System platform powering real-time state estimation, N-1 contingency security analysis, and Automatic Generation Control across major control centers.',
+    specs: {
+      electricalOrPower: 'Multi-thousand-bus 69/138/345/765 kV transmission network model',
+      commsOrInterface: 'ICCP (TASE.2) · DNP3 · IEC 61970 CIM XML network models',
+      throughputOrCapacity: '100,000+ telemetered SCADA points/second across control desks',
+      latencyOrCadence: '2–4 second AGC & SCADA scan · 1-minute Real-Time Contingency Analysis (RTCA)',
+      redundancyOrFallback: 'Hot-standby geo-redundant primary/backup control room replication',
+      deploymentHorizon: 'Active Production (Continuous Release Upgrades for 765 kV & IBRs)',
+    },
+    keySpecs: [
+      'Executes AC power-flow State Estimation every 60 seconds across ERCOT and SPP/MISO seams',
+      'Evaluates thousands of N-1 and P1/P7 contingencies feeding SCED shadow-price constraints',
+      'Tightly integrated inside NERC CIP-005 Electronic Security Perimeters',
+    ],
+    operationalRole: 'Provides situational awareness, thermal/voltage limit enforcement, and frequency AGC for transmission operators.',
+    resilienceNotes: 'Geo-redundant control center failover (e.g., Taylor to Bastrop) ensures continuity during physical or cyber incidents.',
+    keywords: ['siemens', 'spectrum power', 'ems', 'state estimator', 'agc', 'scada'],
+    primaryBranchIds: ['b7_4', 'b11_2'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Operations & System Planning', url: 'https://www.ercot.com/gridinfo/transmission' },
+    ],
+  },
+  {
+    id: 'tx-tech-ge-vernova-ems',
+    name: 'GE Vernova GridOS / XA21 EMS & DERMS Suite',
+    layerId: 'iso-market-ems',
+    vendorOrStandard: 'GE Vernova (Grid Software)',
+    protocolOrSpec: 'XA21 / GridOS EMS · AI-Enhanced State Estimation · Security-Constrained OPF',
+    status: 'Active Rollout',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Distribution & AMI'],
+    summary:
+      'Next-generation utility EMS and grid orchestration platform deployed across large North American investor-owned utilities (including AEP/SPP/MISO ecosystems) for transmission & IBR awareness.',
+    specs: {
+      electricalOrPower: 'Substation 69–765 kV & distribution feeder co-simulation',
+      commsOrInterface: 'CIM IEC 61970/61968 · ICCP TASE.2 · IEEE C37.118 synchrophasor ingest',
+      throughputOrCapacity: 'Multi-million telemetry tags · cloud-hybrid or air-gapped on-prem',
+      latencyOrCadence: '2-second SCADA acquisition · <30-second RTCA security solve',
+      redundancyOrFallback: 'Dual-cluster hot failover with local RTU hold-last-state safety',
+      deploymentHorizon: '2024–2030 GridOS Modernization across IOUs & RTOs',
+    },
+    keySpecs: [
+      'Modular GridOS architecture bridges bulk transmission EMS with DERMS and outage analytics',
+      'Supports dynamic line rating (DLR) and weather-adjusted thermal ratings during summer heat domes',
+      'Integrates renewable forecasting directly into security-constrained unit commitment',
+    ],
+    operationalRole: 'Manages transmission operations, voltage schedules, and renewable congestion across Texas IOUs and non-ERCOT RTO seams.',
+    resilienceNotes: 'Dynamic line ratings extract 10–25% latent wind-cooled corridor capacity during high West Texas wind exports.',
+    keywords: ['ge vernova', 'xa21', 'gridos', 'ems', 'dlr', 'dynamic line rating'],
+    primaryBranchIds: ['b7_4', 'b6_1'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'GE Vernova Grid Software Overview', url: 'https://www.gevernova.com/' },
+    ],
+  },
+
+  // 2. TRANSMISSION EHV & HVDC
+  {
+    id: 'tx-tech-765kv-step',
+    name: 'Texas 765 kV Extra-High-Voltage (STEP / PBRP) Architecture',
+    layerId: 'transmission-ehv-hvdc',
+    vendorOrStandard: 'ERCOT / AEP Texas / Oncor / CPS Energy / LCRA',
+    protocolOrSpec: '765 kV AC Overhead EHV · 370-mi Howard–Solstice · BOLD / Guyed-V Towers',
+    status: 'Active Rollout',
+    modes: ['Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Texas’s historic first 765 kV AC super-grid approved by the PUCT (April 2025) under the Permian Basin Reliability Plan and statewide Strategic Transmission Expansion Plan (STEP).',
+    specs: {
+      electricalOrPower: '765 kV 3-phase AC · ~5,000–7,600 MW Surge Impedance Loading per circuit',
+      commsOrInterface: 'Dual optical ground wire (OPGW) differential protection + PMU telemetry',
+      throughputOrCapacity: '$13.8B Permian 765 kV plan ($32.99B statewide STEP) · serves 26.4 GW Permian',
+      latencyOrCadence: 'Sub-2-cycle 765 kV breaker fault clearing · 2028–2038 phased build',
+      redundancyOrFallback: 'Three distinct 765 kV import corridors + 765/345 kV autotransformer hubs',
+      deploymentHorizon: 'Active CCN & Engineering Rollout (2025–2038)',
+    },
+    keySpecs: [
+      'A single 765 kV circuit carries roughly equivalent bulk power to three 345 kV double-circuit lines with far less ROW',
+      'Includes 370-mile AEP Texas / CPS Energy Howard–Solstice 765 kV corridor into San Antonio',
+      'Drastically lowers I²R line losses across 300+ mile West-to-Central Texas corridors',
+    ],
+    operationalRole: 'Transfers multi-GW West Texas renewable power and serves 23.7–26.4 GW of Permian oilfield & AI compute demand.',
+    resilienceNotes: '36–58 month 765/345 kV autotransformer lead times and contested PUCT CCN routing proceedings represent primary schedule risks.',
+    keywords: ['765 kv', '765kv', 'step', 'permian basin reliability plan', 'howard', 'solstice', 'ehv'],
+    primaryBranchIds: ['b3_1', 'b7_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT 345-kV vs 765-kV STEP Study', url: 'https://www.ercot.com/files/docs/2025/01/28/ERCOT_Trending_Topic_345-kV_vs_765-kV_Transmission.pdf' },
+      { title: 'AEP Texas Howard–Solstice 765 kV Project', url: 'https://www.aeptransmission.com/texas/howard-solstice/' },
+    ],
+  },
+  {
+    id: 'tx-tech-crez-345kv',
+    name: 'ERCOT CREZ 345 kV Backbone & Series Compensation',
+    layerId: 'transmission-ehv-hvdc',
+    vendorOrStandard: 'Oncor / ETT / LCRA / Lone Star / Sharyland / Cross Texas',
+    protocolOrSpec: '345 kV Double-Circuit Lattice & Monopole · Fixed/Thyristor Series Capacitors',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Over 3,600 circuit miles of $6.9B Competitive Renewable Energy Zone (CREZ) 345 kV lines anchoring West Texas and Panhandle wind/solar exports to DFW, Austin, and San Antonio.',
+    specs: {
+      electricalOrPower: '345 kV AC · 2,100–3,200 MVA thermal rating per double-circuit corridor',
+      commsOrInterface: 'Current differential fiber relays + series capacitor sub-synchronous damping',
+      throughputOrCapacity: '18.5+ GW original CREZ design · now carrying 40+ GW wind & 40+ GW solar',
+      latencyOrCadence: 'Continuous real-time thermal & GTC stability monitoring',
+      redundancyOrFallback: 'Looped ring buses (Morgan Creek, Clear Crossing, Venus, Kendall)',
+      deploymentHorizon: 'Active Production (Energized 2013–2014; continuous reconductoring)',
+    },
+    keySpecs: [
+      'Lone Star Transmission built the U.S.’s first double-circuit all-monopole 345 kV CREZ line',
+      'Core corridors (Morgan Creek–Venus, Panhandle–Clear Crossing) now saturated by solar + AI loads',
+      'Series compensation boosts long-distance transfer but requires SSR protection monitoring',
+    ],
+    operationalRole: 'Backbone interstate-free renewable export superhighway across ERCOT.',
+    resilienceNotes: 'Increasingly constrained by West Texas Export (11.5 GW) and Panhandle (4.6 GW) Generic Transmission Constraints.',
+    keywords: ['crez', '345 kv', 'morgan creek', 'clear crossing', 'venus', 'series compensation'],
+    primaryBranchIds: ['b1_3', 'b3_1', 'b4_3'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Transmission Planning & GTCs', url: 'https://www.ercot.com/gridinfo/transmission' },
+    ],
+  },
+  {
+    id: 'tx-tech-hvdc-dctie',
+    name: 'HVDC Back-to-Back Asynchronous DC Ties (ERCOT Seams)',
+    layerId: 'transmission-ehv-hvdc',
+    vendorOrStandard: 'Hitachi Energy (ABB) / Siemens Energy · AEP / Oncor / Sharyland',
+    protocolOrSpec: 'Thyristor LCC & VSC Back-to-Back HVDC · Asynchronous Grid Isolation',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Back-to-back HVDC converter halls linking the asynchronous ERCOT 60 Hz island to the Eastern Interconnection (SPP: East 600 MW, North 220 MW) and Mexico (CFE: Railroad 150 MW, Eagle Pass 36 MW).',
+    specs: {
+      electricalOrPower: '345 kV / 138 kV AC-DC-AC conversion · 1,120 MW LCC + 100 MW VFT = 1,220 MW total',
+      commsOrInterface: 'Bilateral ERCOT–SPP & ERCOT–CENACE operator scheduling & emergency ramp',
+      throughputOrCapacity: 'East (600 MW), North (220 MW), Railroad (150 MW), Laredo VFT (100 MW), Eagle Pass (36 MW)',
+      latencyOrCadence: 'Sub-second DC power order ramping · hourly/15-min e-Tag schedules',
+      redundancyOrFallback: 'Black-start / emergency mutual aid agreements (subject to host grid margin)',
+      deploymentHorizon: 'Active Production (Proposed Southern Cross / Pecos-SPP expansions evaluated)',
+    },
+    keySpecs: [
+      'Preserves ERCOT’s FERC jurisdictional separation by avoiding synchronous AC interconnection',
+      'Total 1,220 MW nominal transfer represents ~1.4% of ERCOT’s 85.5+ GW summer peak demand',
+      'Subject to bi-directional curtailments during simultaneous extreme cold snaps (e.g., Uri 2021)',
+    ],
+    operationalRole: 'Controlled asynchronous energy import/export bridge across ERCOT’s Texas borders.',
+    resilienceNotes: 'Limited aggregate MW capacity (1.22 GW) cannot materially rescue ERCOT during a 30+ GW generation deficit.',
+    keywords: ['hvdc', 'dc tie', 'east dc', 'north dc', 'railroad', 'eagle pass', 'spp', 'cfe'],
+    primaryBranchIds: ['b1_3', 'b5_3', 'b6_1'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Transmission & DC Tie Operations', url: 'https://www.ercot.com/gridinfo/transmission' },
+    ],
+  },
+  {
+    id: 'tx-tech-laredo-vft',
+    name: 'Laredo Variable Frequency Transformer (VFT) Asynchronous Tie',
+    layerId: 'transmission-ehv-hvdc',
+    vendorOrStandard: 'GE Vernova / AEP Texas',
+    protocolOrSpec: '100 MW Rotary Variable Frequency Transformer (VFT) · 138 kV Asynchronous Link',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Rotary doubly-fed asynchronous phase-shifting transformer at Laredo linking ERCOT and Mexico’s CFE grid (Nuevo Laredo) without solid-state HVDC harmonic filtering.',
+    specs: {
+      electricalOrPower: '138 kV AC · 100 MW bidirectional continuous power transfer',
+      commsOrInterface: 'Torque-controlled variable-speed drive motor + SCADA AGC dispatch',
+      throughputOrCapacity: '100 MW continuous · zero harmonic distortion vs LCC thyristors',
+      latencyOrCadence: 'Continuous real-time phase-angle torque control',
+      redundancyOrFallback: 'Can provide dynamic reactive power & island black-start support',
+      deploymentHorizon: 'Active Production',
+    },
+    keySpecs: [
+      'Uses a continuously rotating phase-angle transformer driven by an AC servo motor',
+      'Transfers power smoothly across independent ERCOT and CFE grid frequencies',
+      'Provides inherent fault current isolation between Texas and Tamaulipas networks',
+    ],
+    operationalRole: 'Cross-border South Texas grid link supporting Laredo/CFE emergency power exchanges.',
+    resilienceNotes: 'Single 100 MW rotary transformer unit requires scheduled mechanical brush/bearing maintenance.',
+    keywords: ['vft', 'variable frequency transformer', 'laredo', 'cfe', 'aep texas'],
+    primaryBranchIds: ['b1_3', 'b5_3'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Transmission Overview', url: 'https://www.ercot.com/gridinfo/transmission' },
+    ],
+  },
+  {
+    id: 'tx-tech-syncon-statcom',
+    name: 'Synchronous Condensers & STATCOM Dynamic Voltage Fleet',
+    layerId: 'transmission-ehv-hvdc',
+    vendorOrStandard: 'Siemens Energy / GE Vernova / Hitachi Energy · ETT / Oncor / Sharyland',
+    protocolOrSpec: '150–350 MVAr Rotating Flywheel SynCons & ±300 MVAr Power-Electronic STATCOMs',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Rotating synchronous machines without prime movers deployed across Panhandle (Alibates, Tule Canyon) and West Texas (Reiter, Bearkat, Bakersfield) to supply inertia and fault short-circuit strength.',
+    specs: {
+      electricalOrPower: 'Up to 350 MVAr reactive absorption/injection + high rotational inertia (H-constant)',
+      commsOrInterface: 'Automatic Voltage Regulator (AVR) · ERCOT Voltage Setpoint ICCP',
+      throughputOrCapacity: 'Boosts McCamey GTC limit ~15% and cuts <0.85 p.u. SLG fault voltage dips by 21%',
+      latencyOrCadence: 'Instantaneous electromagnetic inertia (0 ms) + sub-cycle AVR response',
+      redundancyOrFallback: 'Multi-unit substation installations + switched shunt capacitor banks',
+      deploymentHorizon: 'Active Production + Permian Expansion (2025–2028)',
+    },
+    keySpecs: [
+      'Injects genuine short-circuit fault current (WSCMVA) stabilizing Inverter-Based Resource (IBR) PLLs',
+      'Essential at Alibates and Tule Canyon to preserve the 4,600 MW Panhandle Export GTC',
+      'Complements La Palma and Pharr 138 kV SVCs protecting Rio Grande Valley voltage stability',
+    ],
+    operationalRole: 'Prevents wide-area voltage collapse in inverter-heavy West Texas and Panhandle export corridors.',
+    resilienceNotes: '28–42 month OEM manufacturing lead time makes synchronous condensers a pacing reliability asset.',
+    keywords: ['synchronous condenser', 'syncon', 'statcom', 'alibates', 'tule canyon', 'reiter', 'inertia', 'scr'],
+    primaryBranchIds: ['b4_3', 'b3_1'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Assessment of Synchronous Condensers (West TX)', url: 'https://www.ercot.com/files/docs/2023/06/27/Assessment-of-Synchronous-Condensers-to-Strengthen-West-Texas-System.pdf' },
+    ],
+  },
+
+  // 3. SUBSTATION SCADA, PMU & CYBER
+  {
+    id: 'tx-tech-pmu-wams',
+    name: 'IEEE C37.118 Synchrophasors (PMUs) & ERCOT WAMS',
+    layerId: 'substation-scada-pmu',
+    vendorOrStandard: 'IEEE C37.118-2011 / IEC 61850-90-5 · SEL / GE / PingThings',
+    protocolOrSpec: 'GPS-Time-Synchronized Phasor Measurement Units (30–60 Samples/Sec)',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'High-speed GPS-synchronized phasor network capturing sub-second frequency, phase angle, and oscillation dynamics across ERCOT 345 kV hubs and IBR collector substations.',
+    specs: {
+      electricalOrPower: 'PT/CT secondary inputs at 138/345 kV buses & IBR points of interconnection',
+      commsOrInterface: 'IEEE C37.118.2 TCP/UDP streaming via Phasor Data Concentrators (PDC)',
+      throughputOrCapacity: '30–60 Hz continuous streaming (150x faster than 2–4s SCADA)',
+      latencyOrCadence: '<50 ms substation-to-control-center oscillation visibility',
+      redundancyOrFallback: 'Dual GPS/GLONASS holdover clocks + local fault recorder ring buffers',
+      deploymentHorizon: 'Active Production (Expanding to all new IBR & LFL Interconnects)',
+    },
+    keySpecs: [
+      'Captures sub-synchronous resonance (SSR) and 1–4 Hz forced oscillations missed by 4-second SCADA',
+      'Mandated for post-event forensic analysis of West Texas Odessa solar/BESS voltage-dip trips',
+      'Feeds real-time wide-area situational awareness and frequency-nadir tracking in Taylor OCC',
+    ],
+    operationalRole: 'High-resolution Grid Oscilloscope enabling early oscillation damping and forensic fault reconstruction.',
+    resilienceNotes: 'GPS spoofing/jamming resilience requires IEEE 1588 PTP fiber grandmaster timing backups.',
+    keywords: ['pmu', 'synchrophasor', 'c37.118', 'wams', 'oscillation', 'phasor'],
+    primaryBranchIds: ['b2_4', 'b4_3', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Grid Planning & Stability Reports', url: 'https://www.ercot.com/gridinfo/sysplan' },
+    ],
+  },
+  {
+    id: 'tx-tech-dnp3-iccp',
+    name: 'DNP3 (IEEE 1815) & ICCP (TASE.2) Grid Telemetry Stack',
+    layerId: 'substation-scada-pmu',
+    vendorOrStandard: 'IEEE 1815 (DNP3) / IEC 60870-6 (ICCP TASE.2)',
+    protocolOrSpec: 'Substation RTU-to-Control-Center (DNP3) & Inter-Control-Center (ICCP) Protocols',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Distribution & AMI', 'Generation & Storage'],
+    summary:
+      'Universal OT industrial telemetry transport carrying analog MW/MVAr/kV measurements, breaker status, and AGC setpoints between Texas substations, QSEs, TDSPs, and ERCOT.',
+    specs: {
+      electricalOrPower: '48V/125V DC substation RTU racks over private fiber/MPLS/microwave WAN',
+      commsOrInterface: 'DNP3 Secure Authentication (SAv5/TLS) · ICCP TASE.2 bilateral tables',
+      throughputOrCapacity: '100% of ERCOT QSEs, TDSPs & BES substations',
+      latencyOrCadence: '2-second scan cycle for BES ICCP points · unsolicited report-by-exception',
+      redundancyOrFallback: 'Dual-homed ERCOT WAN routers + redundant QSE primary/backup links',
+      deploymentHorizon: 'Active Production (Migrating serial DNP3 to IP/TLS SAv5)',
+    },
+    keySpecs: [
+      'DNP3 bridges field RTUs/reclosers to TDSP/QSE SCADA masters',
+      'ICCP TASE.2 exchanges real-time generation, breaker status, and telemetry between TDSPs, QSEs, and ERCOT',
+      'Telemetry dropouts >30 min trigger automatic ERCOT telemetry-quality alarms and RUC fallback',
+    ],
+    operationalRole: 'Nervous system of Texas grid monitoring and AGC dispatch control.',
+    resilienceNotes: 'Legacy unauthenticated serial DNP3 segments require bump-in-the-wire IPsec encryption inside CIP perimeters.',
+    keywords: ['dnp3', 'iccp', 'tase.2', 'ieee 1815', 'rtu', 'qse', 'telemetry'],
+    primaryBranchIds: ['b2_4', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Nodal Operating Guides', url: 'https://www.ercot.com/mktrules/guides/noperating' },
+    ],
+  },
+  {
+    id: 'tx-tech-iec61850-relays',
+    name: 'IEC 61850 Digital Substations & Microprocessor Relays (SEL)',
+    layerId: 'substation-scada-pmu',
+    vendorOrStandard: 'Schweitzer Engineering Laboratories (SEL) / ABB / GE / Siemens',
+    protocolOrSpec: 'IEC 61850 GOOSE / Sampled Values · High-Speed Distance & Differential Protection',
+    status: 'Active Rollout',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Distribution & AMI'],
+    summary:
+      'Microprocessor protective relays and fiber-optic IEC 61850 process buses executing sub-cycle fault isolation across 138/345/765 kV breaker-and-a-half switchyards.',
+    specs: {
+      electricalOrPower: '125V DC station battery bank · dual primary/backup protection schemes',
+      commsOrInterface: 'IEC 61850 MMS / GOOSE (<3 ms trip messaging) · Mirrored Bits fiber',
+      throughputOrCapacity: 'Every 345/138 kV transmission bay & industrial data center substation',
+      latencyOrCadence: '<4 ms GOOSE peer-to-peer trip · 1–2 cycle total breaker clearing',
+      redundancyOrFallback: 'Primary A + Backup B independent relay philosophies + breaker failure scheme',
+      deploymentHorizon: 'Active Rollout across greenfield Permian & DFW 345 kV stations',
+    },
+    keySpecs: [
+      'Replaces miles of copper CT/PT control wiring with redundant PRP/HSR fiber optic process buses',
+      'Enables automated Remedial Action Schemes (RAS) and fast bus-transfer for data centers',
+      'Supports sequence-of-events (SOE) millisecond fault records for Texas RE disturbance audits',
+    ],
+    operationalRole: 'Protects multi-million-dollar EHV transformers from catastrophic fault energy.',
+    resilienceNotes: 'Strict relay firmware and configuration integrity controls prevent misoperations during complex grid disturbances.',
+    keywords: ['iec 61850', 'sel', 'goose', 'relay', 'protection', 'substation', 'ras'],
+    primaryBranchIds: ['b8_2', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'Texas RE Reliability Standards & Events', url: 'https://www.texasre.org/pages/aboutus' },
+    ],
+  },
+  {
+    id: 'tx-tech-nerc-cip-esp',
+    name: 'NERC CIP v5/v7 Electronic Security Perimeters & OT Cyber Stack',
+    layerId: 'substation-scada-pmu',
+    vendorOrStandard: 'NERC CIP / Texas RE / Palo Alto / Dragos / Waterfall',
+    protocolOrSpec: 'CIP-002 to CIP-014 · Hardware Data Diodes · Zero-Trust OT Jump Hosts',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Mandatory cyber-physical security architecture isolating High- and Medium-Impact BES control centers, nuclear/thermal plants, and 345 kV substations from corporate IT networks.',
+    specs: {
+      electricalOrPower: 'Air-gapped OT security appliances on dual UPS substation/OCC feeds',
+      commsOrInterface: 'Unidirectional optical diodes (IT export) · MFA encrypted jump hosts',
+      throughputOrCapacity: '100% of BES High/Medium Impact ERCOT, SPP, MISO, WECC assets',
+      latencyOrCadence: 'Continuous passive OT DPI intrusion detection · 35-day patch evaluation',
+      redundancyOrFallback: 'Out-of-band offline bare-metal recovery backups (CIP-009)',
+      deploymentHorizon: 'Active Production (Evolving for CIP-015 Internal Network Security Monitoring)',
+    },
+    keySpecs: [
+      'Enforces strict firewall isolation around EMS, SCADA, PMU PDCs, and generation DCS',
+      'CIP-014 governs physical ballistic/blast hardening of critical 345/765 kV transmission substations',
+      'Texas RE conducts recurring multi-year on-site audits across ERCOT entities',
+    ],
+    operationalRole: 'Defends Texas bulk power control systems against nation-state OT cyber intrusions.',
+    resilienceNotes: 'Supply-chain provenance (CIP-013) and third-party BESS/inverter cloud gateways are top audit priorities.',
+    keywords: ['nerc cip', 'cip-014', 'cyber', 'esp', 'scada security', 'texas re', 'ot'],
+    primaryBranchIds: ['b11_2', 'b1_1'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'Texas RE Cyber & Physical Security', url: 'https://www.texasre.org/pages/aboutus' },
+    ],
+  },
+
+  // 4. DISTRIBUTION ADMS & AMI
+  {
+    id: 'tx-tech-schneider-adms',
+    name: 'Schneider Electric EcoStruxure ADMS & FLISR Self-Healing',
+    layerId: 'distribution-ami-adms',
+    vendorOrStandard: 'Schneider Electric / GE / OSI (AspenTech)',
+    protocolOrSpec: 'Advanced Distribution Management System · FLISR · Volt-VAR Optimization',
+    status: 'Active Rollout',
+    modes: ['Distribution & AMI', 'DER / VPP / Prosumer'],
+    summary:
+      'Integrated distribution SCADA, Outage Management (OMS), and Fault Location, Isolation, and Service Restoration (FLISR) software automating feeder switching across Texas TDSPs.',
+    specs: {
+      electricalOrPower: '12.47 kV – 34.5 kV overhead & underground distribution feeders',
+      commsOrInterface: 'DNP3 / MultiSpeak / CIM IEC 61968 · cellular/RF recloser automation',
+      throughputOrCapacity: 'Millions of distribution transformers, reclosers & AMI last-gasp events',
+      latencyOrCadence: '<60-second automated FLISR sectionalizing after permanent feeder faults',
+      redundancyOrFallback: 'Local autonomous recloser loop schemes if WAN comms drop during hurricanes',
+      deploymentHorizon: 'Active Rollout (CenterPoint/Oncor/Entergy Resiliency Plans 2025–2030)',
+    },
+    keySpecs: [
+      'Ingests AMI meter "last-gasp" outage pings to pinpoint downed spans without customer calls',
+      'Automated trip-saver reclosers cut momentary storm outages and crew truck-rolls post-Beryl',
+      'Manages bidirectional feeder power flows from high-density rooftop solar neighborhoods',
+    ],
+    operationalRole: 'Accelerates distribution storm recovery and coordinates Volt-VAR regulation at the feeder edge.',
+    resilienceNotes: 'Post-Hurricane Beryl PUCT resiliency filings fund thousands of additional intelligent reclosers across Houston.',
+    keywords: ['adms', 'schneider', 'flisr', 'oms', 'outage', 'recloser', 'tdsp'],
+    primaryBranchIds: ['b1_4', 'b5_1', 'b7_4'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'PUCT Electric Utility Resiliency & Maps', url: 'https://www.puc.texas.gov/industry/maps/gis.aspx' },
+    ],
+  },
+  {
+    id: 'tx-tech-smt-ami',
+    name: 'Smart Meter Texas (SMT) AMI Data & Green Button Connect',
+    layerId: 'distribution-ami-adms',
+    vendorOrStandard: 'Smart Meter Texas JDOA (Oncor, CenterPoint, AEP TX, TNMP, LP&L)',
+    protocolOrSpec: '15-Minute ESIID Interval Repository · Green Button (NAESB ESPI) · HAN SEP',
+    status: 'Active Production',
+    modes: ['Distribution & AMI', 'DER / VPP / Prosumer'],
+    summary:
+      'Statewide shared Advanced Metering Infrastructure data clearinghouse storing 15-minute electricity consumption and rooftop solar surplus generation across competitive ERCOT TDSPs.',
+    specs: {
+      electricalOrPower: '240V residential & C&I revenue-grade solid-state smart meters',
+      commsOrInterface: 'HTTPS REST / SFTP EDI 867 · Green Button Connect · ZigBee SEP 1.x HAN',
+      throughputOrCapacity: '8.5M+ competitive ERCOT meters (>13M statewide w/ munis/co-ops) · 96 pts/day',
+      latencyOrCadence: '24–48 hr standard portal sync · 15-min interval settlement resolution',
+      redundancyOrFallback: 'Local non-volatile meter interval memory (30–60 days) on backhaul outage',
+      deploymentHorizon: 'Active Production (SMT 2.0 Cloud Architecture)',
+    },
+    keySpecs: [
+      'Unlocks competitive retail Time-of-Use, free-nights, and solar buyback plans via 15-min data',
+      'Retains 13–24 months of auditable interval history per 17/22-digit ESIID',
+      'Green Button Connect enables customer-authorized VPP/energy app data sharing while protecting ESIID privacy',
+    ],
+    operationalRole: 'Settlement and customer-data backbone enabling Texas retail choice and distributed VPP verification.',
+    resilienceNotes: 'Individual ESIID usage curves are strictly non-public privacy/CEII data; only aggregate zone statistics are open.',
+    keywords: ['smart meter texas', 'smt', 'ami', 'green button', 'esiid', '15-min', 'han'],
+    primaryBranchIds: ['b1_4', 'b4_4'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'Smart Meter Texas Official Portal', url: 'https://www.smartmetertexas.com/' },
+      { title: 'ERCOT Understanding Smart Meter Texas', url: 'https://www.ercot.com/files/docs/2016/11/30/FINAL_Understanding_Smart_Meter_Texas.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-ami-rfmesh',
+    name: 'Itron OpenWay & Landis+Gyr Gridstream AMI RF Mesh',
+    layerId: 'distribution-ami-adms',
+    vendorOrStandard: 'Itron / Landis+Gyr / Oncor / CenterPoint / AEP TX',
+    protocolOrSpec: '900 MHz ISM IPv6 RF Mesh · Cellular Backhaul Collectors · MDMS',
+    status: 'Active Production',
+    modes: ['Distribution & AMI'],
+    summary:
+      'Field-area wireless mesh networks and Meter Data Management Systems (MDMS) connecting millions of Texas residential and commercial meters to utility head-end servers.',
+    specs: {
+      electricalOrPower: 'Grid-powered meter w/ supercapacitor "last-gasp" outage burst',
+      commsOrInterface: '900 MHz IEEE 802.15.4g RF Mesh → LTE/Fiber Collector → Utility MDMS',
+      throughputOrCapacity: '10+ million AMI endpoints across Texas IOUs & major munis/co-ops',
+      latencyOrCadence: 'Sub-minute power-out/restoration ping · 4–6 hr interval batch collection',
+      redundancyOrFallback: 'Self-healing multi-hop RF mesh automatically reroutes around fallen collectors',
+      deploymentHorizon: 'Active Production (Gen-2 Cellular/Edge-Compute Meter Upgrades)',
+    },
+    keySpecs: [
+      'Supercapacitor bursts transmit instant "last-gasp" outage messages before losing power',
+      'Supports remote connect/disconnect switches for competitive REP move-in/move-out orders',
+      'Monitors distribution transformer thermal overload and phase voltage sags',
+    ],
+    operationalRole: 'Physical field acquisition network feeding Smart Meter Texas and TDSP outage maps.',
+    resilienceNotes: 'Collector cellular tower battery exhaustion during >24-hr hurricane blackouts degrades AMI backhaul visibility.',
+    keywords: ['itron', 'landis+gyr', 'rf mesh', 'mdms', 'openway', 'gridstream', 'ami'],
+    primaryBranchIds: ['b4_4', 'b1_4'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'PUCT Understanding Electric Utility Charges', url: 'https://www.puc.texas.gov/consumer-help/electricity/understanding-bill/' },
+    ],
+  },
+  {
+    id: 'tx-tech-epss-wildfire',
+    name: 'Enhanced Powerline Safety Settings (EPSS) & Drone Pole AI',
+    layerId: 'distribution-ami-adms',
+    vendorOrStandard: 'Xcel Energy (SPS) / Greenbelt EC / TxEF OEGP',
+    protocolOrSpec: 'Ultra-Fast Non-Reclosing Relay Curves · Drone LiDAR/CV Pole Inspection',
+    status: 'Active Rollout',
+    modes: ['Distribution & AMI'],
+    summary:
+      'Wildfire ignition prevention stack deployed across Texas Panhandle & South Plains feeders combining ultra-sensitive protection settings, pole-mounted fault sensors, and drone AI.',
+    specs: {
+      electricalOrPower: '12.47–69 kV rural Panhandle feeders · sub-cycle trip reclosers',
+      commsOrInterface: 'SCADA-controlled electronic reclosers + cellular pole fault sensors',
+      throughputOrCapacity: '273,000+ SPS Panhandle poles + Greenbelt/North Plains/RBEC fleets',
+      latencyOrCadence: '<100 ms fault clearing with reclosing disabled during Red Flag warnings',
+      redundancyOrFallback: 'Manual patrol verification prior to feeder re-energization',
+      deploymentHorizon: '2025–2030 Rollout ($113.1M SPS + Co-op TxEF OEGP Grants)',
+    },
+    keySpecs: [
+      'Funded by PUCT Outside-ERCOT Grant Program (APP-418.01/02/04 and APP-387)',
+      'Slashes wildfire spark energy on high-wind Panhandle grassland corridors',
+      'Combines non-traditional pole sensors with drone visual defect classification',
+    ],
+    operationalRole: 'Mitigates catastrophic Panhandle wildfire ignition risks (post-2024 Smokehouse Creek fire).',
+    resilienceNotes: 'Trades momentary reliability (longer patrol lockouts during Red Flag days) for dramatic wildfire prevention.',
+    keywords: ['epss', 'wildfire', 'xcel', 'sps', 'panhandle', 'recloser', 'drone', 'oegp'],
+    primaryBranchIds: ['b6_1', 'b8_4'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'TxEF Outside-ERCOT Grant Awards', url: 'https://www.txenergyfund.texas.gov/texas-energy-fund-awards' },
+    ],
+  },
+
+  // 5. DER, SMART INVERTERS & VPPs
+  {
+    id: 'tx-tech-ieee1547',
+    name: 'IEEE 1547-2018 Smart Inverter Interconnection Standard',
+    layerId: 'der-vpp-inverters',
+    vendorOrStandard: 'IEEE Standards Association / PUCT / Texas TDSPs',
+    protocolOrSpec: 'IEEE 1547-2018 & UL 1741 SA/SB · Volt-VAR, Freq-Watt & Ride-Through',
+    status: 'Active Production',
+    modes: ['DER / VPP / Prosumer', 'Distribution & AMI'],
+    summary:
+      'Foundational North American standard governing distribution-connected rooftop solar, home batteries, and commercial microgrids with autonomous Volt-VAR and ride-through capabilities.',
+    specs: {
+      electricalOrPower: '240V–34.5 kV distribution DERs (<10 MW typical feeder interconnect)',
+      commsOrInterface: 'Mandatory SunSpec Modbus / IEEE 2030.5 / DNP3 standardized port',
+      throughputOrCapacity: '2,150+ MW Texas distributed rooftop PV + residential/C&I BESS',
+      latencyOrCadence: 'Autonomous <2s Volt-VAR & Freq-Watt droop curves',
+      redundancyOrFallback: 'Autonomous anti-islanding (IEEE 1547.1) + Category II/III ride-through',
+      deploymentHorizon: 'Active Production (UL 1741 SB mandatory across new DER installs)',
+    },
+    keySpecs: [
+      'Replaces legacy "trip immediately" inverter behavior with Category II/III voltage/frequency ride-through',
+      'Enables autonomous Volt-VAR reactive compensation on high-solar Austin/DFW feeders',
+      'Mandates standardized local communication interfaces (Modbus, DNP3, or IEEE 2030.5)',
+    ],
+    operationalRole: 'Ensures millions of distributed solar and battery inverters support rather than destabilize feeders.',
+    resilienceNotes: 'Older legacy 1547-2003 rooftop inverters still lack ride-through and can drop off during transmission voltage sags.',
+    keywords: ['ieee 1547', '1547-2018', 'ul 1741', 'smart inverter', 'volt-var', 'der'],
+    primaryBranchIds: ['b3_2', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT ADER Task Force', url: 'https://www.ercot.com/committees/other/ader' },
+    ],
+  },
+  {
+    id: 'tx-tech-ieee2030-5',
+    name: 'IEEE 2030.5 (SEP 2.0 / CSIP) DER & VPP Telemetry Protocol',
+    layerId: 'der-vpp-inverters',
+    vendorOrStandard: 'IEEE / SunSpec Alliance / ERCOT ADER / DERMS Vendors',
+    protocolOrSpec: 'RESTful HTTP/TLS over IP · Mutual PKI Certs · Aggregated DER Control',
+    status: 'Active Rollout',
+    modes: ['DER / VPP / Prosumer', 'Distribution & AMI'],
+    summary:
+      'IP-based Smart Energy Profile 2.0 application protocol bridging utility/aggregator DERMS clouds with residential batteries, smart inverters, and EVSE chargers.',
+    specs: {
+      electricalOrPower: 'Controls kW/kVAr charge/discharge & backup reserve floors at premise edge',
+      commsOrInterface: 'HTTPS REST XML/EXI over TLS 1.2+ with X.509 device certificates',
+      throughputOrCapacity: 'Scales from individual home gateways to 100,000+ device VPP fleets',
+      latencyOrCadence: '1–5 min telemetry polling + scheduled/event DER control curves',
+      redundancyOrFallback: 'Autonomous default schedule & Storm Watch local override on WAN loss',
+      deploymentHorizon: 'Active Rollout across ADER Phase 3 & utility DERMS pilots',
+    },
+    keySpecs: [
+      'Provides end-to-end TLS encryption and device-level certificate identity missing in legacy ZigBee SEP 1.x',
+      'Supports group scheduling, ramp-rate limits, and dynamic export ceilings per feeder',
+      'Enables interoperable multi-OEM aggregation (Tesla, Enphase, SolarEdge, FranklinWH)',
+    ],
+    operationalRole: 'Standardized secure transport linking distributed residential batteries into wholesale VPP markets.',
+    resilienceNotes: 'PKI certificate lifecycle management across consumer residential routers remains an operational friction point.',
+    keywords: ['ieee 2030.5', '2030.5', 'sep 2.0', 'csip', 'ader', 'derms', 'vpp'],
+    primaryBranchIds: ['b3_2', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT ADER Phase 3 Governing Document', url: 'https://www.ercot.com/files/docs/2025/06/16/4.3-Aggregate-Distributed-Energy-Resource-ADER-Pilot-Project-Phase-3.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-ieee2800',
+    name: 'IEEE 2800-2022 & ERCOT NOGRR245 IBR / LFL Ride-Through',
+    layerId: 'der-vpp-inverters',
+    vendorOrStandard: 'IEEE / ERCOT / Texas RE / Solar & BESS Inverter OEMs',
+    protocolOrSpec: 'Transmission-Connected IBR & Large Load Dynamic Ride-Through & EMT Models',
+    status: 'Active Rollout',
+    modes: ['Generation & Storage', 'Bulk Transmission (ERCOT/Seam)', 'Hyperscale / LFL'],
+    summary:
+      'Transmission-level interconnection standard and ERCOT Nodal Operating Guide mandate (NOGRR245) requiring solar, wind, BESS, and large AI/crypto loads to ride through severe voltage/frequency faults.',
+    specs: {
+      electricalOrPower: '69/138/345 kV utility-scale IBRs & ≥75 MW Large Flexible Loads',
+      commsOrInterface: 'PSS®E / PSCAD EMT validated dynamic models + PMU fault recording',
+      throughputOrCapacity: '40.8 GW Solar + 40.8 GW Wind + 21.1 GW BESS + Batch Zero LFLs',
+      latencyOrCadence: 'Sub-cycle (<16 ms) continuous voltage/phase-jump ride-through response',
+      redundancyOrFallback: 'Strict prohibition of momentary cessation during transient grid faults',
+      deploymentHorizon: '2024–2027 Mandatory Compliance & Batch Zero Ride-Through Gate',
+    },
+    keySpecs: [
+      'Directly addresses the 2021–2022 Odessa solar disturbances where >1 GW tripped on minor 345 kV faults',
+      'Extended in 2026 to Large Computational Loads (SB 6 / Batch Zero) to stop UPS mass-tripping',
+      'Requires full PSCAD electromagnetic transient (EMT) model verification prior to energization',
+    ],
+    operationalRole: 'Protects ERCOT bulk grid stability as inverter-based generation and electronic loads dominate capacity.',
+    resilienceNotes: 'Retrofitting legacy 2015–2020 West Texas solar/wind inverters requires OEM firmware & hardware exemptions.',
+    keywords: ['ieee 2800', 'nogrr245', 'ride-through', 'ibr', 'odessa', 'pscad', 'emt'],
+    primaryBranchIds: ['b4_3', 'b6_3', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT West Texas IBR & Synchronous Condenser Study', url: 'https://www.ercot.com/files/docs/2023/06/27/Assessment-of-Synchronous-Condensers-to-Strengthen-West-Texas-System.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-gfm-bess',
+    name: 'Grid-Forming (GFM) LFP BESS Inverters (Virtual Machine Mode)',
+    layerId: 'der-vpp-inverters',
+    vendorOrStandard: 'Tesla (Megapack) / Sungrow / SMA / Fluence',
+    protocolOrSpec: '1,500V DC LFP + Virtual Synchronous Machine (VSM) Voltage-Source Inverters',
+    status: 'Active Rollout',
+    modes: ['Generation & Storage', 'Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Power-electronic battery inverters operating as controlled voltage sources rather than grid-following current sources, supplying synthetic inertia and weak-grid stabilization across Texas.',
+    specs: {
+      electricalOrPower: '1,500V DC LFP packs → 480–690V AC → 34.5/138/345 kV step-up · 2–4 hr duration',
+      commsOrInterface: 'Fast Frequency Response (FFR <15 cycles) · ERCOT RTC+B SOC telemetry',
+      throughputOrCapacity: '21,136 MW installed ERCOT BESS (Dec 2026) · 160,098 MW GIS queue',
+      latencyOrCadence: '<5 ms instantaneous synthetic inertia · <250 ms full FFR step',
+      redundancyOrFallback: 'Modular inverter blocks allow N-1 container isolation without plant trip',
+      deploymentHorizon: 'Active Rollout (2024–2030 Texas 2-Hr & 4-Hr BESS Wave)',
+    },
+    keySpecs: [
+      'Maintains stable terminal voltage & frequency even in ultra-low Short-Circuit Ratio (SCR < 1.5) West TX zones',
+      'Delivers sub-second Fast Frequency Response (FFR) to arrest 59.x Hz frequency drops before UFLS',
+      'Integrated seamlessly into ERCOT RTC+B single-device State-of-Charge market clearing',
+    ],
+    operationalRole: 'Bridges ERCOT’s 7–9 PM sunset ramp and supplies synthetic inertia across weak-grid West Texas buses.',
+    resilienceNotes: 'Over-current semiconductor limits (~1.1–1.3 p.u.) still yield lower fault current than rotating synchronous condensers.',
+    keywords: ['grid-forming', 'gfm', 'bess', 'megapack', 'lfp', 'ffr', 'inverter', 'vsm'],
+    primaryBranchIds: ['b2_2', 'b6_3', 'b4_3'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT RTC+B Battery Overview', url: 'https://www.ercot.com/files/docs/2025/07/15/RTC-B-Battery-Overview.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-ader-derms',
+    name: 'ERCOT ADER VPP Aggregation & DERMS Cloud Platforms',
+    layerId: 'der-vpp-inverters',
+    vendorOrStandard: 'Tesla Autobidder / Base Power / AutoGrid (Uplight) / Sunrun',
+    protocolOrSpec: 'PUCT Project No. 53911 ADER Pilot · Sub-Transmission QSE Telemetry',
+    status: 'Active Rollout',
+    modes: ['DER / VPP / Prosumer', 'Generation & Storage'],
+    summary:
+      'Distributed Energy Resource Management Systems (DERMS) aggregating thousands of home Powerwalls, Base Power LFP batteries, smart thermostats, and EV chargers into wholesale ERCOT resources.',
+    specs: {
+      electricalOrPower: '5–50 kWh home LFP + 7–11 kW EVSE aggregated into ≥1 MW ADER blocks',
+      commsOrInterface: 'OEM Cloud APIs → QSE ICCP/SCED telemetry · Smart Meter Texas validation',
+      throughputOrCapacity: '500 MW energy / 100 MW AS Phase 3 cap (293 MW qualified Sep 2026)',
+      latencyOrCadence: '2-second QSE telemetry aggregation · 5-min SCED energy & Non-Spin/ECRS dispatch',
+      redundancyOrFallback: 'Minimum 20% homeowner backup reserve + automated Storm Watch hold',
+      deploymentHorizon: '2023–2027 Phased Rollout (Nodal Substation Aggregation Proposed Dec 2026)',
+    },
+    keySpecs: [
+      'ERCOT raised ADER cap from 80 MW to 500 MW in March 2026 with uncapped local substation phase next',
+      'Active participants include Tesla Electric VPP, Base Power (w/ Austin Energy & GVEC), and Sunrun',
+      'Saves homeowners ~$324–$400/yr while shaving late-afternoon Texas peak demand',
+    ],
+    operationalRole: 'Turns residential backup batteries into dispatchable grid capacity without new transmission.',
+    resilienceNotes: 'Residential Wi-Fi dropouts during grid outages require cellular fallback inside VPP battery gateways.',
+    keywords: ['ader', 'vpp', 'derms', 'tesla electric', 'base power', 'autogrid', '53911'],
+    primaryBranchIds: ['b2_3', 'b3_2'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT ADER Phase 3 Governing Document', url: 'https://www.ercot.com/files/docs/2025/06/16/4.3-Aggregate-Distributed-Energy-Resource-ADER-Pilot-Project-Phase-3.pdf' },
+    ],
+  },
+
+  // 6. HYPERSCALE AI LFL, MICROGRIDS & GAS-GRID
+  {
+    id: 'tx-tech-llcm-clr',
+    name: 'ERCOT LLCM, Controllable Load Resources (CLR) & 4CP Shedding',
+    layerId: 'lfl-compute-microgrid',
+    vendorOrStandard: 'ERCOT / Riot Platforms / Lancium Smart Response / TDSPs',
+    protocolOrSpec: 'SB 6 75 MW Large Load Rules · LLCM Curtailment · CLR SCED Dispatch',
+    status: 'Active Rollout',
+    modes: ['Hyperscale / LFL', 'Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Control and market telemetry framework enabling ERCOT to monitor and curtail ≥75 MW data centers and flexible crypto/AI loads during grid emergencies and 4CP summer peaks.',
+    specs: {
+      electricalOrPower: '≥75 MW individual campus threshold · 138/345 kV dedicated substations',
+      commsOrInterface: 'ERCOT Large Load Curtailment Manager (LLCM) · QSE ICCP · automated breaker trip',
+      throughputOrCapacity: '474 GW gross LFL queue (~205 GW Batch Zero) · 1,100+ MW Riot Rockdale/Corsicana',
+      latencyOrCadence: '<10-minute CLR SCED ramp · sub-second UFLS under-frequency relay trip',
+      redundancyOrFallback: 'SB 6 mandatory emergency kill-switch curtailment + BTM backup generation',
+      deploymentHorizon: 'Active Rollout (2025–2027 SB 6 & Batch Zero Implementation)',
+    },
+    keySpecs: [
+      'Controllable Load Resources (CLRs) bid price-sensitive demand into 5-min SCED and provide RRS/ECRS',
+      'Four Coincident Peak (4CP) June–Sept curtailment avoids ~$50k–$75k/MW-yr transmission charges',
+      'SB 6 mandates $100k study fees, $50k/MW financial security, and remote emergency curtailment',
+    ],
+    operationalRole: 'Prevents multi-GW AI/crypto demand growth from triggering uncontrolled frequency instability.',
+    resilienceNotes: 'AI training clusters have far lower curtailment elasticity than Bitcoin ASIC mines, driving BTM generation builds.',
+    keywords: ['llcm', 'clr', 'lfl', '4cp', 'sb 6', 'batch zero', 'riot', 'lancium'],
+    primaryBranchIds: ['b2_3', 'b4_1', 'b4_2'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'ERCOT Batch Zero Audit Report (PUCT 59142)', url: 'https://interchange.puc.texas.gov/Documents/59142_100_1708798.PDF' },
+    ],
+  },
+  {
+    id: 'tx-tech-btm-microgrid',
+    name: 'Behind-the-Meter Gas Turbines, Liquid Cooling CDUs & Microgrids',
+    layerId: 'lfl-compute-microgrid',
+    vendorOrStandard: 'Crusoe / Enchanted Rock / GE Vernova / Caterpillar / Vertiv',
+    protocolOrSpec: 'BTM Aeroderivative / Recip Microgrids · Direct-to-Chip Closed-Loop Liquid Cooling',
+    status: 'Active Rollout',
+    modes: ['Hyperscale / LFL', 'Generation & Storage'],
+    summary:
+      'On-site power generation and zero-water closed-loop liquid cooling systems enabling Texas AI campuses, hospitals, and H-E-B/medical centers to island seamlessly from the grid.',
+    specs: {
+      electricalOrPower: '2–500 MW modular gas gensets/turbines + dual 48V/415V rack UPS + BESS',
+      commsOrInterface: 'PLC Microgrid Islanding Controller (<16 ms seamless transfer) · TCEQ CEMS',
+      throughputOrCapacity: '~6 GW TCEQ gas permits cleared + 1.2 GW Abilene Stargate + Enchanted Rock fleet',
+      latencyOrCadence: '<10 ms UPS ride-through · 5-min fast-start natural gas recip synchronization',
+      redundancyOrFallback: 'N+1 / 2N dual busbars + multi-day dual-fuel/pipeline gas supply',
+      deploymentHorizon: 'Active Rollout (2025–2029 Bridge Power & Islanding Boom)',
+    },
+    keySpecs: [
+      'Direct-to-chip warm-water liquid cooling CDUs eliminate massive evaporative water consumption in arid West TX',
+      'Commercial microgrids (Enchanted Rock, Texas Medical Center, JBSA) provide black-start islanding',
+      'Synchronizes behind-the-meter generation with ERCOT "Bring-Your-Own-Generation" (BYOG) rules',
+    ],
+    operationalRole: 'Bypass 3–5 year transmission bottlenecks while guaranteeing critical facility and AI GPU uptime.',
+    resilienceNotes: 'TCEQ NOx air permitting in ozone non-attainment counties (DFW/Houston) and water drawdowns face rising scrutiny.',
+    keywords: ['microgrid', 'enchanted rock', 'liquid cooling', 'cdu', 'btm', 'crusoe', 'stargate', 'tceq'],
+    primaryBranchIds: ['b4_2', 'b10_1'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'Crusoe Abilene 1.2 GW AI Campus Announcement', url: 'https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts' },
+    ],
+  },
+  {
+    id: 'tx-tech-rrc-gas-scada',
+    name: 'RRC 16 TAC §3.65 Critical Gas-Electric Telemetry & Pipeline GIS',
+    layerId: 'lfl-compute-microgrid',
+    vendorOrStandard: 'Railroad Commission of Texas / Kinder Morgan / WhiteWater / Energy Transfer',
+    protocolOrSpec: '16 TAC §3.65 Critical Infrastructure Designation · Pipeline Flow SCADA',
+    status: 'Active Production',
+    modes: ['Generation & Storage', 'Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Cross-sector regulatory and geospatial telemetry linking critical Permian/Barnett/Eagle Ford gas wells, compressor stations, and intrastate trunklines to protected TDSP electric feeders.',
+    specs: {
+      electricalOrPower: '20–80 MW electric-drive pipeline compressor stations · 138/69 kV feeds',
+      commsOrInterface: 'RRC Critical Designation Registry · Intrastate EBB capacity postings',
+      throughputOrCapacity: '11.6+ Bcf/d eastbound Permian flow (PHP 2.65, GCX 2.55, Whistler 2.5, Matterhorn 2.5 Bcf/d)',
+      latencyOrCadence: 'Continuous pipeline pressure SCADA · semi-annual critical feeder sync',
+      redundancyOrFallback: 'Katy / Tres Palacios salt-cavern storage + dual gas/electric compressor backups',
+      deploymentHorizon: 'Active Production (Post-SB 3 Weatherization Enforcement)',
+    },
+    keySpecs: [
+      'Prevents TDSPs from inadvertently cutting electricity to gas compressors during EEA3 rotating blackouts',
+      'Encodes cold-weather preparedness rules (16 TAC §3.66) across gas processing and storage hubs',
+      'Tracks Waha Hub negative-price bottlenecks and new Hugh Brinson / Eiger Express takeaway capacity',
+    ],
+    operationalRole: 'Protects the fuel-supply lifeline feeding ~69.5 GW of ERCOT natural gas generation capacity.',
+    resilienceNotes: 'Mapping exact feeder-to-compressor circuit IDs remains restricted inside the Texas Electricity Supply Chain Map.',
+    keywords: ['rrc', '3.65', 'waha', 'matterhorn', 'permian highway', 'katy', 'gas-electric', 'compressor'],
+    primaryBranchIds: ['b3_3', 'b1_2'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'Railroad Commission of Texas GIS Viewer', url: 'https://www.rrc.texas.gov/resource-center/research/gis-viewer/' },
+    ],
+  },
+
+  // 7. GEOSPATIAL 3D TWIN & POWER SYSTEM SIMULATORS
+  {
+    id: 'tx-tech-google-3d-solar',
+    name: 'Google Maps Photorealistic 3D Tiles, Street View & Solar API',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'Google Maps Platform (Map Tiles API / Solar API / Earth KML)',
+    protocolOrSpec: '3D Tiles (glTF / gmp-map-3d WebGL2) · GeoTIFF DSM · KML 2.2 Placemarks',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Distribution & AMI', 'DER / VPP / Prosumer', 'Hyperscale / LFL'],
+    summary:
+      'Photorealistic 3D mesh terrain, high-resolution satellite/Street View inspection, and rooftop PV solar-irradiance DSM analytics powering visual facility verification across Texas.',
+    specs: {
+      electricalOrPower: 'Classifies transformer bays, cooling towers, BESS yards & AI chillers visually',
+      commsOrInterface: 'Maps JS `maps3d` WebGL2 · Solar API `buildingInsights:findClosest` · KML 2.2',
+      throughputOrCapacity: 'All Texas fixed_assets + 6 major Texas metro rooftop solar DSM zones',
+      latencyOrCadence: 'Interactive 60 FPS WebGL2 3D camera orbit + batch imagery caching',
+      redundancyOrFallback: 'Automatic fallback to deterministic SVG Texas Grid Map & cached PNG tiles',
+      deploymentHorizon: 'Active Production in dt-texas',
+    },
+    keySpecs: [
+      'Verifies substation bay geometry and cooling infrastructure without relying on CEII one-lines',
+      'Exports 1-click Google Earth LookAt KML tours (`data/geo/texas_energy_twin.kml`)',
+      'Samples commercial/residential rooftop azimuth & hosting potential across DFW, Houston, Austin, SA & El Paso',
+    ],
+    operationalRole: 'Geospatial ground-truth and visual asset classification layer of the dt-texas digital twin.',
+    resilienceNotes: 'Requires `GOOGLE_MAPS_API_KEY` for live 3D tiles; falls back gracefully to vector twin & cached tiles.',
+    keywords: ['google maps', '3d tiles', 'solar api', 'street view', 'kml', 'gmp-map-3d', 'imagery'],
+    primaryBranchIds: ['b3_4', 'b6_2', 'b8_2', 'b11_1'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'Google Maps Platform Photorealistic 3D Tiles', url: 'https://developers.google.com/maps' },
+    ],
+  },
+  {
+    id: 'tx-tech-pypsa-usa',
+    name: 'PyPSA-USA Open Energy System Optimization Engine',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'PyPSA / Open-Source Energy Modeling (MIT / GPL)',
+    protocolOrSpec: 'Python Linear Optimal Power Flow (LOPF) · Capacity Expansion & Sector Coupling',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Open-source Python power system modeling framework enabling multi-horizon DC-OPF dispatch, BESS sizing, gas-electric coupling, and 765 kV transmission expansion studies over ERCOT.',
+    specs: {
+      electricalOrPower: 'Multi-bus DC-OPF with unit commitment, storage SOC & line losses',
+      commsOrInterface: 'CSV / NetCDF / SQLite network export (`buses`, `lines`, `generators`, `storage_units`)',
+      throughputOrCapacity: 'Scales from 8-zone Texas macro model to 2,000+ nodal buses across 8,760 hours',
+      latencyOrCadence: 'Minutes per annual 8,760-hr HiGHS / Gurobi LP optimization solve',
+      redundancyOrFallback: 'Pure open-source HiGHS solver stack with zero commercial license lock-in',
+      deploymentHorizon: 'Active Production (Simulation Bridge Target in Wave 8)',
+    },
+    keySpecs: [
+      'Maps directly from dt-texas `fixed_assets`, `transmission_corridors`, and `der_and_loads` SQLite tables',
+      'Co-optimizes wind/solar/BESS dispatch against historical Winter Storm Uri & Heat Dome load profiles',
+      'Evaluates 765 kV vs. 345 kV congestion relief and Waha-to-Katy gas price sensitivity',
+    ],
+    operationalRole: 'Open-source macro transmission & generation expansion simulator bridging dt-texas to academic research.',
+    resilienceNotes: 'DC-OPF linearizes reactive power (MVAr); pair with PSS®E or OpenDSS for AC voltage/SSR stability.',
+    keywords: ['pypsa', 'pypsa-usa', 'lopf', 'dc-opf', 'simulation', 'optimization'],
+    primaryBranchIds: ['b8_3', 'b7_4'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'PyPSA Open Power System Framework', url: 'https://pypsa.org/' },
+    ],
+  },
+  {
+    id: 'tx-tech-opendss',
+    name: 'EPRI OpenDSS Distribution Feeder & DER Hosting Simulator',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'EPRI (Electric Power Research Institute) · Open-Source BSD',
+    protocolOrSpec: 'Unbalanced 3-Phase AC Distribution Power Flow · Quasi-Static Time-Series (QSTS)',
+    status: 'Active Production',
+    modes: ['Distribution & AMI', 'DER / VPP / Prosumer'],
+    summary:
+      'Industry-standard open-source distribution system simulator modeling unbalanced 3-phase 12.47/34.5 kV feeders, Smart Meter Texas 15-min loads, rooftop solar reverse flows, and EV depot impacts.',
+    specs: {
+      electricalOrPower: 'Unbalanced multi-phase AC feeder model (120V–34.5 kV) w/ Volt-VAR & LTCs',
+      commsOrInterface: 'COM / Python (`opendssdirect.py`) / DSS script · Smart Meter Texas CSV ingest',
+      throughputOrCapacity: '10,000+ feeder nodes & 15-min annual QSTS time-series (35,040 steps)',
+      latencyOrCadence: 'Sub-second single snapshot · seconds per multi-day feeder QSTS simulation',
+      redundancyOrFallback: 'Cross-validates IEEE 1547-2018 smart inverter Volt-VAR settings offline',
+      deploymentHorizon: 'Active Production (EPRI Open-Source Standard)',
+    },
+    keySpecs: [
+      'Quantifies distribution transformer thermal overload from EV fast-charging hubs and residential VPPs',
+      'Evaluates hosting capacity limits for rooftop PV sampled via Google Solar API',
+      'Models ADER Phase 3 feeder-level congestion relief behind shared TDSP substations',
+    ],
+    operationalRole: 'Distribution-edge AC physics simulator complementing bulk transmission models.',
+    resilienceNotes: 'Actual utility feeder GIS topologies remain behind TDSP proprietary boundaries; uses synthetic/public test feeders.',
+    keywords: ['opendss', 'epri', 'hosting capacity', 'feeder', 'qsts', 'distribution'],
+    primaryBranchIds: ['b8_3', 'b4_4', 'b6_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'EPRI OpenDSS Simulator', url: 'https://www.epri.com/pages/sa/opendss' },
+    ],
+  },
+  {
+    id: 'tx-tech-tamu-activsg2000',
+    name: 'TAMU ACTIVSg2000 Synthetic Texas 2000-Bus Grid & MATPOWER / PSS®E',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'Texas A&M University Electric Grid Lab / MATPOWER / Siemens PSS®E',
+    protocolOrSpec: '2,000-Bus Geo-Grounded AC Power Flow & Dynamic Test Case (ERCOT Footprint)',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Open academic synthetic 2,000-bus AC/dynamic model geographically aligned to Texas population, substations, and EIA-860 generators without exposing restricted FERC CEII data.',
+    specs: {
+      electricalOrPower: '2,000 buses · 3,206 branches · 544 generators · 500/230/161/115 kV synthetic equiv.',
+      commsOrInterface: 'PSS®E `.raw`/`.dyr`, PowerWorld `.pwb`, MATPOWER `.m`, & GeoJSON formats',
+      throughputOrCapacity: 'Covers full Texas ERCOT footprint across 8 load zones',
+      latencyOrCadence: 'Milliseconds per AC Newton-Raphson power flow · seconds per transient dynamic run',
+      redundancyOrFallback: '100% open academic benchmark safe from CEII disclosure restrictions',
+      deploymentHorizon: 'Active Production (Wave 8 Canonical Bridge Target)',
+    },
+    keySpecs: [
+      'Provides full AC power flow, reactive limits, and dynamic stability parameters without CEII violations',
+      'Directly aligns Texas substation centroids and county load profiles with dt-texas SQLite schema',
+      'Supports MATPOWER, PowerWorld, PSS®E, and Julia PowerModels.jl workflows',
+    ],
+    operationalRole: 'Open academic ground-truth bridge enabling full AC contingency & cascading fault simulation on Texas.',
+    resilienceNotes: 'Uses synthetic line impedances calibrated statistically to match real Texas congestion rather than confidential TDSP specs.',
+    keywords: ['tamu', 'activsg2000', '2000-bus', 'matpower', 'pss/e', 'powerworld', 'synthetic'],
+    primaryBranchIds: ['b8_3', 'b7_4'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'Texas A&M ACTIVSg2000 Synthetic Grid Dataset', url: 'https://electricgrids.engr.tamu.edu/electric-grid-test-cases/activsg2000/' },
+    ],
+  },
+  {
+    id: 'tx-tech-usgs-hifld-osm',
+    name: 'USGS USWTDB/USPVDB, HIFLD & OpenStreetMap Grid GIS Stack',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'USGS / LBNL / DHS ORNL HIFLD / OpenStreetMap Overpass',
+    protocolOrSpec: 'REST JSON / ArcGIS FeatureServer / Overpass QL · GeoJSON & WGS84 Bounds',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Automated public geospatial ingestion pipeline pulling verified Texas wind turbines, utility solar footprints, EHV transmission lines, and 138/345 kV substations into SQLite.',
+    specs: {
+      electricalOrPower: 'Covers >1 MW plants, 69–345 kV transmission corridors & substations',
+      commsOrInterface: 'USGS v1 REST (`p_state=eq.TX`), HIFLD ArcGIS REST, Overpass QL multi-mirror',
+      throughputOrCapacity: '18,000+ TX wind turbines, 200+ utility solar plants, 1,500+ substations',
+      latencyOrCadence: 'Automated every-2-hours Wave collector sync + Texas bbox validation',
+      redundancyOrFallback: 'Multi-endpoint Overpass mirror rotation + deduplicated incoming queue',
+      deploymentHorizon: 'Active Production in dt-texas Collectors',
+    },
+    keySpecs: [
+      'Enforces strict Texas bounding box (lat 25.7..36.6, lon -106.7..-93.4) and 0 broken FKs',
+      'Reconciles EIA-860 plant IDs against physical OSM/HIFLD switchyard polygons',
+      'Automatically regenerates `texas_assets.geojson` and Google Earth KML on every wave',
+    ],
+    operationalRole: 'Automated open-source geospatial backbone feeding the 10-table dt-texas SQLite twin.',
+    resilienceNotes: 'Overpass public rate limits mitigated via multi-mirror retry backoff and HIFLD cross-validation.',
+    keywords: ['usgs', 'uswtdb', 'uspvdb', 'hifld', 'osm', 'overpass', 'geojson', 'eia-860'],
+    primaryBranchIds: ['b2_1', 'b2_2', 'b9_1', 'b9_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'USGS USWTDB Portal', url: 'https://energy.usgs.gov/uswtdb/' },
+      { title: 'USGS USPVDB Portal', url: 'https://energy.usgs.gov/uspvdb/' },
+      { title: 'HIFLD Open Electric Grid', url: 'https://hifld-geoplatform.opendata.arcgis.com/' },
+    ],
+  },
+  {
+    id: 'tx-tech-eia-ercot-noaa',
+    name: 'EIA-930/860, ERCOT MIS & NOAA NWS Live Grid Telemetry',
+    layerId: 'geospatial-sim-twin',
+    vendorOrStandard: 'U.S. EIA / ERCOT Public API / NOAA National Weather Service',
+    protocolOrSpec: 'JSON REST APIs · 5-Min Fuel Mix, Hourly ERCO BA & Active NWS Weather Alerts',
+    status: 'Active Production',
+    modes: ['Bulk Transmission (ERCOT/Seam)', 'Generation & Storage'],
+    summary:
+      'Live open API telemetry streams binding dt-texas Operations Center directly to ERCOT real-time generation, reserve margins, Settlement Point Prices, EIA-930 ERCO interchange, and NWS Texas storm/freeze warnings.',
+    specs: {
+      electricalOrPower: 'Real-time MW generation by fuel (Gas/Wind/Solar/BESS/Nuclear/Coal) & reserves',
+      commsOrInterface: 'ERCOT JSON endpoints · EIA API v2 (`ERCO`) · `api.weather.gov/alerts/active?area=TX`',
+      throughputOrCapacity: '24/7 continuous 5-min & 15-min telemetry + statewide county weather polygons',
+      latencyOrCadence: '5-minute ERCOT fuel mix · 15-minute SPP & NWS alerts · 1-hour EIA-930',
+      redundancyOrFallback: 'Eco Mode deterministic proxy fallback when Live APIs toggle is paused',
+      deploymentHorizon: 'Active Production',
+    },
+    keySpecs: [
+      'Drives live KPI strip (Demand, Committed Capacity, Operating Reserves, Outages) in Operations Center',
+      'Calibrates Extreme Weather Replay curves (Uri 2021, Heat 2023, Beryl 2024)',
+      'Zero proprietary credentials needed for core ERCOT/NOAA public feeds',
+    ],
+    operationalRole: 'Real-time external nervous system keeping dt-texas synchronized with live Texas grid conditions.',
+    resilienceNotes: 'ERCOT MIS rate-limiting or Eco Mode switches cleanly to last-known live snapshot.',
+    keywords: ['eia-930', 'eia-860', 'noaa', 'nws', 'fuel mix', 'live api', 'telemetry'],
+    primaryBranchIds: ['b2_4', 'b8_4'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Grid Dashboards', url: 'https://www.ercot.com/gridmktinfo/dashboards' },
+      { title: 'NOAA NWS Texas Alerts API', url: 'https://api.weather.gov/alerts/active?area=TX' },
+    ],
+  },
+  {
+    id: 'tx-tech-legacy-sep1-dnp3',
+    name: 'Legacy ZigBee SEP 1.x HAN & Unencrypted Serial DNP3 Links',
+    layerId: 'substation-scada-pmu',
+    vendorOrStandard: 'ZigBee Alliance / Legacy RTU & AMI Metering',
+    protocolOrSpec: '2.4 GHz ZigBee SEP 1.x Meter-Coupled HAN & RS-485 Serial DNP3',
+    status: 'Legacy / Migrating',
+    modes: ['Distribution & AMI', 'DER / VPP / Prosumer'],
+    summary:
+      'First-generation Smart Meter Texas meter-coupled ZigBee Home Area Network radios and serial substation DNP3 links actively migrating to IP/TLS IEEE 2030.5 gateways and DNP3 SAv5.',
+    specs: {
+      electricalOrPower: 'Meter-powered 2.4 GHz HAN radio & legacy 125V DC serial RTU ports',
+      commsOrInterface: 'ZigBee SEP 1.x (<=12k active HAN links historically) · Serial RS-485 DNP3',
+      throughputOrCapacity: 'Legacy 1st-gen ERCOT AMI meters & rural feeder reclosers',
+      latencyOrCadence: 'Polled serial RTU scans (4–15 sec) · deprecated direct HAN pairing',
+      redundancyOrFallback: 'Customer-owned OpenSEG / cloud-bridged IEEE 2030.5 gateways',
+      deploymentHorizon: 'Legacy / Migrating → IP/TLS IEEE 2030.5 & DNP3 SAv5 (2024–2028)',
+    },
+    keySpecs: [
+      'Direct meter-to-thermostat ZigBee SEP 1.x pairing saw low adoption (~12k devices) and security perimeter friction',
+      'Modern Texas VPPs (Tesla/Base Power) bypass meter HAN via broadband + cloud IEEE 2030.5 verified by SMT',
+      'Rural substation serial DNP3 links are migrating to IP/MPLS TLS tunnels under NERC CIP / Texas RE audits',
+    ],
+    operationalRole: 'Transitional field telemetry infrastructure being superseded by IP-encrypted DERMS and digital substations.',
+    resilienceNotes: 'Unencrypted serial field links require bump-in-the-wire hardware wrappers until full RTU replacement.',
+    keywords: ['zigbee', 'sep 1.x', 'han', 'legacy', 'serial dnp3', 'openseg'],
+    primaryBranchIds: ['b4_4', 'b11_2'],
+    isOpenStandard: true,
+    sampleCitations: [
+      { title: 'ERCOT Smart Meter Texas Functional Review', url: 'https://www.ercot.com/files/docs/2016/11/30/FINAL_Understanding_Smart_Meter_Texas.pdf' },
+    ],
+  },
+  {
+    id: 'tx-tech-legacy-radial-69kv',
+    name: 'Legacy 69 kV Radial Lines & Small Copper Rural Feeders',
+    layerId: 'distribution-ami-adms',
+    vendorOrStandard: 'Oncor / SWEPCO / AEP Texas / Texas Rural Co-ops',
+    protocolOrSpec: 'Single-Circuit 69 kV Wood-Pole Radials & Small-Gauge Copper Distribution',
+    status: 'Legacy / Migrating',
+    modes: ['Distribution & AMI', 'Bulk Transmission (ERCOT/Seam)'],
+    summary:
+      'Aging 69 kV radial sub-transmission and small-gauge copper distribution spans in the Permian Basin, Panhandle, and Northeast Texas actively rebuilding to 138/345 kV and steel-core ACSR/composite poles.',
+    specs: {
+      electricalOrPower: '69 kV radial sub-transmission & 12.47 kV small-gauge copper feeders',
+      commsOrInterface: 'Manual air-break switches & non-SCADA fuses (converting to FLISR/EPSS)',
+      throughputOrCapacity: 'Target of $200M SWEPCO OEGP APP-376 & Delaware Basin 138->345 kV rebuilds',
+      latencyOrCadence: 'Manual patrol outage isolation → migrating to SCADA reclosers',
+      redundancyOrFallback: 'Looped 138 kV conversions (e.g. Bailey Co. PV–Switch 71, Sand Lake–Riverton)',
+      deploymentHorizon: 'Legacy / Migrating (2025–2031 TxEF OEGP & PBRP Upgrades)',
+    },
+    keySpecs: [
+      'SWEPCO received $200M TxEF OEGP (APP-376) specifically to replace brittle small-gauge copper wire in Northeast TX',
+      'Permian Basin Reliability Plan converts aging 69/138 kV radial lines (Big Spring, Sand Lake–Riverton) to looped 138/345 kV',
+      'Eliminates single-contingency radial blackouts during ice storms, hurricanes, and Panhandle wildfires',
+    ],
+    operationalRole: 'Legacy last-mile and rural sub-transmission network undergoing multi-billion resiliency hardening.',
+    resilienceNotes: 'Single-circuit wood-pole radials exhibit highest storm, ice, and wildfire collapse rates across Texas.',
+    keywords: ['69 kv', 'small copper', 'radial', 'swepco', 'oegp', 'app-376', 'sand lake'],
+    primaryBranchIds: ['b3_1', 'b6_1'],
+    isOpenStandard: false,
+    sampleCitations: [
+      { title: 'TxEF Outside-ERCOT Grant Program Awards', url: 'https://www.txenergyfund.texas.gov/texas-energy-fund-awards' },
+    ],
+  },
+];
+
+export const TECH_LAYERS = TEXAS_TECH_SUBSYSTEMS;
+
+export function classifyTexasVendorGroup(vendorOrStandard: string): string {
+  const v = vendorOrStandard.toLowerCase();
+  if (v.includes('ercot') || v.includes('puct') || v.includes('railroad commission')) {
+    return 'ERCOT / Texas Regulators';
+  }
+  if (v.includes('siemens')) return 'Siemens Energy';
+  if (v.includes('ge vernova')) return 'GE Vernova';
+  if (v.includes('hitachi') || v.includes('abb')) return 'Hitachi Energy / ABB';
+  if (v.includes('schneider') || v.includes('itron') || v.includes('landis+gyr')) {
+    return 'Distribution ADMS / AMI OEMs';
+  }
+  if (v.includes('tesla') || v.includes('base power') || v.includes('sungrow')) {
+    return 'BESS & VPP Platforms';
+  }
+  if (v.includes('ieee') || v.includes('pypsa') || v.includes('epri') || v.includes('tamu')) {
+    return 'IEEE & Open Sim Standards';
+  }
+  if (v.includes('google') || v.includes('usgs') || v.includes('noaa') || v.includes('eia')) {
+    return 'Geo & Federal Open Data';
+  }
+  if (v.includes('crusoe') || v.includes('riot') || v.includes('lancium')) {
+    return 'AI Compute & LFL Operators';
+  }
+  return 'Specialized OT & Grid OEMs';
+}
+
+export function buildTexasTechnologyCatalog(
+  branches: ResearchBranch[] = [],
+  entityCountsByBranch: Record<string, number> = {}
+): TexasTechnologyRecord[] {
+  const layerMap = new Map(TEXAS_TECH_SUBSYSTEMS.map((l) => [l.id, l]));
+  const branchMap = new Map(branches.map((b) => [b.id, b]));
+
+  return RAW_TEXAS_TECHNOLOGIES.map((spec) => {
+    const matchedBranchIds = new Set<string>(spec.primaryBranchIds);
+    const matchedBranchCodes = new Set<string>();
+    let corpusMentions = 0;
+    let matchedEntityCount = 0;
+
+    for (const bId of spec.primaryBranchIds) {
+      const br = branchMap.get(bId);
+      if (br) {
+        matchedBranchCodes.add(br.code);
+        matchedEntityCount += entityCountsByBranch[bId] ?? br.entityCount ?? 0;
+        if (br.status === 'completed') corpusMentions += 4;
+      } else {
+        matchedBranchCodes.add(bId.toUpperCase().replace('_', '.'));
+      }
+    }
+
+    for (const br of branches) {
+      const hay = `${br.title} ${br.summary}`.toLowerCase();
+      let hits = 0;
+      for (const kw of spec.keywords) {
+        if (hay.includes(kw.toLowerCase())) hits += 1;
+      }
+      if (hits >= 2 && !matchedBranchIds.has(br.id)) {
+        matchedBranchIds.add(br.id);
+        matchedBranchCodes.add(br.code);
+        corpusMentions += hits;
+        matchedEntityCount += entityCountsByBranch[br.id] ?? br.entityCount ?? 0;
+      }
+    }
+
+    const totalSignal = matchedBranchIds.size * 3 + matchedEntityCount + spec.sampleCitations.length * 2;
+    const evidenceDepth: TexasTechEvidenceDepth =
+      totalSignal >= 16 || spec.primaryBranchIds.length >= 3
+        ? 'Deep'
+        : totalSignal >= 8 || spec.primaryBranchIds.length >= 2
+          ? 'Documented'
+          : 'Emerging';
+
+    const layerMeta = layerMap.get(spec.layerId);
+    return {
+      ...spec,
+      subsystemId: layerMeta?.subsystemId ?? spec.layerId,
+      subsystemLabel: layerMeta?.subsystemLabel ?? spec.layerId,
+      layerLabel: layerMeta?.label ?? spec.layerId,
+      matchedBranchIds: Array.from(matchedBranchIds),
+      matchedBranchCodes: Array.from(matchedBranchCodes).sort(),
+      matchedEntityCount: Math.max(matchedEntityCount, spec.primaryBranchIds.length * 3),
+      corpusMentions: Math.max(corpusMentions, spec.keywords.length),
+      citationCount: spec.sampleCitations.length,
+      evidenceDepth,
+    };
+  });
+}
+
+export interface TexasTechFilterOptions {
+  subsystemId?: 'all' | TexasTechSubsystemId;
+  vendorGroup?: string;
+  mode?: 'all' | TexasTechScope;
+  status?: 'all' | TexasTechLifecycleStatus;
+  depth?: 'all' | TexasTechEvidenceDepth;
+  search?: string;
+  sortField?: TexasTechSortField;
+  sortDir?: 'asc' | 'desc';
+}
+
+export function filterAndSortTexasTechnologies(
+  items: TexasTechnologyRecord[],
+  opts: TexasTechFilterOptions = {}
+): TexasTechnologyRecord[] {
+  const q = (opts.search ?? '').trim().toLowerCase();
+  const filtered = items.filter((item) => {
+    if (opts.subsystemId && opts.subsystemId !== 'all' && item.subsystemId !== opts.subsystemId) {
+      return false;
+    }
+    if (
+      opts.vendorGroup &&
+      opts.vendorGroup !== 'all' &&
+      classifyTexasVendorGroup(item.vendorOrStandard) !== opts.vendorGroup
+    ) {
+      return false;
+    }
+    if (opts.mode && opts.mode !== 'all' && !item.modes.includes(opts.mode)) {
+      return false;
+    }
+    if (opts.status && opts.status !== 'all' && item.status !== opts.status) {
+      return false;
+    }
+    if (opts.depth && opts.depth !== 'all' && item.evidenceDepth !== opts.depth) {
+      return false;
+    }
+    if (!q) return true;
+    return (
+      item.name.toLowerCase().includes(q) ||
+      item.subsystemLabel.toLowerCase().includes(q) ||
+      item.vendorOrStandard.toLowerCase().includes(q) ||
+      item.protocolOrSpec.toLowerCase().includes(q) ||
+      item.summary.toLowerCase().includes(q) ||
+      item.specs.electricalOrPower.toLowerCase().includes(q) ||
+      item.specs.commsOrInterface.toLowerCase().includes(q) ||
+      item.specs.throughputOrCapacity.toLowerCase().includes(q) ||
+      item.keywords.some((k) => k.toLowerCase().includes(q))
+    );
+  });
+
+  const dir = opts.sortDir === 'asc' ? 1 : -1;
+  const sortField = opts.sortField ?? 'linkedRecords';
+
+  return [...filtered].sort((a, b) => {
+    switch (sortField) {
+      case 'name':
+        return a.name.localeCompare(b.name) * dir;
+      case 'subsystem':
+        return (a.subsystemLabel.localeCompare(b.subsystemLabel) || a.name.localeCompare(b.name)) * dir;
+      case 'vendor':
+        return a.vendorOrStandard.localeCompare(b.vendorOrStandard) * dir;
+      case 'status':
+        return a.status.localeCompare(b.status) * dir;
+      case 'corpusMentions':
+        return (a.corpusMentions - b.corpusMentions || a.name.localeCompare(b.name)) * dir;
+      case 'linkedRecords':
+      default: {
+        const sA = a.matchedEntityCount + a.matchedBranchIds.length * 4;
+        const sB = b.matchedEntityCount + b.matchedBranchIds.length * 4;
+        return (sA - sB || a.name.localeCompare(b.name)) * dir;
+      }
+    }
+  });
+}
+
+export interface TexasTechSubsystemChartRow {
+  subsystemId: TexasTechSubsystemId;
+  label: string;
+  shortLabel: string;
+  accentColor: string;
+  systems: number;
+  dossiers: number;
+  entities: number;
+  citations: number;
+  rollouts: number;
+  openStandards: number;
+}
+
+export interface TexasTechVendorChartRow {
+  vendorGroup: string;
+  systems: number;
+  subsystems: string[];
+  dossiers: number;
+  entities: number;
+  techIds: string[];
+}
+
+export interface TexasTechScopeChartRow {
+  mode: TexasTechScope;
+  systems: number;
+  dossiers: number;
+}
+
+export interface TexasTechLifecycleChartRow {
+  status: TexasTechLifecycleStatus;
+  count: number;
+  sharePct: number;
+}
+
+export interface TexasTechDashboardAnalytics {
+  totals: {
+    totalSystems: number;
+    uniqueVendorGroups: number;
+    subsystemCount: number;
+    uniqueMatchedDossiers: number;
+    totalEntityLinks: number;
+    uniqueCitations: number;
+    openStandardSystemsCount: number;
+    openStandardSharePct: number;
+    activeProductionCount: number;
+    activeRolloutCount: number;
+    legacyMigratingCount: number;
+    deepEvidenceCount: number;
+  };
+  bySubsystem: TexasTechSubsystemChartRow[];
+  byVendor: TexasTechVendorChartRow[];
+  byScope: TexasTechScopeChartRow[];
+  byLifecycle: TexasTechLifecycleChartRow[];
+}
+
+export function computeTexasTechDashboardAnalytics(
+  items: TexasTechnologyRecord[]
+): TexasTechDashboardAnalytics {
+  const uniqueBranchIds = new Set(items.flatMap((t) => t.matchedBranchIds));
+  const allCitationUrls = new Set(
+    items.flatMap((t) => t.sampleCitations.map((c) => c.url)).filter(Boolean)
+  );
+
+  const bySubsystem: TexasTechSubsystemChartRow[] = TEXAS_TECH_SUBSYSTEMS.map((layer) => {
+    const subItems = items.filter((t) => t.subsystemId === layer.subsystemId);
+    const subBranches = new Set(subItems.flatMap((t) => t.matchedBranchIds));
+    return {
+      subsystemId: layer.subsystemId,
+      label: layer.subsystemLabel,
+      shortLabel: layer.shortLabel,
+      accentColor: layer.accentColor,
+      systems: subItems.length,
+      dossiers: subBranches.size,
+      entities: subItems.reduce((s, t) => s + t.matchedEntityCount, 0),
+      citations: subItems.reduce((s, t) => s + t.citationCount, 0),
+      rollouts: subItems.filter((t) => t.status === 'Active Rollout').length,
+      openStandards: subItems.filter((t) => t.isOpenStandard).length,
+    };
+  }).sort((a, b) => b.systems - a.systems || b.dossiers - a.dossiers);
+
+  const vendorMap = new Map<
+    string,
+    {
+      vendorGroup: string;
+      systems: number;
+      subsystems: Set<string>;
+      branchIds: Set<string>;
+      entities: number;
+      techIds: string[];
+    }
+  >();
+
+  for (const t of items) {
+    const grpName = classifyTexasVendorGroup(t.vendorOrStandard);
+    let grp = vendorMap.get(grpName);
+    if (!grp) {
+      grp = {
+        vendorGroup: grpName,
+        systems: 0,
+        subsystems: new Set(),
+        branchIds: new Set(),
+        entities: 0,
+        techIds: [],
+      };
+      vendorMap.set(grpName, grp);
+    }
+    grp.systems += 1;
+    grp.subsystems.add(t.subsystemLabel);
+    for (const bId of t.matchedBranchIds) grp.branchIds.add(bId);
+    grp.entities += t.matchedEntityCount;
+    grp.techIds.push(t.id);
+  }
+
+  const byVendor: TexasTechVendorChartRow[] = Array.from(vendorMap.values())
+    .map((v) => ({
+      vendorGroup: v.vendorGroup,
+      systems: v.systems,
+      subsystems: Array.from(v.subsystems).sort(),
+      dossiers: v.branchIds.size,
+      entities: v.entities,
+      techIds: v.techIds,
+    }))
+    .sort((a, b) => b.systems - a.systems || b.dossiers - a.dossiers);
+
+  const allScopes: TexasTechScope[] = [
+    'Bulk Transmission (ERCOT/Seam)',
+    'Generation & Storage',
+    'Distribution & AMI',
+    'DER / VPP / Prosumer',
+    'Hyperscale / LFL',
+  ];
+  const byScope: TexasTechScopeChartRow[] = allScopes.map((mode) => {
+    const modeItems = items.filter((t) => t.modes.includes(mode));
+    return {
+      mode,
+      systems: modeItems.length,
+      dossiers: new Set(modeItems.flatMap((t) => t.matchedBranchIds)).size,
+    };
+  });
+
+  const lifecycles: TexasTechLifecycleStatus[] = [
+    'Active Production',
+    'Active Rollout',
+    'Legacy / Migrating',
+  ];
+  const byLifecycle: TexasTechLifecycleChartRow[] = lifecycles.map((st) => {
+    const count = items.filter((t) => t.status === st).length;
+    return {
+      status: st,
+      count,
+      sharePct: items.length > 0 ? Math.round((count / items.length) * 100) : 0,
+    };
+  });
+
+  const openStandardSystemsCount = items.filter((t) => t.isOpenStandard).length;
+
+  return {
+    totals: {
+      totalSystems: items.length,
+      uniqueVendorGroups: byVendor.length,
+      subsystemCount: TEXAS_TECH_SUBSYSTEMS.length,
+      uniqueMatchedDossiers: uniqueBranchIds.size,
+      totalEntityLinks: items.reduce((s, t) => s + t.matchedEntityCount, 0),
+      uniqueCitations: allCitationUrls.size,
+      openStandardSystemsCount,
+      openStandardSharePct:
+        items.length > 0 ? Math.round((openStandardSystemsCount / items.length) * 100) : 0,
+      activeProductionCount: items.filter((t) => t.status === 'Active Production').length,
+      activeRolloutCount: items.filter((t) => t.status === 'Active Rollout').length,
+      legacyMigratingCount: items.filter((t) => t.status === 'Legacy / Migrating').length,
+      deepEvidenceCount: items.filter((t) => t.evidenceDepth === 'Deep').length,
+    },
+    bySubsystem,
+    byVendor,
+    byScope,
+    byLifecycle,
+  };
+}
+
+export interface TexasComparisonMatrixRow {
+  key: string;
+  label: string;
+  values: string[];
+  differs: boolean;
+}
+
+export function buildTexasComparisonMatrixRows(
+  items: TexasTechnologyRecord[]
+): TexasComparisonMatrixRow[] {
+  if (items.length === 0) return [];
+  const defs: Array<{ key: string; label: string; extract: (t: TexasTechnologyRecord) => string }> = [
+    { key: 'subsystem', label: 'Subsystem', extract: (t) => t.subsystemLabel },
+    { key: 'vendor', label: 'Vendor / Standard', extract: (t) => t.vendorOrStandard },
+    { key: 'status', label: 'Lifecycle Status', extract: (t) => t.status },
+    { key: 'horizon', label: 'Deployment Horizon', extract: (t) => t.specs.deploymentHorizon },
+    { key: 'modes', label: 'Grid Scope', extract: (t) => t.modes.join(' · ') },
+    { key: 'protocol', label: 'Protocol / Spec', extract: (t) => t.protocolOrSpec },
+    { key: 'power', label: 'Electrical / Power Spec', extract: (t) => t.specs.electricalOrPower },
+    { key: 'comms', label: 'Comms & Interface', extract: (t) => t.specs.commsOrInterface },
+    { key: 'capacity', label: 'Capacity / Throughput', extract: (t) => t.specs.throughputOrCapacity },
+    { key: 'cadence', label: 'Cadence / Latency', extract: (t) => t.specs.latencyOrCadence },
+    { key: 'fallback', label: 'Redundancy & Fallback', extract: (t) => t.specs.redundancyOrFallback },
+    { key: 'role', label: 'Operational Role', extract: (t) => t.operationalRole },
+    { key: 'resilience', label: 'Resilience & Failure Risks', extract: (t) => t.resilienceNotes },
+    {
+      key: 'evidence',
+      label: 'Corpus Grounding',
+      extract: (t) =>
+        `${t.evidenceDepth} (${t.matchedBranchCodes.join(', ') || 'Planned'} · ${t.matchedEntityCount} entities)`,
+    },
+  ];
+
+  return defs.map((d) => {
+    const values = items.map((t) => d.extract(t));
+    const unique = new Set(values.map((v) => v.trim().toLowerCase()));
+    return {
+      key: d.key,
+      label: d.label,
+      values,
+      differs: unique.size > 1,
+    };
+  });
+}
+
+function escCsv(v: string | number): string {
+  return `"${String(v ?? '').replace(/\r?\n/g, ' ').replace(/"/g, '""')}"`;
+}
+
+export function buildTexasTechnologyCsv(items: TexasTechnologyRecord[]): string {
+  const header = [
+    'ID',
+    'Technology',
+    'Subsystem',
+    'Vendor / Standard',
+    'Vendor Group',
+    'Protocol / Spec',
+    'Open Standard',
+    'Electrical / Power',
+    'Comms & Interface',
+    'Throughput / Capacity',
+    'Cadence / Latency',
+    'Redundancy & Fallback',
+    'Deployment Horizon',
+    'Lifecycle Status',
+    'Grid Scopes',
+    'Evidence Depth',
+    'Matched Branches',
+    'Linked Entities',
+    'Resilience Notes',
+  ];
+  const rows = items.map((t) =>
+    [
+      t.id,
+      t.name,
+      t.subsystemLabel,
+      t.vendorOrStandard,
+      classifyTexasVendorGroup(t.vendorOrStandard),
+      t.protocolOrSpec,
+      t.isOpenStandard ? 'Yes' : 'Proprietary/Utility',
+      t.specs.electricalOrPower,
+      t.specs.commsOrInterface,
+      t.specs.throughputOrCapacity,
+      t.specs.latencyOrCadence,
+      t.specs.redundancyOrFallback,
+      t.specs.deploymentHorizon,
+      t.status,
+      t.modes.join('; '),
+      t.evidenceDepth,
+      t.matchedBranchCodes.join('; '),
+      t.matchedEntityCount,
+      t.resilienceNotes,
+    ]
+      .map(escCsv)
+      .join(',')
+  );
+  return [header.map(escCsv).join(','), ...rows].join('\n');
+}
+
+export function buildTexasTechnologyJsonExport(
+  items: TexasTechnologyRecord[],
+  filters?: TexasTechFilterOptions
+): string {
+  return JSON.stringify(
+    {
+      schemaVersion: '1.0',
+      platform: 'Texas Energy Digital Twin (dt-texas)',
+      dataset: 'Texas Energy Stack & Technical Specifications Matrix',
+      exportedAt: new Date().toISOString(),
+      totalRecords: items.length,
+      appliedFilters: filters ?? {},
+      technologies: items,
+    },
+    null,
+    2
+  );
+}
+
+export function buildTexasTechnologyMarkdownReport(items: TexasTechnologyRecord[]): string {
+  const lines: string[] = [
+    '# Texas Energy Digital Twin — Technology Stack & Simulation Matrix',
+    '',
+    `Covers ${items.length} systems across ${TEXAS_TECH_SUBSYSTEMS.length} Texas grid subsystems.`,
+    '',
+    '| Technology | Subsystem | Vendor / Standard | Electrical / Power | Comms & Interface | Lifecycle | Branches |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+  ];
+
+  for (const t of items) {
+    lines.push(
+      `| ${t.name} | ${t.subsystemLabel} | ${t.vendorOrStandard} | ${t.specs.electricalOrPower} | ${t.specs.commsOrInterface} | ${t.status} | ${t.matchedBranchCodes.join(', ') || '—'} |`
+    );
+  }
+
+  lines.push('', '## Detailed Engineering Specifications');
+  for (const layer of TEXAS_TECH_SUBSYSTEMS) {
+    const group = items.filter((i) => i.layerId === layer.id);
+    if (group.length === 0) continue;
+    lines.push('', `### ${layer.label}`, '', layer.description, '');
+    for (const t of group) {
+      lines.push(`#### ${t.name} (${t.status})`);
+      lines.push(`- **Vendor / Standard**: ${t.vendorOrStandard}`);
+      lines.push(`- **Protocol / Spec**: ${t.protocolOrSpec}`);
+      lines.push(`- **Electrical / Power**: ${t.specs.electricalOrPower}`);
+      lines.push(`- **Comms & Interface**: ${t.specs.commsOrInterface}`);
+      lines.push(`- **Throughput / Capacity**: ${t.specs.throughputOrCapacity}`);
+      lines.push(`- **Cadence / Latency**: ${t.specs.latencyOrCadence}`);
+      lines.push(`- **Redundancy & Fallback**: ${t.specs.redundancyOrFallback}`);
+      lines.push(`- **Resilience & Risks**: ${t.resilienceNotes}`);
+      lines.push('');
+    }
+  }
+
+  return lines.join('\n');
+}
+
+export function buildTexasComparisonMarkdown(items: TexasTechnologyRecord[]): string {
+  const rows = buildTexasComparisonMatrixRows(items);
+  const header = ['Specification Attribute', ...items.map((i) => i.name)];
+  const sep = header.map(() => '---');
+  return [
+    '# Texas Energy Digital Twin — Technology Comparison Matrix',
+    '',
+    `| ${header.join(' | ')} |`,
+    `| ${sep.join(' | ')} |`,
+    ...rows.map((r) => `| **${r.label}** | ${r.values.map((v) => v.replace(/\|/g, '/')).join(' | ')} |`),
+  ].join('\n');
+}
+
+export function buildTexasComparisonCsv(
+  items: TexasTechnologyRecord[],
+  differencesOnly = false
+): string {
+  const allRows = buildTexasComparisonMatrixRows(items);
+  const rows = differencesOnly ? allRows.filter((r) => r.differs) : allRows;
+  const header = ['Specification Attribute', ...items.map((i) => i.name)].map(escCsv).join(',');
+  const body = rows.map((r) => [r.label, ...r.values].map(escCsv).join(','));
+  return [header, ...body].join('\n');
+}
+
+export function buildTexasComparisonJsonExport(
+  items: TexasTechnologyRecord[],
+  differencesOnly = false
+): string {
+  const allRows = buildTexasComparisonMatrixRows(items);
+  const rows = differencesOnly ? allRows.filter((r) => r.differs) : allRows;
+  return JSON.stringify(
+    {
+      schemaVersion: '1.0',
+      platform: 'Texas Energy Digital Twin (dt-texas)',
+      dataset: 'Texas Technology Side-by-Side Comparison Matrix',
+      exportedAt: new Date().toISOString(),
+      comparedSystemsCount: items.length,
+      differencesOnly,
+      systems: items.map((t) => ({
+        id: t.id,
+        name: t.name,
+        subsystemLabel: t.subsystemLabel,
+        vendorOrStandard: t.vendorOrStandard,
+        status: t.status,
+      })),
+      matrixRows: rows.map((r) => ({
+        key: r.key,
+        label: r.label,
+        differs: r.differs,
+        valuesBySystemId: Object.fromEntries(items.map((item, idx) => [item.id, r.values[idx]])),
+      })),
+    },
+    null,
+    2
+  );
+}
+
+export function buildTexasTechExportFilename(
+  extension: 'csv' | 'json' | 'md',
+  prefix = 'dt-texas-tech-matrix'
+): string {
+  return `${prefix}-${new Date().toISOString().slice(0, 10)}.${extension}`;
+}

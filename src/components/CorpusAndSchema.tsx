@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Building2,
-  Cpu,
   Database,
   ExternalLink,
   FileText,
+  HardDrive,
   Layers,
   PlusCircle,
   Radio,
@@ -28,6 +27,8 @@ import type {
   TransmissionCorridor,
 } from '../types.ts';
 import { IntelligenceDashboard } from './IntelligenceDashboard.tsx';
+import { TexasOrgAndOsintView } from './TexasOrgAndOsintView.tsx';
+import { TexasTechExplorer } from './TexasTechExplorer.tsx';
 
 export type CorpusSubTab =
   | 'dashboard'
@@ -58,50 +59,12 @@ interface CorpusAndSchemaProps {
   onRefresh: () => void;
 }
 
-const TECH_MATRIX = [
-  {
-    layer: 'ISO Bulk Grid EMS / SCED',
-    texasStandard: 'ERCOT MMS / EMS (5-min SCED, RTC+B)',
-    vendors: 'GE Vernova, Siemens Energy, ABB/Hitachi',
-    openDataAccess: 'Public 5-min fuel mix, 15-min SPP, LMPs, GTCs',
-    dtTexasIntegration: 'Live proxy + historical replay curves in Operations & Resilience Lab',
-  },
-  {
-    layer: 'Transmission GIS & 3D Terrain',
-    texasStandard: '345 kV / 138 kV / 765 kV STEP + CREZ',
-    vendors: 'Google Maps Photorealistic 3D Tiles, Google Earth KML, HIFLD, OSM',
-    openDataAccess: 'High (centerlines, substations, tower geometry)',
-    dtTexasIntegration: 'Auto-exported GeoJSON + styled Google Earth KML + 3D tile presets',
-  },
-  {
-    layer: 'Distribution & Smart Meters (AMI)',
-    texasStandard: 'Smart Meter Texas (13M+ endpoints, 15-min intervals)',
-    vendors: 'Itron, Landis+Gyr, Schneider ADMS, Oncor/CenterPoint MDMS',
-    openDataAccess: 'Aggregate TDSP/SMT stats public; individual ESIID is CEII/private',
-    dtTexasIntegration: 'Tracked in distribution_zones + Open-Source Totality boundary audit',
-  },
-  {
-    layer: 'DER / VPP / Rooftop Solar',
-    texasStandard: 'ERCOT ADER Pilot, IEEE 1547-2018, IEEE 2030.5',
-    vendors: 'Tesla Electric VPP, Base Power, AutoGrid/Uplight, Google Solar API',
-    openDataAccess: 'ADER reports + Google Solar API rooftop DSM/potential',
-    dtTexasIntegration: 'Modeled in der_and_loads + Resilience Lab VPP dispatch slider',
-  },
-  {
-    layer: 'Hyperscale & AI Data Centers (LFL)',
-    texasStandard: 'ERCOT LFLTF, Controllable Load Resources (CLR), IEEE 2800',
-    vendors: 'Lancium, Crusoe, QTS, CyrusOne, Google, Meta, Microsoft',
-    openDataAccess: 'Public LFL queue totals, county permits, satellite change detection',
-    dtTexasIntegration: 'Geo-located campuses tied to 345 kV hubs + GW load-surge simulator',
-  },
-  {
-    layer: 'Power System Simulation Engines',
-    texasStandard: 'TAMU ACTIVSg2000 Synthetic Texas 2000-Bus Grid',
-    vendors: 'PyPSA-USA, OpenDSS, MATPOWER, PSS/E, PowerWorld',
-    openDataAccess: '100% open academic & open-source simulation bridges',
-    dtTexasIntegration: 'Canonical 10-table SQLite export ready for bus/branch network graphs',
-  },
-];
+interface BackupEntry {
+  filename: string;
+  format?: string;
+  sizeBytes: number;
+  createdAt: string;
+}
 
 export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
   snapshot,
@@ -115,18 +78,76 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
   const [customWave, setCustomWave] = useState('3');
   const [customSummary, setCustomSummary] = useState('');
   const [queueMsg, setQueueMsg] = useState('');
+  const [selectedBranchId, setSelectedBranchId] = useState<string>(
+    corpus.branches.find((b) => b.status === 'completed')?.id || corpus.branches[0]?.id || 'b1_1'
+  );
+  const [dossierMarkdown, setDossierMarkdown] = useState<string>('');
+  const [loadingDossier, setLoadingDossier] = useState<boolean>(false);
+  const [backups, setBackups] = useState<BackupEntry[]>([]);
 
-  const canonicalRowsByTable: Record<CanonicalTableName, Record<string, unknown>[]> = {
-    fixed_assets: corpus.fixedAssets as unknown as Record<string, unknown>[],
-    transmission_corridors: corpus.corridors as unknown as Record<string, unknown>[],
-    distribution_zones: corpus.distributionZones as unknown as Record<string, unknown>[],
-    der_and_loads: corpus.derAndLoads as unknown as Record<string, unknown>[],
-    telemetry_streams: corpus.telemetryStreams as unknown as Record<string, unknown>[],
-    infra_constraints: corpus.infraConstraints as unknown as Record<string, unknown>[],
-    outage_and_stress_events: corpus.outageEvents as unknown as Record<string, unknown>[],
-    org_and_osint_entities: corpus.orgEntities as unknown as Record<string, unknown>[],
-    imagery_and_views: corpus.imageryViews as unknown as Record<string, unknown>[],
-    provenance_sources: corpus.provenanceSources as unknown as Record<string, unknown>[],
+  const canonicalRowsByTable = useMemo<Record<CanonicalTableName, Record<string, unknown>[]>>(
+    () => ({
+      fixed_assets: corpus.fixedAssets as unknown as Record<string, unknown>[],
+      transmission_corridors: corpus.corridors as unknown as Record<string, unknown>[],
+      distribution_zones: corpus.distributionZones as unknown as Record<string, unknown>[],
+      der_and_loads: corpus.derAndLoads as unknown as Record<string, unknown>[],
+      telemetry_streams: corpus.telemetryStreams as unknown as Record<string, unknown>[],
+      infra_constraints: corpus.infraConstraints as unknown as Record<string, unknown>[],
+      outage_and_stress_events: corpus.outageEvents as unknown as Record<string, unknown>[],
+      org_and_osint_entities: corpus.orgEntities as unknown as Record<string, unknown>[],
+      imagery_and_views: corpus.imageryViews as unknown as Record<string, unknown>[],
+      provenance_sources: corpus.provenanceSources as unknown as Record<string, unknown>[],
+    }),
+    [corpus]
+  );
+
+  const entityCountsByBranch = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const b of corpus.branches) {
+      counts[b.id] = b.entityCount;
+    }
+    return counts;
+  }, [corpus.branches]);
+
+  useEffect(() => {
+    if (subTab !== 'dossiers' || !selectedBranchId) return;
+    let cancelled = false;
+    setLoadingDossier(true);
+    fetch(`/api/dossier/${selectedBranchId}`)
+      .then((r) => r.json())
+      .then((d: { markdown?: string }) => {
+        if (!cancelled) setDossierMarkdown(d.markdown || '');
+      })
+      .catch(() => {
+        if (!cancelled) setDossierMarkdown('');
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingDossier(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [subTab, selectedBranchId]);
+
+  useEffect(() => {
+    if (subTab !== 'architecture') return;
+    let cancelled = false;
+    fetch('/api/backups')
+      .then((r) => r.json())
+      .then((d: { backups?: BackupEntry[] }) => {
+        if (!cancelled) setBackups(d.backups || []);
+      })
+      .catch(() => {
+        if (!cancelled) setBackups([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [subTab]);
+
+  const handleInspectBranch = (branchId: string) => {
+    setSelectedBranchId(branchId);
+    setSubTab('dossiers');
   };
 
   const handleQueueCustomBranch = async (e: React.FormEvent) => {
@@ -193,6 +214,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
           <button
             key={t.id}
             type="button"
+            data-testid={`corpus-subtab-${t.id}`}
             onClick={() => setSubTab(t.id)}
             className={`px-3.5 py-2 rounded-lg text-xs transition-all ${
               subTab === t.id ? 'tx-pill-active' : 'tx-pill-idle'
@@ -215,84 +237,18 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
       )}
 
       {subTab === 'technology' && (
-        <div className="tx-card p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-orange-400" />
-            <h2 className="text-base font-bold text-white">
-              Texas Energy Digital Twin — Tech Stack &amp; Simulation Comparison Matrix
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-950 text-zinc-400 font-mono text-[11px]">
-                <tr>
-                  <th className="p-3">Infrastructure Layer</th>
-                  <th className="p-3">Texas / ERCOT Standard</th>
-                  <th className="p-3">Key Vendors &amp; Tools</th>
-                  <th className="p-3">Open-Data Accessibility</th>
-                  <th className="p-3">dt-texas Twin Integration</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {TECH_MATRIX.map((row) => (
-                  <tr key={row.layer} className="hover:bg-white/[0.02]">
-                    <td className="p-3 font-semibold text-orange-300">{row.layer}</td>
-                    <td className="p-3 text-zinc-200">{row.texasStandard}</td>
-                    <td className="p-3 text-zinc-400">{row.vendors}</td>
-                    <td className="p-3 text-emerald-300/90">{row.openDataAccess}</td>
-                    <td className="p-3 text-zinc-300">{row.dtTexasIntegration}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <TexasTechExplorer
+          branches={corpus.branches}
+          entityCountsByBranch={entityCountsByBranch}
+          onInspectBranch={handleInspectBranch}
+        />
       )}
 
       {subTab === 'org-osint' && (
-        <div className="space-y-4">
-          <div className="tx-card p-5">
-            <div className="flex items-center gap-2 mb-3">
-              <Building2 className="w-4 h-4 text-orange-400" />
-              <h2 className="text-base font-bold text-white">
-                Texas Energy Ecosystem Org Chart, Regulators &amp; OSINT Registry ({corpus.orgEntities.length})
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {corpus.orgEntities.map((org) => (
-                <div
-                  key={org.id}
-                  className="p-4 rounded-xl bg-zinc-950/80 border border-white/10 hover:border-orange-500/40 transition-colors"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="inline-block px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 font-mono text-[10px] mb-1">
-                        {org.roleType}
-                      </span>
-                      <h3 className="text-sm font-bold text-white">{org.name}</h3>
-                      <div className="text-[11px] text-zinc-400">
-                        HQ: {org.headquarters} {org.parentOrg ? `· Parent: ${org.parentOrg}` : ''}
-                      </div>
-                    </div>
-                    <a
-                      href={org.website}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-orange-400 hover:text-orange-300"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                  <p className="text-xs text-zinc-300 mt-2">{org.regulatedAssetsSummary}</p>
-                  <div className="mt-2 pt-2 border-t border-white/5 flex flex-wrap justify-between gap-2 text-[11px] font-mono text-zinc-500">
-                    <span>{org.keyExecutivesOrDivision}</span>
-                    <span className="text-zinc-400">{org.filingOrDocketRef}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <TexasOrgAndOsintView
+          corpusOrgEntities={corpus.orgEntities}
+          onInspectBranch={handleInspectBranch}
+        />
       )}
 
       {subTab === 'collector' && (
@@ -429,29 +385,67 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
       )}
 
       {subTab === 'dossiers' && (
-        <div className="tx-card p-5 space-y-3">
-          <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-orange-400" />
-            <h2 className="text-base font-bold text-white">
-              Completed Markdown Research Dossiers ({snapshot.kpis.completedBranches})
-            </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="tx-card p-4 lg:col-span-5 space-y-3">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <FileText className="w-4 h-4 text-orange-400" />
+                <h2 className="text-sm font-bold text-white">
+                  Research Dossiers ({corpus.branches.filter((b) => b.status === 'completed').length}/{corpus.branches.length})
+                </h2>
+              </div>
+            </div>
+            <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1">
+              {corpus.branches.map((b) => {
+                const active = b.id === selectedBranchId;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setSelectedBranchId(b.id)}
+                    className={`w-full text-left p-3 rounded-xl border transition-all ${
+                      active
+                        ? 'bg-[#ff6b00]/15 border-[#ff6b00]'
+                        : 'bg-zinc-950 border-white/10 hover:border-orange-500/40'
+                    }`}
+                  >
+                    <div className="flex justify-between text-[11px] font-mono text-orange-400">
+                      <span>
+                        {b.code} · Wave {b.wave} · {b.targetTable}
+                      </span>
+                      <span className={b.status === 'completed' ? 'text-emerald-400' : 'text-amber-400'}>
+                        {b.wordCount > 0 ? `${b.wordCount}w` : b.status}
+                      </span>
+                    </div>
+                    <div className="text-xs font-bold text-white mt-1">{b.title}</div>
+                    <div className="text-[11px] text-zinc-400 mt-1 line-clamp-2">{b.summary}</div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {corpus.branches
-              .filter((b) => b.status === 'completed')
-              .map((b) => (
-                <div key={b.id} className="p-4 rounded-xl bg-zinc-950 border border-white/10">
-                  <div className="flex justify-between text-[11px] font-mono text-orange-400">
-                    <span>
-                      {b.code} · Wave {b.wave} · {b.targetTable}
-                    </span>
-                    <span>{b.wordCount} words</span>
-                  </div>
-                  <h3 className="text-sm font-bold text-white mt-1">{b.title}</h3>
-                  <p className="text-xs text-zinc-400 mt-1">{b.summary}</p>
-                  <div className="text-[10px] font-mono text-zinc-500 mt-2">{b.markdownPath}</div>
-                </div>
-              ))}
+
+          <div className="tx-card p-5 lg:col-span-7 space-y-3">
+            <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div className="font-mono text-xs text-orange-400">
+                Dossier Reader · {selectedBranchId.toUpperCase()}
+              </div>
+              <a
+                href="/api/export/report.md"
+                className="text-xs font-mono text-zinc-300 hover:text-white underline"
+              >
+                Download Full Report (.md)
+              </a>
+            </div>
+            {loadingDossier ? (
+              <div className="p-8 text-center text-xs font-mono text-zinc-400">
+                Loading grounded Markdown dossier...
+              </div>
+            ) : (
+              <pre className="whitespace-pre-wrap font-sans text-xs text-zinc-200 leading-relaxed max-h-[600px] overflow-y-auto bg-zinc-950/70 p-4 rounded-xl border border-white/10">
+                {dossierMarkdown || 'Select a research branch on the left to read its Markdown dossier.'}
+              </pre>
+            )}
           </div>
         </div>
       )}
@@ -499,7 +493,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
               Open-Source Provenance &amp; Live API Anchors ({corpus.provenanceSources.length})
             </h2>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 max-h-[600px] overflow-y-auto pr-1">
             {corpus.provenanceSources.map((s) => (
               <div
                 key={s.id}
@@ -548,8 +542,8 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
               <ul className="list-disc pl-4 space-y-1 text-zinc-300">
                 <li>Real local SQLite (<code className="text-zinc-200">data/texas_grid.db</code>) instead of monolithic static JSON bundles — scales cleanly to 10,000+ fixed assets.</li>
                 <li>Automated every-2-hours cron wave runner with Texas bounding-box coordinate validation.</li>
-                <li>Direct live geospatial API collectors for USGS USWTDB/USPVDB, OSM Overpass 345 kV, and ERCOT/NOAA feeds.</li>
-                <li>Physics-grounded Grid Resilience Simulator (Data Center GW surge, DER/VPP dispatch, BESS peak shaving, Uri freeze cascade).</li>
+                <li>Direct live geospatial API collectors for USGS USWTDB/USPVDB, OSM Overpass 345 kV, HIFLD, EIA-860, and ERCOT/NOAA feeds.</li>
+                <li>Physics-grounded Grid Resilience Simulator, FTA Minimal Cut Sets, Historical Replay ROI, and PyPSA/MATPOWER graph exports.</li>
               </ul>
             </div>
           </div>
@@ -559,9 +553,34 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
               <div key={t.table} className="p-3 rounded-xl bg-zinc-950 border border-white/10">
                 <Database className="w-3.5 h-3.5 text-orange-400 mb-1" />
                 <div className="font-mono text-[11px] text-white truncate">{t.table}</div>
-                <div className="text-lg font-bold text-orange-300 tabular-nums">{t.count}</div>
+                <div className="text-lg font-bold text-orange-300 tabular-nums">{t.count.toLocaleString()}</div>
               </div>
             ))}
+          </div>
+
+          {/* SQLite Backup Log (/api/backups) */}
+          <div className="p-4 rounded-xl bg-zinc-950 border border-white/10 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-white flex items-center gap-1.5">
+                <HardDrive className="w-3.5 h-3.5 text-emerald-400" />
+                SQLite Snapshot Backups (data/backups · {backups.length})
+              </span>
+              <span className="font-mono text-[10px] text-zinc-500">GET /api/backups</span>
+            </div>
+            {backups.length === 0 ? (
+              <div className="text-[11px] text-zinc-500 font-mono">No backups recorded in data/backups yet.</div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {backups.slice(0, 6).map((bk) => (
+                  <div key={bk.filename} className="p-2.5 rounded-lg bg-zinc-900/70 border border-white/5 text-[11px] font-mono">
+                    <div className="text-zinc-200 truncate">{bk.filename}</div>
+                    <div className="text-zinc-500 mt-0.5">
+                      {(bk.sizeBytes / 1024).toFixed(1)} KB · {new Date(bk.createdAt).toLocaleString()}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

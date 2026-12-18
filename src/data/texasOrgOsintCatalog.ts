@@ -1,0 +1,1902 @@
+export type EpistemicStatus = 'VERIFIED' | 'INFERRED VIA OSINT' | 'NON-PUBLIC BOUNDARY';
+
+export type TexasOrgUnitCategory =
+  | 'regulator-federal-state'
+  | 'iso-control'
+  | 'tdsp-transmission'
+  | 'muni-coop'
+  | 'non-ercot-seam'
+  | 'genco-wholesale'
+  | 'compute-vpp-load';
+
+export type InterconnectionFootprint = 'ERCOT' | 'SPP' | 'MISO' | 'WECC' | 'STATEWIDE';
+
+export interface TexasOrgNode {
+  id: string;
+  parentId: string | null;
+  name: string;
+  roleLabel: string;
+  leader: string;
+  category: TexasOrgUnitCategory;
+  interconnection: InterconnectionFootprint;
+  epistemicStatus: EpistemicStatus;
+  scaleScope: string;
+  location: string;
+  mandate: string;
+  ownedAssets: string[];
+  mandatoryStandards: string[];
+  osintTechStack: string[];
+  incidentEscalationRole: string;
+  linkedBranchIds: string[];
+  nonPublicBoundary: string;
+  website: string;
+}
+
+export type TexasOsintSubsystem =
+  | 'ISO Market & EMS'
+  | 'Transmission & Protection'
+  | 'Distribution ADMS & AMI'
+  | 'Gas-Electric & Water SCADA'
+  | 'DER, VPP & Smart Inverters'
+  | 'Hyperscale LFL & Microgrids'
+  | 'Cybersecurity & NERC CIP'
+  | 'Simulation & Geospatial Twin';
+
+export interface TexasOsintSignal {
+  id: string;
+  technology: string;
+  vendorOrPlatform: string;
+  subsystem: TexasOsintSubsystem;
+  epistemicStatus: EpistemicStatus;
+  sourceOrganization: string;
+  sourceRoleOrDoc: string;
+  evidenceMetric: string;
+  operationalDependency: string;
+  linkedOrgNodeId: string;
+  linkedBranchId: string;
+  canonicalTable: string;
+  sourceUrl: string;
+}
+
+export interface TexasSinglePointDep {
+  id: string;
+  title: string;
+  dependencyKind: 'Licensed Operational Role' | 'Critical Grid Asset' | 'Cross-Infrastructure Chokepoint';
+  orgNodeId: string;
+  orgUnitName: string;
+  mandatoryQualificationOrSpec: string;
+  scaleOrLeadTime: string;
+  substitutability: 'Non-Substitutable' | 'High Certification Barrier' | 'Single-Corridor Chokepoint';
+  affectedZones: string[];
+  criticalAssets: string[];
+  faultTreeImpact: string;
+  epistemicStatus: EpistemicStatus;
+  linkedBranchId: string;
+}
+
+export interface TexasValueChainStage {
+  id: string;
+  stageNumber: 1 | 2 | 3 | 4 | 5;
+  stageName: string;
+  shortLabel: string;
+  description: string;
+  keyCommoditiesOrSignals: string[];
+  majorParticipants: string[];
+  keyTechnologies: string[];
+  settlementOrTariffMechanism: string;
+  regulatoryAuthority: string;
+  capacityOrThroughputMetric: string;
+  bottleneckSummary: string;
+  epistemicStatus: EpistemicStatus;
+  linkedBranchIds: string[];
+}
+
+export interface TexasSupplyChainBottleneck {
+  id: string;
+  equipmentClass: string;
+  voltageOrRatingSpec: string;
+  leadTimeMonthsMin: number;
+  leadTimeMonthsMax: number;
+  preCovidBaselineMonths: number;
+  severity: 'CRITICAL' | 'HIGH' | 'ELEVATED';
+  keyOems: string[];
+  subcomponentChokepoint: string;
+  texasProjectImpact: string;
+  mitigationStrategy: string;
+  epistemicStatus: EpistemicStatus;
+  sourceEvidence: string;
+}
+
+export interface TexasCapitalInvestment {
+  id: string;
+  programOrSponsor: string;
+  projectTitle: string;
+  investmentCategory:
+    | 'Texas Energy Fund (In-ERCOT Loan)'
+    | 'Texas Energy Fund (CBG / OEGP Grant)'
+    | 'TDSP Regulated Capex'
+    | '765 kV STEP / Permian Transmission'
+    | 'Hyperscale AI & Behind-the-Meter'
+    | 'Federal DOE Loan / Grant';
+  ercotZone: string;
+  countyOrRegion: string;
+  capitalBillionUsd: number;
+  capacityMwOrScope: string;
+  targetCod: string;
+  status: 'Operational / Disbursing' | 'Under Construction' | 'Approved / Active Plan' | 'CCN / Due Diligence';
+  keyPartnersOrOems: string;
+  reliabilityImpact: string;
+  epistemicStatus: EpistemicStatus;
+  sourceUrl: string;
+}
+
+export const TEXAS_ORG_TREE: TexasOrgNode[] = [
+  // =========================================================================
+  // 1. FEDERAL & STATE REGULATORY TIER
+  // =========================================================================
+  {
+    id: 'org-ferc',
+    parentId: null,
+    name: 'Federal Energy Regulatory Commission (FERC)',
+    roleLabel: 'Federal Wholesale & Reliability Regulator',
+    leader: '5-Member Federal Commission (Washington, D.C.)',
+    category: 'regulator-federal-state',
+    interconnection: 'STATEWIDE',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Plenary FPA §205/206 over SPP/MISO/WECC seams; NERC Section 215 reliability over ERCOT',
+    location: 'Washington, D.C. (Regional jurisdiction over non-ERCOT TX & DC ties)',
+    mandate:
+      'Regulates interstate transmission and wholesale markets in non-ERCOT Texas (SPP, MISO, WECC), approves NERC mandatory reliability standards across all of Texas, and governs ERCOT DC-tie exemptions.',
+    ownedAssets: ['Federal FPA §210/211/215 Authority', 'CEII Classification Framework (18 CFR §388.113)'],
+    mandatoryStandards: ['NERC Reliability Standards (CIP, TPL, PRC, EOP)', 'FERC Order 2023 / 2222 (Non-ERCOT TX)'],
+    osintTechStack: ['FERC eLibrary Dockets', 'EIA-860 / Form 714 / 930 Cross-Filings'],
+    incidentEscalationRole: 'Leads joint FERC-NERC extreme weather inquiries (2011, 2021 Winter Storm Uri) and emergency Section 202(c) orders.',
+    linkedBranchIds: ['b1_1', 'b6_1'],
+    nonPublicBoundary: 'FERC CEII filings (detailed one-line diagrams, protection settings, and physical substation security plans).',
+    website: 'https://www.ferc.gov',
+  },
+  {
+    id: 'org-nerc',
+    parentId: 'org-ferc',
+    name: 'North American Electric Reliability Corporation (NERC)',
+    roleLabel: 'Electric Reliability Organization (ERO)',
+    leader: 'Jim Robb (President & CEO)',
+    category: 'regulator-federal-state',
+    interconnection: 'STATEWIDE',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Continental Bulk Electric System (BES) reliability standards across ERCOT, SPP, MISO & WECC',
+    location: 'Atlanta, GA / Washington, D.C.',
+    mandate:
+      'Develops and enforces mandatory Bulk Power System reliability, winterization (EOP-011/012), inverter ride-through (PRC-029), and CIP cybersecurity standards via Regional Entities.',
+    ownedAssets: ['BES Definition & NERC GADS / TADS / MIDAS Outage Registries'],
+    mandatoryStandards: ['NERC CIP v5/v7', 'EOP-011/012 Cold Weather', 'TPL-001-5.1 Planning'],
+    osintTechStack: ['NERC Long-Term Reliability Assessment (LTRA)', 'GADS / TADS Databases'],
+    incidentEscalationRole: 'Issues Level 2/3 NERC Alerts on cold weather readiness and IBR/data center ride-through tripping.',
+    linkedBranchIds: ['b1_1', 'b11_2'],
+    nonPublicBoundary: 'Entity-level NERC CIP compliance audit findings and confidential GADS unit-level forced outage logs.',
+    website: 'https://www.nerc.com',
+  },
+  {
+    id: 'org-tre',
+    parentId: 'org-nerc',
+    name: 'Texas Reliability Entity (Texas RE)',
+    roleLabel: 'NERC Regional Entity for ERCOT Interconnection',
+    leader: 'Jim Albright (President & CEO)',
+    category: 'regulator-federal-state',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Delegated NERC compliance monitoring & enforcement across 100% of ERCOT BES entities',
+    location: '8000 Metropolis Dr, Bldg A, Suite 300, Austin, TX',
+    mandate:
+      'Monitors, audits, and enforces NERC Reliability Standards and Regional Standards across ERCOT registered Balancing Authorities, Transmission Owners, Generator Operators, and Distribution Providers.',
+    ownedAssets: ['Regional Compliance & Enforcement Program for ERCOT Registered Entities'],
+    mandatoryStandards: ['NERC Delegation Agreement', 'BAL-001-TRE-2 Primary Frequency Response'],
+    osintTechStack: ['Texas RE Compliance Portal', 'ERCOT Event Analysis & Disturbance Reports'],
+    incidentEscalationRole: 'Conducts root-cause disturbance analyses on Odessa/West Texas IBR tripping events and seasonal winter readiness.',
+    linkedBranchIds: ['b1_1', 'b4_3', 'b11_2'],
+    nonPublicBoundary: 'Notice of Alleged Violations (NAV) pre-settlement records and specific Registered Entity CIP-002 asset lists.',
+    website: 'https://www.texasre.org',
+  },
+  {
+    id: 'org-puct',
+    parentId: null,
+    name: 'Public Utility Commission of Texas (PUCT)',
+    roleLabel: 'State Utility Regulator & ERCOT / TxEF Authority',
+    leader: 'Thomas J. Gleeson (Chairman) · Courtney Hjaltman (Commissioner) · 5-Seat Commission',
+    category: 'regulator-federal-state',
+    interconnection: 'STATEWIDE',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Regulates 299 Texas electric service providers, ~27M Texans, $9B TxEF, and ERCOT governance',
+    location: '1701 N. Congress Ave, Austin, TX',
+    mandate:
+      'Exercises statutory PURA authority over ERCOT budgets/protocols, grants CCNs for 345/765 kV transmission lines, enforces generator/TDSP weatherization (16 TAC §25.55), implements SB 6 large-load rules ($50k/MW security, 75 MW Batch Zero), and administers the Texas Energy Fund (TxEF).',
+    ownedAssets: ['PUCT Interchange Docket Registry', 'Texas Energy Fund ($4.1B Loans / $658M OEGP / $172.6M CBG)'],
+    mandatoryStandards: ['16 TAC Chapter 25 Substantive Rules', 'PURA §39.151', 'Senate Bill 3 / SB 2627 / SB 6'],
+    osintTechStack: ['PUCT Interchange Filings', 'TxEF Online Portal', 'PUCT GIS Service Territory Maps'],
+    incidentEscalationRole: 'Directs emergency market interventions, weatherization enforcement penalties, and TDSP storm restoration reviews (e.g. post-Beryl).',
+    linkedBranchIds: ['b1_1', 'b3_1', 'b3_2', 'b7_1'],
+    nonPublicBoundary: 'Confidential project financial models in TxEF due diligence and redacted Emergency Operations Plans (16 TAC §25.53).',
+    website: 'https://www.puc.texas.gov',
+  },
+  {
+    id: 'org-rrc',
+    parentId: null,
+    name: 'Railroad Commission of Texas (RRC)',
+    roleLabel: 'Intrastate Natural Gas & Critical Infrastructure Regulator',
+    leader: 'Christi Craddick (Chairman) · Wayne Christian · Jim Wright (Commissioners)',
+    category: 'regulator-federal-state',
+    interconnection: 'STATEWIDE',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Regulates >250,000 producing wells, intrastate gas pipelines (PHP, GCX, Matterhorn), and salt cavern storage',
+    location: 'William B. Travis Bldg, Austin, TX',
+    mandate:
+      'Governs oil and gas exploration, intrastate pipeline tariffs/safety, and Critical Infrastructure Division designations under 16 TAC §3.65 to prevent electric load-shed cuts to critical gas wellheads and compressors.',
+    ownedAssets: ['RRC Critical Natural Gas Infrastructure GIS', 'Intrastate Gas Pipeline Registry'],
+    mandatoryStandards: ['16 TAC §3.65 Critical Designation', '16 TAC §3.66 Weather Emergency Preparedness'],
+    osintTechStack: ['RRC Public GIS Viewer', 'Electricity Supply Chain Mapping Committee (with PUCT/ERCOT/TxDOT)'],
+    incidentEscalationRole: 'Coordinates emergency gas curtailment priorities and winter weatherization inspections across Permian/Barnett/Eagle Ford.',
+    linkedBranchIds: ['b1_1', 'b3_3'],
+    nonPublicBoundary: 'Restricted Electricity Supply Chain Map linking specific gas compressor feeders to TDSP critical-load circuit IDs.',
+    website: 'https://www.rrc.texas.gov',
+  },
+
+  // =========================================================================
+  // 2. ERCOT ISO & FUNCTIONAL DIVISIONS
+  // =========================================================================
+  {
+    id: 'org-ercot',
+    parentId: 'org-puct',
+    name: 'Electric Reliability Council of Texas (ERCOT)',
+    roleLabel: 'Independent System Operator (~90% Texas Load)',
+    leader: 'Pablo Vegas (President & CEO) · Woody Rickerson (SVP & COO)',
+    category: 'iso-control',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '90% of TX load (~27M customers), 85.5 GW historic peak (92.2 GW forecast), 54,100+ circuit mi, 1,250+ units',
+    location: '8000 Metropolis Dr, Austin & 2705 W. Lake Dr, Taylor, TX',
+    mandate:
+      'Manages bulk power system reliability, 5-minute Security-Constrained Economic Dispatch (SCED), Real-Time Co-optimization + Batteries (RTC+B), transmission planning, and retail settlement across four competitive load zones.',
+    ownedAssets: ['Taylor Primary & Bastrop Backup Control Centers', 'ERCOT MIS / Market Management System'],
+    mandatoryStandards: ['ERCOT Nodal Protocols', 'ERCOT Nodal Operating Guides', 'ERCOT Planning Guides'],
+    osintTechStack: ['Siemens Spectrum Power / GE EMS', 'ERCOT MMS / SCED / RTC+B', 'Large Load Curtailment Manager (LLCM)'],
+    incidentEscalationRole: 'Declares OCNs, Advisories, Watches, and Energy Emergency Alerts (EEA 1–3); issues rotating firm load-shed instructions to TDSPs.',
+    linkedBranchIds: ['b1_1', 'b2_4', 'b4_3'],
+    nonPublicBoundary: 'Real-time EMS state-estimator bus topology, individual QSE telemetry, and black-start cranking path restoration books.',
+    website: 'https://www.ercot.com',
+  },
+  {
+    id: 'org-ercot-sysops',
+    parentId: 'org-ercot',
+    name: 'ERCOT System Operations & Real-Time Control',
+    roleLabel: '24/7 Bulk Grid Dispatch & Frequency Control',
+    leader: 'Dan Woodfin (VP of System Operations)',
+    category: 'iso-control',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '24/7 control room shifts overseeing 60.00 Hz frequency, 5-min SCED, GTCs & 5 DC ties',
+    location: 'Taylor Control Center & Bastrop Backup OCC, TX',
+    mandate:
+      'Maintains real-time system balance via AGC, enforces Generic Transmission Constraints (GTCs), executes Reliability Unit Commitments (RUC), deploys RRS/ECRS/Non-Spin, and manages Large Load Curtailment Manager (LLCM).',
+    ownedAssets: ['Taylor Control Room EMS Consoles', 'WAMS Synchrophasor Hub', 'RTOC / LLCM Systems'],
+    mandatoryStandards: ['NERC TOP / BAL / EOP', '59.3 Hz UFLS Threshold Protection'],
+    osintTechStack: ['EMS State Estimator', 'WAMS / IEEE C37.118 PMUs', 'SCED / RUC', 'LLCM & RTOC'],
+    incidentEscalationRole: 'Executes EEA Level 1–3 escalation, manual DC-tie emergency imports, and UFLS/load-shed directives within seconds of frequency drops.',
+    linkedBranchIds: ['b2_4', 'b4_3', 'b10_2'],
+    nonPublicBoundary: 'Shift operator identity logs, exact Taylor/Bastrop failover switchover timings, and real-time contingency definitions.',
+    website: 'https://www.ercot.com/gridinfo/sysops',
+  },
+  {
+    id: 'org-ercot-planning',
+    parentId: 'org-ercot',
+    name: 'ERCOT Grid Planning & System Development',
+    roleLabel: 'RTP, 765 kV STEP, GIS Queue & Batch Zero',
+    leader: 'Woody Rickerson (SVP & COO) · Kristi Hobbs (VP System Planning)',
+    category: 'iso-control',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Oversees 465,774 MW GIS queue (1,855 projects; 139,310 MW IA executed), 474 GW LFL queue (Batch Zero) & $33B 765 kV STEP',
+    location: 'Taylor / Austin, TX',
+    mandate:
+      'Executes annual Regional Transmission Plans (RTP), Permian Basin Reliability Plan (PBRP), Regional Planning Group (RPG) Tier 1–4 independent reviews, Quarterly Stability Assessments (QSA), GIS generator queue (160.1 GW BESS, 155.8 GW Solar, 94.4 GW Gas, 50.8 GW Wind), and Batch Zero large-load cluster studies.',
+    ownedAssets: ['ERCOT GIS Monthly Report', 'TPIT Project Tracker', 'Dynamic Stability & PSCAD/PSS®E Base Cases'],
+    mandatoryStandards: ['ERCOT Planning Guide', 'PGRR115 / PGRR145 Batch Zero', 'IEEE 2800 / NOG IBR Ride-Through'],
+    osintTechStack: ['Siemens PSS®E', 'PSCAD / EMT Studies', 'ERCOT GIS & TPIT Portals'],
+    incidentEscalationRole: 'Revises GTC stability limits after transmission faults and evaluates synchronous condenser placement in West Texas/Panhandle.',
+    linkedBranchIds: ['b1_3', 'b3_1', 'b4_3', 'b6_4', 'b7_2'],
+    nonPublicBoundary: 'Full SSWG/DWG steady-state and dynamic PSS®E/PSCAD case files (restricted to NDA/CEII market participants).',
+    website: 'https://www.ercot.com/gridinfo/sysplan',
+  },
+  {
+    id: 'org-ercot-markets',
+    parentId: 'org-ercot',
+    name: 'ERCOT Market Analysis, Settlements & RTC+B',
+    roleLabel: 'Wholesale Energy, Ancillary Services & CRR Clearing',
+    leader: 'Market Design & Settlement Divisions (with Potomac Economics IMM)',
+    category: 'iso-control',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'Co-optimizes energy + 5 ancillary services every 5 min under RTC+B (launched Dec 5, 2025)',
+    location: 'Austin / Taylor, TX',
+    mandate:
+      'Operates Day-Ahead Market (DAM), 5-min Real-Time Market with 5 Ancillary Service Demand Curves (ASDCs) replacing ORDC, single-model Energy Storage Resource (ESR) state-of-charge dispatch, Congestion Revenue Rights (CRR), and 15-min Settlement Point Prices.',
+    ownedAssets: ['ERCOT Settlement Engine', 'CRR Auction Platform', '60-Day SCED/DAM Disclosure Engine'],
+    mandatoryStandards: ['PUCT Project No. 48540 (RTC+B)', 'ERCOT Protocols Section 4 & 6', '$5,000/MWh High System-Wide Offer Cap'],
+    osintTechStack: ['ERCOT MMS / DAM / SCED', 'Public MIS Dashboards & CDR Extracts'],
+    incidentEscalationRole: 'Applies Administrative Price Floors during EEA firm load shed and executes emergency price corrections.',
+    linkedBranchIds: ['b1_1', 'b2_4', 'b6_3'],
+    nonPublicBoundary: 'Real-time resource-specific energy/AS offer curves (released with 60-day statutory lag) and QSE credit collateral postings.',
+    website: 'https://www.ercot.com/mktinfo',
+  },
+  {
+    id: 'org-ercot-ader-lfltf',
+    parentId: 'org-ercot',
+    name: 'ERCOT ADER & Large Flexible Load Task Forces (LFLTF)',
+    roleLabel: 'DER Aggregation & Hyperscale Load Integration',
+    leader: 'PUCT/ERCOT Joint Task Forces (Project No. 53911 & SB 6 Working Groups)',
+    category: 'iso-control',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'ADER Phase 3 (500 MW energy / 100 MW AS cap; 293 MW qualified Sep 2026) & 474 GW LFL queue',
+    location: 'Austin / Taylor, TX',
+    mandate:
+      'Governs residential/commercial VPP market rules (ADER Phase 1–3, nodal sub-aggregation proposed Dec 2026) and oversees Controllable Load Resource (CLR) / SB 6 Large Load telemetry, ride-through, and mandatory emergency kill-switch curtailment.',
+    ownedAssets: ['ADER Governing Document', 'Large Load Interconnection Tracking & Audit Registry'],
+    mandatoryStandards: ['PUCT Project No. 53911 (ADER)', 'SB 6 75 MW Threshold & Ride-Through Rules'],
+    osintTechStack: ['IEEE 2030.5 / Telemetry Gateways', 'ERCOT LFL Questionnaire & Batch Zero Eligibility Audit'],
+    incidentEscalationRole: 'Coordinates rapid CLR/LFL price-responsive drop and ADER VPP peak-shaving dispatch during tight reserve intervals.',
+    linkedBranchIds: ['b2_3', 'b3_2', 'b4_1', 'b4_2'],
+    nonPublicBoundary: 'Premise-level ESIID enrollment rosters for ADER VPPs and confidential Batch Zero customer legal ownership disclosures.',
+    website: 'https://www.ercot.com/committees/other/ader',
+  },
+
+  // =========================================================================
+  // 3. INVESTOR-OWNED & REGIONAL TDSPs (ERCOT)
+  // =========================================================================
+  {
+    id: 'org-oncor',
+    parentId: 'org-puct',
+    name: 'Oncor Electric Delivery Company LLC',
+    roleLabel: 'Largest Texas TDSP (North, DFW & Permian Basin)',
+    leader: 'Allen Nye (CEO) · Indirect 80.25% Ownership by Sempra Energy',
+    category: 'tdsp-transmission',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '4.17M+ meters, 144,000+ circuit miles, 29.5+ GW peak load, $47.5B 2026–2030 Base Capital Plan',
+    location: '1616 Woodall Rodgers Fwy, Dallas, TX',
+    mandate:
+      'Operates regulated transmission and distribution across Dallas-Fort Worth, Midland-Odessa, Waco, Tyler, and Killeen; lead builder of Permian Basin Reliability Plan 765 kV / 345 kV lines and DFW data center substations.',
+    ownedAssets: ['Odessa EHV 345 kV', 'Venus 345 kV', 'Morgan Creek 345 kV', '144,000+ miles T&D', '4.17M AMI Meters'],
+    mandatoryStandards: ['PUCT TCOS / CCN Rules', 'NERC CIP', 'Smart Meter Texas JDOA'],
+    osintTechStack: ['ADMS / OMS Outage Map', 'Landis+Gyr / RF Mesh AMI [INFERRED VIA OSINT]', 'ERCOT ICCP Telemetry'],
+    incidentEscalationRole: 'Executes DFW/Permian rotating load-shed blocks on ERCOT EEA3 order and dispatches storm restoration crews.',
+    linkedBranchIds: ['b1_3', 'b1_4', 'b3_1', 'b4_1', 'b8_1'],
+    nonPublicBoundary: 'Feeder-level load-shed circuit lists, substation protection relay settings, and confidential customer LFL LOAs.',
+    website: 'https://www.oncor.com',
+  },
+  {
+    id: 'org-centerpoint',
+    parentId: 'org-puct',
+    name: 'CenterPoint Energy Houston Electric',
+    roleLabel: 'Greater Houston & Ship Channel TDSP',
+    leader: 'Jason Wells (President & CEO, CenterPoint Energy NYSE: CNP)',
+    category: 'tdsp-transmission',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '2.86M+ Houston meters, 21.8+ GW peak, $70.7B multi-year corporate capex plan (electric + gas)',
+    location: '1111 Louisiana St, Houston, TX',
+    mandate:
+      'Delivers electricity across Harris, Fort Bend, Brazoria, and Galveston counties including the Houston Ship Channel petrochemical corridor and Texas Medical Center; executing multi-billion Greater Houston Resiliency Initiative post-Hurricane Beryl.',
+    ownedAssets: ['Zenith 345 kV Hub', 'Houston Import 345 kV Spine', '2.86M AMI Meters', '57,000+ miles T&D'],
+    mandatoryStandards: ['PUCT System Resiliency Plan (HB 2555)', 'NERC CIP', 'Smart Meter Texas JDOA'],
+    osintTechStack: ['Itron AMI / OpenWay [INFERRED VIA OSINT]', 'ADMS / Automated Reclosers', 'ArcGIS Outage Tracker'],
+    incidentEscalationRole: 'Leads Gulf Coast hurricane staging, coastal substation flood-wall hardening, and automated sectionalizing restoration.',
+    linkedBranchIds: ['b1_4', 'b5_1', 'b8_1'],
+    nonPublicBoundary: 'Specific underground feeder restoration sequences and Ship Channel critical industrial customer feeder maps.',
+    website: 'https://www.centerpointenergy.com',
+  },
+  {
+    id: 'org-aep-tx',
+    parentId: 'org-puct',
+    name: 'AEP Texas Inc. (Central & North Divisions)',
+    roleLabel: 'South, Coastal Bend, RGV & West-Central TDSP',
+    leader: 'American Electric Power (NASDAQ: AEP) Subsidiary',
+    category: 'tdsp-transmission',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '1.10M+ TX meters, 251,000 sq km territory, $3.26B DOE loan, 41 GW load LOAs, 370-mi 765 kV project',
+    location: 'Corpus Christi & Abilene, TX (Parent HQ: Columbus, OH)',
+    mandate:
+      'Serves Corpus Christi, Rio Grande Valley, Laredo, and Abilene/San Angelo; co-owns Electric Transmission Texas (ETT), operates Eagle Pass/Laredo/North DC ties, and is building the 370-mile Howard–Solstice 765 kV line with CPS Energy.',
+    ownedAssets: ['Lon Hill 345 kV', 'Solstice 345/765 kV Hub', 'Laredo VFT & North DC Ties', '1.10M AMI Meters'],
+    mandatoryStandards: ['PUCT CCN / TCOS', 'DOE LPO Title 17 Loan Covenants', 'NERC TPL/CIP'],
+    osintTechStack: ['AEP Grid SCADA', 'Smart Meter Texas AMI', 'Dynamic Line Rating & 765 kV BOLD Engineering'],
+    incidentEscalationRole: 'Manages Rio Grande Valley Import GTC voltage stability (La Palma/Pharr SVCs) and Gulf hurricane coastal recovery.',
+    linkedBranchIds: ['b1_3', 'b1_4', 'b3_1', 'b5_3'],
+    nonPublicBoundary: 'Substation-specific LOA counterparties inside the 41 GW letter-of-agreement queue and EHV breaker telemetry.',
+    website: 'https://www.aeptexas.com',
+  },
+  {
+    id: 'org-tnmp',
+    parentId: 'org-puct',
+    name: 'Texas-New Mexico Power Company (TNMP)',
+    roleLabel: 'Distributed Multi-Zone TDSP (Gulf Coast, North & Permian)',
+    leader: 'TXNM Energy (NYSE: TXNM, formerly PNM Resources)',
+    category: 'tdsp-transmission',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '282,000+ meters across 3 non-contiguous pockets (Texas City/Gulf Coast, North TX, Pecos/Reeves/Ward)',
+    location: '577 N Garden Ridge Blvd, Lewisville, TX',
+    mandate:
+      'Operates transmission and distribution across fast-growing Permian oilfield/compute corridors (Silverleaf & Cowpen 345/138 kV projects in Ward/Reeves), Gulf Coast petrochemical cities (Texas City/League City), and North Texas.',
+    ownedAssets: ['Silverleaf & Cowpen 345/138 kV Stations', 'Texas City / Pecos / Lewisville Networks'],
+    mandatoryStandards: ['PUCT TCOS / DCRF', 'Smart Meter Texas JDOA', 'NERC Reliability Standards'],
+    osintTechStack: ['Smart Meter Texas AMI', 'Distribution SCADA', 'ERCOT RPG Transmission Modeling'],
+    incidentEscalationRole: 'Manages high-growth Permian Basin feeder voltage support and Texas City coastal hurricane hardening.',
+    linkedBranchIds: ['b1_4', 'b3_1', 'b4_4'],
+    nonPublicBoundary: 'Customer-level crypto/data-center interconnection milestone schedules at Silverleaf/Cowpen.',
+    website: 'https://www.tnmp.com',
+  },
+  {
+    id: 'org-lcra-tsc',
+    parentId: 'org-puct',
+    name: 'Lower Colorado River Authority (LCRA TSC)',
+    roleLabel: 'Public Transmission Services Corp & River Basin Authority',
+    leader: 'Phil Wilson (General Manager)',
+    category: 'tdsp-transmission',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '5,600+ circuit miles of 345/138/69 kV transmission, 376 MW Timmerman gas peakers, Highland Lakes hydro',
+    location: '3700 Lake Austin Blvd, Austin, TX',
+    mandate:
+      'Operates wholesale 345/138 kV transmission connecting West Texas CREZ into Central Texas (Kendall, Zorn, Marion), supplies wholesale power to 30+ Hill Country munis/co-ops, and manages Highland Lakes water/cooling releases.',
+    ownedAssets: ['Kendall 345 kV Hub', 'Timmerman Units 1 & 2 (376 MW TEF CBG)', 'Highland Lakes Dams (Buchanan–Austin)'],
+    mandatoryStandards: ['PUCT TCOS', 'TxEF Completion Bonus Grant Rules', 'NERC BES / Hydro'],
+    osintTechStack: ['LCRA Hydromet River/Reservoir Telemetry', 'ERCOT EMS / ICCP Interface'],
+    incidentEscalationRole: 'Coordinates Central Texas 345 kV corridor restoration and Highland Lakes drought/flood gate operations.',
+    linkedBranchIds: ['b1_3', 'b1_4', 'b5_2', 'b5_4'],
+    nonPublicBoundary: 'Internal TCOS project contingency reserves and confidential wholesale power customer contract pricing.',
+    website: 'https://www.lcra.org',
+  },
+
+  // =========================================================================
+  // 4. MUNICIPAL UTILITIES & ELECTRIC COOPERATIVES (ERCOT)
+  // =========================================================================
+  {
+    id: 'org-austin-energy',
+    parentId: 'org-ercot',
+    name: 'Austin Energy (City of Austin)',
+    roleLabel: 'Opt-Out Municipal Electric Utility',
+    leader: 'Stuart Reilly (General Manager)',
+    category: 'muni-coop',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '577,800+ meters, ~3.15 GW peak load, 390+ MW DER, 16% STP Nuclear stake, Value-of-Solar',
+    location: '4815 Mueller Blvd, Austin, TX',
+    mandate:
+      'Vertically integrated municipal utility serving Austin & Travis County (opt-out of retail choice); pioneers Value-of-Solar tariffs, Power Partner Battery & EV VPP programs, and Base Power residential battery integration.',
+    ownedAssets: ['16% STP Nuclear (400 MW)', 'Sand Hill Energy Center', 'Decker Creek', 'Austin 345/138 kV Loop'],
+    mandatoryStandards: ['Austin City Council Resource Plan', 'ERCOT Nodal Protocols', 'IEEE 1547-2018'],
+    osintTechStack: ['Power Partner DERMS / Smart Thermostats', 'Schneider/Itron AMI [INFERRED VIA OSINT]', 'ArcGIS Outage Map'],
+    incidentEscalationRole: 'Manages critical hospital/capitol/UT-Austin non-shed circuits and arborist-intensive ice-storm recovery (e.g. Mara 2023).',
+    linkedBranchIds: ['b1_4', 'b3_2', 'b5_2'],
+    nonPublicBoundary: 'Critical load circuit maps for Austin semiconductor fabs (Samsung/NXP) and municipal emergency facilities.',
+    website: 'https://austinenergy.com',
+  },
+  {
+    id: 'org-cps-energy',
+    parentId: 'org-ercot',
+    name: 'CPS Energy (San Antonio)',
+    roleLabel: 'Largest U.S. Municipally Owned Gas & Electric Utility',
+    leader: 'Rudy Garza (President & CEO) · Frank Almaraz (EVP)',
+    category: 'muni-coop',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '986,900+ electric meters, ~5.6 GW peak load, 40% STP Nuclear stake, Howard–Solstice 765 kV co-builder',
+    location: '500 McCullough Ave, San Antonio, TX',
+    mandate:
+      'Supplies electric and natural gas across Greater San Antonio & Bexar County; serves Westover Hills Microsoft/CyrusOne/NSA cloud cluster and co-builds the 370-mile Howard–Solstice 765 kV EHV import/export line with AEP Texas.',
+    ownedAssets: ['Calaveras Complex (Spruce/Braunig 2.4 GW)', '40% STP Nuclear (1,024 MW)', 'Howard 765/345 kV Substation'],
+    mandatoryStandards: ['Vision 2027 Generation Plan', 'ERCOT Protocols', 'NERC CIP / Gas PHMSA'],
+    osintTechStack: ['Enterprise ADMS/OMS', 'Solar + BESS PPA Dispatch', 'Bexar County AMI Metering'],
+    incidentEscalationRole: 'Coordinates Joint Base San Antonio (JBSA) microgrid islanding and South-Central Texas voltage stability.',
+    linkedBranchIds: ['b1_2', 'b1_4', 'b5_2'],
+    nonPublicBoundary: 'Dedicated substation redundancy schemes serving DoD/NSA San Antonio campus feeders.',
+    website: 'https://www.cpsenergy.com',
+  },
+  {
+    id: 'org-garland-pl',
+    parentId: 'org-ercot',
+    name: 'Garland Power & Light (GP&L)',
+    roleLabel: 'Municipal Utility & North DFW Data Center Hub',
+    leader: 'City of Garland Municipal Utility Directorate',
+    category: 'muni-coop',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '~507+ MW peak load, 85% of City of Garland, major 138/345 kV wholesale transmission & DC substations',
+    location: '217 N. Fifth St, Garland, TX',
+    mandate:
+      'Municipal electric utility inside ERCOT operating local distribution, 138/345 kV transmission (including Houston Import JV co-ownership), and dedicated data center substations serving NTT TX1–TX4 and Digital Realty Garland.',
+    ownedAssets: ['Olinger Steam Station', 'Garland 138 kV Data Center Substations', 'Houston Import 345 kV Joint Share'],
+    mandatoryStandards: ['PUCT TCOS (Docket 57821)', 'ERCOT Protocols', 'TPPA Municipal Standards'],
+    osintTechStack: ['SCADA / Substation Automation', 'ERCOT Wholesale PPA Portfolio (Wind/Solar/Gas)'],
+    incidentEscalationRole: 'Maintains dual-fed Oncor/GP&L 138 kV automatic transfer switches for Northeast Dallas Tier III/IV data centers.',
+    linkedBranchIds: ['b1_3', 'b4_1'],
+    nonPublicBoundary: 'Customer-specific 108 MVA substation transfer protection logic and municipal retail rate structures.',
+    website: 'https://www.gpltexas.org',
+  },
+  {
+    id: 'org-pec',
+    parentId: 'org-ercot',
+    name: 'Pedernales Electric Cooperative (PEC)',
+    roleLabel: 'Largest U.S. Electric Distribution Cooperative',
+    leader: 'Julie Parsley (CEO)',
+    category: 'muni-coop',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '474,900+ meters across 21,000+ sq km (24 Hill Country counties), ~2.45 GW peak load',
+    location: '201 S. Avenue F, Johnson City, TX',
+    mandate:
+      'Member-owned cooperative serving fast-growing suburban corridors west of Austin and San Antonio (Hays, Blanco, Travis, Williamson, Kendall, Burnet counties), balancing rapid residential growth and rooftop DER interconnections.',
+    ownedAssets: ['21,000 sq km Hill Country Distribution Grid', 'Community Solar & Distributed Substations'],
+    mandatoryStandards: ['ERCOT Protocols', 'IEEE 1547 DER Interconnection', 'RUS/Co-op Engineering Standards'],
+    osintTechStack: ['AMI Interval Metering', 'Outage Management & SCADA Reclosers', 'ArcGIS Feeder Mapping'],
+    incidentEscalationRole: 'Coordinates Hill Country ice-storm, wildfire, and flash-flood feeder sectionalizing with LCRA TSC.',
+    linkedBranchIds: ['b1_4', 'b5_2'],
+    nonPublicBoundary: 'Member-level AMI meter intervals and internal co-op substation feeder protection settings.',
+    website: 'https://www.pec.coop',
+  },
+  {
+    id: 'org-coserv',
+    parentId: 'org-ercot',
+    name: 'CoServ Electric (Denton County Electric Coop)',
+    roleLabel: 'High-Growth North DFW Electric Cooperative',
+    leader: 'CoServ Board & Executive Team',
+    category: 'muni-coop',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '352,400+ electric meters across Denton, Collin, Tarrant, Cooke, Grayson & Wise counties',
+    location: '7701 S. Stemmons Fwy, Corinth, TX',
+    mandate:
+      'Second-largest Texas distribution cooperative serving booming North Texas residential, Frisco/Plano/Denton commercial corridors, and expanding EV/smart-thermostat demand response programs.',
+    ownedAssets: ['North DFW Suburban Distribution Grid', 'Brazos/Rayburn Wholesale Interconnects'],
+    mandatoryStandards: ['ERCOT Protocols', 'PUCT §25.53 EOP Filings', 'Co-op Tariff Rules'],
+    osintTechStack: ['CoServ Outage Map & AMI', 'Smart Thermostat & EV Off-Peak DR'],
+    incidentEscalationRole: 'Executes North Metroplex summer peak shaving and storm restoration alongside Oncor and Denton Municipal Electric.',
+    linkedBranchIds: ['b1_4', 'b4_1'],
+    nonPublicBoundary: 'Substation capacity headroom maps along US-380 / Dallas North Tollway growth corridors.',
+    website: 'https://www.coserv.com',
+  },
+
+  // =========================================================================
+  // 5. NON-ERCOT INTERCONNECTION SEAMS (MISO / SPP / WECC)
+  // =========================================================================
+  {
+    id: 'org-entergy-tx',
+    parentId: 'org-ferc',
+    name: 'Entergy Texas Inc. (MISO South Seam)',
+    roleLabel: 'Southeast Texas Vertically Integrated IOU (MISO)',
+    leader: 'Eliecer Viamontes (President & CEO)',
+    category: 'non-ercot-seam',
+    interconnection: 'MISO',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '531,800+ meters across Beaumont/Port Arthur/Woodlands/Conroe; $199.7M TxEF OEGP resilience grants',
+    location: '2107 Research Forest Dr, The Woodlands, TX',
+    mandate:
+      'Operates vertically integrated generation, transmission, and distribution in Southeast Texas under MISO wholesale dispatch and PUCT retail regulation; serves major LNG, refining, and Gulf Coast industrial hubs.',
+    ownedAssets: ['Montgomery County Power Station (993 MW CCGT)', 'Sabine Power Station', 'Orange County Power Station'],
+    mandatoryStandards: ['MISO Tariff & Resource Adequacy', 'PUCT CCN / OEGP ($199.7M)', 'FERC / NERC SERC'],
+    osintTechStack: ['MISO EMS & Market Portal', 'Substation Flood-Wall Fortification Telemetry (APP-378.02)'],
+    incidentEscalationRole: 'Executes MISO South hurricane restoration (Golden Triangle/Houston North seam) and MISO/ERCOT mutual-aid staging.',
+    linkedBranchIds: ['b1_1', 'b6_1'],
+    nonPublicBoundary: 'MISO nodal pricing constraints across East Texas industrial refinery substations.',
+    website: 'https://www.entergy-texas.com',
+  },
+  {
+    id: 'org-xcel-sps',
+    parentId: 'org-ferc',
+    name: 'Xcel Energy — Southwestern Public Service (SPS / SPP Seam)',
+    roleLabel: 'Texas Panhandle & South Plains Vertically Integrated Utility (SPP)',
+    leader: 'Xcel Energy Inc. (NASDAQ: XEL) / SPS Regional Leadership',
+    category: 'non-ercot-seam',
+    interconnection: 'SPP',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '282,800+ TX meters across Amarillo, Lubbock fringe, Pampa, Plainview; $113.1M TxEF OEGP wildfire grants',
+    location: '790 S. Buchanan St, Amarillo, TX',
+    mandate:
+      'Operates synchronous SPP Eastern Interconnection transmission and generation across the Texas Panhandle and South Plains; deploying drone pole inspections (273k+ poles), EPSS wildfire protection, and non-traditional fault sensors under TxEF OEGP.',
+    ownedAssets: ['Harrington & Tolk Stations', 'Hale Wind (478 MW)', '273,000+ Panhandle Distribution Poles'],
+    mandatoryStandards: ['SPP Integrated Marketplace', 'PUCT OEGP (APP-418.01/02/04)', 'NERC MRO/SPP'],
+    osintTechStack: ['Drone Pole Inspection AI', 'Enhanced Powerline Safety Settings (EPSS)', 'Pole-Mounted Fault Sensors'],
+    incidentEscalationRole: 'Activates high-fire-danger EPSS non-reclosing trips across Panhandle grasslands (post-2024 Smokehouse Creek Wildfire).',
+    linkedBranchIds: ['b1_1', 'b6_1', 'b8_4'],
+    nonPublicBoundary: 'Exact EPSS recloser trip curves and Panhandle synchronous-tie switching procedures.',
+    website: 'https://tx.my.xcelenergy.com',
+  },
+  {
+    id: 'org-swepco',
+    parentId: 'org-ferc',
+    name: 'AEP Southwestern Electric Power Co. (SWEPCO / SPP Seam)',
+    roleLabel: 'Northeast Texas Vertically Integrated IOU (SPP)',
+    leader: 'Brett Mattison (President & COO, SWEPCO / AEP)',
+    category: 'non-ercot-seam',
+    interconnection: 'SPP',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '192,100+ TX meters (Longview, Marshall, Texarkana); $200M TxEF OEGP small-wire hardening grant',
+    location: 'Longview, TX / Shreveport, LA',
+    mandate:
+      'Delivers vertically integrated SPP wholesale and retail electric power across Ark-La-Tex Northeast Texas counties; executing a $200M Texas Energy Fund OEGP Small Copper Wire Reliability & Resiliency Upgrade (APP-376).',
+    ownedAssets: ['Welsh Power Plant (Monticello East DC Tie Seam)', 'Pirkey/Northeast TX 345/138 kV Grid'],
+    mandatoryStandards: ['SPP Tariff & Planning', 'PUCT OEGP ($200M APP-376)', 'NERC MRO/SPP'],
+    osintTechStack: ['AEP Transmission/Distribution SCADA', 'Automated Feeder Hardening Analytics'],
+    incidentEscalationRole: 'Manages pine-forest severe storm restoration and supports East DC Tie (600 MW Monticello–Welsh) seam coordination.',
+    linkedBranchIds: ['b1_1', 'b6_1'],
+    nonPublicBoundary: 'Detailed feeder conductor-replacement schedules under APP-376.',
+    website: 'https://www.swepco.com',
+  },
+  {
+    id: 'org-epe',
+    parentId: 'org-ferc',
+    name: 'El Paso Electric Company (EPE / WECC Seam)',
+    roleLabel: 'Far West Texas Vertically Integrated Utility (WECC)',
+    leader: 'Infrastructure Investments Fund (J.P. Morgan IIF) Owned Utility',
+    category: 'non-ercot-seam',
+    interconnection: 'WECC',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '360,500+ TX meters (~460k TX/NM total), WECC synchronous island, massive Meta/Fort Bliss DC growth',
+    location: '100 N. Stanton St, El Paso, TX',
+    mandate:
+      'Operates on the Western Interconnection (WECC) completely isolated from ERCOT; supplies El Paso County, Fort Bliss ($2B Army hyperscale hub), and Meta’s $10B El Paso AI campus via Newman/Montana gas, utility solar+BESS, and 15.8% Palo Verde Nuclear stake.',
+    ownedAssets: ['Newman & Montana Power Stations', 'Rio Grande Generating', '15.8% Palo Verde Nuclear (AZ Import)'],
+    mandatoryStandards: ['WECC / FERC Reliability Standards', 'PUCT CCN & EEPR Filings', 'Rate 48 Solar Net Metering'],
+    osintTechStack: ['WECC EHV Synchrophasor Network', 'Itron/AMI [INFERRED VIA OSINT]', 'BESS Solar Integration Controls'],
+    incidentEscalationRole: 'Maintains WECC radial import stability during extreme Rio Grande heatwaves and West Texas dust/windstorms.',
+    linkedBranchIds: ['b1_1', 'b6_1'],
+    nonPublicBoundary: 'Fort Bliss military microgrid tie schematics and Meta El Paso substation phasing agreements.',
+    website: 'https://www.epelectric.com',
+  },
+
+  // =========================================================================
+  // 6. GENERATION COMPANIES (GENCOS)
+  // =========================================================================
+  {
+    id: 'org-vistra',
+    parentId: 'org-ercot',
+    name: 'Vistra Corp (Luminant / TXU Energy)',
+    roleLabel: 'Largest Competitive ERCOT Power Generator & Retailer',
+    leader: 'Jim Burke (President & CEO)',
+    category: 'genco-wholesale',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '~19+ GW Texas fleet (Comanche Peak 2.4 GW nuclear, CCGT, coal, BESS, + 860 MW Ward Co. TEF)',
+    location: '6555 Sierra Dr, Irving, TX',
+    mandate:
+      'Operates baseload nuclear, high-efficiency CCGTs (Forney, Midlothian), coal (Martin Lake, Oak Grove), and co-located BESS (DeCordova 260 MW); building 860 MW Permian Power I gas units in Ward County backed by a $583.3M TxEF loan.',
+    ownedAssets: ['Comanche Peak Nuclear (2,400 MW)', 'Forney (1,912 MW)', 'Midlothian (1,650 MW)', 'Martin Lake (2,250 MW)', 'DeCordova BESS (260 MW)'],
+    mandatoryStandards: ['NRC 10 CFR Part 50 (Comanche Peak)', 'PUCT 16 TAC §25.55 Weatherization', 'TxEF Loan APP-245'],
+    osintTechStack: ['Vistra QSE 24/7 Dispatch Desk', 'GE/Siemens Turbine Controls', 'Enphase Home Battery VPP Integration'],
+    incidentEscalationRole: 'Provides ~20%+ of ERCOT dispatchable synchronous inertia and executes bilateral nuclear/gas power deals with hyperscalers.',
+    linkedBranchIds: ['b1_2', 'b2_2', 'b7_1', 'b8_1'],
+    nonPublicBoundary: 'Real-time plant heat-rate curves, nuclear refueling schedules, and commercial hedging positions.',
+    website: 'https://www.vistracorp.com',
+  },
+  {
+    id: 'org-nrg',
+    parentId: 'org-ercot',
+    name: 'NRG Energy Inc.',
+    roleLabel: 'Major Gulf Coast Thermal Genco & Retail VPP Leader',
+    leader: 'Larry Coben (President & CEO)',
+    category: 'genco-wholesale',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'W.A. Parish, Cedar Bayou, Limestone + $1.15B in TxEF loans (1,632 MW new gas: THW, CB5, GB6)',
+    location: '910 Louisiana St, Houston, TX',
+    mandate:
+      'Anchors Houston load-pocket generation (W.A. Parish, Cedar Bayou, Greens Bayou, T.H. Wharton) and retail VPP/smart-home DR (Reliant / Vivint); leads TxEF deployment with 456 MW TH Wharton online May 2026 plus 721 MW Cedar Bayou 5 & 455 MW Greens Bayou 6.',
+    ownedAssets: ['W.A. Parish (3,653 MW)', 'Cedar Bayou (2,050 MW + 721 MW CB5)', 'TH Wharton (+456 MW TEF)', 'Greens Bayou 6 (+455 MW TEF)'],
+    mandatoryStandards: ['PUCT TxEF Agreements (APP-016/017/018)', 'CBG APP-368', 'TCEQ Air Permits'],
+    osintTechStack: ['NRG QSE Trading & Dispatch Desk', 'Vivint Smart Thermostat DR Platform', 'ERCOT RTC+B Telemetry'],
+    incidentEscalationRole: 'Supplies critical Houston reactive voltage support and fast-start peakers during coastal import congestion.',
+    linkedBranchIds: ['b1_2', 'b5_1', 'b7_1', 'b8_1'],
+    nonPublicBoundary: 'Unit-level forced-outage diagnostics and Reliant retail hedging books.',
+    website: 'https://www.nrg.com',
+  },
+  {
+    id: 'org-constellation',
+    parentId: 'org-ercot',
+    name: 'Constellation Energy Generation LLC',
+    roleLabel: 'Nuclear Baseload & Combined Thermal Operator (STP + Calpine)',
+    leader: 'Joe Dominguez (President & CEO)',
+    category: 'genco-wholesale',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '44% STP Nuclear (1,126 MW share) + Pin Oak Creek 460 MW TEF peaker + Calpine TX CCGT integration',
+    location: 'Baltimore, MD / Bay City & Houston, TX',
+    mandate:
+      'Operates South Texas Project (STP) Nuclear Station (2,560 MW total with CPS & Austin Energy) and secured $278.3M TxEF loan + $55.2M CBG for Pin Oak Creek (460 MW, energized April 29, 2026) alongside expanding Calpine Texas fleet.',
+    ownedAssets: ['South Texas Project 44% Share (2,560 MW total)', 'Pin Oak Creek Energy Center (460 MW TEF)'],
+    mandatoryStandards: ['NRC 10 CFR Nuclear Licensing', 'TxEF APP-128 & CBG APP-287', 'NERC CIP-014'],
+    osintTechStack: ['Nuclear Plant Process Computers', 'ERCOT QSE Dispatch', 'Hourly Carbon-Free Matching'],
+    incidentEscalationRole: 'Provides unwavering Gulf Coast nuclear baseload during multi-day winter freezes and Category 4 hurricane winds.',
+    linkedBranchIds: ['b1_2', 'b7_1', 'b8_1'],
+    nonPublicBoundary: 'NRC Safeguards Information (SGI) physical security perimeters at STP.',
+    website: 'https://www.constellationenergy.com',
+  },
+  {
+    id: 'org-calpine',
+    parentId: 'org-ercot',
+    name: 'Calpine Corporation',
+    roleLabel: 'Industrial Cogeneration & CCGT Fleet Operator',
+    leader: 'Thad Hill / Constellation-Calpine Integration Leadership',
+    category: 'genco-wholesale',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '~9+ GW Texas CCGT/cogen fleet (Freestone, Channel, Deer Park, Baytown, Magic Valley, Pin Oak Creek ops)',
+    location: '717 Texas Ave, Suite 1000, Houston, TX',
+    mandate:
+      'Operates high-capacity-factor CCGTs and Ship Channel industrial cogeneration plants; operates Pin Oak Creek (460 MW) and signed a 380 MW Freestone Energy Center co-location deal supporting CyrusOne data center load.',
+    ownedAssets: ['Freestone Energy Center (1,040 MW)', 'Channel / Deer Park / Baytown Cogen', 'Magic Valley (RGV)'],
+    mandatoryStandards: ['PUCT Weatherization §25.55', 'RRC Gas Supply Contracts', 'TCEQ Emissions Permits'],
+    osintTechStack: ['GE/Siemens CCGT Controls', 'Ship Channel Steam-Host Telemetry', 'ERCOT SCED'],
+    incidentEscalationRole: 'Balances Ship Channel refining steam hosts against ERCOT emergency capacity needs; anchors RGV local voltage.',
+    linkedBranchIds: ['b1_2', 'b5_1', 'b7_1'],
+    nonPublicBoundary: 'Private industrial steam-host contracts along the Houston Ship Channel.',
+    website: 'https://www.calpine.com',
+  },
+  {
+    id: 'org-nextera',
+    parentId: 'org-ercot',
+    name: 'NextEra Energy Resources & Lone Star Transmission',
+    roleLabel: 'Largest Renewable + BESS Developer & Competitive CREZ TSP',
+    leader: 'John Ketchum (Chairman & CEO, NextEra Energy)',
+    category: 'genco-wholesale',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '>8 GW Texas wind/solar/BESS (Horse Hollow, Capricorn Ridge) + Lone Star 345 kV CREZ + Project Star JV',
+    location: 'Juno Beach, FL / Austin & West TX Operations',
+    mandate:
+      'Develops and operates gigawatts of West/South Texas wind, solar, and BESS, operates Lone Star Transmission (330-mile all-monopole 345 kV CREZ line), and partners with Related Digital & Lewis Energy on Project Star (5 GW La Salle Co.).',
+    ownedAssets: ['Horse Hollow (735.5 MW)', 'Capricorn Ridge (662.5 MW)', 'Lone Star 345 kV CREZ Line', 'BESS Fleet'],
+    mandatoryStandards: ['IEEE 2800 IBR Standards', 'ERCOT GIS Queue', 'PUCT CREZ / CCN Compliance'],
+    osintTechStack: ['NextEra Fleet Performance Center', 'GE/Vestas Wind SCADA', 'BESS EMS Controllers'],
+    incidentEscalationRole: 'Manages automated inverter ride-through compliance across West Texas wind/solar corridors and CREZ transmission availability.',
+    linkedBranchIds: ['b1_3', 'b2_1', 'b2_2'],
+    nonPublicBoundary: 'Bilateral corporate PPA strike prices and proprietary wind/solar curtailment forecasts.',
+    website: 'https://www.nexteraenergyresources.com',
+  },
+
+  // =========================================================================
+  // 7. COMPUTE, LARGE FLEXIBLE LOADS & VPP AGGREGATORS
+  // =========================================================================
+  {
+    id: 'org-lancium-crusoe',
+    parentId: 'org-ercot-ader-lfltf',
+    name: 'Lancium / Crusoe Energy / Stargate Abilene JV',
+    roleLabel: 'Giga-Scale AI Compute Campus & Clean Campus Orchestrator',
+    leader: 'Michael McNamara (Lancium CEO) · Chase Lochmiller (Crusoe CEO)',
+    category: 'compute-vpp-load',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '1.2 GW Abilene Stargate I campus ($11.6B debt/equity, 8 buildings, Oracle/OpenAI) + 900 MW expansion',
+    location: '5502 Spinks Rd, Abilene (Taylor County) & Houston, TX',
+    mandate:
+      'Develops multi-GW West Texas Clean Campus AI infrastructure sited on 345 kV CREZ renewable corridors, integrating on-site gas/BESS resilience, closed-loop liquid cooling, and ERCOT Smart Response load orchestration.',
+    ownedAssets: ['Lancium Clean Campus Abilene', 'Crusoe Stargate I Buildings 1–8', 'Dedicated 345 kV Interconnect'],
+    mandatoryStandards: ['ERCOT Large Load Integration (PGRR/SB 6)', 'TCEQ Air Permits (BTM Gas)', 'IEEE 2800 / LFL Ride-Through'],
+    osintTechStack: ['Lancium Smart Response Orchestrator', 'Direct-to-Chip Liquid Cooling CDUs', 'On-Site Gas Turbines'],
+    incidentEscalationRole: 'Supports frequency/voltage ride-through stability in West Texas and curtails discretionary compute during grid emergencies.',
+    linkedBranchIds: ['b2_3', 'b4_2'],
+    nonPublicBoundary: 'Exact Oracle/OpenAI rack energization ramp schedules and BTM gas turbine dispatch thresholds.',
+    website: 'https://www.crusoe.ai',
+  },
+  {
+    id: 'org-riot',
+    parentId: 'org-ercot-ader-lfltf',
+    name: 'Riot Platforms Inc. (Rockdale & Corsicana)',
+    roleLabel: 'Controllable Load Resource (CLR) & AI/HPC Pivot Campus',
+    leader: 'Jason Les (CEO)',
+    category: 'compute-vpp-load',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '700 MW energized at Rockdale (Milam Co., 650 MW curtailable) + 400 MW energized / 1 GW Corsicana (Navarro Co.)',
+    location: 'Rockdale (Milam Co.) & Corsicana (Navarro Co.), TX',
+    mandate:
+      'Operates former Alcoa 345 kV smelter site in Rockdale and 1 GW-scale Corsicana campus as ultra-responsive Controllable Load Resources (CLR) in ERCOT 4CP/SCED while leasing energized megawatts for AI/HPC compute (incl. 191 MW Rockdale & Corsicana leases).',
+    ownedAssets: ['Rockdale 700 MW / 345 kV Substation', 'Corsicana 400 MW Energized (1 GW Permitted)'],
+    mandatoryStandards: ['ERCOT Controllable Load Resource (CLR)', '4CP Transmission Cost Avoidance', 'SEC 10-K/10-Q'],
+    osintTechStack: ['Automated Sub-Minute Load Curtailment Switchgear', 'ERCOT SCED Price-Triggered Telemetry'],
+    incidentEscalationRole: 'Sheds up to 650+ MW within minutes during ERCOT EEA watches or extreme scarcity pricing, acting as synthetic spinning reserve.',
+    linkedBranchIds: ['b2_3', 'b4_1'],
+    nonPublicBoundary: 'Proprietary power-curtailment price triggers and confidential AI tenant SLA uptime terms.',
+    website: 'https://www.riotplatforms.com',
+  },
+  {
+    id: 'org-tesla-vpp',
+    parentId: 'org-ercot-ader-lfltf',
+    name: 'Tesla Electric VPP & Megapack Fleet',
+    roleLabel: 'ERCOT ADER VPP Aggregator & Grid-Scale Storage OEM',
+    leader: 'Tesla Energy (Austin Gigafactory HQ)',
+    category: 'compute-vpp-load',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: 'ERCOT ADER Phase 1–3 Qualified Powerwall VPP + Gigafactory TX + multi-GW Megapack deployments',
+    location: '1 Tesla Rd, Austin, TX',
+    mandate:
+      'Aggregates thousands of residential Powerwall + Solar installations into ERCOT wholesale energy and ancillary services under PUCT Project No. 53911 (ADER) alongside utility-scale Megapack installations (Gambit, etc.).',
+    ownedAssets: ['Tesla Electric ADER Aggregated Fleet', 'Gigafactory Texas Microgrid', 'Autobidder EMS'],
+    mandatoryStandards: ['ERCOT ADER Phase 3 (500 MW / 100 MW Cap)', 'IEEE 1547-2018', 'UL 9540 / NFPA 855'],
+    osintTechStack: ['Tesla Autobidder', 'Virtual Machine Mode (Grid-Forming)', '20% Customer Storm Watch Reserve'],
+    incidentEscalationRole: 'Dispatches fleetwide Powerwall exports into SCED price spikes and preserves customer Storm Watch backup ahead of hurricanes/freezes.',
+    linkedBranchIds: ['b2_2', 'b2_3', 'b3_2'],
+    nonPublicBoundary: 'Exact county-by-county Powerwall enrollment counts and Autobidder bidding algorithms.',
+    website: 'https://www.tesla.com/tesla-electric',
+  },
+  {
+    id: 'org-base-power',
+    parentId: 'org-ercot-ader-lfltf',
+    name: 'Base Power Inc.',
+    roleLabel: 'Distributed Residential Battery-as-a-Service VPP',
+    leader: 'Zach Dell (CEO) · Justin Lopas (COO)',
+    category: 'compute-vpp-load',
+    interconnection: 'ERCOT',
+    epistemicStatus: 'VERIFIED',
+    scaleScope: '$1B+ capital raised; ADER Phase 2/3 participant; Austin Energy & GVEC co-op battery fleet partnerships',
+    location: 'Austin, TX',
+    mandate:
+      'Installs, owns, and dispatches residential LFP backup battery systems across ERCOT competitive zones, Austin Energy, and Guadalupe Valley Electric Cooperative (GVEC), monetizing wholesale arbitrage, ancillary services, and feeder peak shaving.',
+    ownedAssets: ['Distributed Home LFP Battery Fleet (25–50 kWh/home)', 'VPP Telemetry & Dispatch Cloud'],
+    mandatoryStandards: ['ERCOT ADER Pilot (PUCT 53911)', 'Austin Energy & GVEC DER Tariffs', 'UL 9540'],
+    osintTechStack: ['Cloud VPP Orchestrator', 'Smart Meter Texas Interval Verification', 'Automated Peak Shaving'],
+    incidentEscalationRole: 'Provides multi-hour home backup during distribution outages and aggregated evening sunset-ramp support to ERCOT/GVEC.',
+    linkedBranchIds: ['b2_3', 'b3_2'],
+    nonPublicBoundary: 'Exact substation feeder concentration of Base Power home battery installations.',
+    website: 'https://www.basepowercompany.com',
+  },
+];
+
+export const TEXAS_OSINT_SIGNALS: TexasOsintSignal[] = [
+  {
+    id: 'tx-osint-01',
+    technology: 'ERCOT Real-Time Co-optimization + Batteries (RTC+B)',
+    vendorOrPlatform: 'ERCOT / Siemens / Market Management System',
+    subsystem: 'ISO Market & EMS',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT Market Operations',
+    sourceRoleOrDoc: 'PUCT Project No. 48540 & Nov 2026 1-Year RTC+B Report (Project 55999)',
+    evidenceMetric: 'Launched Dec 5, 2025; co-optimizes energy + 5 AS every 5 min; median AS prices $0.03–$0.62/MWh',
+    operationalDependency: 'Models BESS as single bidirectional Energy Storage Resources tracking real-time State of Charge (SOC) in SCED.',
+    linkedOrgNodeId: 'org-ercot-markets',
+    linkedBranchId: 'b6_3',
+    canonicalTable: 'telemetry_streams',
+    sourceUrl: 'https://www.ercot.com/files/docs/2024/09/13/ERCOT-Trending-Topic-RTC-B.pdf',
+  },
+  {
+    id: 'tx-osint-02',
+    technology: 'Large Load Curtailment Manager (LLCM) & RTOC',
+    vendorOrPlatform: 'ERCOT Internal / T&S Committee Platform',
+    subsystem: 'Hyperscale LFL & Microgrids',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT Technology & Security Committee',
+    sourceRoleOrDoc: 'June 1, 2026 T&S Committee General Session Minutes (Agenda Item 5.2.2)',
+    evidenceMetric: 'Deployed for SB 6 75 MW+ Large Load telemetry & emergency curtailment signaling',
+    operationalDependency: 'Enables Taylor control room operators to trigger automated curtailment signals across registered data centers and CLRs during EEA events.',
+    linkedOrgNodeId: 'org-ercot-sysops',
+    linkedBranchId: 'b4_1',
+    canonicalTable: 'der_and_loads',
+    sourceUrl: 'https://www.ercot.com/files/docs/2026/09/04/3-June-1-2026-TS-General-Session-Meeting-Minutes.pdf',
+  },
+  {
+    id: 'tx-osint-03',
+    technology: 'Batch Zero Large Load Audit & PGRR145 Cluster Engine',
+    vendorOrPlatform: 'ERCOT System Planning',
+    subsystem: 'ISO Market & EMS',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT Grid Planning / PUCT Project No. 59142',
+    sourceRoleOrDoc: 'ERCOT Batch Zero Eligibility Verification & Audit Report (Dec 11, 2026)',
+    evidenceMetric: '474 GW total LFL queue triaged; ~205 GW Batch Zero eligible; 10 GW sub-threshold 25–74.9 MW RFIs',
+    operationalDependency: 'Separates speculative paper data center requests from financially committed campuses ($50k/MW security, $100k fee) before transmission CCNs.',
+    linkedOrgNodeId: 'org-ercot-planning',
+    linkedBranchId: 'b4_1',
+    canonicalTable: 'infra_constraints',
+    sourceUrl: 'https://interchange.puc.texas.gov/Documents/59142_100_1708798.PDF',
+  },
+  {
+    id: 'tx-osint-04',
+    technology: '765 kV EHV Strategic Transmission Expansion Plan (STEP)',
+    vendorOrPlatform: 'AEP Texas / Oncor / CPS Energy / LCRA / Hitachi / Siemens',
+    subsystem: 'Transmission & Protection',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'PUCT / ERCOT System Planning',
+    sourceRoleOrDoc: 'PUCT Permian Basin Reliability Plan Approval (Apr 24, 2025) & 2024 RTP Comparison',
+    evidenceMetric: '$13.8B Permian 765 kV option ($32.99B statewide STEP); 370-mi Howard–Solstice 765 kV line',
+    operationalDependency: 'First 765 kV backbone in ERCOT history moving 7+ GW/circuit while reducing ROW land take vs. triple 345 kV lines.',
+    linkedOrgNodeId: 'org-ercot-planning',
+    linkedBranchId: 'b3_1',
+    canonicalTable: 'transmission_corridors',
+    sourceUrl: 'https://www.ercot.com/files/docs/2025/01/28/ERCOT_Trending_Topic_345-kV_vs_765-kV_Transmission.pdf',
+  },
+  {
+    id: 'tx-osint-05',
+    technology: 'Smart Meter Texas (SMT) AMI & Green Button Connect',
+    vendorOrPlatform: 'Smart Meter Texas JDOA (Oncor, CenterPoint, AEP TX, TNMP, LP&L)',
+    subsystem: 'Distribution ADMS & AMI',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'Smart Meter Texas / PUCT',
+    sourceRoleOrDoc: 'ERCOT SMT Architecture Specification & TDSP Utility Disclosed Meter Counts',
+    evidenceMetric: '8.5M+ competitive ERCOT AMI endpoints (>13M statewide w/ munis/co-ops) recording 96 intervals/day (15-min)',
+    operationalDependency: 'Provides settlement-grade 15-min interval usage and surplus solar exports; underpins ADER VPP baselines and REP billing.',
+    linkedOrgNodeId: 'org-oncor',
+    linkedBranchId: 'b4_4',
+    canonicalTable: 'distribution_zones',
+    sourceUrl: 'https://www.smartmetertexas.com/',
+  },
+  {
+    id: 'tx-osint-06',
+    technology: 'AMI RF Mesh & Meter Data Management (Landis+Gyr / Itron)',
+    vendorOrPlatform: 'Landis+Gyr Gridstream / Itron OpenWay Riva',
+    subsystem: 'Distribution ADMS & AMI',
+    epistemicStatus: 'INFERRED VIA OSINT',
+    sourceOrganization: 'Oncor / CenterPoint / AEP Texas TDSP Ecosystems',
+    sourceRoleOrDoc: 'Public TDSP AMI procurement disclosures, Smart Grid grants & engineering job postings',
+    evidenceMetric: '24–48 hr standard SMT interval sync; sub-5 min outage last-gasp ping to ADMS/OMS',
+    operationalDependency: 'Delivers outage restoration verification (last-gasp pings) during Gulf Coast hurricanes and DFW derecho storms.',
+    linkedOrgNodeId: 'org-centerpoint',
+    linkedBranchId: 'b4_4',
+    canonicalTable: 'distribution_zones',
+    sourceUrl: 'https://www.puc.texas.gov/industry/maps/gis.aspx',
+  },
+  {
+    id: 'tx-osint-07',
+    technology: 'ERCOT ADER Phase 3 Sub-Transmission VPP Aggregation',
+    vendorOrPlatform: 'Tesla Electric Autobidder / Base Power Cloud / GVEC',
+    subsystem: 'DER, VPP & Smart Inverters',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT ADER Task Force (PUCT Project No. 53911)',
+    sourceRoleOrDoc: 'ADER Phase 3 Governing Document & Sep/Oct 2026 Qualification Updates',
+    evidenceMetric: '500 MW energy / 100 MW AS pilot cap (raised Mar 2026); 293 MW qualified Sep 2026; Base Power & Tesla active',
+    operationalDependency: 'Aggregates residential Powerwall/Base LFP batteries to provide wholesale energy & ECRS/Non-Spin without building peakers.',
+    linkedOrgNodeId: 'org-ercot-ader-lfltf',
+    linkedBranchId: 'b3_2',
+    canonicalTable: 'der_and_loads',
+    sourceUrl: 'https://www.ercot.com/files/docs/2025/06/16/4.3-Aggregate-Distributed-Energy-Resource-ADER-Pilot-Project-Phase-3.pdf',
+  },
+  {
+    id: 'tx-osint-08',
+    technology: 'West Texas & Panhandle Synchronous Condenser Fleet (350 MVAr)',
+    vendorOrPlatform: 'Siemens Energy / GE Vernova / Hitachi Energy',
+    subsystem: 'Transmission & Protection',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT Transmission Planning & TSPs',
+    sourceRoleOrDoc: 'ERCOT Assessment of Synchronous Condensers to Strengthen West Texas System',
+    evidenceMetric: 'Alibates, Tule Canyon, Reiter (350 MVAr), Cottonwood, Bearkat, Bakersfield; +15% McCamey GTC limit',
+    operationalDependency: 'Supplies physical rotational inertia and short-circuit MVA (WSCMVA) to prevent IBR voltage collapse during 3PH/SLG faults.',
+    linkedOrgNodeId: 'org-ercot-planning',
+    linkedBranchId: 'b4_3',
+    canonicalTable: 'infra_constraints',
+    sourceUrl: 'https://www.ercot.com/files/docs/2023/06/27/Assessment-of-Synchronous-Condensers-to-Strengthen-West-Texas-System.pdf',
+  },
+  {
+    id: 'tx-osint-09',
+    technology: 'RRC 16 TAC §3.65 Critical Gas-Electric Mapping & EPSS Drone Patrols',
+    vendorOrPlatform: 'Railroad Commission of Texas / Xcel SPS',
+    subsystem: 'Gas-Electric & Water SCADA',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'RRC Critical Infrastructure Division / PUCT OEGP',
+    sourceRoleOrDoc: 'RRC 16 TAC §3.65 Filings & Xcel SPS TxEF OEGP APP-418.01/02/04 (June 2026)',
+    evidenceMetric: 'Maps critical gas wellheads/compressors; Xcel inspecting 273,000+ Panhandle poles + EPSS trip settings',
+    operationalDependency: 'Breaks the Winter Storm Uri gas-compressor power-cut loop and mitigates Panhandle wildfire ignitions.',
+    linkedOrgNodeId: 'org-rrc',
+    linkedBranchId: 'b3_3',
+    canonicalTable: 'infra_constraints',
+    sourceUrl: 'https://www.rrc.texas.gov/resource-center/research/gis-viewer/',
+  },
+  {
+    id: 'tx-osint-10',
+    technology: 'Behind-the-Meter Aeroderivative Gas & Liquid Cooling CDUs',
+    vendorOrPlatform: 'Crusoe / Lancium / GE Vernova / Caterpillar',
+    subsystem: 'Hyperscale LFL & Microgrids',
+    epistemicStatus: 'INFERRED VIA OSINT',
+    sourceOrganization: 'Crusoe Abilene / Texas TCEQ Air Permit Filings',
+    sourceRoleOrDoc: '2025–2026 TCEQ stationary turbine permit surge (~6 GW) & Abilene Stargate I build trackers',
+    evidenceMetric: '1.2 GW Abilene campus backed by direct 345 kV tie + BTM gas turbines & closed-loop liquid cooling',
+    operationalDependency: 'Bridges 36–60 month utility transmission delays while maintaining 99.999% AI training power & zero evaporative water stress.',
+    linkedOrgNodeId: 'org-lancium-crusoe',
+    linkedBranchId: 'b4_2',
+    canonicalTable: 'der_and_loads',
+    sourceUrl: 'https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts',
+  },
+  {
+    id: 'tx-osint-11',
+    technology: 'IEEE 2800-2022 & ERCOT IBR / Large Load Ride-Through Protection',
+    vendorOrPlatform: 'ERCOT / Texas RE / OEM Inverter Firmware',
+    subsystem: 'DER, VPP & Smart Inverters',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'ERCOT & Texas RE',
+    sourceRoleOrDoc: 'Nodal Operating Guide Revision (NOGRR245) & Batch Zero Ride-Through Gate (Dec 2026)',
+    evidenceMetric: 'Mandatory sub-cycle HVRT/LVRT ride-through curves preventing >1 GW Odessa-style cascading trips',
+    operationalDependency: 'Prevents solar/BESS inverters and hyperscale UPS systems from disconnecting simultaneously during minor 345 kV faults.',
+    linkedOrgNodeId: 'org-tre',
+    linkedBranchId: 'b4_3',
+    canonicalTable: 'infra_constraints',
+    sourceUrl: 'https://www.texasre.org/pages/aboutus',
+  },
+  {
+    id: 'tx-osint-12',
+    technology: 'ERCOT EMS / Spectrum Power & NERC CIP Electronic Security Perimeter',
+    vendorOrPlatform: 'Siemens Energy Spectrum Power / GE Vernova / ICCP TASE.2',
+    subsystem: 'Cybersecurity & NERC CIP',
+    epistemicStatus: 'INFERRED VIA OSINT',
+    sourceOrganization: 'ERCOT / TDSPs / Gencos',
+    sourceRoleOrDoc: 'ERCOT T&S Committee Minutes (Identity Access Mgmt, Data Center 6) & Industry EMS Disclosures',
+    evidenceMetric: 'Air-gapped ICCP TASE.2 & DNP3 links across 1,250+ generation resources and TDSP control centers',
+    operationalDependency: 'Isolates real-time bulk grid dispatch and substation breaker control from corporate IT and public MIS APIs.',
+    linkedOrgNodeId: 'org-ercot-sysops',
+    linkedBranchId: 'b11_2',
+    canonicalTable: 'telemetry_streams',
+    sourceUrl: 'https://www.ercot.com/committees/board/tech-security',
+  },
+  {
+    id: 'tx-osint-13',
+    technology: 'Google Maps Photorealistic 3D Tiles & Solar API Rooftop DSM',
+    vendorOrPlatform: 'Google Maps Platform / Earth KML',
+    subsystem: 'Simulation & Geospatial Twin',
+    epistemicStatus: 'VERIFIED',
+    sourceOrganization: 'dt-texas Geospatial Pipeline',
+    sourceRoleOrDoc: 'B3.4 & B6.2 Geospatial Classification & Google Maps API Integration',
+    evidenceMetric: '3D Tiles + Street View perimeter verification across top Texas substations, plants & 6 metro rooftop zones',
+    operationalDependency: 'Classifies transformer bays, cooling towers, BESS enclosures, and AI chillers without relying on restricted CEII maps.',
+    linkedOrgNodeId: 'org-ercot',
+    linkedBranchId: 'b3_4',
+    canonicalTable: 'imagery_and_views',
+    sourceUrl: 'https://developers.google.com/maps',
+  },
+  {
+    id: 'tx-osint-14',
+    technology: 'CEII Substation Protection Schematics & Individual ESIID Telemetry',
+    vendorOrPlatform: 'ERCOT / Oncor / CenterPoint / AEP TX / FERC CEII',
+    subsystem: 'Cybersecurity & NERC CIP',
+    epistemicStatus: 'NON-PUBLIC BOUNDARY',
+    sourceOrganization: 'FERC / ERCOT / TDSPs',
+    sourceRoleOrDoc: '18 CFR §388.113 CEII & PUCT 16 TAC §25.502 Proprietary Boundary',
+    evidenceMetric: '~18–24% of granular grid telemetry intentionally gated behind CEII/customer privacy laws',
+    operationalDependency: 'Breaker-level one-line relay diagrams, individual customer ESIID 15-min curves, and black-start cranking sequences are non-public.',
+    linkedOrgNodeId: 'org-ferc',
+    linkedBranchId: 'b1_1',
+    canonicalTable: 'provenance_sources',
+    sourceUrl: 'https://www.ferc.gov/ceii',
+  },
+];
+
+export const TEXAS_SINGLE_POINT_DEPS: TexasSinglePointDep[] = [
+  {
+    id: 'tx-spof-ercot-operator',
+    title: 'NERC-Certified ERCOT System Operator (Taylor & Bastrop Control Desks)',
+    dependencyKind: 'Licensed Operational Role',
+    orgNodeId: 'org-ercot-sysops',
+    orgUnitName: 'ERCOT System Operations',
+    mandatoryQualificationOrSpec: 'NERC Reliability Coordinator / Balancing Authority Certification + ERCOT Island Ops Qualification',
+    scaleOrLeadTime: '6–12 months internal control-room simulation & certification per operator',
+    substitutability: 'Non-Substitutable',
+    affectedZones: ['NORTH', 'HOUSTON', 'WEST', 'SOUTH', 'PANHANDLE'],
+    criticalAssets: ['Taylor Control Room', 'Bastrop Backup Control Center', '59.3 Hz UFLS & EEA3 Protocols'],
+    faultTreeImpact:
+      'Hard operational gate for EEA Level 1–3 transitions, manual GTC derates, and black-start island synchronization.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b10_2',
+  },
+  {
+    id: 'tx-spof-waha-katy-gas',
+    title: 'Waha-to-Katy Gas Compressor Electrification & Freeze-Off Coupling',
+    dependencyKind: 'Cross-Infrastructure Chokepoint',
+    orgNodeId: 'org-rrc',
+    orgUnitName: 'Railroad Commission of Texas & Intrastate Midstream',
+    mandatoryQualificationOrSpec: '16 TAC §3.65 Critical Gas Designation + Cold-Weather Pneumatic/Electric Compressor Hardening',
+    scaleOrLeadTime: '11.6+ Bcf/d eastbound takeaway (PHP, GCX, Whistler, Matterhorn Express)',
+    substitutability: 'Single-Corridor Chokepoint',
+    affectedZones: ['WEST', 'NORTH', 'HOUSTON', 'SOUTH'],
+    criticalAssets: ['Waha Gas Hub', 'Permian Highway (2.65 Bcf/d)', 'Matterhorn Express (2.5 Bcf/d)', 'Katy Salt Caverns'],
+    faultTreeImpact:
+      'Common-mode AND-gate failure during sub-zero freezes: losing electric feeds to Permian gas compressors starves downstream DFW/Houston CCGTs within hours.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b3_3',
+  },
+  {
+    id: 'tx-spof-lpt-autotransformer',
+    title: '345/138 kV & 765/345 kV Large Power Autotransformers (LPTs)',
+    dependencyKind: 'Critical Grid Asset',
+    orgNodeId: 'org-oncor',
+    orgUnitName: 'ERCOT TDSPs (Oncor / CenterPoint / AEP TX / LCRA)',
+    mandatoryQualificationOrSpec: '400–1,000+ MVA EHV Autotransformer with Grain-Oriented Electrical Steel (GOES) Core',
+    scaleOrLeadTime: '36–58 months OEM factory lead time (Hitachi, Siemens, GE Vernova, Hyundai)',
+    substitutability: 'Non-Substitutable',
+    affectedZones: ['WEST', 'NORTH', 'HOUSTON', 'SOUTH'],
+    criticalAssets: ['Odessa EHV', 'Venus 345 kV', 'Zenith 345 kV', 'Howard–Solstice 765 kV'],
+    faultTreeImpact:
+      'Severe physical replacement bottleneck: simultaneous wildfire, hurricane, or geomagnetic/fault damage beyond N-1 spare transformer pools causes multi-month congestion.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b3_1',
+  },
+  {
+    id: 'tx-spof-nrc-reactor-ops',
+    title: 'NRC-Licensed Senior Reactor Operators (Comanche Peak & STP)',
+    dependencyKind: 'Licensed Operational Role',
+    orgNodeId: 'org-vistra',
+    orgUnitName: 'Vistra (Comanche Peak) & Constellation/STPNOC (STP)',
+    mandatoryQualificationOrSpec: '10 CFR Part 55 NRC Senior Reactor Operator (SRO) License',
+    scaleOrLeadTime: '18–24 months site-specific PWR simulator & NRC board examination',
+    substitutability: 'Non-Substitutable',
+    affectedZones: ['NORTH', 'HOUSTON', 'SOUTH'],
+    criticalAssets: ['Comanche Peak Units 1 & 2 (2,400 MW)', 'South Texas Project Units 1 & 2 (2,560 MW)'],
+    faultTreeImpact:
+      'Governs 4.96 GW of zero-carbon baseload inertia; freeze protection of exposed feedwater sensing lines (STP Unit 1 trip during Uri) is critical.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b1_2',
+  },
+  {
+    id: 'tx-spof-tdsp-hv-linemen',
+    title: 'Certified 345/765 kV Live-Line & Substation Switching Engineers',
+    dependencyKind: 'Licensed Operational Role',
+    orgNodeId: 'org-centerpoint',
+    orgUnitName: 'Oncor, CenterPoint, AEP Texas, Entergy TX Field Operations',
+    mandatoryQualificationOrSpec: 'OSHA 1910.269 HV Switching Authority + 345/765 kV Barehand / Hot-Stick Qualification',
+    scaleOrLeadTime: '4–5 year IBEW/Utility Journeyman Lineman Apprenticeship + EHV Endorsement',
+    substitutability: 'High Certification Barrier',
+    affectedZones: ['HOUSTON', 'NORTH', 'NON_ERCOT_MISO', 'SOUTH'],
+    criticalAssets: ['Houston Ship Channel Feeders', 'DFW 345 kV Ring', 'Coastal Hurricane Restoration Staging'],
+    faultTreeImpact:
+      'Caps restoration speed after Category 1–4 hurricanes (e.g., Beryl 2.26M outage) and Panhandle ice/wildfire pole collapses.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b5_1',
+  },
+  {
+    id: 'tx-spof-west-tx-syncon',
+    title: 'West Texas & Panhandle Low-SCR / Synchronous Inertia Chokepoint',
+    dependencyKind: 'Critical Grid Asset',
+    orgNodeId: 'org-ercot-planning',
+    orgUnitName: 'ERCOT Planning & West Texas TSPs (ETT / Oncor / Sharyland)',
+    mandatoryQualificationOrSpec: '350 MVAr Synchronous Condensers + NOGRR245 / IEEE 2800 Inverter Ride-Through',
+    scaleOrLeadTime: '28–42 months synchronous condenser procurement & civil commissioning',
+    substitutability: 'Single-Corridor Chokepoint',
+    affectedZones: ['PANHANDLE', 'WEST'],
+    criticalAssets: ['Alibates 345 kV', 'Tule Canyon 345 kV', 'Reiter 345 kV', 'Morgan Creek 345 kV'],
+    faultTreeImpact:
+      'Low Short-Circuit Ratio (SCR) during high wind/solar dispatch causes phase-locked-loop (PLL) instability and sudden 1–2 GW IBR voltage-dip tripping.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchId: 'b4_3',
+  },
+];
+
+export const TEXAS_VALUE_CHAIN: TexasValueChainStage[] = [
+  {
+    id: 'vc-1-upstream',
+    stageNumber: 1,
+    stageName: 'Upstream Gas, Hydrocarbons & Resource Extraction',
+    shortLabel: '1. Upstream Gas & Fuel',
+    description:
+      'Associated Permian Basin & Haynesville/Barnett natural gas production, electric-drive field compressors, cryogenic processing plants, intrastate trunklines (Permian Highway, Gulf Coast Express, Whistler, Matterhorn Express), and Katy/Tres Palacios salt-cavern storage.',
+    keyCommoditiesOrSignals: ['Waha Spot Gas ($/MMBtu, freq. negative)', 'HSC/Katy Gas Index', '11.6+ Bcf/d Permian Eastbound Flow', 'Reservoir Water Levels (TWDB)'],
+    majorParticipants: ['Kinder Morgan', 'Energy Transfer', 'WhiteWater / MPLX', 'Targa Resources', 'Railroad Commission of Texas'],
+    keyTechnologies: ['Electric-Drive Gas Compressors', 'Salt Cavern Brine Storage', 'RRC 16 TAC §3.65 Critical GIS'],
+    settlementOrTariffMechanism: 'Intrastate bilateral gas contracts, Waha/Katy basis differentials, FERC/RRC pipeline tariffs',
+    regulatoryAuthority: 'Railroad Commission of Texas (RRC) + TCEQ + TWDB',
+    capacityOrThroughputMetric: '>25 Bcf/d Texas marketed gas production · ~42% of ERCOT annual MWh fueled by gas',
+    bottleneckSummary: 'Electrified Permian compression creates bidirectional gas-electric freeze dependency; Waha takeaway bottlenecks drive negative local gas prices.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchIds: ['b3_1', 'b3_3', 'b5_4'],
+  },
+  {
+    id: 'vc-2-generation',
+    stageNumber: 2,
+    stageName: 'Bulk Generation & Grid-Scale Storage',
+    shortLabel: '2. Gen & Storage',
+    description:
+      'Diversified dispatchable and variable generation fleet spanning 191,875 MW total ERCOT capacity (Dec 2026): 69,555 MW natural gas, 40,820 MW wind, 40,812 MW utility solar PV, 21,136 MW grid-scale BESS, 13,705 MW coal, 5,268 MW nuclear, and 579 MW hydro, plus 5,446 MW of $4.1B Texas Energy Fund gas builds.',
+    keyCommoditiesOrSignals: ['5-Min SCED LMPs', 'RTC+B ASDC Prices (Reg/RRS/ECRS/Non-Spin)', 'ESR State of Charge (%)', 'Cop/Outage Schedules'],
+    majorParticipants: ['Vistra Corp', 'NRG Energy', 'Constellation', 'Calpine', 'NextEra Energy', 'Invenergy', 'Plus Power', 'CPV'],
+    keyTechnologies: ['PWR Nuclear', 'H/J-Class CCGT & Aero CTs', 'Single-Axis Solar PV', 'Grid-Forming LFP BESS', 'IEEE 2800'],
+    settlementOrTariffMechanism: 'ERCOT energy-only + RTC+B 5-minute co-optimized ancillary services ($5,000/MWh HCAP); PPAs; MISO/SPP/WECC capacity tariffs',
+    regulatoryAuthority: 'PUCT (Weatherization §25.55, TxEF §25.510), NRC, FERC/NERC/TRE',
+    capacityOrThroughputMetric: '191,875 MW ERCOT capacity (Dec 2026) · 465,774 MW GIS queue (139,310 MW IA executed) · 5,446 MW TxEF loans',
+    bottleneckSummary: '36–60 month gas turbine & GSU backlogs; sunset 7–9 PM net-load ramp requires fast-ramping BESS and flexible gas.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchIds: ['b1_2', 'b2_1', 'b2_2', 'b6_3', 'b7_1'],
+  },
+  {
+    id: 'vc-3-transmission',
+    stageNumber: 3,
+    stageName: 'EHV Transmission, CREZ, 765 kV STEP & DC Ties',
+    shortLabel: '3. EHV Transmission',
+    description:
+      '54,100+ circuit miles of 69/138/345 kV lines anchored by the CREZ renewable export spine, Houston Import Project, 5 asynchronous HVDC/VFT DC ties (1,220 MW nominal), synchronous condensers, and Texas’s inaugural 765 kV STEP Permian super-grid.',
+    keyCommoditiesOrSignals: ['Congestion Revenue Rights (CRR)', 'GTC Stability Limits (MW)', 'Shadow Prices ($/MWh)', 'Short-Circuit Ratio (SCR)'],
+    majorParticipants: ['Oncor', 'CenterPoint', 'AEP Texas / ETT', 'LCRA TSC', 'Cross Texas', 'Lone Star Transmission', 'Wind Energy Transmission TX'],
+    keyTechnologies: ['345 kV CREZ Double-Circuit', '765 kV EHV STEP', 'HVDC Back-to-Back & VFT', '350 MVAr SynCons', 'IEEE C37.118 PMUs'],
+    settlementOrTariffMechanism: 'ERCOT Transmission Cost of Service (TCOS) postage-stamp 4CP allocation (PUCT-regulated ROE)',
+    regulatoryAuthority: 'PUCT (CCN Routing & TCOS), ERCOT RPG, Texas RE / NERC TPL-001',
+    capacityOrThroughputMetric: '54,100+ circuit mi · 11.5 GW West Export GTC · 4.6 GW Panhandle GTC · $32.99B 765 kV STEP',
+    bottleneckSummary: '36–58 month LPT autotransformer & EHV breaker lead times; contentious PUCT CCN approvals & 4CP cost-allocation debates.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchIds: ['b1_3', 'b3_1', 'b4_3', 'b7_2'],
+  },
+  {
+    id: 'vc-4-distribution',
+    stageNumber: 4,
+    stageName: 'TDSP Distribution, Munis, Co-ops & AMI Telemetry',
+    shortLabel: '4. Distribution & AMI',
+    description:
+      'Last-mile 12.47–34.5 kV feeders, distribution substations, pole hardening, and 13M+ AMI smart meters across competitive TDSPs (Oncor, CenterPoint, AEP TX, TNMP), opt-out munis (Austin Energy, CPS Energy, GP&L), co-ops (PEC, CoServ), and non-ERCOT IOUs.',
+    keyCommoditiesOrSignals: ['15-Min SMT ESIID Intervals', 'TDU Delivery Tariffs (¢/kWh + $/kW)', 'Outage Restoration ETRs', 'Feeder Hosting Capacity'],
+    majorParticipants: ['Oncor', 'CenterPoint Energy', 'AEP Texas', 'TNMP', 'Austin Energy', 'CPS Energy', 'PEC', 'CoServ', 'Entergy TX', 'Xcel SPS'],
+    keyTechnologies: ['Smart Meter Texas (SMT)', 'Schneider EcoStruxure ADMS', 'FLISR Self-Healing Reclosers', 'Itron / Landis+Gyr AMI'],
+    settlementOrTariffMechanism: 'PUCT-approved TDU delivery charges (DCRF / rate cases), municipal/co-op retail tariffs, Retail Electric Provider (REP) pass-through',
+    regulatoryAuthority: 'PUCT (DCRF, System Resiliency Plans), Municipal City Councils, Co-op Boards',
+    capacityOrThroughputMetric: '14.6M+ statewide meters · ~8.5M+ SMT competitive AMI meters · >$70B combined TDSP multi-year capex',
+    bottleneckSummary: 'Coastal hurricane treefall & overhead feeder vulnerability (Beryl); Panhandle wildfire pole ignitions; distribution transformer shortages.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchIds: ['b1_4', 'b4_4', 'b5_1', 'b5_2', 'b6_1'],
+  },
+  {
+    id: 'vc-5-load-vpp',
+    stageNumber: 5,
+    stageName: 'DER/VPP Orchestration & Hyperscale AI Load',
+    shortLabel: '5. DER, VPP & AI Load',
+    description:
+      'Dynamic demand edge spanning residential solar + battery VPPs (ERCOT ADER 500 MW pilot, Tesla Electric, Base Power), commercial microgrids (Enchanted Rock, H-E-B), and multi-GW AI compute / CLR campuses (Stargate Abilene, DFW Red Oak, Riot Rockdale/Corsicana).',
+    keyCommoditiesOrSignals: ['4CP Peak Curtailment', 'SCED Load Price Elasticity', 'SB 6 $50k/MW Security Gate', 'Rooftop PV Azimuth kWh'],
+    majorParticipants: ['Lancium / Crusoe / Oracle-OpenAI', 'Google / Meta / AWS / Microsoft', 'Riot Platforms', 'Tesla Electric VPP', 'Base Power', 'Enchanted Rock'],
+    keyTechnologies: ['ERCOT LLCM & CLR', 'IEEE 2030.5 / SEP 2.0', 'Autobidder / DERMS', 'BTM Gas + Liquid Cooling CDUs', 'Google Solar API'],
+    settlementOrTariffMechanism: 'Retail Time-of-Use / VPP export credits ($400/yr/Powerwall avg), industrial bilateral PPAs, 4CP transmission savings',
+    regulatoryAuthority: 'PUCT (SB 6 Large Load Rule, ADER Project 53911), TCEQ (BTM Air Permits), Municipal Zoning',
+    capacityOrThroughputMetric: '474 GW gross LFL queue (~205 GW Batch Zero) · 293 MW qualified ADER VPP · 11.1 GW tracked DFW data centers',
+    bottleneckSummary: 'Speculative queue backlog outstrips physical transmission; TCEQ/water-use permitting scrutiny and co-located BTM curtailment disputes.',
+    epistemicStatus: 'VERIFIED',
+    linkedBranchIds: ['b2_3', 'b3_2', 'b4_1', 'b4_2', 'b10_1'],
+  },
+];
+
+export const TEXAS_SUPPLY_CHAIN: TexasSupplyChainBottleneck[] = [
+  {
+    id: 'sc-lpt-auto',
+    equipmentClass: 'Large Power Transformers (LPT) & 345/765 kV Autotransformers',
+    voltageOrRatingSpec: '345/138 kV & 765/345 kV · 300–1,000+ MVA',
+    leadTimeMonthsMin: 36,
+    leadTimeMonthsMax: 58,
+    preCovidBaselineMonths: 13,
+    severity: 'CRITICAL',
+    keyOems: ['Hitachi Energy', 'Siemens Energy', 'GE Vernova', 'HD Hyundai Electric', 'Prolec GE', 'SPX Transformer'],
+    subcomponentChokepoint: 'Grain-oriented electrical steel (GOES) laminations, high-voltage condenser bushings, & on-load tap changers (OLTCs)',
+    texasProjectImpact:
+      'Governs energization timelines for 765 kV Permian STEP stations, Oncor/CenterPoint 345 kV DFW/Houston substations, and hyperscale AI interconnect yards.',
+    mitigationStrategy: 'Multi-year OEM slot reservations (e.g., Oncor/AEP frame agreements), standardized spare pools, and Defense Production Act Section 303 expansion.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'GridReadiness Q3 2026 Tracker (50–58 mo Hitachi, 48–56 mo Siemens) & DOE Transformer Supply Chain Report',
+  },
+  {
+    id: 'sc-gas-turbines',
+    equipmentClass: 'Heavy-Duty (H/J-Class) & Aeroderivative Gas Turbines',
+    voltageOrRatingSpec: '7HA.02/03 CCGT (400–650 MW) & LM6000 / SGT-800 Peakers (45–65 MW)',
+    leadTimeMonthsMin: 36,
+    leadTimeMonthsMax: 60,
+    preCovidBaselineMonths: 18,
+    severity: 'CRITICAL',
+    keyOems: ['GE Vernova', 'Siemens Energy', 'Mitsubishi Power', 'Solar Turbines (Caterpillar)'],
+    subcomponentChokepoint: 'Single-crystal hot-gas-path blades, large rotor forgings, and >120 GW combined OEM backlog (69 GW Siemens Energy + 53 GW GE Vernova)',
+    texasProjectImpact:
+      'Directly constrains Texas Energy Fund (TEF) 2027–2029 COD dates and behind-the-meter (BTM) data center power blocks in West/Central Texas.',
+    mitigationStrategy: 'Early TxEF slot locking (CPV Basin Ranch/GE Vernova), aeroderivative/reciprocating engine staging for bridge power.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: '2026 OEM backlog filings (Siemens Energy 69 GW, GE Vernova 53 GW firm backlog) & TxEF COD schedules',
+  },
+  {
+    id: 'sc-hvdc-converters',
+    equipmentClass: 'HVDC Converter Stations & Variable Frequency Transformers (VFT)',
+    voltageOrRatingSpec: '±320–525 kV VSC-HVDC & 100–2,000 MW Asynchronous Ties',
+    leadTimeMonthsMin: 42,
+    leadTimeMonthsMax: 60,
+    preCovidBaselineMonths: 24,
+    severity: 'CRITICAL',
+    keyOems: ['Hitachi Energy', 'Siemens Energy', 'GE Vernova'],
+    subcomponentChokepoint: 'High-power IGBT/SiC semiconductor valve halls, converter transformers, & specialized EPC commissioning teams',
+    texasProjectImpact:
+      'Limits expansion of ERCOT asynchronous interconnections beyond the existing ~1,220 MW across 5 DC ties (East, North, Laredo, Railroad, Eagle Pass).',
+    mitigationStrategy: 'Modular standardized VSC converter blocks and shared multi-TDSP engineering frameworks.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'Global HVDC EPC queue benchmarks (48–60 mo FID-to-COD)',
+  },
+  {
+    id: 'sc-ehv-breakers',
+    equipmentClass: '345 kV & 765 kV EHV Dead-Tank & GIS Circuit Breakers',
+    voltageOrRatingSpec: '362 kV / 800 kV · 40–63 kA Fault Interrupting · SF6 / Clean-Air',
+    leadTimeMonthsMin: 24,
+    leadTimeMonthsMax: 42,
+    preCovidBaselineMonths: 11,
+    severity: 'HIGH',
+    keyOems: ['Hitachi Energy', 'Siemens Energy', 'GE Vernova', 'Mitsubishi Electric', 'Hyundai Electric'],
+    subcomponentChokepoint: 'Porcelain/composite hollow insulators, operating spring mechanisms, and SF6-free g3/Clean-Air qualification testing',
+    texasProjectImpact:
+      'Essential for breaker-and-a-half 345/765 kV substation expansions across Permian Delaware Basin (Silverleaf, Cowpen, Sand Lake, Solstice).',
+    mitigationStrategy: 'Standardized breaker bay designs across Oncor/AEP/LCRA RPG Tier 1 projects.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'PTR Inc. Nov 2026 765 kV Circuit Breaker Market Assessment & DOE Grid Supply Tracking',
+  },
+  {
+    id: 'sc-gsu-transformers',
+    equipmentClass: 'Generator Step-Up (GSU) & Collector Substation Transformers',
+    voltageOrRatingSpec: '34.5/138 kV & 34.5/345 kV · 100–450 MVA',
+    leadTimeMonthsMin: 30,
+    leadTimeMonthsMax: 44,
+    preCovidBaselineMonths: 12,
+    severity: 'CRITICAL',
+    keyOems: ['WEG', 'Hyundai Electric', 'Virginia Transformer', 'Siemens Energy', 'Hitachi Energy'],
+    subcomponentChokepoint: 'Custom winding copper rod, vacuum-drying oven throughput, and paired interconnection substation testing',
+    texasProjectImpact:
+      'Primary pacing item for Texas utility-scale solar, wind, and 2-hr/4-hr BESS parks in the ERCOT GIS queue even when panels/cells arrive earlier.',
+    mitigationStrategy: 'Developer-pooled standard 34.5/345 kV GSU specs and refurbished spare unit pools.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'Wood Mackenzie / ESI 2026 GSU Lead Time Index (120–160 weeks)',
+  },
+  {
+    id: 'sc-syncon-statcom',
+    equipmentClass: 'Synchronous Condensers & Grid-Scale STATCOMs',
+    voltageOrRatingSpec: '150–350 MVAr Rotating Flywheel SynCons & ±300 MVAr STATCOM',
+    leadTimeMonthsMin: 28,
+    leadTimeMonthsMax: 42,
+    preCovidBaselineMonths: 16,
+    severity: 'HIGH',
+    keyOems: ['Siemens Energy', 'GE Vernova', 'Hitachi Energy', 'ANDRITZ'],
+    subcomponentChokepoint: 'Heavy forged high-inertia flywheels, static excitation systems, and custom civil foundation timelines',
+    texasProjectImpact:
+      'Required at Alibates, Tule Canyon, Reiter, Bearkat, and Bakersfield 345 kV substations to relieve Panhandle & McCamey GTC stability limits.',
+    mitigationStrategy: 'Pairing synchronous condensers with grid-forming (GFM) BESS inverters to supply synthetic inertia faster.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'ERCOT West Texas Synchronous Condenser Assessment & OEM EPC timelines',
+  },
+  {
+    id: 'sc-bess-lfp',
+    equipmentClass: 'Grid-Scale BESS LFP Enclosures, PCS Inverters & MV Skids',
+    voltageOrRatingSpec: '3.9–5+ MWh LFP Containers · Grid-Forming (GFM) 1,500V DC Inverters',
+    leadTimeMonthsMin: 12,
+    leadTimeMonthsMax: 24,
+    preCovidBaselineMonths: 9,
+    severity: 'ELEVATED',
+    keyOems: ['Tesla Energy (Megapack)', 'Sungrow', 'Fluence', 'CATL / EVE / BYD (LFP Cells)', 'SMA'],
+    subcomponentChokepoint: 'IRS Notice 2026-15 FEOC domestic-content math, UL 9540A thermal runaway certification, and MV pad-mount transformers',
+    texasProjectImpact:
+      'Enabled >13.9 GW ERCOT BESS fleet by 2026, though GSU transformers and GIS queue studies still gate 2027–2028 energization.',
+    mitigationStrategy: 'US-assembled LFP cell/pack capacity (Tesla Lathrop/Houston) and standardized Megapack pre-engineered blocks.',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'ESI 2026 Grid-Storage Procurement Audit & IRS Notice 2026-15 FEOC rules',
+  },
+  {
+    id: 'sc-mv-switchgear-chillers',
+    equipmentClass: 'Medium-Voltage Switchgear (15–35 kV) & AI Data Center Chillers',
+    voltageOrRatingSpec: 'Metal-Clad 15/35 kV Switchgear · Magnetic-Bearing Centrifugal Chillers',
+    leadTimeMonthsMin: 13,
+    leadTimeMonthsMax: 26,
+    preCovidBaselineMonths: 6,
+    severity: 'HIGH',
+    keyOems: ['Eaton', 'Schneider Electric', 'Powell Industries (Houston)', 'Forgent Power Solutions', 'Trane / Vertiv'],
+    subcomponentChokepoint: 'Vacuum interrupter bottles, protective relays (SEL), magnetic-bearing compressors, and 268% YoY AI order surge',
+    texasProjectImpact:
+      'Controls buildout pace across DFW (213 sites / 11.1 GW pipeline) and Abilene Stargate AI campuses ($14.2M/month delay economics).',
+    mitigationStrategy: 'Owner-Furnished Contractor-Installed (OFCI) bulk reservations 24–36 months pre-COD (e.g., Crusoe Easter-Owens vertical integration).',
+    epistemicStatus: 'VERIFIED',
+    sourceEvidence: 'ESI Nov 2026 Switchgear & Chiller Supply Chain Audits (52–105 wk switchgear, 35–60 wk chillers)',
+  },
+];
+
+export const TEXAS_INVESTMENTS: TexasCapitalInvestment[] = [
+  {
+    id: 'inv-tef-program-total',
+    programOrSponsor: 'PUCT Texas Energy Fund (TxEF) — In-ERCOT Loan Program',
+    projectTitle: '9 Signed In-ERCOT Dispatchable Gas Loan Agreements (5,446 MW)',
+    investmentCategory: 'Texas Energy Fund (In-ERCOT Loan)',
+    ercotZone: 'STATEWIDE',
+    countyOrRegion: 'Houston, North, West & South Load Zones',
+    capitalBillionUsd: 4.10,
+    capacityMwOrScope: '5,446 MW new/expanded natural gas generation (3% fixed 20-yr state loans)',
+    targetCod: '2026–2029 (2 units energized in 2026)',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'NRG, Vistra, CPV/GE Vernova, Calpine/Constellation, Rayburn, Mercuria, KPUB',
+    reliabilityImpact: '$2.21B already disbursed by Nov 2026; adds 5.45 GW firm dispatchable winter/evening-ramp capacity inside ERCOT.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.txenergyfund.texas.gov/texas-energy-fund-awards',
+  },
+  {
+    id: 'inv-tef-cpv-basin',
+    programOrSponsor: 'Competitive Power Ventures & GE Vernova (TxEF APP-031)',
+    projectTitle: 'CPV Basin Ranch CCGT (Ward County)',
+    investmentCategory: 'Texas Energy Fund (In-ERCOT Loan)',
+    ercotZone: 'WEST',
+    countyOrRegion: 'Ward County (Permian Basin)',
+    capitalBillionUsd: 1.125,
+    capacityMwOrScope: '1,350 MW Combined Cycle Natural Gas ($1,124.8M TxEF loan)',
+    targetCod: '2029',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'CPV / GE Vernova (7HA Turbines)',
+    reliabilityImpact: 'Largest single TxEF loan; supplies firm local inertia and voltage support directly inside the Permian Basin load pocket.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.txenergyfund.texas.gov/texas-energy-fund-awards',
+  },
+  {
+    id: 'inv-tef-vistra-permian',
+    programOrSponsor: 'Vistra Corp (TxEF APP-245)',
+    projectTitle: 'Permian Power I LLC Peaking Expansion (Ward County)',
+    investmentCategory: 'Texas Energy Fund (In-ERCOT Loan)',
+    ercotZone: 'WEST',
+    countyOrRegion: 'Ward County',
+    capitalBillionUsd: 0.583,
+    capacityMwOrScope: '860 MW Simple Cycle Natural Gas ($583.3M TxEF loan)',
+    targetCod: '2028',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'Vistra Corp (Permian Basin Power Plant Site)',
+    reliabilityImpact: 'Fast-ramping 860 MW dispatchable gas capacity offsetting West Texas sunset solar drop and Permian oilfield peaks.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://gov.texas.gov/news/post/governor-abbott-announces-texas-energy-fund-loan-for-860-mw-of-new-power-in-west-texas',
+  },
+  {
+    id: 'inv-tef-nrg-fleet',
+    programOrSponsor: 'NRG Energy Inc. (TxEF APP-016 / 017 / 018 + CBG APP-368)',
+    projectTitle: 'NRG Houston Trio: TH Wharton (456 MW), Cedar Bayou 5 (721 MW) & Greens Bayou 6 (455 MW)',
+    investmentCategory: 'Texas Energy Fund (In-ERCOT Loan)',
+    ercotZone: 'HOUSTON',
+    countyOrRegion: 'Harris & Chambers Counties (Houston Zone)',
+    capitalBillionUsd: 1.202,
+    capacityMwOrScope: '1,632 MW total ($1,147.5M TxEF loans + $54.7M THW Completion Bonus Grant)',
+    targetCod: 'May 2026 (THW live) – Summer 2028',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'NRG Energy / GE Vernova / Siemens',
+    reliabilityImpact: 'TH Wharton 456 MW achieved commercial operation May 26, 2026; relieves Greater Houston load-pocket import constraints.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/',
+  },
+  {
+    id: 'inv-tef-calpine-rayburn-pecos',
+    programOrSponsor: 'Constellation/Calpine, Rayburn EC, Mercuria/Continental, KPUB & LCRA',
+    projectTitle: 'Pin Oak Creek (460 MW live), Rayburn II (570 MW), Pecos (452 MW), Timmerman (376 MW) & RIG (122 MW)',
+    investmentCategory: 'Texas Energy Fund (CBG / OEGP Grant)',
+    ercotZone: 'NORTH',
+    countyOrRegion: 'North, West, South & Houston Zones',
+    capitalBillionUsd: 1.371,
+    capacityMwOrScope: '1,980 MW across Loans + CBG grants ($1.253B loans + $117.8M CBGs)',
+    targetCod: '2025–2028 (Pin Oak Creek, Timmerman & Friendswood live 2025–2026)',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'Constellation, Calpine, Rayburn EC, LCRA, Mercuria, Tejas/Shell, KPUB',
+    reliabilityImpact: 'Pin Oak Creek (Apr 29, 2026) became first TxEF loan plant online; LCRA Timmerman Units 1 & 2 added 376 MW fast peakers.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.txenergyfund.texas.gov/texas-energy-fund-awards',
+  },
+  {
+    id: 'inv-tef-oegp-outside',
+    programOrSponsor: 'PUCT Outside-ERCOT Grant Program (OEGP)',
+    projectTitle: 'Non-ERCOT Resilience Grants: SWEPCO, Entergy TX, Xcel SPS & Panhandle/East Co-ops',
+    investmentCategory: 'Texas Energy Fund (CBG / OEGP Grant)',
+    ercotZone: 'NON_ERCOT_SPP',
+    countyOrRegion: 'MISO Southeast TX & SPP Panhandle/Northeast TX',
+    capitalBillionUsd: 0.658,
+    capacityMwOrScope: '$658.0M signed grants ($964.5M selected across 29 projects serving 949k–1.5M Texans)',
+    targetCod: '2027–2031',
+    status: 'Approved / Active Plan',
+    keyPartnersOrOems: 'SWEPCO ($200M), Entergy TX ($199.7M), SPS ($113.1M), Sam Houston EC ($73.0M), Panhandle Co-ops',
+    reliabilityImpact: 'Funds coastal substation flood fortification (Entergy), small copper-wire rebuilds (SWEPCO), and drone/EPSS wildfire defense (SPS).',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/',
+  },
+  {
+    id: 'inv-oncor-capex',
+    programOrSponsor: 'Oncor Electric Delivery (Sempra 80.25%)',
+    projectTitle: 'Oncor 2026–2030 Base Capital Plan (Transmission, Permian & DFW Interconnects)',
+    investmentCategory: 'TDSP Regulated Capex',
+    ercotZone: 'NORTH',
+    countyOrRegion: 'DFW Metroplex, Permian Basin, North & West TX',
+    capitalBillionUsd: 47.50,
+    capacityMwOrScope: '2026–2030 Base T&D Capex (Sempra signals ~20% potential upside for load growth)',
+    targetCod: '2026–2030',
+    status: 'Approved / Active Plan',
+    keyPartnersOrOems: 'Oncor / Sempra / ERCOT TDSPs',
+    reliabilityImpact: 'Builds 345/765 kV Permian import paths, Delaware Basin Stages 3–4, and 44+ GW of validated DFW/West TX large-load hookups.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.oncor.com/content/oncorwww/wire/en/home/newsroom/ONCOR-REPORTS-2025-RESULTS---ANNOUNCES--47-5-BILLION-2026-2030-BASE-CAPITAL-PLAN.html',
+  },
+  {
+    id: 'inv-centerpoint-capex',
+    programOrSponsor: 'CenterPoint Energy Inc.',
+    projectTitle: 'Multi-Year Grid Modernization & Greater Houston Resiliency Capital Plan',
+    investmentCategory: 'TDSP Regulated Capex',
+    ercotZone: 'HOUSTON',
+    countyOrRegion: 'Greater Houston / Gulf Coast',
+    capitalBillionUsd: 70.70,
+    capacityMwOrScope: 'Expanded corporate multi-year electric & gas infrastructure plan (raised by $4B in 2026)',
+    targetCod: '2026–2035',
+    status: 'Approved / Active Plan',
+    keyPartnersOrOems: 'CenterPoint Energy Houston Electric / PUCT Resilience Filings',
+    reliabilityImpact: 'Undergrounds vulnerable coastal feeders, upgrades storm-rated composite poles, and adds automated sectionalizing post-Beryl.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.centerpointenergy.com',
+  },
+  {
+    id: 'inv-pbrp-765kv',
+    programOrSponsor: 'ERCOT TDSPs (Oncor, AEP Texas, CPS Energy, LCRA, ETT)',
+    projectTitle: 'Permian Basin Reliability Plan (765 kV EHV Backbone & Howard–Solstice 370-mi Line)',
+    investmentCategory: '765 kV STEP / Permian Transmission',
+    ercotZone: 'WEST',
+    countyOrRegion: 'Permian Basin -> Central & North Texas Import Corridors',
+    capitalBillionUsd: 13.80,
+    capacityMwOrScope: '$13.8B Permian 765 kV portfolio (part of $32.99B statewide 765 kV STEP vs. $30.75B 345 kV RTP)',
+    targetCod: '2028–2038',
+    status: 'CCN / Due Diligence',
+    keyPartnersOrOems: 'AEP Texas, CPS Energy, Oncor, LCRA TSC, Hitachi/Siemens 765 kV OEMs',
+    reliabilityImpact: 'Serves 23.7 GW (2030) to 26.4+ GW (2038) Permian oilfield and AI/large load growth while cutting long-distance line losses.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.aeptransmission.com/texas/howard-solstice/',
+  },
+  {
+    id: 'inv-aep-doe-loan',
+    programOrSponsor: 'AEP Texas / U.S. Department of Energy (LPO)',
+    projectTitle: 'AEP Texas DOE Federal Loan Guarantee for Transmission & 41 GW LOA Buildout',
+    investmentCategory: 'Federal DOE Loan / Grant',
+    ercotZone: 'SOUTH',
+    countyOrRegion: 'South Texas, Coastal Bend, RGV & West-Central TX',
+    capitalBillionUsd: 3.26,
+    capacityMwOrScope: '$3.26B federal grid financing supporting South/West TX EHV reinforcement',
+    targetCod: '2026–2031',
+    status: 'Operational / Disbursing',
+    keyPartnersOrOems: 'AEP Texas / U.S. DOE Loan Programs Office',
+    reliabilityImpact: 'Lowers ratepayer financing costs for transmission upgrades serving Corpus Christi industrial, RGV LNG, and West TX loads.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.aeptexas.com',
+  },
+  {
+    id: 'inv-stargate-abilene',
+    programOrSponsor: 'Crusoe Energy / Lancium / Oracle / OpenAI',
+    projectTitle: 'Abilene Giga-Scale AI Data Center Campus (Stargate I, Buildings 1–8)',
+    investmentCategory: 'Hyperscale AI & Behind-the-Meter',
+    ercotZone: 'WEST',
+    countyOrRegion: 'Taylor County (Abilene, TX)',
+    capitalBillionUsd: 11.60,
+    capacityMwOrScope: '1.2 GW Stargate I campus ($11.6B debt/equity secured May 2025) + 900 MW adjacent expansion',
+    targetCod: '2025–2027 (Phases I–II Operational / Under Construction)',
+    status: 'Under Construction',
+    keyPartnersOrOems: 'Lancium (Clean Campus), Crusoe (Builder/Operator), Oracle Cloud, OpenAI',
+    reliabilityImpact: 'Anchors West Texas CREZ renewable utilization via Smart Response orchestration and dedicated BTM gas/BESS resilience.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts',
+  },
+  {
+    id: 'inv-cyrusone-tx',
+    programOrSponsor: 'CyrusOne (KKR & GIP)',
+    projectTitle: 'Texas Hyperscale & Co-Located Thermal Buildout (DFW7 Fort Worth & Freestone)',
+    investmentCategory: 'Hyperscale AI & Behind-the-Meter',
+    ercotZone: 'NORTH',
+    countyOrRegion: 'Tarrant, Freestone, Collin & Dallas Counties',
+    capitalBillionUsd: 5.00,
+    capacityMwOrScope: '$5B+ across 5 active Texas sites (200 MW DFW7 Fort Worth + 380 MW Calpine Freestone PPA)',
+    targetCod: '2026–2028',
+    status: 'Under Construction',
+    keyPartnersOrOems: 'CyrusOne, Eolian (100 MW Chisholm Grid BESS), Calpine/Constellation (Freestone)',
+    reliabilityImpact: 'Demonstrates co-located generation & BESS pairing (DFW7 next to Chisholm Grid BESS; Freestone CCGT tie) to bypass congested feeds.',
+    epistemicStatus: 'VERIFIED',
+    sourceUrl: 'https://www.dcmarketinsights.com/data/data-centers/operator/cyrusone',
+  },
+];
+
+// =========================================================================
+// TREE, FILTERING, ANALYTICS & EXPORT HELPERS
+// =========================================================================
+
+export interface TexasOrgTreeBranch {
+  node: TexasOrgNode;
+  depth: number;
+  children: TexasOrgTreeBranch[];
+}
+
+export interface TexasOsintSignalFilter {
+  query?: string;
+  epistemicStatus?: 'ALL' | EpistemicStatus;
+  subsystem?: 'ALL' | TexasOsintSubsystem;
+}
+
+export interface TexasOrgOsintSummaryMetrics {
+  totalOrgNodes: number;
+  verifiedOrgNodes: number;
+  totalOsintSignals: number;
+  verifiedSignals: number;
+  inferredSignals: number;
+  nonPublicSignals: number;
+  singlePointDepsCount: number;
+  nonSubstitutableCount: number;
+  valueChainStagesCount: number;
+  supplyChainBottlenecksCount: number;
+  criticalSupplyBottlenecksCount: number;
+  totalTrackedCapexBillionUsd: number;
+  tefLoanBillionUsd: number;
+  tefLoanMw: number;
+  subsystemsCovered: number;
+}
+
+export function buildTexasOrgTreeHierarchy(
+  nodes: TexasOrgNode[] = TEXAS_ORG_TREE
+): TexasOrgTreeBranch[] {
+  const byParent = new Map<string | null, TexasOrgNode[]>();
+  const idSet = new Set(nodes.map((n) => n.id));
+  for (const node of nodes) {
+    const pid = node.parentId && idSet.has(node.parentId) ? node.parentId : null;
+    const list = byParent.get(pid) ?? [];
+    list.push(node);
+    byParent.set(pid, list);
+  }
+
+  function build(parentId: string | null, depth: number): TexasOrgTreeBranch[] {
+    const children = byParent.get(parentId) ?? [];
+    return children.map((node) => ({
+      node,
+      depth,
+      children: build(node.id, depth + 1),
+    }));
+  }
+
+  return build(null, 0);
+}
+
+export function getTexasOrgAncestryPath(
+  nodeId: string,
+  nodes: TexasOrgNode[] = TEXAS_ORG_TREE
+): TexasOrgNode[] {
+  const map = new Map(nodes.map((n) => [n.id, n]));
+  const path: TexasOrgNode[] = [];
+  let cursor = map.get(nodeId);
+  const guard = new Set<string>();
+
+  while (cursor && !guard.has(cursor.id)) {
+    guard.add(cursor.id);
+    path.unshift(cursor);
+    cursor = cursor.parentId ? map.get(cursor.parentId) : undefined;
+  }
+  return path;
+}
+
+export function getTexasOrgChildNodes(
+  nodeId: string,
+  nodes: TexasOrgNode[] = TEXAS_ORG_TREE
+): TexasOrgNode[] {
+  return nodes.filter((n) => n.parentId === nodeId);
+}
+
+export function getSignalsForTexasOrgNode(
+  nodeId: string,
+  signals: TexasOsintSignal[] = TEXAS_OSINT_SIGNALS
+): TexasOsintSignal[] {
+  return signals.filter((s) => s.linkedOrgNodeId === nodeId);
+}
+
+export function getSinglePointsForTexasOrgNode(
+  nodeId: string,
+  deps: TexasSinglePointDep[] = TEXAS_SINGLE_POINT_DEPS
+): TexasSinglePointDep[] {
+  return deps.filter((d) => d.orgNodeId === nodeId);
+}
+
+export function filterTexasOsintSignals(
+  filter: TexasOsintSignalFilter = {},
+  signals: TexasOsintSignal[] = TEXAS_OSINT_SIGNALS
+): TexasOsintSignal[] {
+  const q = (filter.query ?? '').trim().toLowerCase();
+  return signals.filter((s) => {
+    if (
+      filter.epistemicStatus &&
+      filter.epistemicStatus !== 'ALL' &&
+      s.epistemicStatus !== filter.epistemicStatus
+    ) {
+      return false;
+    }
+    if (filter.subsystem && filter.subsystem !== 'ALL' && s.subsystem !== filter.subsystem) {
+      return false;
+    }
+    if (!q) return true;
+    const hay = [
+      s.technology,
+      s.vendorOrPlatform,
+      s.subsystem,
+      s.sourceOrganization,
+      s.sourceRoleOrDoc,
+      s.evidenceMetric,
+      s.operationalDependency,
+      s.canonicalTable,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+export function computeTexasOrgOsintSummary(
+  nodes: TexasOrgNode[] = TEXAS_ORG_TREE,
+  signals: TexasOsintSignal[] = TEXAS_OSINT_SIGNALS,
+  deps: TexasSinglePointDep[] = TEXAS_SINGLE_POINT_DEPS,
+  valueChain: TexasValueChainStage[] = TEXAS_VALUE_CHAIN,
+  supplyChain: TexasSupplyChainBottleneck[] = TEXAS_SUPPLY_CHAIN,
+  investments: TexasCapitalInvestment[] = TEXAS_INVESTMENTS
+): TexasOrgOsintSummaryMetrics {
+  const subsystems = new Set(signals.map((s) => s.subsystem));
+  // Avoid double-counting inv-tef-program-total against individual TEF rows when summing headline capex
+  const individualCapex = investments
+    .filter((i) => i.id !== 'inv-tef-program-total')
+    .reduce((acc, i) => acc + i.capitalBillionUsd, 0);
+
+  return {
+    totalOrgNodes: nodes.length,
+    verifiedOrgNodes: nodes.filter((n) => n.epistemicStatus === 'VERIFIED').length,
+    totalOsintSignals: signals.length,
+    verifiedSignals: signals.filter((s) => s.epistemicStatus === 'VERIFIED').length,
+    inferredSignals: signals.filter((s) => s.epistemicStatus === 'INFERRED VIA OSINT').length,
+    nonPublicSignals: signals.filter((s) => s.epistemicStatus === 'NON-PUBLIC BOUNDARY').length,
+    singlePointDepsCount: deps.length,
+    nonSubstitutableCount: deps.filter((d) => d.substitutability === 'Non-Substitutable').length,
+    valueChainStagesCount: valueChain.length,
+    supplyChainBottlenecksCount: supplyChain.length,
+    criticalSupplyBottlenecksCount: supplyChain.filter((b) => b.severity === 'CRITICAL').length,
+    totalTrackedCapexBillionUsd: Number(individualCapex.toFixed(2)),
+    tefLoanBillionUsd: 4.1,
+    tefLoanMw: 5446,
+    subsystemsCovered: subsystems.size,
+  };
+}
+
+function csvCell(value: string | number): string {
+  const s = String(value ?? '');
+  if (/[",\n\r]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+export function exportTexasOsintSignalsCsv(
+  signals: TexasOsintSignal[] = TEXAS_OSINT_SIGNALS
+): string {
+  const headers = [
+    'id',
+    'technology',
+    'vendorOrPlatform',
+    'subsystem',
+    'epistemicStatus',
+    'sourceOrganization',
+    'sourceRoleOrDoc',
+    'evidenceMetric',
+    'operationalDependency',
+    'linkedOrgNodeId',
+    'linkedBranchId',
+    'canonicalTable',
+    'sourceUrl',
+  ];
+  const rows = signals.map((s) =>
+    [
+      s.id,
+      s.technology,
+      s.vendorOrPlatform,
+      s.subsystem,
+      s.epistemicStatus,
+      s.sourceOrganization,
+      s.sourceRoleOrDoc,
+      s.evidenceMetric,
+      s.operationalDependency,
+      s.linkedOrgNodeId,
+      s.linkedBranchId,
+      s.canonicalTable,
+      s.sourceUrl,
+    ]
+      .map(csvCell)
+      .join(',')
+  );
+  return [headers.join(','), ...rows].join('\n');
+}
+
+export function exportTexasSupplyChainCsv(
+  bottlenecks: TexasSupplyChainBottleneck[] = TEXAS_SUPPLY_CHAIN
+): string {
+  const headers = [
+    'id',
+    'equipmentClass',
+    'voltageOrRatingSpec',
+    'leadTimeMonthsMin',
+    'leadTimeMonthsMax',
+    'preCovidBaselineMonths',
+    'severity',
+    'keyOems',
+    'subcomponentChokepoint',
+    'texasProjectImpact',
+    'mitigationStrategy',
+    'sourceEvidence',
+  ];
+  const rows = bottlenecks.map((b) =>
+    [
+      b.id,
+      b.equipmentClass,
+      b.voltageOrRatingSpec,
+      b.leadTimeMonthsMin,
+      b.leadTimeMonthsMax,
+      b.preCovidBaselineMonths,
+      b.severity,
+      b.keyOems.join('; '),
+      b.subcomponentChokepoint,
+      b.texasProjectImpact,
+      b.mitigationStrategy,
+      b.sourceEvidence,
+    ]
+      .map(csvCell)
+      .join(',')
+  );
+  return [headers.join(','), ...rows].join('\n');
+}
+
+export function exportTexasInvestmentsCsv(
+  investments: TexasCapitalInvestment[] = TEXAS_INVESTMENTS
+): string {
+  const headers = [
+    'id',
+    'programOrSponsor',
+    'projectTitle',
+    'investmentCategory',
+    'ercotZone',
+    'countyOrRegion',
+    'capitalBillionUsd',
+    'capacityMwOrScope',
+    'targetCod',
+    'status',
+    'keyPartnersOrOems',
+    'reliabilityImpact',
+    'sourceUrl',
+  ];
+  const rows = investments.map((i) =>
+    [
+      i.id,
+      i.programOrSponsor,
+      i.projectTitle,
+      i.investmentCategory,
+      i.ercotZone,
+      i.countyOrRegion,
+      i.capitalBillionUsd,
+      i.capacityMwOrScope,
+      i.targetCod,
+      i.status,
+      i.keyPartnersOrOems,
+      i.reliabilityImpact,
+      i.sourceUrl,
+    ]
+      .map(csvCell)
+      .join(',')
+  );
+  return [headers.join(','), ...rows].join('\n');
+}
+
+export function exportTexasOrgAndOsintJson(
+  nodes: TexasOrgNode[] = TEXAS_ORG_TREE,
+  signals: TexasOsintSignal[] = TEXAS_OSINT_SIGNALS,
+  deps: TexasSinglePointDep[] = TEXAS_SINGLE_POINT_DEPS,
+  valueChain: TexasValueChainStage[] = TEXAS_VALUE_CHAIN,
+  supplyChain: TexasSupplyChainBottleneck[] = TEXAS_SUPPLY_CHAIN,
+  investments: TexasCapitalInvestment[] = TEXAS_INVESTMENTS
+): string {
+  return JSON.stringify(
+    {
+      schemaVersion: '1.0',
+      platform: 'Texas Energy Digital Twin (dt-texas)',
+      exportedAt: new Date().toISOString(),
+      epistemicStandard: ['VERIFIED', 'INFERRED VIA OSINT', 'NON-PUBLIC BOUNDARY'],
+      summary: computeTexasOrgOsintSummary(
+        nodes,
+        signals,
+        deps,
+        valueChain,
+        supplyChain,
+        investments
+      ),
+      orgTree: nodes,
+      osintTechSignals: signals,
+      singlePointDependencies: deps,
+      valueChain,
+      supplyChainBottlenecks: supplyChain,
+      capitalInvestments: investments,
+    },
+    null,
+    2
+  );
+}
