@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:23:45.919Z",
+  "generatedAt": "2026-12-18T08:34:56.783Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithLflCount": 44,
-    "totalLflProjects": 79,
-    "totalLflMw": 55748,
+    "totalLflProjects": 80,
+    "totalLflMw": 56898,
     "activeEnergizedLflMw": 15451,
-    "queuedOrConstructionLflMw": 40297,
+    "queuedOrConstructionLflMw": 41447,
     "aiHyperscaleMw": 37815,
-    "industrialCryptoMw": 17933,
-    "flexibleCurtailableMw": 10770,
-    "curtailableSharePct": 19.3,
+    "industrialCryptoMw": 19083,
+    "flexibleCurtailableMw": 11050,
+    "curtailableSharePct": 19.4,
     "criticalConcentrationCountiesCount": 12,
     "highConcentrationCountiesCount": 18,
     "totalSaturationRiskCorridors": 123,
@@ -26,11 +26,11 @@
       },
       "HOUSTON": {
         "countiesWithLfl": 6,
-        "lflProjectsCount": 12,
-        "totalLflMw": 7473,
+        "lflProjectsCount": 13,
+        "totalLflMw": 8623,
         "activeEnergizedLflMw": 2593,
-        "queuedOrConstructionLflMw": 4880,
-        "flexibleCurtailableMw": 1452
+        "queuedOrConstructionLflMw": 6030,
+        "flexibleCurtailableMw": 1732
       },
       "WEST": {
         "countiesWithLfl": 8,
@@ -123,6 +123,58 @@
     },
     {
       "rank": 2,
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 4,
+      "activeEnergizedLflMw": 515,
+      "queuedOrConstructionLflMw": 4650,
+      "totalLflMw": 5165,
+      "aiHyperscaleOnlyMw": 3980,
+      "industrialCryptoLflMw": 1185,
+      "flexibleCurtailableMw": 887,
+      "curtailableSharePct": 17.2,
+      "substationsGe138KvCount": 533,
+      "substations345KvPlusCount": 34,
+      "linkedCorridorsCount": 550,
+      "linkedCorridorMva": 191340,
+      "localOperationalGenMw": 14828.1,
+      "estimatedHostingHeadroomMw": 6835,
+      "concentrationRatio": 0.08,
+      "saturationRiskCorridorsCount": 3,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-centerpoint-houston-12gw",
+          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+          "loadType": "ai_datacenter",
+          "mw": 3500,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-ind-hyvelocity-harris-duval-h2",
+          "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+          "loadType": "industrial_load",
+          "mw": 1150,
+          "queueStatus": "doe_h2hub_engineering"
+        },
+        {
+          "id": "load-dc-houston-west",
+          "name": "Houston West / Katy Colocation & AI Campus Cluster",
+          "loadType": "hyperscale_dc",
+          "mw": 480,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-porthouston-bayport",
+          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+          "loadType": "industrial_load",
+          "mw": 35,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 3,
       "county": "La Salle",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -153,7 +205,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 4,
       "county": "Ellis",
       "primaryZone": "NORTH",
       "lflProjectsCount": 4,
@@ -169,7 +221,7 @@
       "linkedCorridorsCount": 42,
       "linkedCorridorMva": 24640,
       "localOperationalGenMw": 4381.4,
-      "estimatedHostingHeadroomMw": 4196,
+      "estimatedHostingHeadroomMw": 4086,
       "concentrationRatio": 0.47,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -200,51 +252,6 @@
           "name": "Google Midlothian & Red Oak Data Center Cluster",
           "loadType": "hyperscale_dc",
           "mw": 285,
-          "queueStatus": "energized"
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "county": "Harris",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 3,
-      "activeEnergizedLflMw": 515,
-      "queuedOrConstructionLflMw": 3500,
-      "totalLflMw": 4015,
-      "aiHyperscaleOnlyMw": 3980,
-      "industrialCryptoLflMw": 35,
-      "flexibleCurtailableMw": 607,
-      "curtailableSharePct": 15.1,
-      "substationsGe138KvCount": 533,
-      "substations345KvPlusCount": 34,
-      "linkedCorridorsCount": 550,
-      "linkedCorridorMva": 191340,
-      "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6835,
-      "concentrationRatio": 0.06,
-      "saturationRiskCorridorsCount": 3,
-      "saturationTier": "CRITICAL_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-centerpoint-houston-12gw",
-          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-          "loadType": "ai_datacenter",
-          "mw": 3500,
-          "queueStatus": "under_construction"
-        },
-        {
-          "id": "load-dc-houston-west",
-          "name": "Houston West / Katy Colocation & AI Campus Cluster",
-          "loadType": "hyperscale_dc",
-          "mw": 480,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-porthouston-bayport",
-          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
-          "loadType": "industrial_load",
-          "mw": 35,
           "queueStatus": "energized"
         }
       ]
@@ -733,7 +740,7 @@
       "linkedCorridorsCount": 10,
       "linkedCorridorMva": 11080,
       "localOperationalGenMw": 4830,
-      "estimatedHostingHeadroomMw": 4592,
+      "estimatedHostingHeadroomMw": 4482,
       "concentrationRatio": 0.31,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -764,7 +771,7 @@
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
       "localOperationalGenMw": 8407.8,
-      "estimatedHostingHeadroomMw": 4127,
+      "estimatedHostingHeadroomMw": 4077,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1096,6 +1103,58 @@
     },
     {
       "rank": 2,
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "lflProjectsCount": 4,
+      "activeEnergizedLflMw": 515,
+      "queuedOrConstructionLflMw": 4650,
+      "totalLflMw": 5165,
+      "aiHyperscaleOnlyMw": 3980,
+      "industrialCryptoLflMw": 1185,
+      "flexibleCurtailableMw": 887,
+      "curtailableSharePct": 17.2,
+      "substationsGe138KvCount": 533,
+      "substations345KvPlusCount": 34,
+      "linkedCorridorsCount": 550,
+      "linkedCorridorMva": 191340,
+      "localOperationalGenMw": 14828.1,
+      "estimatedHostingHeadroomMw": 6835,
+      "concentrationRatio": 0.08,
+      "saturationRiskCorridorsCount": 3,
+      "saturationTier": "CRITICAL_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-centerpoint-houston-12gw",
+          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
+          "loadType": "ai_datacenter",
+          "mw": 3500,
+          "queueStatus": "under_construction"
+        },
+        {
+          "id": "load-ind-hyvelocity-harris-duval-h2",
+          "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+          "loadType": "industrial_load",
+          "mw": 1150,
+          "queueStatus": "doe_h2hub_engineering"
+        },
+        {
+          "id": "load-dc-houston-west",
+          "name": "Houston West / Katy Colocation & AI Campus Cluster",
+          "loadType": "hyperscale_dc",
+          "mw": 480,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-porthouston-bayport",
+          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+          "loadType": "industrial_load",
+          "mw": 35,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 3,
       "county": "La Salle",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1126,7 +1185,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 4,
       "county": "Ellis",
       "primaryZone": "NORTH",
       "lflProjectsCount": 4,
@@ -1142,7 +1201,7 @@
       "linkedCorridorsCount": 42,
       "linkedCorridorMva": 24640,
       "localOperationalGenMw": 4381.4,
-      "estimatedHostingHeadroomMw": 4196,
+      "estimatedHostingHeadroomMw": 4086,
       "concentrationRatio": 0.47,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -1173,51 +1232,6 @@
           "name": "Google Midlothian & Red Oak Data Center Cluster",
           "loadType": "hyperscale_dc",
           "mw": 285,
-          "queueStatus": "energized"
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "county": "Harris",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 3,
-      "activeEnergizedLflMw": 515,
-      "queuedOrConstructionLflMw": 3500,
-      "totalLflMw": 4015,
-      "aiHyperscaleOnlyMw": 3980,
-      "industrialCryptoLflMw": 35,
-      "flexibleCurtailableMw": 607,
-      "curtailableSharePct": 15.1,
-      "substationsGe138KvCount": 533,
-      "substations345KvPlusCount": 34,
-      "linkedCorridorsCount": 550,
-      "linkedCorridorMva": 191340,
-      "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6835,
-      "concentrationRatio": 0.06,
-      "saturationRiskCorridorsCount": 3,
-      "saturationTier": "CRITICAL_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-dc-centerpoint-houston-12gw",
-          "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-          "loadType": "ai_datacenter",
-          "mw": 3500,
-          "queueStatus": "under_construction"
-        },
-        {
-          "id": "load-dc-houston-west",
-          "name": "Houston West / Katy Colocation & AI Campus Cluster",
-          "loadType": "hyperscale_dc",
-          "mw": 480,
-          "queueStatus": "energized"
-        },
-        {
-          "id": "load-ind-porthouston-bayport",
-          "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
-          "loadType": "industrial_load",
-          "mw": 35,
           "queueStatus": "energized"
         }
       ]
@@ -1706,7 +1720,7 @@
       "linkedCorridorsCount": 10,
       "linkedCorridorMva": 11080,
       "localOperationalGenMw": 4830,
-      "estimatedHostingHeadroomMw": 4592,
+      "estimatedHostingHeadroomMw": 4482,
       "concentrationRatio": 0.31,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1737,7 +1751,7 @@
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
       "localOperationalGenMw": 8407.8,
-      "estimatedHostingHeadroomMw": 4127,
+      "estimatedHostingHeadroomMw": 4077,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -4370,7 +4384,7 @@
       "linkedCorridorsCount": 69,
       "linkedCorridorMva": 37720,
       "localOperationalGenMw": 2643,
-      "estimatedHostingHeadroomMw": 3791,
+      "estimatedHostingHeadroomMw": 3741,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6095,7 +6109,7 @@
       "linkedCorridorsCount": 43,
       "linkedCorridorMva": 24920,
       "localOperationalGenMw": 3.2,
-      "estimatedHostingHeadroomMw": 3472,
+      "estimatedHostingHeadroomMw": 3362,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6164,7 +6178,7 @@
       "linkedCorridorsCount": 45,
       "linkedCorridorMva": 18900,
       "localOperationalGenMw": 1554.7,
-      "estimatedHostingHeadroomMw": 6185,
+      "estimatedHostingHeadroomMw": 6135,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6233,7 +6247,7 @@
       "linkedCorridorsCount": 40,
       "linkedCorridorMva": 9050,
       "localOperationalGenMw": 166.5,
-      "estimatedHostingHeadroomMw": 5611,
+      "estimatedHostingHeadroomMw": 5561,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6394,7 +6408,7 @@
       "linkedCorridorsCount": 23,
       "linkedCorridorMva": 15640,
       "localOperationalGenMw": 125,
-      "estimatedHostingHeadroomMw": 4224,
+      "estimatedHostingHeadroomMw": 4114,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -7360,7 +7374,7 @@
       "linkedCorridorsCount": 59,
       "linkedCorridorMva": 25720,
       "localOperationalGenMw": 2482.1,
-      "estimatedHostingHeadroomMw": 4066,
+      "estimatedHostingHeadroomMw": 3956,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",

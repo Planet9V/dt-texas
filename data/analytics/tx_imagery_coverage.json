@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-18T08:23:45.197Z",
+  "generatedAt": "2026-12-18T08:34:56.195Z",
   "parity": {
     "fixedAssetsCount": 7961,
     "imageryViewsCount": 7961,
-    "derAndLoadsCount": 106,
+    "derAndLoadsCount": 107,
     "corridorsCount": 5033,
     "missingImageryRows": 0,
     "orphanedImageryRows": 0,
@@ -76,13 +76,13 @@
   },
   "geoArtifactsParity": {
     "assetsGeojsonExists": true,
-    "assetsGeojsonTotal": 8067,
+    "assetsGeojsonTotal": 8068,
     "assetsGeojsonFixedAssets": 7961,
-    "assetsGeojsonDerAndLoads": 106,
+    "assetsGeojsonDerAndLoads": 107,
     "corridorsGeojsonExists": true,
     "corridorsGeojsonTotal": 5033,
     "kmlExists": true,
-    "kmlPlacemarksTotal": 13100,
+    "kmlPlacemarksTotal": 13101,
     "matchesSqliteAssets": true,
     "matchesSqliteCorridors": true,
     "matchesKmlTotal": true

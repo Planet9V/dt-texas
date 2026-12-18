@@ -90,6 +90,24 @@ const TexasGtcLflAndQueueAnalyticsView = lazy(() =>
 const OwnershipAndHazardExposureView = lazy(() =>
   import('./OwnershipAndHazardExposureView.tsx').then((m) => ({ default: m.OwnershipAndHazardExposureView }))
 );
+const ExtremeWeatherHazardLab = lazy(() =>
+  import('./ExtremeWeatherHazardLab.tsx').then((m) => ({ default: m.ExtremeWeatherHazardLab }))
+);
+const DrrsAndLdesAdequacyLab = lazy(() =>
+  import('./DrrsAndLdesAdequacyLab.tsx').then((m) => ({ default: m.DrrsAndLdesAdequacyLab }))
+);
+const LptSpareReserveLab = lazy(() =>
+  import('./LptSpareReserveLab.tsx').then((m) => ({ default: m.LptSpareReserveLab }))
+);
+const PmuSsciAndGfmLab = lazy(() =>
+  import('./PmuSsciAndGfmLab.tsx').then((m) => ({ default: m.PmuSsciAndGfmLab }))
+);
+const GasFreezeOffAndFfssLab = lazy(() =>
+  import('./GasFreezeOffAndFfssLab.tsx').then((m) => ({ default: m.GasFreezeOffAndFfssLab }))
+);
+const AderVppAndMicrogridLab = lazy(() =>
+  import('./AderVppAndMicrogridLab.tsx').then((m) => ({ default: m.AderVppAndMicrogridLab }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -419,7 +437,13 @@ export type ResilienceLabTab =
   | 'lng-crypto-clr'
   | 'reactive-pv-qv'
   | 'gtc-lfl-queue'
-  | 'ownership-hazard';
+  | 'ownership-hazard'
+  | 'extreme-weather'
+  | 'drrs-ldes'
+  | 'lpt-spare-pool'
+  | 'pmu-ssci-gfm'
+  | 'gas-freeze-ffss'
+  | 'ader-vpp-microgrid';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -507,6 +531,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'horizon', label: '2026–2035 Horizon Benchmarks', icon: Compass },
         { id: 'stress-audit', label: 'Executive Stress Audit', icon: ShieldAlert },
         { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
+        { id: 'drrs-ldes', label: 'DRRS & 120h LDES Adequacy', icon: BatteryCharging },
       ],
     },
     {
@@ -518,6 +543,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
         { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
         { id: 'reactive-pv-qv', label: 'P–V / Q–V & FIDVR', icon: Zap },
+        { id: 'pmu-ssci-gfm', label: 'PMU SSCI & GFM BESS', icon: Radio },
       ],
     },
     {
@@ -525,8 +551,11 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       tabs: [
         { id: 'thermal-dlr', label: 'DLR, Thermal Sag & Hot-Spot', icon: ThermometerSun },
         { id: 'lpt-health', label: 'LPT Asset Health & DGA', icon: Flame },
+        { id: 'lpt-spare-pool', label: 'LPT Spare Pool & Queue', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
+        { id: 'gas-freeze-ffss', label: 'Gas Freeze-Off & FFSS', icon: Flame },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
+        { id: 'extreme-weather', label: '5-Band Extreme Weather', icon: CloudLightning },
         { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
         { id: 'ownership-hazard', label: 'Ownership HHI & Hazards', icon: Building2 },
       ],
@@ -538,6 +567,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
         { id: 'bess-rtcb', label: 'BESS & RTC+B Arbitrage', icon: BatteryCharging },
+        { id: 'ader-vpp-microgrid', label: 'ADER VPP & §25.52 Microgrid', icon: Sun },
         { id: 'dac-ind-flex', label: 'DAC & Industrial Flex', icon: CloudCog },
         { id: 'feeder-ami', label: 'TDSP Feeder & AMI', icon: Zap },
         { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
@@ -974,6 +1004,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'reactive-pv-qv' && <ReactiveVoltageAndCapBankLab />}
         {labTab === 'gtc-lfl-queue' && <TexasGtcLflAndQueueAnalyticsView />}
         {labTab === 'ownership-hazard' && <OwnershipAndHazardExposureView />}
+        {labTab === 'extreme-weather' && <ExtremeWeatherHazardLab />}
+        {labTab === 'drrs-ldes' && <DrrsAndLdesAdequacyLab />}
+        {labTab === 'lpt-spare-pool' && <LptSpareReserveLab />}
+        {labTab === 'pmu-ssci-gfm' && <PmuSsciAndGfmLab />}
+        {labTab === 'gas-freeze-ffss' && <GasFreezeOffAndFfssLab />}
+        {labTab === 'ader-vpp-microgrid' && <AderVppAndMicrogridLab />}
       </Suspense>
     </div>
   );

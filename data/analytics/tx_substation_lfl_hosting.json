@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:23:44.714Z",
+  "generatedAt": "2026-12-18T08:34:55.725Z",
   "summary": {
     "evaluatedSubstationsGe138Kv": 5005,
-    "avgEstimatedHostingHeadroomMw": 721,
+    "avgEstimatedHostingHeadroomMw": 669,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
@@ -13,21 +13,21 @@
       },
       "NORTH": {
         "substationsCount": 1462,
-        "avgHeadroomMw": 367,
-        "maxHeadroomMw": 4592,
-        "gtcPenaltyMw": 220
+        "avgHeadroomMw": 314,
+        "maxHeadroomMw": 4482,
+        "gtcPenaltyMw": 330
       },
       "HOUSTON": {
         "substationsCount": 963,
-        "avgHeadroomMw": 2361,
+        "avgHeadroomMw": 2214,
         "maxHeadroomMw": 8031,
         "gtcPenaltyMw": 110
       },
       "SOUTH": {
         "substationsCount": 1078,
-        "avgHeadroomMw": 380,
-        "maxHeadroomMw": 4127,
-        "gtcPenaltyMw": 220
+        "avgHeadroomMw": 350,
+        "maxHeadroomMw": 4077,
+        "gtcPenaltyMw": 270
       },
       "NON_ERCOT_MISO": {
         "substationsCount": 361,
@@ -37,13 +37,13 @@
       },
       "NON_ERCOT_SPP": {
         "substationsCount": 202,
-        "avgHeadroomMw": 741,
-        "maxHeadroomMw": 6185,
-        "gtcPenaltyMw": 0
+        "avgHeadroomMw": 697,
+        "maxHeadroomMw": 6135,
+        "gtcPenaltyMw": 50
       },
       "NON_ERCOT_WECC": {
         "substationsCount": 9,
-        "avgHeadroomMw": 472,
+        "avgHeadroomMw": 465,
         "maxHeadroomMw": 1246,
         "gtcPenaltyMw": 0
       },
@@ -133,56 +133,6 @@
     },
     {
       "rank": 4,
-      "id": "hifld-sub-309007",
-      "name": "Greens Bayou 345",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 345,
-      "lat": 29.81844,
-      "lon": -95.21934,
-      "connectedCorridorCount": 20,
-      "connectedCorridorMva": 11120,
-      "nearbyGenCount25Km": 49,
-      "dispatchableGen25KmMw": 10880.6,
-      "renewableGen25KmMw": 1.9,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 6184,
-      "lflHostingScore": 8722.4,
-      "gfmBessSitingScore": 3234.7
-    },
-    {
-      "rank": 5,
-      "id": "hifld-sub-304335",
-      "name": "Deer Park Energy Center",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 345,
-      "lat": 29.71219,
-      "lon": -95.13553,
-      "connectedCorridorCount": 5,
-      "connectedCorridorMva": 4160,
-      "nearbyGenCount25Km": 57,
-      "dispatchableGen25KmMw": 18609.8,
-      "renewableGen25KmMw": 4.3,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 6597,
-      "lflHostingScore": 8654.3,
-      "gfmBessSitingScore": 1495.5
-    },
-    {
-      "rank": 6,
       "id": "hifld-sub-302914",
       "name": "Alibates",
       "category": "substation",
@@ -209,7 +159,7 @@
       "gfmBessSitingScore": 2988.9
     },
     {
-      "rank": 7,
+      "rank": 5,
       "id": "hifld-sub-302147",
       "name": "Nichols",
       "category": "substation",
@@ -225,11 +175,63 @@
       "renewableGen25KmMw": 170.6,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 185,
-      "gtcPenaltyMw": 0,
-      "activeZoneConstraints": [],
-      "estimatedHostingHeadroomMw": 6185,
-      "lflHostingScore": 8135.9,
-      "gfmBessSitingScore": 1097.2
+      "gtcPenaltyMw": 50,
+      "activeZoneConstraints": [
+        "con-non-ercot-4iou-seam-jurisdiction"
+      ],
+      "estimatedHostingHeadroomMw": 6135,
+      "lflHostingScore": 8085.9,
+      "gfmBessSitingScore": 1167.2
+    },
+    {
+      "rank": 6,
+      "id": "hifld-sub-309007",
+      "name": "Greens Bayou 345",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 345,
+      "lat": 29.81844,
+      "lon": -95.21934,
+      "connectedCorridorCount": 20,
+      "connectedCorridorMva": 11120,
+      "nearbyGenCount25Km": 49,
+      "dispatchableGen25KmMw": 10880.6,
+      "renewableGen25KmMw": 1.9,
+      "existingAiLflCount25Km": 1,
+      "existingAiLfl25KmMw": 1150,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5667,
+      "lflHostingScore": 8032.9,
+      "gfmBessSitingScore": 3234.7
+    },
+    {
+      "rank": 7,
+      "id": "hifld-sub-304335",
+      "name": "Deer Park Energy Center",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 345,
+      "lat": 29.71219,
+      "lon": -95.13553,
+      "connectedCorridorCount": 5,
+      "connectedCorridorMva": 4160,
+      "nearbyGenCount25Km": 57,
+      "dispatchableGen25KmMw": 18609.8,
+      "renewableGen25KmMw": 4.3,
+      "existingAiLflCount25Km": 4,
+      "existingAiLfl25KmMw": 1520,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 6079,
+      "lflHostingScore": 7963.8,
+      "gfmBessSitingScore": 1495.5
     },
     {
       "rank": 8,
@@ -248,11 +250,13 @@
       "renewableGen25KmMw": 170.6,
       "existingAiLflCount25Km": 1,
       "existingAiLfl25KmMw": 185,
-      "gtcPenaltyMw": 0,
-      "activeZoneConstraints": [],
-      "estimatedHostingHeadroomMw": 6035,
-      "lflHostingScore": 7895.9,
-      "gfmBessSitingScore": 947.2
+      "gtcPenaltyMw": 50,
+      "activeZoneConstraints": [
+        "con-non-ercot-4iou-seam-jurisdiction"
+      ],
+      "estimatedHostingHeadroomMw": 5985,
+      "lflHostingScore": 7845.9,
+      "gfmBessSitingScore": 1017.2
     },
     {
       "rank": 9,
@@ -331,31 +335,6 @@
     },
     {
       "rank": 12,
-      "id": "hifld-sub-306809",
-      "name": "Channelview",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.77561,
-      "lon": -95.15093,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 2240,
-      "nearbyGenCount25Km": 62,
-      "dispatchableGen25KmMw": 18670,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5908,
-      "lflHostingScore": 7682.1,
-      "gfmBessSitingScore": 881.4
-    },
-    {
-      "rank": 13,
       "id": "hifld-sub-306503",
       "name": "Baytown",
       "category": "substation",
@@ -380,7 +359,7 @@
       "gfmBessSitingScore": 740.7
     },
     {
-      "rank": 14,
+      "rank": 13,
       "id": "hifld-sub-300987",
       "name": "Fairmont",
       "category": "substation",
@@ -405,7 +384,7 @@
       "gfmBessSitingScore": 675.5
     },
     {
-      "rank": 15,
+      "rank": 14,
       "id": "hifld-sub-305321",
       "name": "Tap305321",
       "category": "substation",
@@ -430,7 +409,7 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 16,
+      "rank": 15,
       "id": "hifld-sub-305398",
       "name": "Tap305398",
       "category": "substation",
@@ -455,7 +434,7 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 17,
+      "rank": 16,
       "id": "hifld-sub-302051",
       "name": "Deer Park 138 kV Substation (HIFLD #302051)",
       "category": "substation",
@@ -480,7 +459,7 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 18,
+      "rank": 17,
       "id": "hifld-sub-302554",
       "name": "Tap302554",
       "category": "substation",
@@ -505,7 +484,7 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 19,
+      "rank": 18,
       "id": "hifld-sub-307851",
       "name": "Tap307851",
       "category": "substation",
@@ -530,107 +509,7 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 20,
-      "id": "hifld-sub-302570",
-      "name": "Tap302570",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.81863,
-      "lon": -95.15411,
-      "connectedCorridorCount": 3,
-      "connectedCorridorMva": 840,
-      "nearbyGenCount25Km": 60,
-      "dispatchableGen25KmMw": 18728.3,
-      "renewableGen25KmMw": 259.7,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5750,
-      "lflHostingScore": 7374.3,
-      "gfmBessSitingScore": 554.9
-    },
-    {
-      "rank": 21,
-      "id": "hifld-sub-307912",
-      "name": "Tap307912",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.81856,
-      "lon": -95.15403,
-      "connectedCorridorCount": 3,
-      "connectedCorridorMva": 840,
-      "nearbyGenCount25Km": 60,
-      "dispatchableGen25KmMw": 18728.3,
-      "renewableGen25KmMw": 259.7,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5750,
-      "lflHostingScore": 7374.3,
-      "gfmBessSitingScore": 554.9
-    },
-    {
-      "rank": 22,
-      "id": "hifld-sub-308143",
-      "name": "Tap308143",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.81885,
-      "lon": -95.15411,
-      "connectedCorridorCount": 3,
-      "connectedCorridorMva": 840,
-      "nearbyGenCount25Km": 60,
-      "dispatchableGen25KmMw": 18728.3,
-      "renewableGen25KmMw": 259.7,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5750,
-      "lflHostingScore": 7374.3,
-      "gfmBessSitingScore": 554.9
-    },
-    {
-      "rank": 23,
-      "id": "hifld-sub-305191",
-      "name": "Tap305191",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.75737,
-      "lon": -95.14459,
-      "connectedCorridorCount": 5,
-      "connectedCorridorMva": 1400,
-      "nearbyGenCount25Km": 62,
-      "dispatchableGen25KmMw": 18670,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5698,
-      "lflHostingScore": 7346.1,
-      "gfmBessSitingScore": 671.4
-    },
-    {
-      "rank": 24,
+      "rank": 19,
       "id": "hifld-sub-309525",
       "name": "Exxon",
       "category": "substation",
@@ -655,7 +534,7 @@
       "gfmBessSitingScore": 671.4
     },
     {
-      "rank": 25,
+      "rank": 20,
       "id": "hifld-sub-308460",
       "name": "La Porte 138 kV Substation (HIFLD #308460)",
       "category": "substation",
@@ -680,7 +559,7 @@
       "gfmBessSitingScore": 460.7
     },
     {
-      "rank": 26,
+      "rank": 21,
       "id": "hifld-sub-304719",
       "name": "Sheldon 138 kV Substation (HIFLD #304719)",
       "category": "substation",
@@ -705,7 +584,7 @@
       "gfmBessSitingScore": 624.9
     },
     {
-      "rank": 27,
+      "rank": 22,
       "id": "hifld-sub-305454",
       "name": "Tap305454",
       "category": "substation",
@@ -730,7 +609,7 @@
       "gfmBessSitingScore": 395.5
     },
     {
-      "rank": 28,
+      "rank": 23,
       "id": "hifld-sub-302416",
       "name": "Tap302416",
       "category": "substation",
@@ -755,32 +634,7 @@
       "gfmBessSitingScore": 601.4
     },
     {
-      "rank": 29,
-      "id": "hifld-sub-310700",
-      "name": "Tap310700",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.81894,
-      "lon": -95.15409,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 60,
-      "dispatchableGen25KmMw": 18728.3,
-      "renewableGen25KmMw": 259.7,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5680,
-      "lflHostingScore": 7262.3,
-      "gfmBessSitingScore": 484.9
-    },
-    {
-      "rank": 30,
+      "rank": 24,
       "id": "hifld-sub-308059",
       "name": "Tap308059",
       "category": "substation",
@@ -805,7 +659,7 @@
       "gfmBessSitingScore": 624.9
     },
     {
-      "rank": 31,
+      "rank": 25,
       "id": "hifld-sub-302558",
       "name": "Tap302558",
       "category": "substation",
@@ -830,53 +684,7 @@
       "gfmBessSitingScore": 554.1
     },
     {
-      "rank": 32,
-      "id": "hifld-sub-301817",
-      "name": "Randall County",
-      "category": "substation",
-      "ercotZone": "NON_ERCOT_SPP",
-      "county": "Randall",
-      "voltageKv": 230,
-      "lat": 35.14869,
-      "lon": -101.77635,
-      "connectedCorridorCount": 6,
-      "connectedCorridorMva": 1200,
-      "nearbyGenCount25Km": 6,
-      "dispatchableGen25KmMw": 17702,
-      "renewableGen25KmMw": 3.5,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 0,
-      "activeZoneConstraints": [],
-      "estimatedHostingHeadroomMw": 5611,
-      "lflHostingScore": 7207.2,
-      "gfmBessSitingScore": 401.2
-    },
-    {
-      "rank": 33,
-      "id": "hifld-sub-303805",
-      "name": "Rolling Hills",
-      "category": "substation",
-      "ercotZone": "NON_ERCOT_SPP",
-      "county": "Potter",
-      "voltageKv": 230,
-      "lat": 35.29565,
-      "lon": -101.84115,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 1100,
-      "nearbyGenCount25Km": 6,
-      "dispatchableGen25KmMw": 17702,
-      "renewableGen25KmMw": 167.8,
-      "existingAiLflCount25Km": 0,
-      "existingAiLfl25KmMw": 0,
-      "gtcPenaltyMw": 0,
-      "activeZoneConstraints": [],
-      "estimatedHostingHeadroomMw": 5606,
-      "lflHostingScore": 7187.2,
-      "gfmBessSitingScore": 433.7
-    },
-    {
-      "rank": 34,
+      "rank": 26,
       "id": "hifld-sub-302522",
       "name": "Tap302522",
       "category": "substation",
@@ -901,7 +709,7 @@
       "gfmBessSitingScore": 554.9
     },
     {
-      "rank": 35,
+      "rank": 27,
       "id": "hifld-sub-307891",
       "name": "Tap307891",
       "category": "substation",
@@ -926,7 +734,7 @@
       "gfmBessSitingScore": 554.9
     },
     {
-      "rank": 36,
+      "rank": 28,
       "id": "hifld-sub-305911",
       "name": "Deer Park 138 kV Substation (HIFLD #305911)",
       "category": "substation",
@@ -951,7 +759,7 @@
       "gfmBessSitingScore": 325.5
     },
     {
-      "rank": 37,
+      "rank": 29,
       "id": "hifld-sub-302429",
       "name": "Tap302429",
       "category": "substation",
@@ -976,7 +784,32 @@
       "gfmBessSitingScore": 531.4
     },
     {
-      "rank": 38,
+      "rank": 30,
+      "id": "hifld-sub-301817",
+      "name": "Randall County",
+      "category": "substation",
+      "ercotZone": "NON_ERCOT_SPP",
+      "county": "Randall",
+      "voltageKv": 230,
+      "lat": 35.14869,
+      "lon": -101.77635,
+      "connectedCorridorCount": 6,
+      "connectedCorridorMva": 1200,
+      "nearbyGenCount25Km": 6,
+      "dispatchableGen25KmMw": 17702,
+      "renewableGen25KmMw": 3.5,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 50,
+      "activeZoneConstraints": [
+        "con-non-ercot-4iou-seam-jurisdiction"
+      ],
+      "estimatedHostingHeadroomMw": 5561,
+      "lflHostingScore": 7157.2,
+      "gfmBessSitingScore": 471.2
+    },
+    {
+      "rank": 31,
       "id": "hifld-sub-305352",
       "name": "Tap305352",
       "category": "substation",
@@ -1001,7 +834,7 @@
       "gfmBessSitingScore": 554.9
     },
     {
-      "rank": 39,
+      "rank": 32,
       "id": "hifld-sub-305301",
       "name": "Tap305301",
       "category": "substation",
@@ -1026,7 +859,32 @@
       "gfmBessSitingScore": 465.5
     },
     {
-      "rank": 40,
+      "rank": 33,
+      "id": "hifld-sub-303805",
+      "name": "Rolling Hills",
+      "category": "substation",
+      "ercotZone": "NON_ERCOT_SPP",
+      "county": "Potter",
+      "voltageKv": 230,
+      "lat": 35.29565,
+      "lon": -101.84115,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 1100,
+      "nearbyGenCount25Km": 6,
+      "dispatchableGen25KmMw": 17702,
+      "renewableGen25KmMw": 167.8,
+      "existingAiLflCount25Km": 0,
+      "existingAiLfl25KmMw": 0,
+      "gtcPenaltyMw": 50,
+      "activeZoneConstraints": [
+        "con-non-ercot-4iou-seam-jurisdiction"
+      ],
+      "estimatedHostingHeadroomMw": 5556,
+      "lflHostingScore": 7137.2,
+      "gfmBessSitingScore": 503.7
+    },
+    {
+      "rank": 34,
       "id": "hifld-sub-308642",
       "name": "Deer Park 138 kV Substation (HIFLD #308642)",
       "category": "substation",
@@ -1051,7 +909,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 41,
+      "rank": 35,
       "id": "hifld-sub-307576",
       "name": "Bayside Terrace 138 kV Substation (HIFLD #307576)",
       "category": "substation",
@@ -1076,7 +934,7 @@
       "gfmBessSitingScore": 604.8
     },
     {
-      "rank": 42,
+      "rank": 36,
       "id": "hifld-sub-306415",
       "name": "Sheldon Mills",
       "category": "substation",
@@ -1101,7 +959,7 @@
       "gfmBessSitingScore": 484.1
     },
     {
-      "rank": 43,
+      "rank": 37,
       "id": "hifld-sub-308910",
       "name": "Magnolia Gardens 138 kV Substation (HIFLD #308910)",
       "category": "substation",
@@ -1126,7 +984,7 @@
       "gfmBessSitingScore": 484.1
     },
     {
-      "rank": 44,
+      "rank": 38,
       "id": "hifld-sub-304134",
       "name": "Channelview 138 kV Substation (HIFLD #304134)",
       "category": "substation",
@@ -1151,7 +1009,7 @@
       "gfmBessSitingScore": 531.4
     },
     {
-      "rank": 45,
+      "rank": 39,
       "id": "hifld-sub-302468",
       "name": "Tap302468",
       "category": "substation",
@@ -1176,7 +1034,7 @@
       "gfmBessSitingScore": 531.4
     },
     {
-      "rank": 46,
+      "rank": 40,
       "id": "hifld-sub-307841",
       "name": "Tap307841",
       "category": "substation",
@@ -1201,7 +1059,7 @@
       "gfmBessSitingScore": 531.4
     },
     {
-      "rank": 47,
+      "rank": 41,
       "id": "hifld-sub-305124",
       "name": "Tap305124",
       "category": "substation",
@@ -1226,32 +1084,7 @@
       "gfmBessSitingScore": 531.4
     },
     {
-      "rank": 48,
-      "id": "hifld-sub-300879",
-      "name": "South Channel",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.72135,
-      "lon": -95.16436,
-      "connectedCorridorCount": 9,
-      "connectedCorridorMva": 2520,
-      "nearbyGenCount25Km": 56,
-      "dispatchableGen25KmMw": 16757,
-      "renewableGen25KmMw": 4.3,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 275,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5424,
-      "lflHostingScore": 7101.3,
-      "gfmBessSitingScore": 885.5
-    },
-    {
-      "rank": 49,
+      "rank": 42,
       "id": "hifld-sub-302738",
       "name": "Tap302738",
       "category": "substation",
@@ -1276,7 +1109,7 @@
       "gfmBessSitingScore": 530.7
     },
     {
-      "rank": 50,
+      "rank": 43,
       "id": "hifld-sub-305440",
       "name": "Tap305440",
       "category": "substation",
@@ -1301,7 +1134,7 @@
       "gfmBessSitingScore": 530.7
     },
     {
-      "rank": 51,
+      "rank": 44,
       "id": "hifld-sub-308009",
       "name": "Tap308009",
       "category": "substation",
@@ -1326,7 +1159,7 @@
       "gfmBessSitingScore": 569.2
     },
     {
-      "rank": 52,
+      "rank": 45,
       "id": "hifld-sub-304795",
       "name": "Sotex5",
       "category": "substation",
@@ -1351,7 +1184,7 @@
       "gfmBessSitingScore": 3695
     },
     {
-      "rank": 53,
+      "rank": 46,
       "id": "osm-sub-w53151967",
       "name": "Channelview Cogen Substation",
       "category": "substation",
@@ -1376,7 +1209,7 @@
       "gfmBessSitingScore": 544.1
     },
     {
-      "rank": 54,
+      "rank": 47,
       "id": "hifld-sub-305819",
       "name": "W.A. Parish (138kv)",
       "category": "substation",
@@ -1401,7 +1234,7 @@
       "gfmBessSitingScore": 2361.9
     },
     {
-      "rank": 55,
+      "rank": 48,
       "id": "hifld-sub-300779",
       "name": "Taylor Lake Village 138 kV Substation (HIFLD #300779)",
       "category": "substation",
@@ -1426,7 +1259,7 @@
       "gfmBessSitingScore": 394.8
     },
     {
-      "rank": 56,
+      "rank": 49,
       "id": "hifld-sub-301663",
       "name": "La Porte 138 kV Substation (HIFLD #301663)",
       "category": "substation",
@@ -1451,7 +1284,7 @@
       "gfmBessSitingScore": 321.4
     },
     {
-      "rank": 57,
+      "rank": 50,
       "id": "hifld-sub-304351",
       "name": "La Porte 138 kV Substation (HIFLD #304351)",
       "category": "substation",
@@ -1476,7 +1309,7 @@
       "gfmBessSitingScore": 321.4
     },
     {
-      "rank": 58,
+      "rank": 51,
       "id": "hifld-sub-300678",
       "name": "Lyondell",
       "category": "substation",
@@ -1501,7 +1334,7 @@
       "gfmBessSitingScore": 484.9
     },
     {
-      "rank": 59,
+      "rank": 52,
       "id": "hifld-sub-305173",
       "name": "Tap305173",
       "category": "substation",
@@ -1526,7 +1359,7 @@
       "gfmBessSitingScore": 631
     },
     {
-      "rank": 60,
+      "rank": 53,
       "id": "osm-sub-w585622269",
       "name": "Alkane Substation",
       "category": "substation",
@@ -1551,7 +1384,7 @@
       "gfmBessSitingScore": 254.8
     },
     {
-      "rank": 61,
+      "rank": 54,
       "id": "hifld-sub-310706",
       "name": "Tap310706",
       "category": "substation",
@@ -1576,7 +1409,7 @@
       "gfmBessSitingScore": 592.5
     },
     {
-      "rank": 62,
+      "rank": 55,
       "id": "hifld-sub-308882",
       "name": "Highlands",
       "category": "substation",
@@ -1601,7 +1434,7 @@
       "gfmBessSitingScore": 561.8
     },
     {
-      "rank": 63,
+      "rank": 56,
       "id": "osm-sub-w336718767",
       "name": "Underwood Substation",
       "category": "substation",
@@ -1626,7 +1459,7 @@
       "gfmBessSitingScore": 255.5
     },
     {
-      "rank": 64,
+      "rank": 57,
       "id": "hifld-sub-303629",
       "name": "Deer Park 138 kV Substation (HIFLD #303629)",
       "category": "substation",
@@ -1651,7 +1484,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 65,
+      "rank": 58,
       "id": "hifld-sub-301275",
       "name": "Deer Park 138 kV Substation (HIFLD #301275)",
       "category": "substation",
@@ -1676,7 +1509,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 66,
+      "rank": 59,
       "id": "hifld-sub-304245",
       "name": "Deer Park 138 kV Substation (HIFLD #304245)",
       "category": "substation",
@@ -1701,7 +1534,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 67,
+      "rank": 60,
       "id": "hifld-sub-308368",
       "name": "Deer Park 138 kV Substation (HIFLD #308368)",
       "category": "substation",
@@ -1726,7 +1559,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 68,
+      "rank": 61,
       "id": "hifld-sub-309130",
       "name": "Lynchburg 138 kV Substation (HIFLD #309130)",
       "category": "substation",
@@ -1751,7 +1584,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 69,
+      "rank": 62,
       "id": "hifld-sub-307391",
       "name": "Deer Park",
       "category": "substation",
@@ -1776,7 +1609,7 @@
       "gfmBessSitingScore": 395.5
     },
     {
-      "rank": 70,
+      "rank": 63,
       "id": "hifld-sub-300476",
       "name": "Psarco",
       "category": "substation",
@@ -1801,7 +1634,7 @@
       "gfmBessSitingScore": 484.9
     },
     {
-      "rank": 71,
+      "rank": 64,
       "id": "hifld-sub-300453",
       "name": "Deer Park 138 kV Substation (HIFLD #300453)",
       "category": "substation",
@@ -1826,82 +1659,7 @@
       "gfmBessSitingScore": 395.5
     },
     {
-      "rank": 72,
-      "id": "hifld-sub-300094",
-      "name": "Houston 138 kV Substation (HIFLD #300094)",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.75256,
-      "lon": -95.12999,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 61,
-      "dispatchableGen25KmMw": 18676.9,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5490,
-      "lflHostingScore": 7012.7,
-      "gfmBessSitingScore": 461.4
-    },
-    {
-      "rank": 73,
-      "id": "hifld-sub-300572",
-      "name": "Channelview 138 kV Substation (HIFLD #300572)",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.75073,
-      "lon": -95.12619,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 61,
-      "dispatchableGen25KmMw": 18676.9,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5490,
-      "lflHostingScore": 7012.7,
-      "gfmBessSitingScore": 461.4
-    },
-    {
-      "rank": 74,
-      "id": "hifld-sub-306403",
-      "name": "Channelview 138 kV Substation (HIFLD #306403)",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.75222,
-      "lon": -95.12894,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 61,
-      "dispatchableGen25KmMw": 18676.9,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5490,
-      "lflHostingScore": 7012.7,
-      "gfmBessSitingScore": 461.4
-    },
-    {
-      "rank": 75,
+      "rank": 65,
       "id": "hifld-sub-305626",
       "name": "Jacintoport",
       "category": "substation",
@@ -1926,32 +1684,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 76,
-      "id": "hifld-sub-308287",
-      "name": "Depot",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.75208,
-      "lon": -95.12685,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 60,
-      "dispatchableGen25KmMw": 18675.7,
-      "renewableGen25KmMw": 192.5,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5489,
-      "lflHostingScore": 7011.6,
-      "gfmBessSitingScore": 461.4
-    },
-    {
-      "rank": 77,
+      "rank": 66,
       "id": "hifld-sub-303767",
       "name": "Deer Park 138 kV Substation (HIFLD #303767)",
       "category": "substation",
@@ -1976,7 +1709,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 78,
+      "rank": 67,
       "id": "hifld-sub-306126",
       "name": "Deer Park 138 kV Substation (HIFLD #306126)",
       "category": "substation",
@@ -2001,7 +1734,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 79,
+      "rank": 68,
       "id": "hifld-sub-308333",
       "name": "Lynch",
       "category": "substation",
@@ -2026,7 +1759,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 80,
+      "rank": 69,
       "id": "hifld-sub-301540",
       "name": "Deer Park 138 kV Substation (HIFLD #301540)",
       "category": "substation",
@@ -2051,7 +1784,32 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 81,
+      "rank": 70,
+      "id": "hifld-sub-306809",
+      "name": "Channelview",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.77561,
+      "lon": -95.15093,
+      "connectedCorridorCount": 8,
+      "connectedCorridorMva": 2240,
+      "nearbyGenCount25Km": 62,
+      "dispatchableGen25KmMw": 18670,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 4,
+      "existingAiLfl25KmMw": 1520,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5390,
+      "lflHostingScore": 6991.6,
+      "gfmBessSitingScore": 881.4
+    },
+    {
+      "rank": 71,
       "id": "hifld-sub-303883",
       "name": "Coady 138 kV Substation (HIFLD #303883)",
       "category": "substation",
@@ -2076,7 +1834,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 82,
+      "rank": 72,
       "id": "hifld-sub-309243",
       "name": "Coady 138 kV Substation (HIFLD #309243)",
       "category": "substation",
@@ -2101,7 +1859,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 83,
+      "rank": 73,
       "id": "hifld-sub-310235",
       "name": "Coady 138 kV Substation (HIFLD #310235)",
       "category": "substation",
@@ -2126,7 +1884,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 84,
+      "rank": 74,
       "id": "hifld-sub-300597",
       "name": "Baytown 138 kV Substation (HIFLD #300597)",
       "category": "substation",
@@ -2151,7 +1909,7 @@
       "gfmBessSitingScore": 460.7
     },
     {
-      "rank": 85,
+      "rank": 75,
       "id": "hifld-sub-307526",
       "name": "Baytown 138 kV Substation (HIFLD #307526)",
       "category": "substation",
@@ -2176,7 +1934,7 @@
       "gfmBessSitingScore": 460.7
     },
     {
-      "rank": 86,
+      "rank": 76,
       "id": "hifld-sub-303243",
       "name": "Shell",
       "category": "substation",
@@ -2201,7 +1959,7 @@
       "gfmBessSitingScore": 395.5
     },
     {
-      "rank": 87,
+      "rank": 77,
       "id": "hifld-sub-301360",
       "name": "Coady 138 kV Substation (HIFLD #301360)",
       "category": "substation",
@@ -2226,57 +1984,7 @@
       "gfmBessSitingScore": 461.4
     },
     {
-      "rank": 88,
-      "id": "hifld-sub-300576",
-      "name": "Pasadena 138 kV Substation (HIFLD #300576)",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.72927,
-      "lon": -95.15026,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 59,
-      "dispatchableGen25KmMw": 18594.8,
-      "renewableGen25KmMw": 4.3,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5442,
-      "lflHostingScore": 6958.1,
-      "gfmBessSitingScore": 395.5
-    },
-    {
-      "rank": 89,
-      "id": "hifld-sub-309612",
-      "name": "Deer Park 138 kV Substation (HIFLD #309612)",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 138,
-      "lat": 29.72703,
-      "lon": -95.15424,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 560,
-      "nearbyGenCount25Km": 57,
-      "dispatchableGen25KmMw": 18570.9,
-      "renewableGen25KmMw": 4.3,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 370,
-      "gtcPenaltyMw": 110,
-      "activeZoneConstraints": [
-        "con-gtc-north-houston"
-      ],
-      "estimatedHostingHeadroomMw": 5435,
-      "lflHostingScore": 6949.2,
-      "gfmBessSitingScore": 395.5
-    },
-    {
-      "rank": 90,
+      "rank": 78,
       "id": "hifld-sub-303828",
       "name": "Deer Park 138 kV Substation (HIFLD #303828)",
       "category": "substation",
@@ -2301,7 +2009,7 @@
       "gfmBessSitingScore": 391.4
     },
     {
-      "rank": 91,
+      "rank": 79,
       "id": "hifld-sub-304846",
       "name": "Chambers",
       "category": "substation",
@@ -2326,7 +2034,7 @@
       "gfmBessSitingScore": 1497.6
     },
     {
-      "rank": 92,
+      "rank": 80,
       "id": "hifld-sub-301349",
       "name": "Deer Park 138 kV Substation (HIFLD #301349)",
       "category": "substation",
@@ -2351,7 +2059,7 @@
       "gfmBessSitingScore": 325.5
     },
     {
-      "rank": 93,
+      "rank": 81,
       "id": "hifld-sub-307620",
       "name": "Deer Park 138 kV Substation (HIFLD #307620)",
       "category": "substation",
@@ -2376,7 +2084,7 @@
       "gfmBessSitingScore": 391.4
     },
     {
-      "rank": 94,
+      "rank": 82,
       "id": "hifld-sub-308099",
       "name": "Tap308099",
       "category": "substation",
@@ -2401,7 +2109,7 @@
       "gfmBessSitingScore": 391.4
     },
     {
-      "rank": 95,
+      "rank": 83,
       "id": "hifld-sub-310803",
       "name": "Tap310803",
       "category": "substation",
@@ -2426,7 +2134,7 @@
       "gfmBessSitingScore": 391.4
     },
     {
-      "rank": 96,
+      "rank": 84,
       "id": "hifld-sub-310865",
       "name": "Tap310865",
       "category": "substation",
@@ -2451,7 +2159,7 @@
       "gfmBessSitingScore": 391.4
     },
     {
-      "rank": 97,
+      "rank": 85,
       "id": "osm-sub-w45181498",
       "name": "Lomax Substation",
       "category": "substation",
@@ -2476,7 +2184,7 @@
       "gfmBessSitingScore": 254.8
     },
     {
-      "rank": 98,
+      "rank": 86,
       "id": "osm-sub-w336837163",
       "name": "LY",
       "category": "substation",
@@ -2501,7 +2209,7 @@
       "gfmBessSitingScore": 344.9
     },
     {
-      "rank": 99,
+      "rank": 87,
       "id": "osm-sub-w338552674",
       "name": "Highlands Substation",
       "category": "substation",
@@ -2526,7 +2234,7 @@
       "gfmBessSitingScore": 421.8
     },
     {
-      "rank": 100,
+      "rank": 88,
       "id": "osm-sub-w336632837",
       "name": "Deer Park Substation",
       "category": "substation",
@@ -2549,11 +2257,341 @@
       "estimatedHostingHeadroomMw": 5369,
       "lflHostingScore": 6818.8,
       "gfmBessSitingScore": 255.5
+    },
+    {
+      "rank": 89,
+      "id": "osm-sub-w338555281",
+      "name": "PSArco Substation",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.81327,
+      "lon": -95.1211,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 58,
+      "dispatchableGen25KmMw": 18717.1,
+      "renewableGen25KmMw": 259.7,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5370,
+      "lflHostingScore": 6811.9,
+      "gfmBessSitingScore": 344.9
+    },
+    {
+      "rank": 90,
+      "id": "hifld-sub-308362",
+      "name": "Bayside Terrace 138 kV Substation (HIFLD #308362)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.64325,
+      "lon": -95.04044,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 560,
+      "nearbyGenCount25Km": 52,
+      "dispatchableGen25KmMw": 18191,
+      "renewableGen25KmMw": 2.4,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5321,
+      "lflHostingScore": 6804.8,
+      "gfmBessSitingScore": 394.8
+    },
+    {
+      "rank": 91,
+      "id": "hifld-sub-302002",
+      "name": "Bayside Terrace 138 kV Substation (HIFLD #302002)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.62646,
+      "lon": -95.03885,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 560,
+      "nearbyGenCount25Km": 51,
+      "dispatchableGen25KmMw": 18189.8,
+      "renewableGen25KmMw": 2.4,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5321,
+      "lflHostingScore": 6804.7,
+      "gfmBessSitingScore": 394.8
+    },
+    {
+      "rank": 92,
+      "id": "hifld-sub-303466",
+      "name": "Bayside Terrace 138 kV Substation (HIFLD #303466)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.62874,
+      "lon": -95.04505,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 560,
+      "nearbyGenCount25Km": 51,
+      "dispatchableGen25KmMw": 18189.8,
+      "renewableGen25KmMw": 2.4,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5321,
+      "lflHostingScore": 6804.7,
+      "gfmBessSitingScore": 394.8
+    },
+    {
+      "rank": 93,
+      "id": "hifld-sub-301086",
+      "name": "Bayside Terrace 138 kV Substation (HIFLD #301086)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.62831,
+      "lon": -95.06482,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 560,
+      "nearbyGenCount25Km": 49,
+      "dispatchableGen25KmMw": 18165.9,
+      "renewableGen25KmMw": 2.4,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5314,
+      "lflHostingScore": 6795.8,
+      "gfmBessSitingScore": 394.8
+    },
+    {
+      "rank": 94,
+      "id": "osm-sub-w340137572",
+      "name": "Jacintoport Substation",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.75181,
+      "lon": -95.1252,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 60,
+      "dispatchableGen25KmMw": 18675.7,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5349,
+      "lflHostingScore": 6787.6,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 95,
+      "id": "hifld-sub-302905",
+      "name": "Deer Park 138 kV Substation (HIFLD #302905)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.73337,
+      "lon": -95.0979,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 57,
+      "dispatchableGen25KmMw": 18654.6,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5343,
+      "lflHostingScore": 6779.9,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 96,
+      "id": "osm-sub-w41330517",
+      "name": "Lynch Substation",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.76758,
+      "lon": -95.07247,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 54,
+      "dispatchableGen25KmMw": 18650.9,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5342,
+      "lflHostingScore": 6778.6,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 97,
+      "id": "osm-sub-w41247852",
+      "name": "S.R. Bertron Plant",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.72509,
+      "lon": -95.06029,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 55,
+      "dispatchableGen25KmMw": 18623.3,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5334,
+      "lflHostingScore": 6768.4,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 98,
+      "id": "hifld-sub-306343",
+      "name": "Coady 138 kV Substation (HIFLD #306343)",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.7423,
+      "lon": -95.01999,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 52,
+      "dispatchableGen25KmMw": 18619.7,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5333,
+      "lflHostingScore": 6767.1,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 99,
+      "id": "osm-sub-w336780053",
+      "name": "Exxon Substation",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.7497,
+      "lon": -95.01953,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 51,
+      "dispatchableGen25KmMw": 18618.5,
+      "renewableGen25KmMw": 192.5,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5332,
+      "lflHostingScore": 6766,
+      "gfmBessSitingScore": 321.4
+    },
+    {
+      "rank": 100,
+      "id": "osm-sub-w41017483",
+      "name": "Baytown Substation",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Harris",
+      "voltageKv": 138,
+      "lat": 29.73338,
+      "lon": -95.00487,
+      "connectedCorridorCount": 0,
+      "connectedCorridorMva": 0,
+      "nearbyGenCount25Km": 49,
+      "dispatchableGen25KmMw": 18611,
+      "renewableGen25KmMw": 190.6,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 370,
+      "gtcPenaltyMw": 110,
+      "activeZoneConstraints": [
+        "con-gtc-north-houston"
+      ],
+      "estimatedHostingHeadroomMw": 5330,
+      "lflHostingScore": 6763.4,
+      "gfmBessSitingScore": 320.7
     }
   ],
   "top30GfmBessSitingHubs": [
     {
       "rank": 1,
+      "id": "tx-sub-odessa",
+      "name": "Odessa EHV 345/138 kV Switching Station",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "voltageKv": 345,
+      "lat": 31.8358,
+      "lon": -102.3822,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 4500,
+      "nearbyGenCount25Km": 16,
+      "dispatchableGen25KmMw": 1762.1,
+      "renewableGen25KmMw": 979.8,
+      "existingAiLflCount25Km": 3,
+      "existingAiLfl25KmMw": 2885,
+      "gtcPenaltyMw": 3425,
+      "activeZoneConstraints": [
+        "con-gtc-west-export",
+        "con-gtc-mccamey",
+        "con-ibr-odessa-ridethrough",
+        "con-gis-queue-465gw",
+        "con-ags-esr-nogrr272",
+        "con-ercot-west-lmp-bifurcation"
+      ],
+      "estimatedHostingHeadroomMw": 0,
+      "lflHostingScore": 383.2,
+      "gfmBessSitingScore": 6562.9
+    },
+    {
+      "rank": 2,
       "id": "hifld-sub-310354",
       "name": "Tonkawa",
       "category": "substation",
@@ -2581,36 +2619,6 @@
       "estimatedHostingHeadroomMw": 1798,
       "lflHostingScore": 3613.2,
       "gfmBessSitingScore": 6453.2
-    },
-    {
-      "rank": 2,
-      "id": "tx-sub-odessa",
-      "name": "Odessa EHV 345/138 kV Switching Station",
-      "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Ector",
-      "voltageKv": 345,
-      "lat": 31.8358,
-      "lon": -102.3822,
-      "connectedCorridorCount": 2,
-      "connectedCorridorMva": 4500,
-      "nearbyGenCount25Km": 16,
-      "dispatchableGen25KmMw": 1762.1,
-      "renewableGen25KmMw": 979.8,
-      "existingAiLflCount25Km": 3,
-      "existingAiLfl25KmMw": 2885,
-      "gtcPenaltyMw": 3288,
-      "activeZoneConstraints": [
-        "con-gtc-west-export",
-        "con-gtc-mccamey",
-        "con-ibr-odessa-ridethrough",
-        "con-gis-queue-465gw",
-        "con-ags-esr-nogrr272",
-        "con-ercot-west-lmp-bifurcation"
-      ],
-      "estimatedHostingHeadroomMw": 0,
-      "lflHostingScore": 383.2,
-      "gfmBessSitingScore": 6371.1
     },
     {
       "rank": 3,
@@ -3064,6 +3072,33 @@
     },
     {
       "rank": 18,
+      "id": "hifld-sub-306302",
+      "name": "Venus",
+      "category": "substation",
+      "ercotZone": "NORTH",
+      "county": "Ellis",
+      "voltageKv": 345,
+      "lat": 32.44395,
+      "lon": -97.07278,
+      "connectedCorridorCount": 16,
+      "connectedCorridorMva": 16440,
+      "nearbyGenCount25Km": 10,
+      "dispatchableGen25KmMw": 3548.8,
+      "renewableGen25KmMw": 160,
+      "existingAiLflCount25Km": 2,
+      "existingAiLfl25KmMw": 2285,
+      "gtcPenaltyMw": 330,
+      "activeZoneConstraints": [
+        "con-lfl-ramp",
+        "con-tx-hvdc-vft-async-independence",
+        "con-sb6-58481-sub75mw-rfi-2026"
+      ],
+      "estimatedHostingHeadroomMw": 4086,
+      "lflHostingScore": 6493.2,
+      "gfmBessSitingScore": 4818
+    },
+    {
+      "rank": 19,
       "id": "hifld-sub-301401",
       "name": "Abilene Mulberry Creek",
       "category": "substation",
@@ -3093,7 +3128,7 @@
       "gfmBessSitingScore": 4760
     },
     {
-      "rank": 19,
+      "rank": 20,
       "id": "hifld-sub-309862",
       "name": "Bakersfield",
       "category": "substation",
@@ -3123,7 +3158,7 @@
       "gfmBessSitingScore": 4759.5
     },
     {
-      "rank": 20,
+      "rank": 21,
       "id": "hifld-sub-304597",
       "name": "Parish",
       "category": "substation",
@@ -3148,7 +3183,7 @@
       "gfmBessSitingScore": 4731.9
     },
     {
-      "rank": 21,
+      "rank": 22,
       "id": "hifld-sub-308253",
       "name": "Forsan 345 kV Substation (HIFLD #308253)",
       "category": "substation",
@@ -3178,7 +3213,7 @@
       "gfmBessSitingScore": 4692.5
     },
     {
-      "rank": 22,
+      "rank": 23,
       "id": "tx-sub-solstice",
       "name": "AEP Texas Solstice 765/345/138 kV Permian Hub",
       "category": "substation",
@@ -3206,32 +3241,6 @@
       "estimatedHostingHeadroomMw": 0,
       "lflHostingScore": 585.1,
       "gfmBessSitingScore": 4686.4
-    },
-    {
-      "rank": 23,
-      "id": "hifld-sub-306302",
-      "name": "Venus",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Ellis",
-      "voltageKv": 345,
-      "lat": 32.44395,
-      "lon": -97.07278,
-      "connectedCorridorCount": 16,
-      "connectedCorridorMva": 16440,
-      "nearbyGenCount25Km": 10,
-      "dispatchableGen25KmMw": 3548.8,
-      "renewableGen25KmMw": 160,
-      "existingAiLflCount25Km": 2,
-      "existingAiLfl25KmMw": 2285,
-      "gtcPenaltyMw": 220,
-      "activeZoneConstraints": [
-        "con-lfl-ramp",
-        "con-tx-hvdc-vft-async-independence"
-      ],
-      "estimatedHostingHeadroomMw": 4196,
-      "lflHostingScore": 6603.2,
-      "gfmBessSitingScore": 4664
     },
     {
       "rank": 24,
@@ -3536,14 +3545,14 @@
         "nearbyGenCount25Km": 49,
         "dispatchableGen25KmMw": 10880.6,
         "renewableGen25KmMw": 1.9,
-        "existingAiLflCount25Km": 0,
-        "existingAiLfl25KmMw": 0,
+        "existingAiLflCount25Km": 1,
+        "existingAiLfl25KmMw": 1150,
         "gtcPenaltyMw": 110,
         "activeZoneConstraints": [
           "con-gtc-north-houston"
         ],
-        "estimatedHostingHeadroomMw": 6184,
-        "lflHostingScore": 8722.4,
+        "estimatedHostingHeadroomMw": 5667,
+        "lflHostingScore": 8032.9,
         "gfmBessSitingScore": 3234.7
       },
       {
@@ -3561,14 +3570,14 @@
         "nearbyGenCount25Km": 57,
         "dispatchableGen25KmMw": 18609.8,
         "renewableGen25KmMw": 4.3,
-        "existingAiLflCount25Km": 3,
-        "existingAiLfl25KmMw": 370,
+        "existingAiLflCount25Km": 4,
+        "existingAiLfl25KmMw": 1520,
         "gtcPenaltyMw": 110,
         "activeZoneConstraints": [
           "con-gtc-north-houston"
         ],
-        "estimatedHostingHeadroomMw": 6597,
-        "lflHostingScore": 8654.3,
+        "estimatedHostingHeadroomMw": 6079,
+        "lflHostingScore": 7963.8,
         "gfmBessSitingScore": 1495.5
       }
     ],
@@ -3707,11 +3716,13 @@
         "renewableGen25KmMw": 170.6,
         "existingAiLflCount25Km": 1,
         "existingAiLfl25KmMw": 185,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 6185,
-        "lflHostingScore": 8135.9,
-        "gfmBessSitingScore": 1097.2
+        "gtcPenaltyMw": 50,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 6135,
+        "lflHostingScore": 8085.9,
+        "gfmBessSitingScore": 1167.2
       },
       {
         "rank": 2,
@@ -3730,11 +3741,13 @@
         "renewableGen25KmMw": 170.6,
         "existingAiLflCount25Km": 1,
         "existingAiLfl25KmMw": 185,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 6035,
-        "lflHostingScore": 7895.9,
-        "gfmBessSitingScore": 947.2
+        "gtcPenaltyMw": 50,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 5985,
+        "lflHostingScore": 7845.9,
+        "gfmBessSitingScore": 1017.2
       },
       {
         "rank": 3,
@@ -3753,11 +3766,13 @@
         "renewableGen25KmMw": 3.5,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 5611,
-        "lflHostingScore": 7207.2,
-        "gfmBessSitingScore": 401.2
+        "gtcPenaltyMw": 50,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 5561,
+        "lflHostingScore": 7157.2,
+        "gfmBessSitingScore": 471.2
       },
       {
         "rank": 4,
@@ -3776,11 +3791,13 @@
         "renewableGen25KmMw": 167.8,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 5606,
-        "lflHostingScore": 7187.2,
-        "gfmBessSitingScore": 433.7
+        "gtcPenaltyMw": 50,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 5556,
+        "lflHostingScore": 7137.2,
+        "gfmBessSitingScore": 503.7
       },
       {
         "rank": 5,
@@ -3799,11 +3816,13 @@
         "renewableGen25KmMw": 167.8,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 5331,
-        "lflHostingScore": 6747.2,
-        "gfmBessSitingScore": 158.7
+        "gtcPenaltyMw": 50,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 5281,
+        "lflHostingScore": 6697.2,
+        "gfmBessSitingScore": 228.7
       }
     ],
     "NON_ERCOT_WECC": [
@@ -3870,11 +3889,13 @@
         "renewableGen25KmMw": 129.6,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 1500,
-        "gtcPenaltyMw": 0,
-        "activeZoneConstraints": [],
-        "estimatedHostingHeadroomMw": 946,
-        "lflHostingScore": 1249.1,
-        "gfmBessSitingScore": 845.4
+        "gtcPenaltyMw": 63,
+        "activeZoneConstraints": [
+          "con-non-ercot-4iou-seam-jurisdiction"
+        ],
+        "estimatedHostingHeadroomMw": 883,
+        "lflHostingScore": 1186.1,
+        "gfmBessSitingScore": 933.6
       },
       {
         "rank": 4,
@@ -3941,14 +3962,15 @@
         "renewableGen25KmMw": 180,
         "existingAiLflCount25Km": 1,
         "existingAiLfl25KmMw": 1200,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 330,
         "activeZoneConstraints": [
           "con-lfl-ramp",
-          "con-tx-hvdc-vft-async-independence"
+          "con-tx-hvdc-vft-async-independence",
+          "con-sb6-58481-sub75mw-rfi-2026"
         ],
-        "estimatedHostingHeadroomMw": 4592,
-        "lflHostingScore": 6666.9,
-        "gfmBessSitingScore": 3371
+        "estimatedHostingHeadroomMw": 4482,
+        "lflHostingScore": 6556.9,
+        "gfmBessSitingScore": 3525
       },
       {
         "rank": 2,
@@ -3967,14 +3989,15 @@
         "renewableGen25KmMw": 160,
         "existingAiLflCount25Km": 2,
         "existingAiLfl25KmMw": 2285,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 330,
         "activeZoneConstraints": [
           "con-lfl-ramp",
-          "con-tx-hvdc-vft-async-independence"
+          "con-tx-hvdc-vft-async-independence",
+          "con-sb6-58481-sub75mw-rfi-2026"
         ],
-        "estimatedHostingHeadroomMw": 4196,
-        "lflHostingScore": 6603.2,
-        "gfmBessSitingScore": 4664
+        "estimatedHostingHeadroomMw": 4086,
+        "lflHostingScore": 6493.2,
+        "gfmBessSitingScore": 4818
       },
       {
         "rank": 3,
@@ -3993,14 +4016,15 @@
         "renewableGen25KmMw": 521,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 330,
         "activeZoneConstraints": [
           "con-lfl-ramp",
-          "con-tx-hvdc-vft-async-independence"
+          "con-tx-hvdc-vft-async-independence",
+          "con-sb6-58481-sub75mw-rfi-2026"
         ],
-        "estimatedHostingHeadroomMw": 4224,
-        "lflHostingScore": 6465.6,
-        "gfmBessSitingScore": 4210.4
+        "estimatedHostingHeadroomMw": 4114,
+        "lflHostingScore": 6355.6,
+        "gfmBessSitingScore": 4364.4
       },
       {
         "rank": 4,
@@ -4019,14 +4043,15 @@
         "renewableGen25KmMw": 0,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 330,
         "activeZoneConstraints": [
           "con-lfl-ramp",
-          "con-tx-hvdc-vft-async-independence"
+          "con-tx-hvdc-vft-async-independence",
+          "con-sb6-58481-sub75mw-rfi-2026"
         ],
-        "estimatedHostingHeadroomMw": 4066,
-        "lflHostingScore": 6259,
-        "gfmBessSitingScore": 3958
+        "estimatedHostingHeadroomMw": 3956,
+        "lflHostingScore": 6149,
+        "gfmBessSitingScore": 4112
       },
       {
         "rank": 5,
@@ -4045,14 +4070,15 @@
         "renewableGen25KmMw": 0,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 330,
         "activeZoneConstraints": [
           "con-lfl-ramp",
-          "con-tx-hvdc-vft-async-independence"
+          "con-tx-hvdc-vft-async-independence",
+          "con-sb6-58481-sub75mw-rfi-2026"
         ],
-        "estimatedHostingHeadroomMw": 3472,
-        "lflHostingScore": 5536.6,
-        "gfmBessSitingScore": 4048
+        "estimatedHostingHeadroomMw": 3362,
+        "lflHostingScore": 5426.6,
+        "gfmBessSitingScore": 4202
       }
     ],
     "PANHANDLE": [
@@ -4210,14 +4236,15 @@
         "renewableGen25KmMw": 321.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 270,
         "activeZoneConstraints": [
           "con-gtc-valley",
-          "con-ercot-sso-pow-24hz-ajo"
+          "con-ercot-sso-pow-24hz-ajo",
+          "con-cfe-blt-286mw-presidential-2026"
         ],
-        "estimatedHostingHeadroomMw": 4127,
-        "lflHostingScore": 5756,
-        "gfmBessSitingScore": 2360.4
+        "estimatedHostingHeadroomMw": 4077,
+        "lflHostingScore": 5706,
+        "gfmBessSitingScore": 2430.4
       },
       {
         "rank": 2,
@@ -4236,14 +4263,15 @@
         "renewableGen25KmMw": 4.9,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 270,
         "activeZoneConstraints": [
           "con-gtc-valley",
-          "con-ercot-sso-pow-24hz-ajo"
+          "con-ercot-sso-pow-24hz-ajo",
+          "con-cfe-blt-286mw-presidential-2026"
         ],
-        "estimatedHostingHeadroomMw": 3791,
-        "lflHostingScore": 5633.9,
-        "gfmBessSitingScore": 3129.7
+        "estimatedHostingHeadroomMw": 3741,
+        "lflHostingScore": 5583.9,
+        "gfmBessSitingScore": 3199.7
       },
       {
         "rank": 3,
@@ -4262,14 +4290,15 @@
         "renewableGen25KmMw": 321.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 270,
         "activeZoneConstraints": [
           "con-gtc-valley",
-          "con-ercot-sso-pow-24hz-ajo"
+          "con-ercot-sso-pow-24hz-ajo",
+          "con-cfe-blt-286mw-presidential-2026"
         ],
-        "estimatedHostingHeadroomMw": 3486,
-        "lflHostingScore": 4837.4,
-        "gfmBessSitingScore": 1640.4
+        "estimatedHostingHeadroomMw": 3436,
+        "lflHostingScore": 4787.4,
+        "gfmBessSitingScore": 1710.4
       },
       {
         "rank": 4,
@@ -4288,14 +4317,15 @@
         "renewableGen25KmMw": 6.6,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 270,
         "activeZoneConstraints": [
           "con-gtc-valley",
-          "con-ercot-sso-pow-24hz-ajo"
+          "con-ercot-sso-pow-24hz-ajo",
+          "con-cfe-blt-286mw-presidential-2026"
         ],
-        "estimatedHostingHeadroomMw": 2922,
-        "lflHostingScore": 4392.9,
-        "gfmBessSitingScore": 2710.3
+        "estimatedHostingHeadroomMw": 2872,
+        "lflHostingScore": 4342.9,
+        "gfmBessSitingScore": 2780.3
       },
       {
         "rank": 5,
@@ -4314,14 +4344,15 @@
         "renewableGen25KmMw": 308.4,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 220,
+        "gtcPenaltyMw": 270,
         "activeZoneConstraints": [
           "con-gtc-valley",
-          "con-ercot-sso-pow-24hz-ajo"
+          "con-ercot-sso-pow-24hz-ajo",
+          "con-cfe-blt-286mw-presidential-2026"
         ],
-        "estimatedHostingHeadroomMw": 3285,
-        "lflHostingScore": 4366.4,
-        "gfmBessSitingScore": 1385.9
+        "estimatedHostingHeadroomMw": 3235,
+        "lflHostingScore": 4316.4,
+        "gfmBessSitingScore": 1455.9
       }
     ],
     "WEST": [

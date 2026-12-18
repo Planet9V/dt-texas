@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:23:42.519Z",
+  "generatedAt": "2026-12-18T08:34:53.882Z",
   "rawCorridorGraph": {
     "totalAssetNodes": 7961,
     "substationAndDcTieNodes": 6218,
@@ -691,12 +691,12 @@
     }
   ],
   "derAndLoadLinkage": {
-    "totalDerAndLoads": 106,
-    "linkedCount": 106,
+    "totalDerAndLoads": 107,
+    "linkedCount": 107,
     "unlinkedCount": 0,
     "invalidFkCount": 0,
     "linkCoveragePct": 100,
-    "totalLinkedMw": 64565
+    "totalLinkedMw": 65715
   },
   "residualGaps": {
     "unlinkedCorridors": [

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T08:23:44.246Z",
+  "generatedAt": "2026-12-18T08:34:55.315Z",
   "summary": {
     "totalGenerationAssets": 1734,
     "totalGenerationMw": 372535.05,
     "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 79,
+    "aiLflTargetsCount": 80,
     "medianDistTo345KvKm": 11.4,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 333,
-    "within15KmOfAiLflMw": 77146.7
+    "within15KmOfAiLflCount": 350,
+    "within15KmOfAiLflMw": 78802.6
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -1894,11 +1894,11 @@
         "distKm": 38.37
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 39.39
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 38.11
       },
       "ehvRemoteOver30Km": false
     },
@@ -1923,11 +1923,11 @@
         "distKm": 38.53
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 39.61
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.9
       },
       "ehvRemoteOver30Km": false
     },
@@ -2764,11 +2764,11 @@
         "distKm": 38.53
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 39.61
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.9
       },
       "ehvRemoteOver30Km": false
     },
@@ -3576,11 +3576,11 @@
         "distKm": 57.68
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 24.47
+        "demandMw": 1150,
+        "distKm": 15.09
       },
       "ehvRemoteOver30Km": false
     },
@@ -3605,11 +3605,11 @@
         "distKm": 57.68
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 24.47
+        "demandMw": 1150,
+        "distKm": 15.09
       },
       "ehvRemoteOver30Km": false
     },
@@ -3953,11 +3953,11 @@
         "distKm": 62.91
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 20.28
+        "demandMw": 1150,
+        "distKm": 20.26
       },
       "ehvRemoteOver30Km": false
     },
@@ -4504,11 +4504,11 @@
         "distKm": 39.78
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 39.32
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 38.36
       },
       "ehvRemoteOver30Km": false
     },
@@ -6476,11 +6476,11 @@
         "distKm": 39.24
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.58
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 13.11
       },
       "ehvRemoteOver30Km": false
     },
@@ -6505,11 +6505,11 @@
         "distKm": 39.29
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 40.16
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.48
       },
       "ehvRemoteOver30Km": false
     },
@@ -6998,11 +6998,11 @@
         "distKm": 58.51
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 30.7
+        "demandMw": 1150,
+        "distKm": 17.96
       },
       "ehvRemoteOver30Km": false
     },
@@ -7230,11 +7230,11 @@
         "distKm": 58.66
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 30.52
+        "demandMw": 1150,
+        "distKm": 18.04
       },
       "ehvRemoteOver30Km": false
     },
@@ -7288,11 +7288,11 @@
         "distKm": 58.51
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 30.7
+        "demandMw": 1150,
+        "distKm": 17.95
       },
       "ehvRemoteOver30Km": false
     },
@@ -7752,11 +7752,11 @@
         "distKm": 62.18
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 34.3
+        "demandMw": 1150,
+        "distKm": 33.71
       },
       "ehvRemoteOver30Km": false
     },
@@ -7984,11 +7984,11 @@
         "distKm": 39.36
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.68
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 13.05
       },
       "ehvRemoteOver30Km": false
     },
@@ -8100,11 +8100,11 @@
         "distKm": 39.28
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 40.16
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.48
       },
       "ehvRemoteOver30Km": false
     },
@@ -9869,11 +9869,11 @@
         "distKm": 61.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 34.23
+        "demandMw": 1150,
+        "distKm": 33.29
       },
       "ehvRemoteOver30Km": false
     },
@@ -11928,11 +11928,11 @@
         "distKm": 39.17
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.45
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 12.92
       },
       "ehvRemoteOver30Km": false
     },
@@ -15959,11 +15959,11 @@
         "distKm": 39.27
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.55
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 12.92
       },
       "ehvRemoteOver30Km": false
     },
@@ -19439,11 +19439,11 @@
         "distKm": 38.82
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 39.99
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.19
       },
       "ehvRemoteOver30Km": false
     },
@@ -26196,11 +26196,11 @@
         "distKm": 39.16
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 40.28
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.23
       },
       "ehvRemoteOver30Km": false
     },
@@ -26225,11 +26225,11 @@
         "distKm": 39.07
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 40.21
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 37.25
       },
       "ehvRemoteOver30Km": false
     },
@@ -32228,11 +32228,11 @@
         "distKm": 39.37
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.69
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 13.05
       },
       "ehvRemoteOver30Km": false
     },
@@ -32663,11 +32663,11 @@
         "distKm": 42.14
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 32.02
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 5.12
       },
       "ehvRemoteOver30Km": false
     },
@@ -33330,11 +33330,11 @@
         "distKm": 39.12
       },
       "nearestAiLfl": {
-        "id": "load-ind-aws-eagle-boling-wharton",
-        "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-        "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 38.81
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 38.74
       },
       "ehvRemoteOver30Km": false
     },
@@ -37158,11 +37158,11 @@
         "distKm": 55.86
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 25.53
+        "demandMw": 1150,
+        "distKm": 13.71
       },
       "ehvRemoteOver30Km": false
     },
@@ -37593,11 +37593,11 @@
         "distKm": 62.43
       },
       "nearestAiLfl": {
-        "id": "load-ind-mossbluff-truhub-caverns",
-        "name": "Moss Bluff Salt Dome Gas Storage Complex (NeuVentus TRU Hub 28 Bcf + Enbridge)",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 95,
-        "distKm": 31.87
+        "demandMw": 1150,
+        "distKm": 27.29
       },
       "ehvRemoteOver30Km": false
     },
@@ -38318,11 +38318,11 @@
         "distKm": 61
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 22.67
+        "demandMw": 1150,
+        "distKm": 18.36
       },
       "ehvRemoteOver30Km": false
     },
@@ -40667,11 +40667,11 @@
         "distKm": 42.91
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 30.8
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 3.25
       },
       "ehvRemoteOver30Km": false
     },
@@ -41247,11 +41247,11 @@
         "distKm": 42.24
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 26.25
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 24.45
       },
       "ehvRemoteOver30Km": false
     },
@@ -41276,11 +41276,11 @@
         "distKm": 45.88
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 32.07
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 10.48
       },
       "ehvRemoteOver30Km": false
     },
@@ -41305,11 +41305,11 @@
         "distKm": 39.82
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 34.91
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 21.2
       },
       "ehvRemoteOver30Km": false
     },
@@ -43799,11 +43799,11 @@
         "distKm": 41.03
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 25.61
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 18.37
       },
       "ehvRemoteOver30Km": false
     },
@@ -43828,11 +43828,11 @@
         "distKm": 41.77
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 25.77
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 24.49
       },
       "ehvRemoteOver30Km": false
     },
@@ -44640,11 +44640,11 @@
         "distKm": 39.03
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 24.42
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 13.91
       },
       "ehvRemoteOver30Km": false
     },
@@ -45104,11 +45104,11 @@
         "distKm": 45.42
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 42.07
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 28.16
       },
       "ehvRemoteOver30Km": false
     },
@@ -45220,11 +45220,11 @@
         "distKm": 49.08
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 34.66
+        "demandMw": 1150,
+        "distKm": 17.01
       },
       "ehvRemoteOver30Km": false
     },
@@ -45597,11 +45597,11 @@
         "distKm": 53.97
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 27.87
+        "demandMw": 1150,
+        "distKm": 11.45
       },
       "ehvRemoteOver30Km": false
     },
@@ -45742,11 +45742,11 @@
         "distKm": 42.04
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 31.4
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 3.16
       },
       "ehvRemoteOver30Km": false
     },
@@ -47772,11 +47772,11 @@
         "distKm": 55.88
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 32.77
+        "demandMw": 1150,
+        "distKm": 15.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -47888,11 +47888,11 @@
         "distKm": 48.9
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 37.5
+        "demandMw": 1150,
+        "distKm": 20.95
       },
       "ehvRemoteOver30Km": false
     },
@@ -48439,11 +48439,11 @@
         "distKm": 49.63
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 36.83
+        "demandMw": 1150,
+        "distKm": 21.16
       },
       "ehvRemoteOver30Km": false
     },
@@ -49280,11 +49280,11 @@
         "distKm": 57.32
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 27.1
+        "demandMw": 1150,
+        "distKm": 21.73
       },
       "ehvRemoteOver30Km": false
     },
@@ -49628,11 +49628,11 @@
         "distKm": 31.35
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 16.89
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 16.82
       },
       "ehvRemoteOver30Km": false
     },
@@ -49715,11 +49715,11 @@
         "distKm": 60.16
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 21.37
+        "demandMw": 1150,
+        "distKm": 17.88
       },
       "ehvRemoteOver30Km": false
     },
@@ -50005,11 +50005,11 @@
         "distKm": 28.02
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 21.72
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 18.7
       },
       "ehvRemoteOver30Km": false
     },
@@ -50121,11 +50121,11 @@
         "distKm": 59.26
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 22.23
+        "demandMw": 1150,
+        "distKm": 19.31
       },
       "ehvRemoteOver30Km": false
     },
@@ -50179,11 +50179,11 @@
         "distKm": 63.65
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 26.02
+        "demandMw": 1150,
+        "distKm": 22.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -50237,11 +50237,11 @@
         "distKm": 35.34
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 25.28
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 8.26
       },
       "ehvRemoteOver30Km": false
     },
@@ -50382,11 +50382,11 @@
         "distKm": 57.62
       },
       "nearestAiLfl": {
-        "id": "load-ind-mossbluff-truhub-caverns",
-        "name": "Moss Bluff Salt Dome Gas Storage Complex (NeuVentus TRU Hub 28 Bcf + Enbridge)",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 95,
-        "distKm": 36.58
+        "demandMw": 1150,
+        "distKm": 24.52
       },
       "ehvRemoteOver30Km": false
     },
@@ -50469,11 +50469,11 @@
         "distKm": 43.42
       },
       "nearestAiLfl": {
-        "id": "load-dc-centerpoint-houston-12gw",
-        "name": "CenterPoint Houston 12.2 GW Firm New Load Pipeline (8 GW Data Centers by 2029)",
-        "loadType": "ai_datacenter",
-        "demandMw": 3500,
-        "distKm": 29.81
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 9.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -50817,11 +50817,11 @@
         "distKm": 49.97
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 31.5
+        "demandMw": 1150,
+        "distKm": 7.76
       },
       "ehvRemoteOver30Km": false
     },
@@ -51049,11 +51049,11 @@
         "distKm": 59.12
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 23.47
+        "demandMw": 1150,
+        "distKm": 20.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -51165,11 +51165,11 @@
         "distKm": 27.5
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 15.76
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 15.54
       },
       "ehvRemoteOver30Km": false
     },
@@ -51194,11 +51194,11 @@
         "distKm": 39.28
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 36.8
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 27.7
       },
       "ehvRemoteOver30Km": false
     },
@@ -51368,11 +51368,11 @@
         "distKm": 52.36
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 40.98
+        "demandMw": 1150,
+        "distKm": 29.01
       },
       "ehvRemoteOver30Km": false
     },
@@ -51658,11 +51658,11 @@
         "distKm": 46.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-porthouston-bayport",
-        "name": "Port of Houston Bayport & Barbours Cut Electric Crane / Shore-Power Hub",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 35,
-        "distKm": 34.28
+        "demandMw": 1150,
+        "distKm": 7.87
       },
       "ehvRemoteOver30Km": false
     },
@@ -51716,11 +51716,11 @@
         "distKm": 62.48
       },
       "nearestAiLfl": {
-        "id": "load-ind-mossbluff-truhub-caverns",
-        "name": "Moss Bluff Salt Dome Gas Storage Complex (NeuVentus TRU Hub 28 Bcf + Enbridge)",
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
         "loadType": "industrial_load",
-        "demandMw": 95,
-        "distKm": 31.73
+        "demandMw": 1150,
+        "distKm": 28.89
       },
       "ehvRemoteOver30Km": false
     },
@@ -51774,11 +51774,11 @@
         "distKm": 39.98
       },
       "nearestAiLfl": {
-        "id": "load-dc-houston-west",
-        "name": "Houston West / Katy Colocation & AI Campus Cluster",
-        "loadType": "hyperscale_dc",
-        "demandMw": 480,
-        "distKm": 30.72
+        "id": "load-ind-hyvelocity-harris-duval-h2",
+        "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+        "loadType": "industrial_load",
+        "demandMw": 1150,
+        "distKm": 8.15
       },
       "ehvRemoteOver30Km": false
     },

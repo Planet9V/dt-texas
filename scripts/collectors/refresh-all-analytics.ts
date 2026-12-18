@@ -45,6 +45,9 @@ import { runGeneratorVintageAndRetirementAudit } from './tx-generator-vintage-an
 import { runBessDurationAndAncillaryAudit } from './tx-bess-duration-and-ancillary-headroom-audit.ts';
 import { runLflLngSubstationProximityAudit } from './tx-data-center-and-lng-substation-proximity-audit.ts';
 import { runGasStorageAndThermalProximityAudit } from './tx-gas-storage-and-thermal-fuel-proximity-audit.ts';
+import { runEhvTransformerStepAudit } from './tx-ehv-transformer-and-step-upgrade-audit.ts';
+import { runTwdbWaterCoolingDroughtAudit } from './tx-water-cooling-and-drought-nexus-audit.ts';
+import { runChpAndIndustrialExportAudit } from './tx-cogeneration-and-industrial-chp-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -302,6 +305,33 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runGasStorageAndThermalProximityAudit();
       return `${r.statewideTotals.thermalAndElngFacilitiesAudited} thermal/E-LNG, HUB_BACKED=${r.statewideTotals.hubAdjacentStorageBackedMw.toLocaleString()}MW, ISOLATED=${r.statewideTotals.isolatedRadialFreezeRiskMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'ehv-transformer-step',
+    label: 'EHV Transformer Step & CIP-014 Audit',
+    outputArtifact: 'data/analytics/tx_ehv_transformer_step_audit.json',
+    run: () => {
+      const r = runEhvTransformerStepAudit();
+      return `${r.statewideTotals.substationsGe138KvAudited} subs >=138kV (${r.statewideTotals.substationsGe345KvCount} >=345kV), bank=${r.statewideTotals.totalImpliedTransformerBankMva.toLocaleString()}MVA, Tier1=${r.statewideTotals.tier1Cip014CriticalHubsCount}`;
+    },
+  },
+  {
+    key: 'water-cooling-drought',
+    label: 'TWDB 9-Basin Cooling Water & D4 Drought',
+    outputArtifact: 'data/analytics/tx_water_cooling_drought_audit.json',
+    run: () => {
+      const r = runTwdbWaterCoolingDroughtAudit();
+      return `9 TWDB basins, draw=${r.statewideTotals.totalBaselineWaterDrawAcreFtYr.toLocaleString()}ac-ft/yr (${r.statewideTotals.totalBaselineWaterDrawMgd}MGD), D4=${r.statewideTotals.d4ExceptionalDroughtDerateRiskMw.toLocaleString()}MW, offset=${r.statewideTotals.retrofitSavingsPct}%`;
+    },
+  },
+  {
+    key: 'chp-industrial-export',
+    label: 'Industrial CHP / QF & PUN Net Export',
+    outputArtifact: 'data/analytics/tx_chp_industrial_export_audit.json',
+    run: () => {
+      const r = runChpAndIndustrialExportAudit();
+      return `${r.statewideTotals.chpFacilitiesCount} CHP/QF (${r.statewideTotals.totalInstalledChpMw.toLocaleString()}MW), NetExport=${r.statewideTotals.netEmergencyGridExportHeadroomMw.toLocaleString()}MW, CLR=${r.statewideTotals.clrSharePct}%`;
     },
   },
   {

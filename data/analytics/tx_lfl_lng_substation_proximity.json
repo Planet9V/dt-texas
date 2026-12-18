@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:23:47.795Z",
+  "generatedAt": "2026-12-18T08:34:58.785Z",
   "statewideTotals": {
-    "totalLoadsAudited": 106,
-    "totalDemandMw": 64565,
-    "dual345KvMeshedReadyCount": 75,
-    "dual345KvMeshedReadyMw": 43602,
+    "totalLoadsAudited": 107,
+    "totalDemandMw": 65715,
+    "dual345KvMeshedReadyCount": 76,
+    "dual345KvMeshedReadyMw": 44752,
     "singleSubRadialRiskCount": 11,
     "singleSubRadialRiskMw": 9368,
     "dist138KvConstrainedCount": 20,
     "dist138KvConstrainedMw": 11595,
-    "medianDistToAnySubKm": 0.79,
-    "medianDistTo345KvSubKm": 6.02,
+    "medianDistToAnySubKm": 0.78,
+    "medianDistTo345KvSubKm": 6.11,
     "outOfBoundsSkippedCount": 0
   },
   "byZone": [
@@ -55,16 +55,16 @@
     },
     {
       "zone": "HOUSTON",
-      "totalLoadsCount": 18,
-      "totalDemandMw": 9719,
-      "dual345KvMeshedCount": 16,
-      "dual345KvMeshedMw": 9493,
+      "totalLoadsCount": 19,
+      "totalDemandMw": 10869,
+      "dual345KvMeshedCount": 17,
+      "dual345KvMeshedMw": 10643,
       "singleSubRadialCount": 1,
       "singleSubRadialMw": 6,
       "dist138KvConstrainedCount": 1,
       "dist138KvConstrainedMw": 220,
-      "medianDistTo345KvKm": 6.6,
-      "avg50KmNetHeadroomMw": 17645.5
+      "medianDistTo345KvKm": 6.76,
+      "avg50KmNetHeadroomMw": 17527.1
     },
     {
       "zone": "PANHANDLE",
@@ -188,8 +188,8 @@
       "subsGe345KvWithin15Km": 5,
       "operationalGenWithin50KmMw": 18035.8,
       "queuedGenWithin50KmMw": 2137.6,
-      "competingLoadWithin50KmMw": 2720,
-      "net50KmGenMinusLoadHeadroomMw": 12564,
+      "competingLoadWithin50KmMw": 3870,
+      "net50KmGenMinusLoadHeadroomMw": 11414,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -433,6 +433,30 @@
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
+      "id": "load-ind-hyvelocity-harris-duval-h2",
+      "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+      "loadType": "industrial_load",
+      "loadSegment": "INDUSTRIAL_DAC_H2",
+      "operator": "HyVelocity H2Hub / GTI Energy / Port of Corpus Christi / Equistar",
+      "county": "Harris",
+      "ercotZone": "HOUSTON",
+      "demandOrCapacityMw": 1150,
+      "flexibleCurtailableMw": 280,
+      "queueStatus": "doe_h2hub_engineering",
+      "nearestSubstationName": "Hyde Park",
+      "nearestSubstationKv": 69,
+      "nearestSubstationDistKm": 0,
+      "nearest345KvSubName": "Bellaire",
+      "nearest345KvSubDistKm": 6.87,
+      "subsGe138KvWithin15Km": 151,
+      "subsGe345KvWithin15Km": 6,
+      "operationalGenWithin50KmMw": 33512.2,
+      "queuedGenWithin50KmMw": 3213,
+      "competingLoadWithin50KmMw": 6590,
+      "net50KmGenMinusLoadHeadroomMw": 26896.8,
+      "redundancyTier": "DUAL_345KV_MESHED_READY"
+    },
+    {
       "id": "load-dc-meta-elpaso-wecc",
       "name": "Meta El Paso $10B Hyperscale AI Campus (1,000 MW Planned, WECC)",
       "loadType": "ai_datacenter",
@@ -454,30 +478,6 @@
       "queuedGenWithin50KmMw": 602.2,
       "competingLoadWithin50KmMw": 500,
       "net50KmGenMinusLoadHeadroomMw": 1752.9,
-      "redundancyTier": "DUAL_345KV_MESHED_READY"
-    },
-    {
-      "id": "load-dc-crusoe-lancium-childress-1gw",
-      "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
-      "loadType": "ai_datacenter",
-      "loadSegment": "AI_DATACENTER",
-      "operator": "Crusoe Energy / Lancium Clean Campus / Unnamed Hyperscaler",
-      "county": "Childress",
-      "ercotZone": "PANHANDLE",
-      "demandOrCapacityMw": 1000,
-      "flexibleCurtailableMw": 200,
-      "queueStatus": "under_construction",
-      "nearestSubstationName": "Childress Clean Campus 345/230 kV Interconnect Switchyard (Lancium / Crusoe)",
-      "nearestSubstationKv": 230,
-      "nearestSubstationDistKm": 0,
-      "nearest345KvSubName": "Tesla",
-      "nearest345KvSubDistKm": 13.81,
-      "subsGe138KvWithin15Km": 7,
-      "subsGe345KvWithin15Km": 2,
-      "operationalGenWithin50KmMw": 811.6,
-      "queuedGenWithin50KmMw": 1169.6,
-      "competingLoadWithin50KmMw": 0,
-      "net50KmGenMinusLoadHeadroomMw": 221,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     }
   ],
@@ -550,8 +550,8 @@
       "subsGe345KvWithin15Km": 5,
       "operationalGenWithin50KmMw": 18035.8,
       "queuedGenWithin50KmMw": 2137.6,
-      "competingLoadWithin50KmMw": 2720,
-      "net50KmGenMinusLoadHeadroomMw": 12564,
+      "competingLoadWithin50KmMw": 3870,
+      "net50KmGenMinusLoadHeadroomMw": 11414,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -819,6 +819,30 @@
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
+      "id": "load-ind-hyvelocity-harris-duval-h2",
+      "name": "DOE HyVelocity Gulf Coast Electrolytic H2 Cluster (Harris 175 MTPD / Duval 240 MTPD / 160 MTPD e-MeOH)",
+      "loadType": "industrial_load",
+      "loadSegment": "INDUSTRIAL_DAC_H2",
+      "operator": "HyVelocity H2Hub / GTI Energy / Port of Corpus Christi / Equistar",
+      "county": "Harris",
+      "ercotZone": "HOUSTON",
+      "demandOrCapacityMw": 1150,
+      "flexibleCurtailableMw": 280,
+      "queueStatus": "doe_h2hub_engineering",
+      "nearestSubstationName": "Hyde Park",
+      "nearestSubstationKv": 69,
+      "nearestSubstationDistKm": 0,
+      "nearest345KvSubName": "Bellaire",
+      "nearest345KvSubDistKm": 6.87,
+      "subsGe138KvWithin15Km": 151,
+      "subsGe345KvWithin15Km": 6,
+      "operationalGenWithin50KmMw": 33512.2,
+      "queuedGenWithin50KmMw": 3213,
+      "competingLoadWithin50KmMw": 6590,
+      "net50KmGenMinusLoadHeadroomMw": 26896.8,
+      "redundancyTier": "DUAL_345KV_MESHED_READY"
+    },
+    {
       "id": "load-dc-meta-elpaso-wecc",
       "name": "Meta El Paso $10B Hyperscale AI Campus (1,000 MW Planned, WECC)",
       "loadType": "ai_datacenter",
@@ -862,8 +886,8 @@
       "subsGe345KvWithin15Km": 7,
       "operationalGenWithin50KmMw": 33513.4,
       "queuedGenWithin50KmMw": 3213,
-      "competingLoadWithin50KmMw": 5590,
-      "net50KmGenMinusLoadHeadroomMw": 28048,
+      "competingLoadWithin50KmMw": 6740,
+      "net50KmGenMinusLoadHeadroomMw": 26898,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -910,8 +934,8 @@
       "subsGe345KvWithin15Km": 7,
       "operationalGenWithin50KmMw": 33513.4,
       "queuedGenWithin50KmMw": 3213,
-      "competingLoadWithin50KmMw": 5610,
-      "net50KmGenMinusLoadHeadroomMw": 28048,
+      "competingLoadWithin50KmMw": 6760,
+      "net50KmGenMinusLoadHeadroomMw": 26898,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -1558,8 +1582,8 @@
       "subsGe345KvWithin15Km": 5,
       "operationalGenWithin50KmMw": 18360,
       "queuedGenWithin50KmMw": 2337.6,
-      "competingLoadWithin50KmMw": 5740,
-      "net50KmGenMinusLoadHeadroomMw": 12958.2,
+      "competingLoadWithin50KmMw": 6890,
+      "net50KmGenMinusLoadHeadroomMw": 11808.2,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2014,8 +2038,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 20688.3,
       "queuedGenWithin50KmMw": 3253.1,
-      "competingLoadWithin50KmMw": 2965,
-      "net50KmGenMinusLoadHeadroomMw": 18621.9,
+      "competingLoadWithin50KmMw": 4115,
+      "net50KmGenMinusLoadHeadroomMw": 17471.9,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2446,8 +2470,8 @@
       "subsGe345KvWithin15Km": 8,
       "operationalGenWithin50KmMw": 27085.1,
       "queuedGenWithin50KmMw": 1615,
-      "competingLoadWithin50KmMw": 6135,
-      "net50KmGenMinusLoadHeadroomMw": 21395.4,
+      "competingLoadWithin50KmMw": 7285,
+      "net50KmGenMinusLoadHeadroomMw": 20245.4,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2542,8 +2566,8 @@
       "subsGe345KvWithin15Km": 7,
       "operationalGenWithin50KmMw": 19959.5,
       "queuedGenWithin50KmMw": 3403.1,
-      "competingLoadWithin50KmMw": 3110,
-      "net50KmGenMinusLoadHeadroomMw": 17945.6,
+      "competingLoadWithin50KmMw": 4260,
+      "net50KmGenMinusLoadHeadroomMw": 16795.6,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2686,8 +2710,8 @@
       "subsGe345KvWithin15Km": 7,
       "operationalGenWithin50KmMw": 34238,
       "queuedGenWithin50KmMw": 4038,
-      "competingLoadWithin50KmMw": 6515,
-      "net50KmGenMinusLoadHeadroomMw": 29061.3,
+      "competingLoadWithin50KmMw": 7665,
+      "net50KmGenMinusLoadHeadroomMw": 27911.3,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2710,8 +2734,8 @@
       "subsGe345KvWithin15Km": 7,
       "operationalGenWithin50KmMw": 33513.4,
       "queuedGenWithin50KmMw": 3213,
-      "competingLoadWithin50KmMw": 6525,
-      "net50KmGenMinusLoadHeadroomMw": 28048,
+      "competingLoadWithin50KmMw": 7675,
+      "net50KmGenMinusLoadHeadroomMw": 26898,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {
@@ -2854,8 +2878,8 @@
       "subsGe345KvWithin15Km": 4,
       "operationalGenWithin50KmMw": 23503.7,
       "queuedGenWithin50KmMw": 4388,
-      "competingLoadWithin50KmMw": 3290,
-      "net50KmGenMinusLoadHeadroomMw": 21714.5,
+      "competingLoadWithin50KmMw": 4440,
+      "net50KmGenMinusLoadHeadroomMw": 20564.5,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
     },
     {

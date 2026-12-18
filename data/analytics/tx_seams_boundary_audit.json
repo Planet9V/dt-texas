@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:23:45.356Z",
+  "generatedAt": "2026-12-18T08:34:56.318Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -232,6 +232,12 @@
           "name": "Panhandle High-Wind Prairie Wildfire Ignition & EPSS Outage Tradeoff",
           "severity": "critical",
           "limitMw": 4600
+        },
+        {
+          "id": "con-non-ercot-4iou-seam-jurisdiction",
+          "name": "Non-ERCOT 4-IOU Seam Perimeter (Entergy MISO, SPS SPP, SWEPCO SPP, EPE WECC — 1.3M Customers)",
+          "severity": "medium",
+          "limitMw": 17000
         }
       ]
     },

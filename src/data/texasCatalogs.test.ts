@@ -124,13 +124,14 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
       'Freeport LNG',
       'STPNOC',
       'Comanche Peak',
+      'Enchanted Rock',
     ]) {
-      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–37 keyword '${needle}' in TEXAS_ORG_TREE`);
+      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–40 keyword '${needle}' in TEXAS_ORG_TREE`);
     }
 
     const saltSignals = filterTexasOsintSignals({ query: 'Moss Bluff' });
     assert.ok(saltSignals.length >= 1);
-    const auditSignals = filterTexasOsintSignals({ query: '140/140' });
+    const auditSignals = filterTexasOsintSignals({ query: '152/152' });
     assert.ok(auditSignals.length >= 1);
     const powSignals = filterTexasOsintSignals({ query: '24 Hz' });
     assert.ok(powSignals.length >= 1);
@@ -152,6 +153,18 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave36ClassVi.length >= 1);
     const wave37Dnp3 = filterTexasOsintSignals({ query: 'DNP3 SAv5' });
     assert.ok(wave37Dnp3.length >= 1);
+    const wave38Drrs = filterTexasOsintSignals({ query: 'NPRR 1235' });
+    assert.ok(wave38Drrs.length >= 1);
+    const wave39FormCid = filterTexasOsintSignals({ query: 'Form CI-D' });
+    assert.ok(wave39FormCid.length >= 1);
+    const wave40Ssci = filterTexasOsintSignals({ query: 'C37.118' });
+    assert.ok(wave40Ssci.length >= 1);
+    const wave41Delaware = filterTexasOsintSignals({ query: 'NPRR 1108' });
+    assert.ok(wave41Delaware.length >= 1);
+    const wave42Sb6 = filterTexasOsintSignals({ query: '§25.194' });
+    assert.ok(wave42Sb6.length >= 1);
+    const wave43Rtca = filterTexasOsintSignals({ query: 'Bulletin 1171' });
+    assert.ok(wave43Rtca.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -276,10 +289,20 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'CIP-014-4',
       'DNP3 SAv5',
       'Southern Spirit',
+      'NPRR 1235',
+      'PUCT 54584',
+      'ACSS',
+      'Chalybe',
+      'TCOS',
+      'HyVelocity',
+      '58481',
+      'RTCA',
+      'SEMI F47',
+      'UPW',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–37 tech search match for '${term}'`
+        `Expected Wave 22–43 tech search match for '${term}'`
       );
     }
   });

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:23:41.987Z",
+  "generatedAt": "2026-12-18T08:34:53.355Z",
   "totals": {
     "fixedAssets": 7961,
     "corridors": 5033,
-    "derAndLoads": 106,
+    "derAndLoads": 107,
     "totalGenerationMw": 374583.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 55748,
+    "totalAiLflMw": 56898,
     "coveredCounties": 254
   },
   "zones": [
@@ -127,10 +127,10 @@
       "corridorCount": 782,
       "corridorTotalMva": 274700,
       "corridorTotalKm": 6796.69,
-      "derAndLflCount": 18,
-      "derAndLflMw": 9719,
-      "aiDatacenterLflMw": 7473,
-      "flexibleCurtailableMw": 2697
+      "derAndLflCount": 19,
+      "derAndLflMw": 10869,
+      "aiDatacenterLflMw": 8623,
+      "flexibleCurtailableMw": 2977
     },
     {
       "zone": "WEST",

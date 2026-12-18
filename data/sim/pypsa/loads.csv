@@ -67,6 +67,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-freeport-elng-train4","bus-hifld-sub-300129",225,45,industrial_load
 "load-ind-freeport-lng","bus-tx-gas-waparish",700,150,industrial_load
 "load-ind-goldenpass-portarthur-lng","bus-tx-gas-montgomery-miso",650,80,industrial_load
+"load-ind-hyvelocity-harris-duval-h2","bus-hifld-sub-300010",1150,280,industrial_load
 "load-ind-hyvelocity-labrador","bus-hifld-sub-300013",320,45,industrial_load
 "load-ind-kleberg-dac-ccs","bus-hifld-sub-304798",250,75,industrial_load
 "load-ind-matagorda-h2-stp","bus-hifld-sub-300388",220,140,industrial_load

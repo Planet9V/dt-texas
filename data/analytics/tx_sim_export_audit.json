@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:23:48.101Z",
+  "generatedAt": "2026-12-18T08:34:59.745Z",
   "convention": "TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA",
   "baseMva": 100,
   "slackBusNumber": 7609,
@@ -9,12 +9,12 @@
     "dcLinkCount": 1,
     "gasLinkCount": 3,
     "generatorCount": 1717,
-    "derLoadCount": 106,
+    "derLoadCount": 107,
     "totalGenCapacityMw": 371820.3,
     "totalStorageMwh": 100830,
     "totalBaseLoadMw": 78178,
-    "totalDerAndDcLoadMw": 64565,
-    "totalCurtailableMw": 13888
+    "totalDerAndDcLoadMw": 65715,
+    "totalCurtailableMw": 14168
   },
   "integrityChecks": {
     "slackBusCount": 1,
@@ -42,7 +42,7 @@
       "genCapacityMw": 69131.7,
       "storageMwh": 18805.2,
       "basePdMw": 24880,
-      "derLoadMw": 9719,
+      "derLoadMw": 10869,
       "branches": 762
     },
     "SOUTH": {
@@ -118,8 +118,8 @@
     },
     {
       "file": "data/sim/pypsa/loads.csv",
-      "rowsOrLines": 107,
-      "bytes": 7745
+      "rowsOrLines": 108,
+      "bytes": 7831
     },
     {
       "file": "data/sim/pypsa/storage_units.csv",

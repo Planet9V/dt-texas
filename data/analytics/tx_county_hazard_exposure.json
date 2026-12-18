@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:23:46.903Z",
+  "generatedAt": "2026-12-18T08:34:57.822Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithAssetsCount": 254,
@@ -29,7 +29,7 @@
       "totalExposedWindMw": 4592.3,
       "totalExposedSolarMw": 14203.2,
       "totalExposedThermalNuclearMw": 57232.8,
-      "totalExposedAiLflMw": 12159,
+      "totalExposedAiLflMw": 13309,
       "totalEhv345PlusSubs": 93,
       "avgCompositeHazardScore": 45
     },
@@ -83,7 +83,7 @@
       "solarMw": 71.5,
       "thermalNuclearMw": 14882.4,
       "bessMw": 1296,
-      "aiAndLflMw": 6255,
+      "aiAndLflMw": 7405,
       "hazardSeverityWeights": {
         "gulf_coast_hurricane_surge": 0.95,
         "panhandle_wildfire_and_icing": 0.15,
@@ -660,7 +660,7 @@
       "solarMw": 71.5,
       "thermalNuclearMw": 14882.4,
       "bessMw": 1296,
-      "aiAndLflMw": 6255,
+      "aiAndLflMw": 7405,
       "hazardSeverityWeights": {
         "gulf_coast_hurricane_surge": 0.95,
         "panhandle_wildfire_and_icing": 0.15,

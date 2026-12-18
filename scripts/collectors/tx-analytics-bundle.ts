@@ -31,6 +31,9 @@ import type { GeneratorVintageAndRetirementReport } from './tx-generator-vintage
 import type { BessDurationAndAncillaryReport } from './tx-bess-duration-and-ancillary-headroom-audit.ts';
 import type { LflLngSubstationProximityReport } from './tx-data-center-and-lng-substation-proximity-audit.ts';
 import type { GasStorageThermalProximityReport } from './tx-gas-storage-and-thermal-fuel-proximity-audit.ts';
+import type { EhvTransformerStepAuditReport } from './tx-ehv-transformer-and-step-upgrade-audit.ts';
+import type { TwdbWaterCoolingDroughtReport } from './tx-water-cooling-and-drought-nexus-audit.ts';
+import type { ChpIndustrialExportReport } from './tx-cogeneration-and-industrial-chp-audit.ts';
 
 const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
 export const MAX_BUNDLE_BYTES = 150 * 1024;
@@ -54,6 +57,9 @@ export interface CompactAnalyticsBundleInput {
   bessAncillaryHeadroom?: BessDurationAndAncillaryReport | null;
   lflLngProximity?: LflLngSubstationProximityReport | null;
   gasStorageThermal?: GasStorageThermalProximityReport | null;
+  ehvTransformerStep?: EhvTransformerStepAuditReport | null;
+  waterCoolingDrought?: TwdbWaterCoolingDroughtReport | null;
+  chpIndustrialExport?: ChpIndustrialExportReport | null;
 }
 
 export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
@@ -76,6 +82,9 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
     bessAncillaryHeadroom,
     lflLngProximity,
     gasStorageThermal,
+    ehvTransformerStep,
+    waterCoolingDrought,
+    chpIndustrialExport,
   } = input;
 
   const bundle = {
@@ -338,6 +347,37 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
           top5NexusNodes: gasStorageThermal.top15GulfAndPermianNexusNodes.slice(0, 5),
         }
       : null,
+    ehvTransformerStepSummary: ehvTransformerStep
+      ? {
+          ceiiRedactionNotice: ehvTransformerStep.ceiiRedactionNotice,
+          statewideTotals: ehvTransformerStep.statewideTotals,
+          byStepInterface: ehvTransformerStep.byStepInterface,
+          top5Tdsp: ehvTransformerStep.byTdsp.slice(0, 5),
+        }
+      : null,
+    waterCoolingDroughtSummary: waterCoolingDrought
+      ? {
+          statewideTotals: waterCoolingDrought.statewideTotals,
+          byBasin: waterCoolingDrought.byBasin.map((b) => ({
+            basin: b.basin,
+            d4DroughtSeverityTier: b.d4DroughtSeverityTier,
+            totalThermalNuclearMw: b.totalThermalNuclearMw,
+            d4ExceptionalDroughtDerateRiskMw: b.d4ExceptionalDroughtDerateRiskMw,
+            totalBaselineWaterDrawAcreFtYr: b.totalBaselineWaterDrawAcreFtYr,
+            totalBaselineWaterDrawMgd: b.totalBaselineWaterDrawMgd,
+            directToChipAndDryCoolingOffsetAcreFtYr: b.directToChipAndDryCoolingOffsetAcreFtYr,
+          })),
+        }
+      : null,
+    chpIndustrialExportSummary: chpIndustrialExport
+      ? {
+          statewideTotals: chpIndustrialExport.statewideTotals,
+          byZone: chpIndustrialExport.byZone.filter(
+            (z) => z.chpFacilitiesCount > 0 || z.industrialPunLoadMw > 0
+          ),
+          top5ChpHubs: chpIndustrialExport.top20ChpAndPunFacilities.slice(0, 5),
+        }
+      : null,
     eiaTelemetryStatus: eiaTelemetry
       ? {
           status: eiaTelemetry.status,
@@ -390,6 +430,9 @@ export function runAnalyticsBundleBuilder(outPath?: string) {
     bessAncillaryHeadroom: readJsonOptional<BessDurationAndAncillaryReport>('tx_bess_ancillary_headroom.json'),
     lflLngProximity: readJsonOptional<LflLngSubstationProximityReport>('tx_lfl_lng_substation_proximity.json'),
     gasStorageThermal: readJsonOptional<GasStorageThermalProximityReport>('tx_gas_storage_thermal_proximity.json'),
+    ehvTransformerStep: readJsonOptional<EhvTransformerStepAuditReport>('tx_ehv_transformer_step_audit.json'),
+    waterCoolingDrought: readJsonOptional<TwdbWaterCoolingDroughtReport>('tx_water_cooling_drought_audit.json'),
+    chpIndustrialExport: readJsonOptional<ChpIndustrialExportReport>('tx_chp_industrial_export_audit.json'),
   });
 
   const jsonStr = JSON.stringify(bundle, null, 2);

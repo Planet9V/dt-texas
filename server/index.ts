@@ -499,6 +499,21 @@ async function startServer() {
   // 4w. Generator Vintage, Retirement Risk & 345 kV Brownfield Reuse Audit (data/analytics/tx_generator_vintage_and_retirement_risk.json)
   app.get('/api/analytics/generator-vintage', serveAnalyticsJson('tx_generator_vintage_and_retirement_risk.json', 'tx_generator_vintage_and_retirement_risk.json not generated yet'));
 
+  // 4x. BESS Duration & Ancillary Headroom Audit (data/analytics/tx_bess_ancillary_headroom.json)
+  app.get('/api/analytics/bess-headroom', serveAnalyticsJson('tx_bess_ancillary_headroom.json', 'tx_bess_ancillary_headroom.json not generated yet'));
+
+  // 4y. Data Center & E-LNG Substation Proximity Audit (data/analytics/tx_lfl_lng_substation_proximity.json)
+  app.get('/api/analytics/lfl-proximity', serveAnalyticsJson('tx_lfl_lng_substation_proximity.json', 'tx_lfl_lng_substation_proximity.json not generated yet'));
+
+  // 4z. Gas Storage & Thermal Fuel Proximity Audit (data/analytics/tx_gas_storage_thermal_proximity.json)
+  app.get('/api/analytics/gas-storage', serveAnalyticsJson('tx_gas_storage_thermal_proximity.json', 'tx_gas_storage_thermal_proximity.json not generated yet'));
+
+  // 4aa. EHV Transformer & 765 kV STEP Upgrade Audit (data/analytics/tx_ehv_transformer_step_audit.json)
+  app.get('/api/analytics/ehv-lpt', serveAnalyticsJson('tx_ehv_transformer_step_audit.json', 'tx_ehv_transformer_step_audit.json not generated yet'));
+
+  // 4ab. TWDB Water Cooling & Exceptional Drought Audit (data/analytics/tx_water_cooling_drought_audit.json)
+  app.get('/api/analytics/water-drought', serveAnalyticsJson('tx_water_cooling_drought_audit.json', 'tx_water_cooling_drought_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

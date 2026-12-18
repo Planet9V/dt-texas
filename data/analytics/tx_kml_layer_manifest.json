@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:23:46.242Z",
+  "generatedAt": "2026-12-18T08:34:57.090Z",
   "totalLayers": 5,
-  "totalPlacemarksAcrossLayers": 5627,
-  "totalBytesAcrossLayers": 5006303,
+  "totalPlacemarksAcrossLayers": 5628,
+  "totalBytesAcrossLayers": 5007476,
   "allValidKmlEnvelopes": true,
   "layers": [
     {
@@ -71,13 +71,13 @@
       "filename": "layer_04_datacenters_ai_lfl_der.kml",
       "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
       "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
-      "placemarkCount": 176,
-      "pointCount": 176,
+      "placemarkCount": 177,
+      "pointCount": 177,
       "lineStringCount": 0,
-      "bytes": 180539,
-      "kilobytes": 176.3,
+      "bytes": 181712,
+      "kilobytes": 177.5,
       "categoriesOrZonesSummary": {
-        "industrial_load": 33,
+        "industrial_load": 34,
         "ai_datacenter": 24,
         "ai_cluster": 6,
         "hyperscale_dc": 10,
