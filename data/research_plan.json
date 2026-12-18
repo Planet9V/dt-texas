@@ -75,7 +75,7 @@
     "summary": "USGS USWTDB & EIA-860 wind farm inventory across Nolan, Taylor, Crockett, Pecos, Carson, and Kenedy counties with hub heights and nameplate MW.",
     "markdown_path": "corpus/waves/wave-02/b2_1.md",
     "word_count": 167,
-    "entity_count": 11,
+    "entity_count": 61,
     "citation_count": 2,
     "updated_at": "2026-12-18T02:38:43.804Z"
   },
@@ -91,7 +91,7 @@
     "summary": "Flagship Texas solar PV (Samson, Roadrunner, Aktina, Oberon) and rapid-growth BESS fleet (Gambit, DeCordova, Moss Landing-class TX units) with MW/MWh telemetry.",
     "markdown_path": "corpus/waves/wave-02/b2_2.md",
     "word_count": 161,
-    "entity_count": 16,
+    "entity_count": 328,
     "citation_count": 3,
     "updated_at": "2026-12-18T02:38:43.804Z"
   },
@@ -331,8 +331,8 @@
     "summary": "Mapping Entergy Texas (MISO), SWEPCO & SPS/Xcel (SPP), and El Paso Electric (WECC) assets, interconnection seams, and regulatory boundaries.",
     "markdown_path": "corpus/waves/wave-06/b6_1.md",
     "word_count": 0,
-    "entity_count": 0,
-    "citation_count": 0,
+    "entity_count": 6,
+    "citation_count": 2,
     "updated_at": "2026-12-18T02:38:43.804Z"
   },
   {

@@ -397,6 +397,48 @@
       </Placemark>
 
       <Placemark>
+        <name>Aktina Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64927)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Wharton County<br/>
+          <b>Capacity / Voltage:</b> 500 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405700: 500.0 MWac (630.0 MWdc), COD 2023, 1793.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.2717</longitude>
+          <latitude>29.0952</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.2717,29.0952,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Hecate Energy Frye Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64233)<br/>
+          <b>ERCOT Zone / County:</b> PANHANDLE / Swisher County<br/>
+          <b>Capacity / Voltage:</b> 500 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405590: 500.0 MWac (500.0 MWdc), COD 2024, 1014.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.596</longitude>
+          <latitude>34.4008</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.596,34.4008,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
         <name>Roadrunner Solar Project</name>
         <styleUrl>#st-solar</styleUrl>
         <description><![CDATA[
@@ -418,6 +460,132 @@
       </Placemark>
 
       <Placemark>
+        <name>Mockingbird Solar Center</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64347)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Lamar County<br/>
+          <b>Capacity / Voltage:</b> 471 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406720: 471.0 MWac (572.0 MWdc), COD 2024, 961.4 ha footprint, digitizing confidence 2/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.7157</longitude>
+          <latitude>33.649</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.7157,33.649,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Old 300 Solar Center, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64133)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Fort Bend County<br/>
+          <b>Capacity / Voltage:</b> 430 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406714: 430.0 MWac (539.6 MWdc), COD 2024, 795.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.8354</longitude>
+          <latitude>29.3286</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.8354,29.3286,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>2W Permian Solar Project Hybrid</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63255)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Andrews County<br/>
+          <b>Capacity / Voltage:</b> 420 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403502: 420.0 MWac (520.0 MWdc), COD 2021, 871.8 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.5722</longitude>
+          <latitude>32.0919</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.5722,32.0919,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Roadrunner, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62561)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Upton County<br/>
+          <b>Capacity / Voltage:</b> 410 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403070: 410.0 MWac (497.0 MWdc), COD 2020, 806.2 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.1963</longitude>
+          <latitude>31.2162</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.1963,31.2162,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Waco Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65762)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Limestone County<br/>
+          <b>Capacity / Voltage:</b> 400 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405984: 400.0 MWac (400.0 MWdc), COD 2024, 867.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8208</longitude>
+          <latitude>31.7071</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8208,31.7071,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Five Wells Solar Center - Hybrid</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66420)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bell County<br/>
+          <b>Capacity / Voltage:</b> 355.4 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406206: 355.4 MWac (355.4 MWdc), COD 2023, 1404.9 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.2221</longitude>
+          <latitude>31.0119</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.2221,31.0119,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
         <name>Oberon Solar + Storage (West TX)</name>
         <styleUrl>#st-solar</styleUrl>
         <description><![CDATA[
@@ -436,6 +604,3177 @@
           <heading>25</heading>
         </LookAt>
         <Point><coordinates>-102.521,31.8421,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Red Tailed Hawk Solar LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66157)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Wharton County<br/>
+          <b>Capacity / Voltage:</b> 350 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406815: 350.0 MWac (458.0 MWdc), COD 2024, 759.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.1549</longitude>
+          <latitude>29.1805</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.1549,29.1805,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lumina Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65645)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Scurry County<br/>
+          <b>Capacity / Voltage:</b> 326.6 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405933: 326.6 MWac (326.6 MWdc), COD 2024, 705.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.9805</longitude>
+          <latitude>32.9246</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.9805,32.9246,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>IP Radian, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64859)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Coleman County<br/>
+          <b>Capacity / Voltage:</b> 320 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405689: 320.0 MWac (415.5 MWdc), COD 2023, 737.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.1921</longitude>
+          <latitude>31.5723</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.1921,31.5723,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Greasewood II LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67006)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 306 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406915: 306.0 MWac (398.0 MWdc), COD 2024, 557.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.4841</longitude>
+          <latitude>31.0289</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.4841,31.0289,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Prospero Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62755)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Andrews County<br/>
+          <b>Capacity / Voltage:</b> 303.6 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403177: 303.6 MWac (379.0 MWdc), COD 2020, 926.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.8583</longitude>
+          <latitude>32.3066</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.8583,32.3066,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Juno Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63328)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Borden County<br/>
+          <b>Capacity / Voltage:</b> 302.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405492: 302.5 MWac (521.5 MWdc), COD 2021, 756.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.6295</longitude>
+          <latitude>32.7774</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.6295,32.7774,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Peregrine Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65979)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Goliad County<br/>
+          <b>Capacity / Voltage:</b> 300 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406797: 300.0 MWac (300.0 MWdc), COD 2025, 585.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.4584</longitude>
+          <latitude>28.438</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.4584,28.438,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Noble Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65271)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Denton County<br/>
+          <b>Capacity / Voltage:</b> 275 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405794: 275.0 MWac (353.5 MWdc), COD 2022, 563.0 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.3024</longitude>
+          <latitude>33.3321</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.3024,33.3321,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Titan Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63320)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Culberson County<br/>
+          <b>Capacity / Voltage:</b> 260 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403551: 260.0 MWac (367.0 MWdc), COD 2021, 665.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-104.4587</longitude>
+          <latitude>31.6783</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-104.4587,31.6783,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Greasewood</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62804)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 255 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403210: 255.0 MWac (348.0 MWdc), COD 2021, 509.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.4649</longitude>
+          <latitude>31.0359</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.4649,31.0359,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Taygete Energy Project, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62483)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 255 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403023: 255.0 MWac (344.1 MWdc), COD 2021, 855.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-103.1612</longitude>
+          <latitude>31.1829</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-103.1612,31.1829,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Texas Solar Nova 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65654)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Kent County<br/>
+          <b>Capacity / Voltage:</b> 252 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405939: 252.0 MWac (1.8 MWdc), COD 2023, 613.2 ha footprint, digitizing confidence 2/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.9842</longitude>
+          <latitude>33.3204</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.9842,33.3204,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Galloway 1 Solar Farm</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61920)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Concho County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405363: 250.0 MWac (319.0 MWdc), COD 2021, 268.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.8542</longitude>
+          <latitude>31.4385</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.8542,31.4385,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Hopkins Energy LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67424)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hopkins County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407024: 250.0 MWac (331.2 MWdc), COD 2024, 463.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.4592</longitude>
+          <latitude>33.2181</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.4592,33.2181,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Orion II Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si,thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66941)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Milam County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406903: 250.0 MWac (317.9 MWdc), COD 2024, 1148.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.9235</longitude>
+          <latitude>31.0336</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.9235,31.0336,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Orion III Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66821)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Milam County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406886: 250.0 MWac (325.0 MWdc), COD 2024, 1104.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.1441</longitude>
+          <latitude>30.9576</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.1441,30.9576,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Phoebe Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61906)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Winkler County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402679: 250.0 MWac (317.0 MWdc), COD 2019, 524.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.8621</longitude>
+          <latitude>31.8378</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.8621,31.8378,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Pisgah Ridge Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65631)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Navarro County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404872: 250.0 MWac (321.0 MWdc), COD 2022, 477.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.4728</longitude>
+          <latitude>31.8819</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.4728,31.8819,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Prospero Solar II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64325)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Andrews County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404128: 250.0 MWac (331.2 MWdc), COD 2021, 842.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.879</longitude>
+          <latitude>32.2735</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.879,32.2735,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>RE Maplewood</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61346)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402290: 250.0 MWac (327.0 MWdc), COD 2021, 684.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2495</longitude>
+          <latitude>30.9825</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2495,30.9825,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Samson Solar Energy III, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63883)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Lamar County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404630: 250.0 MWac (250.0 MWdc), COD 2020, 1010.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.3022</longitude>
+          <latitude>33.4424</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.3022,33.4424,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Sparta Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63840)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bee County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405545: 250.0 MWac (250.0 MWdc), COD 2024, 474.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.9605</longitude>
+          <latitude>28.5634</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.9605,28.5634,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Sun Valley Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65303)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / McLennan County<br/>
+          <b>Capacity / Voltage:</b> 250 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404812: 250.0 MWac (347.8 MWdc), COD 2022, 1231.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.9561</longitude>
+          <latitude>31.874</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.9561,31.874,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Porter Solar, LLC (TX)</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65937)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Wise County<br/>
+          <b>Capacity / Voltage:</b> 245 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406790: 245.0 MWac (305.0 MWdc), COD 2024, 396.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.3709</longitude>
+          <latitude>33.309</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.3709,33.309,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>7V Solar Ranch</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64239)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Fayette County<br/>
+          <b>Capacity / Voltage:</b> 240 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406717: 240.0 MWac (240.0 MWdc), COD 2025, 405.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0772</longitude>
+          <latitude>29.7982</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0772,29.7982,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Eiffel Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66471)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Lamar County<br/>
+          <b>Capacity / Voltage:</b> 240 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406221: 240.0 MWac (314.0 MWdc), COD 2023, 477.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.5142</longitude>
+          <latitude>33.6125</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.5142,33.6125,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Fort Bend Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (other, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63985)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Fort Bend County<br/>
+          <b>Capacity / Voltage:</b> 240 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405564: 240.0 MWac (316.3 MWdc), COD 2023, 535.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.9726</longitude>
+          <latitude>29.5474</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.9726,29.5474,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Misae Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62249)<br/>
+          <b>ERCOT Zone / County:</b> PANHANDLE / Childress County<br/>
+          <b>Capacity / Voltage:</b> 240 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402909: 240.0 MWac (326.8 MWdc), COD 2020, 493.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.1531</longitude>
+          <latitude>34.3867</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.1531,34.3867,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>True North Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65998)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Falls County<br/>
+          <b>Capacity / Voltage:</b> 238.8 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406801: 238.8 MWac (321.4 MWdc), COD 2024, 1411.8 ha footprint, digitizing confidence 2/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8316</longitude>
+          <latitude>31.4808</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8316,31.4808,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Fence Post Solar Hybrid Project, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66801)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Navarro County<br/>
+          <b>Capacity / Voltage:</b> 236 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406881: 236.0 MWac (300.0 MWdc), COD 2024, 449.2 ha footprint, digitizing confidence 3/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.2647</longitude>
+          <latitude>32.0854</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.2647,32.0854,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bernard Creek Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65034)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Wharton County<br/>
+          <b>Capacity / Voltage:</b> 230 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405727: 230.0 MWac (230.0 MWdc), COD 2023, 358.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.1006</longitude>
+          <latitude>29.4431</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.1006,29.4431,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Fighting Jays Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62945)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Fort Bend County<br/>
+          <b>Capacity / Voltage:</b> 227.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404587: 227.5 MWac (286.0 MWdc), COD 2016, 837.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.7375</longitude>
+          <latitude>29.3513</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.7375,29.3513,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Azure Sky Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63905)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Haskell County<br/>
+          <b>Capacity / Voltage:</b> 225 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403883: 225.0 MWac (284.0 MWdc), COD 2021, 201.1 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.6173</longitude>
+          <latitude>32.9947</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.6173,32.9947,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>ENGIE Long Draw Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62845)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Borden County<br/>
+          <b>Capacity / Voltage:</b> 225 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403232: 225.0 MWac (287.0 MWdc), COD 2020, 609.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.6203</longitude>
+          <latitude>32.7521</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.6203,32.7521,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Blue Jay Solar I, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64672)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Grimes County<br/>
+          <b>Capacity / Voltage:</b> 210 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404721: 210.0 MWac (210.0 MWdc), COD 2021, 423.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.0732</longitude>
+          <latitude>30.7079</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.0732,30.7079,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Holstein 1 Solar Farm</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61962)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Nolan County<br/>
+          <b>Capacity / Voltage:</b> 204.4 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402721: 204.4 MWac (280.0 MWdc), COD 2020, 495.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.1723</longitude>
+          <latitude>32.0927</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.1723,32.0927,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Taygete II Energy Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64075)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 203.8 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404647: 203.8 MWac (258.4 MWdc), COD 2022, 418.4 ha footprint, digitizing confidence 2/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-103.1074</longitude>
+          <latitude>31.1549</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-103.1074,31.1549,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>AP Sunray LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64258)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Uvalde County<br/>
+          <b>Capacity / Voltage:</b> 203.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406718: 203.5 MWac (270.0 MWdc), COD 2024, 409.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.625</longitude>
+          <latitude>29.2836</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.625,29.2836,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Brazoria County Solar Project (Danciger)</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66046)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 203 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404939: 203.0 MWac (262.5 MWdc), COD 2022, 412.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.7569</longitude>
+          <latitude>29.1927</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.7569,29.1927,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Cutlass Solar II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66262)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 202.8 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406822: 202.8 MWac (271.0 MWdc), COD 2024, 594.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.4217</longitude>
+          <latitude>29.2408</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.4217,29.2408,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>ANSON Solar Center, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64026)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Jones County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403962: 200.0 MWac (261.1 MWdc), COD 2021, 635.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.9244</longitude>
+          <latitude>32.7921</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.9244,32.7921,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Big Elm Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #68180)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bell County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407261: 200.0 MWac (200.0 MWdc), COD 2025, 418.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.2227</longitude>
+          <latitude>31.15</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.2227,31.15,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Big Star Solar, LLC (Hybrid)</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64202)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bastrop County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406716: 200.0 MWac (200.0 MWdc), COD 2025, 438.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.2714</longitude>
+          <latitude>29.9017</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.2714,29.9017,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Brazoria West</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64447)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404681: 200.0 MWac (260.0 MWdc), COD 2021, 421.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.6564</longitude>
+          <latitude>29.2134</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.6564,29.2134,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Corazon Energy, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64538)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Webb County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404247: 200.0 MWac (265.0 MWdc), COD 2021, 597.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.2318</longitude>
+          <latitude>27.6568</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.2318,27.6568,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Horizon Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65308)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Frio County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405801: 200.0 MWac (266.0 MWdc), COD 2023, 421.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.111</longitude>
+          <latitude>28.9389</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.111,28.9389,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Orion I Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66859)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Milam County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406892: 200.0 MWac (260.0 MWdc), COD 2024, 418.9 ha footprint, digitizing confidence 3/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0177</longitude>
+          <latitude>30.9889</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0177,30.9889,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Rambler</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62141)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Tom Green County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402848: 200.0 MWac (266.0 MWdc), COD 2020, 587.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.6276</longitude>
+          <latitude>31.5252</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.6276,31.5252,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Shakes Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65333)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Dimmit County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405809: 200.0 MWac (270.1 MWdc), COD 2022, 465.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.7344</longitude>
+          <latitude>28.5858</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.7344,28.5858,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Texas Solar Nova 2</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65660)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Kent County<br/>
+          <b>Capacity / Voltage:</b> 200 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406755: 200.0 MWac (200.0 MWdc), COD 2024, 596.7 ha footprint, digitizing confidence 2/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.0014</longitude>
+          <latitude>33.3492</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.0014,33.3492,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Impact Solar 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63222)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Lamar County<br/>
+          <b>Capacity / Voltage:</b> 198.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403481: 198.5 MWac (260.0 MWdc), COD 2020, 1370.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.3254</longitude>
+          <latitude>33.4097</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.3254,33.4097,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Tres Bahias</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65947)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Calhoun County<br/>
+          <b>Capacity / Voltage:</b> 196.3 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406032: 196.3 MWac (196.3 MWdc), COD 2024, 424.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.4958</longitude>
+          <latitude>28.6934</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.4958,28.6934,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Angelo Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #68145)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Tom Green County<br/>
+          <b>Capacity / Voltage:</b> 195 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407248: 195.0 MWac (195.0 MWdc), COD 2025, 436.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.5773</longitude>
+          <latitude>31.5181</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.5773,31.5181,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Midway Solar-TX</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61368)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 182 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402304: 182.0 MWac (235.7 MWdc), COD 2018, 382.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2216</longitude>
+          <latitude>30.9947</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2216,30.9947,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Aragorn Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63329)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Culberson County<br/>
+          <b>Capacity / Voltage:</b> 180 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403557: 180.0 MWac (255.0 MWdc), COD 2021, 493.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-104.4499</longitude>
+          <latitude>31.7242</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-104.4499,31.7242,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Castle Gap Solar Hybrid</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60123)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Upton County<br/>
+          <b>Capacity / Voltage:</b> 180 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401525: 180.0 MWac (234.0 MWdc), COD 2018, 498.7 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2807</longitude>
+          <latitude>31.262</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2807,31.262,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Concho Valley Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65793)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Tom Green County<br/>
+          <b>Capacity / Voltage:</b> 172.8 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406765: 172.8 MWac (214.6 MWdc), COD 2023, 242.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.4289</longitude>
+          <latitude>31.3636</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.4289,31.3636,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Markum Solar Farm</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67580)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bosque County<br/>
+          <b>Capacity / Voltage:</b> 161 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407052: 161.0 MWac (209.3 MWdc), COD 2024, 321.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.3818</longitude>
+          <latitude>31.6978</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.3818,31.6978,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Zier Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66137)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Kinney County<br/>
+          <b>Capacity / Voltage:</b> 160 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406103: 160.0 MWac (160.0 MWdc), COD 2024, 380.4 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.5232</longitude>
+          <latitude>29.304</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.5232,29.304,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>BPL Files Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66324)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hill County<br/>
+          <b>Capacity / Voltage:</b> 157.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404966: 157.5 MWac (157.5 MWdc), COD 2023, 287.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0597</longitude>
+          <latitude>32.1929</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0597,32.1929,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>RE Roserock</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #59994)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 157.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401430: 157.5 MWac (212.1 MWdc), COD 2016, 418.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-103.2974</longitude>
+          <latitude>30.9633</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-103.2974,30.9633,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Upton County Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60581)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Upton County<br/>
+          <b>Capacity / Voltage:</b> 157.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401805: 157.5 MWac (213.0 MWdc), COD 2017, 478.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2673</longitude>
+          <latitude>31.2523</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2673,31.2523,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Buckthorn Westex</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60044)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 154 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401463: 154.0 MWac (202.0 MWdc), COD 2018, 437.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.8393</longitude>
+          <latitude>31.0808</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.8393,31.0808,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>CED Crane Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63519)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Crane County<br/>
+          <b>Capacity / Voltage:</b> 152.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403697: 152.5 MWac (212.6 MWdc), COD 2020, 307.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.322</longitude>
+          <latitude>31.2593</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.322,31.2593,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Ganado Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67284)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Jackson County<br/>
+          <b>Capacity / Voltage:</b> 150.5 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406516: 150.5 MWac (208.5 MWdc), COD 2023, 309.7 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.5242</longitude>
+          <latitude>29.1121</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.5242,29.1121,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Copperhead Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67019)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Falls County<br/>
+          <b>Capacity / Voltage:</b> 150 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406925: 150.0 MWac (199.0 MWdc), COD 2024, 323.7 ha footprint, digitizing confidence 2/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8581</longitude>
+          <latitude>31.453</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8581,31.453,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Oberon IA</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62933)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Ector County<br/>
+          <b>Capacity / Voltage:</b> 150 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403280: 150.0 MWac (193.0 MWdc), COD 2020, 364.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.6924</longitude>
+          <latitude>31.7082</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.6924,31.7082,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Peacock Energy Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #68474)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / San Patricio County<br/>
+          <b>Capacity / Voltage:</b> 150 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407340: 150.0 MWac (187.6 MWdc), COD 2024, 293.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.3989</longitude>
+          <latitude>28.0061</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.3989,28.0061,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Umbriel Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (MISO · EIA #66954)<br/>
+          <b>ERCOT Zone / County:</b> NON_ERCOT_MISO / Polk County<br/>
+          <b>Capacity / Voltage:</b> 150 MW  | 345 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406386: 150.0 MWac (163.3 MWdc), COD 2023, 447.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-94.7782</longitude>
+          <latitude>30.6552</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-94.7782,30.6552,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lily Solar Hybrid</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63892)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Kaufman County<br/>
+          <b>Capacity / Voltage:</b> 146 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403874: 146.0 MWac (181.0 MWdc), COD 2021, 314.7 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.4286</longitude>
+          <latitude>32.5273</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.4286,32.5273,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>East Blackland Solar Project 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #57659)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Travis County<br/>
+          <b>Capacity / Voltage:</b> 144 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400227: 144.0 MWac (186.0 MWdc), COD 2021, 261.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.459</longitude>
+          <latitude>30.4253</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.459,30.4253,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Starr Solar Ranch</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65975)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Starr County<br/>
+          <b>Capacity / Voltage:</b> 136 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406795: 136.0 MWac (163.6 MWdc), COD 2024, 239.5 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.9988</longitude>
+          <latitude>26.5212</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.9988,26.5212,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Nebula Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65661)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Cameron County<br/>
+          <b>Capacity / Voltage:</b> 135 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404877: 135.0 MWac (181.5 MWdc), COD 2022, 283.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.8025</longitude>
+          <latitude>26.096</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.8025,26.096,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Elm Branch Solar 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63764)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Ellis County<br/>
+          <b>Capacity / Voltage:</b> 134.7 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403823: 134.7 MWac (163.0 MWdc), COD 2021, 283.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.7071</longitude>
+          <latitude>32.2346</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.7071,32.2346,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Elara Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64204)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Frio County<br/>
+          <b>Capacity / Voltage:</b> 130 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404062: 130.0 MWac (176.0 MWdc), COD 2021, 336.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.157</longitude>
+          <latitude>28.9122</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.157,28.9122,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Briar Creek Solar 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63769)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Navarro County<br/>
+          <b>Capacity / Voltage:</b> 127 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403825: 127.0 MWac (153.5 MWdc), COD 2021, 312.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.5726</longitude>
+          <latitude>32.0691</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.5726,32.0691,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Coniglio Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62772)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Fannin County<br/>
+          <b>Capacity / Voltage:</b> 123.6 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403188: 123.6 MWac (168.0 MWdc), COD 2021, 256.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.0716</longitude>
+          <latitude>33.4106</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.0716,33.4106,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>East Pecos Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60436)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 120 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401703: 120.0 MWac (142.8 MWdc), COD 2017, 297.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.282</longitude>
+          <latitude>31.0038</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.282,31.0038,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Wagyu</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63273)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 120 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403514: 120.0 MWac (162.4 MWdc), COD 2020, 280.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.6579</longitude>
+          <latitude>29.2436</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.6579,29.2436,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bluebell Solar II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63351)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Sterling County<br/>
+          <b>Capacity / Voltage:</b> 115 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403574: 115.0 MWac (150.0 MWdc), COD 2020, 284.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.8389</longitude>
+          <latitude>31.8879</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.8389,31.8879,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Cutlass Solar 1, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si,cpv, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66310)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Fort Bend County<br/>
+          <b>Capacity / Voltage:</b> 110.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406178: 110.9 MWac (140.0 MWdc), COD 2022, 545.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.7395</longitude>
+          <latitude>29.4155</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.7395,29.4155,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Alamo 6</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, dual-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #59206)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 110.2 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400967: 110.2 MWac (139.1 MWdc), COD 2017, 340.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2718</longitude>
+          <latitude>30.9919</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2718,30.9919,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Galloway 2 Solar Farm</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63343)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Concho County<br/>
+          <b>Capacity / Voltage:</b> 110 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405494: 110.0 MWac (146.6 MWdc), COD 2023, 365.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.8843</longitude>
+          <latitude>31.4599</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.8843,31.4599,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Liberty County Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (MISO · EIA #67159)<br/>
+          <b>ERCOT Zone / County:</b> NON_ERCOT_MISO / Liberty County<br/>
+          <b>Capacity / Voltage:</b> 109.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406968: 109.9 MWac (134.1 MWdc), COD 2024, 275.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-94.8534</longitude>
+          <latitude>29.9485</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-94.8534,29.9485,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Emerald Grove</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63233)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Crane County<br/>
+          <b>Capacity / Voltage:</b> 108 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404599: 108.0 MWac (108.0 MWdc), COD 2019, 216.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.3453</longitude>
+          <latitude>31.1014</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.3453,31.1014,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>OCI Alamo 7, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, dual-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #59207)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Haskell County<br/>
+          <b>Capacity / Voltage:</b> 106.4 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400968: 106.4 MWac (127.7 MWdc), COD 2016, 612.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.6134</longitude>
+          <latitude>33.0102</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.6134,33.0102,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lamesa Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60372)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Dawson County<br/>
+          <b>Capacity / Voltage:</b> 102 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401660: 102.0 MWac (130.5 MWdc), COD 2017, 234.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.9254</longitude>
+          <latitude>32.7222</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.9254,32.7222,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lapetus</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62448)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Andrews County<br/>
+          <b>Capacity / Voltage:</b> 100.7 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403004: 100.7 MWac (133.0 MWdc), COD 2019, 273.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.6876</longitude>
+          <latitude>32.4571</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.6876,32.4571,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>BPL Crown Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64259)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Falls County<br/>
+          <b>Capacity / Voltage:</b> 100 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405599: 100.0 MWac (100.0 MWdc), COD 2024, 243.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0938</longitude>
+          <latitude>31.3252</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0938,31.3252,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>BPL Sol Solar LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64260)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Falls County<br/>
+          <b>Capacity / Voltage:</b> 100 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406719: 100.0 MWac (135.0 MWdc), COD 2024, 232.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.068</longitude>
+          <latitude>31.3436</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.068,31.3436,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Grizzly Ridge Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66410)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hamilton County<br/>
+          <b>Capacity / Voltage:</b> 100 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406202: 100.0 MWac (131.0 MWdc), COD 2023, 209.6 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.2141</longitude>
+          <latitude>31.7369</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.2141,31.7369,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Second Division Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65981)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 100 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406798: 100.0 MWac (125.0 MWdc), COD 2024, 180.7 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.7396</longitude>
+          <latitude>29.1681</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.7396,29.1681,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>West of the Pecos Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62415)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Winkler County<br/>
+          <b>Capacity / Voltage:</b> 100 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402995: 100.0 MWac (130.0 MWdc), COD 2019, 214.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.8684</longitude>
+          <latitude>31.8515</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.8684,31.8515,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>OCI Alamo 5, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, dual-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #59205)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Uvalde County<br/>
+          <b>Capacity / Voltage:</b> 95 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400966: 95.0 MWac (127.7 MWdc), COD 2015, 302.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.7068</longitude>
+          <latitude>29.2178</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.7068,29.2178,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>G.S.E. One LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62505)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Fannin County<br/>
+          <b>Capacity / Voltage:</b> 82.5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404567: 82.5 MWac (105.0 MWdc), COD 2020, 186.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.1415</longitude>
+          <latitude>33.4778</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.1415,33.4778,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Ellis Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63797)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Ellis County<br/>
+          <b>Capacity / Voltage:</b> 80 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405540: 80.0 MWac (80.0 MWdc), COD 2023, 159.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0476</longitude>
+          <latitude>32.4668</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0476,32.4668,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Dileo Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67023)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bosque County<br/>
+          <b>Capacity / Voltage:</b> 71.4 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406415: 71.4 MWac (71.4 MWdc), COD 2023, 131.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.5125</longitude>
+          <latitude>31.7832</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.5125,31.7832,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Kellam Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62774)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Van Zandt County<br/>
+          <b>Capacity / Voltage:</b> 59.8 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403190: 59.8 MWac (81.0 MWdc), COD 2020, 113.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.714</longitude>
+          <latitude>32.4751</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.714,32.4751,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Rippey Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62773)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Cooke County<br/>
+          <b>Capacity / Voltage:</b> 59.8 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403189: 59.8 MWac (81.0 MWdc), COD 2020, 122.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.1784</longitude>
+          <latitude>33.5529</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.1784,33.5529,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Longbow Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65521)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Brazoria County<br/>
+          <b>Capacity / Voltage:</b> 57 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404853: 57.0 MWac (112.0 MWdc), COD 2023, 165.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.2986</longitude>
+          <latitude>29.2897</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.2986,29.2897,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Brightside</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63223)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Live Oak County<br/>
+          <b>Capacity / Voltage:</b> 50.7 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405477: 50.7 MWac (65.0 MWdc), COD 2022, 117.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.9836</longitude>
+          <latitude>28.453</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.9836,28.453,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>BT Signal Ranch</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67849)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hunt County<br/>
+          <b>Capacity / Voltage:</b> 50 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407172: 50.0 MWac (67.3 MWdc), COD 2024, 90.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.0893</longitude>
+          <latitude>32.9869</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.0893,32.9869,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Gransolar Texas One, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #68244)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Milam County<br/>
+          <b>Capacity / Voltage:</b> 50 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407271: 50.0 MWac (50.0 MWdc), COD 2025, 80.0 ha footprint, digitizing confidence 3/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.1563</longitude>
+          <latitude>30.5995</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.1563,30.5995,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lamesa II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61697)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Dawson County<br/>
+          <b>Capacity / Voltage:</b> 50 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402541: 50.0 MWac (66.9 MWdc), COD 2018, 129.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.8981</longitude>
+          <latitude>32.7104</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.8981,32.7104,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Pearl Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60682)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 50 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401868: 50.0 MWac (66.1 MWdc), COD 2017, 119.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.2639</longitude>
+          <latitude>31.0149</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.2639,31.0149,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Solaire Holman Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60989)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Brewster County<br/>
+          <b>Capacity / Voltage:</b> 50 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402083: 50.0 MWac (64.5 MWdc), COD 2017, 118.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-103.4825</longitude>
+          <latitude>30.4576</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-103.4825,30.4576,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Pitts Dudik Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #67024)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hill County<br/>
+          <b>Capacity / Voltage:</b> 49.6 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406416: 49.6 MWac (49.6 MWdc), COD 2023, 88.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.872</longitude>
+          <latitude>31.8911</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.872,31.8911,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Vancourt Solar Interconnections</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #65662)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Cameron County<br/>
+          <b>Capacity / Voltage:</b> 45 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404878: 45.0 MWac (59.5 MWdc), COD 2022, 94.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.7967</longitude>
+          <latitude>26.1128</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.7967,26.1128,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>OCI Alamo Solar I Hybrid</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58537)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 40.7 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400593: 40.7 MWac (56.0 MWdc), COD 2013, 113.6 ha footprint, digitizing confidence 4/4, battery=batteries.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.4455</longitude>
+          <latitude>29.2717</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.4455,29.2717,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>BT Jungmann</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #68246)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Milam County<br/>
+          <b>Capacity / Voltage:</b> 40 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #407272: 40.0 MWac (40.0 MWdc), COD 2025, 59.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.0566</longitude>
+          <latitude>30.9038</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.0566,30.9038,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>OCI Alamo 4, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, dual-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58717)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Kinney County<br/>
+          <b>Capacity / Voltage:</b> 39.6 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400695: 39.6 MWac (49.0 MWdc), COD 2014, 149.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.3861</longitude>
+          <latitude>29.3198</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.3861,29.3198,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bluebell Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60789)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Sterling County<br/>
+          <b>Capacity / Voltage:</b> 30 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401946: 30.0 MWac (45.4 MWdc), COD 2018, 82.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-100.8294</longitude>
+          <latitude>31.8693</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-100.8294,31.8693,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Oberon IB</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62932)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Ector County<br/>
+          <b>Capacity / Voltage:</b> 30 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403279: 30.0 MWac (37.3 MWdc), COD 2020, 70.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.6884</longitude>
+          <latitude>31.6943</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.6884,31.6943,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Webberville Solar Project</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #57699)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Travis County<br/>
+          <b>Capacity / Voltage:</b> 30 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400249: 30.0 MWac (35.0 MWdc), COD 2011, 91.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.5086</longitude>
+          <latitude>30.2385</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.5086,30.2385,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Barilla Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58710)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Pecos County<br/>
+          <b>Capacity / Voltage:</b> 29.8 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400691: 29.8 MWac (37.6 MWdc), COD 2015, 82.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-103.3528</longitude>
+          <latitude>30.9591</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-103.3528,30.9591,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Hayhurst Texas Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66880)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Culberson County<br/>
+          <b>Capacity / Voltage:</b> 24.8 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406370: 24.8 MWac (24.8 MWdc), COD 2024, 56.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-104.087</longitude>
+          <latitude>31.8158</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-104.087,31.8158,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Oxy Renewable Energy-Goldsmith</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63388)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Ector County<br/>
+          <b>Capacity / Voltage:</b> 16.8 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403602: 16.8 MWac (19.5 MWdc), COD 2020, 43.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-102.627</longitude>
+          <latitude>32.0031</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-102.627,32.0031,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Phantom Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #60774)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Coryell County<br/>
+          <b>Capacity / Voltage:</b> 15.4 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401933: 15.4 MWac (19.6 MWdc), COD 2017, 42.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.8473</longitude>
+          <latitude>31.1151</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.8473,31.1151,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Blue Wing Solar Energy Generation</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #57197)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 13.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400081: 13.9 MWac (16.7 MWdc), COD 2010, 34.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.4022</longitude>
+          <latitude>29.3052</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.4022,29.3052,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>SunE CPS3, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58009)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 10.6 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400353: 10.6 MWac (12.3 MWdc), COD 2012, 32.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.6727</longitude>
+          <latitude>29.226</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.6727,29.226,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Newman Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (EPE · EIA #59407)<br/>
+          <b>ERCOT Zone / County:</b> NON_ERCOT_WECC / El Paso County<br/>
+          <b>Capacity / Voltage:</b> 10.4 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #401045: 10.4 MWac (13.1 MWdc), COD 2014, 30.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-106.4273</longitude>
+          <latitude>31.9782</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-106.4273,31.9782,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bovine</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61867)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Austin County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402648: 10.0 MWac (14.2 MWdc), COD 2018, 20.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.0793</longitude>
+          <latitude>29.6336</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.0793,29.6336,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bronson</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61868)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Fort Bend County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402649: 10.0 MWac (14.2 MWdc), COD 2018, 28.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.9735</longitude>
+          <latitude>29.5389</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.9735,29.5389,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Bryan Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58488)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Presidio County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400554: 10.0 MWac (12.1 MWdc), COD 2013, 30.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-104.3303</longitude>
+          <latitude>29.5913</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-104.3303,29.5913,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Cascade Solar (TX)</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61875)<br/>
+          <b>ERCOT Zone / County:</b> HOUSTON / Wharton County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402656: 10.0 MWac (14.2 MWdc), COD 2019, 21.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.0274</longitude>
+          <latitude>29.206</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.0274,29.206,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Catan Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64079)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Karnes County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403987: 10.0 MWac (13.5 MWdc), COD 2020, 26.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.6983</longitude>
+          <latitude>28.8706</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.6983,28.8706,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Chisum</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61810)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Lamar County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402610: 10.0 MWac (14.2 MWdc), COD 2018, 30.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-95.3867</longitude>
+          <latitude>33.6271</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-95.3867,33.6271,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Eddy II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61874)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / McLennan County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402655: 10.0 MWac (14.2 MWdc), COD 2018, 28.7 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.2654</longitude>
+          <latitude>31.2932</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.2654,31.2932,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Highpeak Solar 1</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #66572)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Howard County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #406252: 10.0 MWac (10.0 MWdc), COD 2024, 20.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-101.2742</longitude>
+          <latitude>32.4947</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-101.2742,32.4947,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Leon Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61532)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hunt County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402421: 10.0 MWac (14.0 MWdc), COD 2017, 30.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.2407</longitude>
+          <latitude>33.161</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.2407,33.161,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Mars Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63027)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Webb County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403343: 10.0 MWac (14.2 MWdc), COD 2019, 28.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.8303</longitude>
+          <latitude>27.4236</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.8303,27.4236,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Sterling Solar (TX)</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61871)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Hunt County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402652: 10.0 MWac (14.2 MWdc), COD 2018, 28.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.1741</longitude>
+          <latitude>33.1659</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.1741,33.1659,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Whitewright Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61524)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Fannin County<br/>
+          <b>Capacity / Voltage:</b> 10 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402414: 10.0 MWac (14.0 MWdc), COD 2017, 30.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.3763</longitude>
+          <latitude>33.5008</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.3763,33.5008,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>SunE CPS1, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58068)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 9.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400379: 9.9 MWac (11.6 MWdc), COD 2012, 30.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.418</longitude>
+          <latitude>29.2416</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.418,29.2416,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>SunE CPS2, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #58027)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 9.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400364: 9.9 MWac (11.6 MWdc), COD 2012, 31.4 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.4291</longitude>
+          <latitude>29.2342</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.4291,29.2342,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>TPE Erath Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64892)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Erath County<br/>
+          <b>Capacity / Voltage:</b> 9.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404388: 9.9 MWac (14.0 MWdc), COD 2021, 28.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.208</longitude>
+          <latitude>32.2652</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.208,32.2652,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>TPE Whitney Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #63180)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bosque County<br/>
+          <b>Capacity / Voltage:</b> 9.9 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403457: 9.9 MWac (14.3 MWdc), COD 2017, 25.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.5334</longitude>
+          <latitude>32.0676</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.5334,32.0676,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Alexis Solar, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #64227)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Brooks County<br/>
+          <b>Capacity / Voltage:</b> 9.5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #404074: 9.5 MWac (14.5 MWdc), COD 2019, 25.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.2341</longitude>
+          <latitude>26.8886</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.2341,26.8886,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Toyota HQ Plan</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, fixed-tilt, rooftop))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61895)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Collin County<br/>
+          <b>Capacity / Voltage:</b> 7.7 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #405361: 7.7 MWac (8.8 MWdc), COD 2017, 5.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8395</longitude>
+          <latitude>33.084</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8395,33.084,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Lampwick</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61872)<br/>
+          <b>ERCOT Zone / County:</b> WEST / Menard County<br/>
+          <b>Capacity / Voltage:</b> 7.5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402653: 7.5 MWac (10.8 MWdc), COD 2019, 21.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-99.5355</longitude>
+          <latitude>30.8732</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-99.5355,30.8732,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>OCI Alamo 3, LLC</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, dual-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #59204)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 5.5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #400965: 5.5 MWac (6.7 MWdc), COD 2015, 16.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.2994</longitude>
+          <latitude>29.4797</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.2994,29.4797,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Highway 56 Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61409)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Grayson County<br/>
+          <b>Capacity / Voltage:</b> 5.3 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402329: 5.3 MWac (7.2 MWdc), COD 2017, 15.6 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.6903</longitude>
+          <latitude>33.6144</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.6903,33.6144,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Marlin Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61513)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Falls County<br/>
+          <b>Capacity / Voltage:</b> 5.3 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402404: 5.3 MWac (7.2 MWdc), COD 2017, 12.9 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8773</longitude>
+          <latitude>31.2857</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8773,31.2857,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>North Gainesville Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61514)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Cooke County<br/>
+          <b>Capacity / Voltage:</b> 5.2 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402405: 5.2 MWac (6.7 MWdc), COD 2017, 10.2 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.1489</longitude>
+          <latitude>33.6566</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.1489,33.6566,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Commerce Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62610)<br/>
+          <b>ERCOT Zone / County:</b> SOUTH / Bexar County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403091: 5.0 MWac (5.9 MWdc), COD 2019, 9.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-98.6144</longitude>
+          <latitude>29.4346</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-98.6144,29.4346,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Griffin Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #62953)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / McLennan County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #403288: 5.0 MWac (7.2 MWdc), COD 2019, 13.8 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.1357</longitude>
+          <latitude>31.4713</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.1357,31.4713,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Walnut Springs Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61370)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bosque County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402306: 5.0 MWac (7.0 MWdc), COD 2016, 14.3 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.7653</longitude>
+          <latitude>32.0798</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.7653,32.0798,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>West Moore Solar II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61625)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Grayson County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402497: 5.0 MWac (7.1 MWdc), COD 2018, 14.5 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.6286</longitude>
+          <latitude>33.6193</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.6286,33.6193,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Whitesboro Solar</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61410)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Grayson County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402330: 5.0 MWac (7.1 MWdc), COD 2017, 15.1 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8674</longitude>
+          <latitude>33.6178</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8674,33.6178,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Whitesboro Solar II</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (c-si, single-axis, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61411)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Grayson County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402331: 5.0 MWac (7.1 MWdc), COD 2017, 15.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-96.8672</longitude>
+          <latitude>33.6251</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-96.8672,33.6251,0</coordinates></Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Yellow Jacket</name>
+        <styleUrl>#st-solar</styleUrl>
+        <description><![CDATA[
+          <b>Category:</b> solar (Utility Solar PV (thin-film, fixed-tilt, ground))<br/>
+          <b>Operator:</b> USGS USPVDB (ERCO · EIA #61873)<br/>
+          <b>ERCOT Zone / County:</b> NORTH / Bosque County<br/>
+          <b>Capacity / Voltage:</b> 5 MW  | 138 kV<br/>
+          <b>Notes:</b> USGS USPVDB Case #402654: 5.0 MWac (7.1 MWdc), COD 2018, 12.0 ha footprint, digitizing confidence 4/4.
+        ]]></description>
+        <LookAt>
+          <longitude>-97.6506</longitude>
+          <latitude>31.9338</latitude>
+          <altitude>0</altitude>
+          <range>1400</range>
+          <tilt>48</tilt>
+          <heading>25</heading>
+        </LookAt>
+        <Point><coordinates>-97.6506,31.9338,0</coordinates></Point>
       </Placemark></Folder>
 <Folder><name>Fixed Assets — WIND</name>
       <Placemark>

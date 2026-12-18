@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T02:42:55.604Z",
+  "generatedAt": "2026-12-18T03:12:01.735Z",
   "kpis": {
     "totalWords": 1840,
     "completedBranches": 8,
     "totalBranches": 40,
-    "canonicalEntities": 194,
+    "canonicalEntities": 512,
     "tableCount": 10,
     "liveWebCitations": 19,
     "uniqueUrls": 19,
@@ -15,7 +15,7 @@
     "researchDomainsCount": 12,
     "brokenFks": 0,
     "substationsCount": 12,
-    "generationCount": 46,
+    "generationCount": 205,
     "dataCentersCount": 6,
     "corridorsCount": 10,
     "cascadeArcsCount": 6
@@ -27,7 +27,7 @@
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
       "words": 364,
-      "entities": 4,
+      "entities": 10,
       "citations": 2,
       "completedBranches": 1,
       "targetBranches": 4,
@@ -55,7 +55,7 @@
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
       "words": 328,
-      "entities": 77,
+      "entities": 389,
       "citations": 2,
       "completedBranches": 2,
       "targetBranches": 4,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 60
+      "count": 219
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 60
+      "count": 219
     },
     {
       "table": "provenance_sources",
@@ -256,7 +256,7 @@
       "wave": 2,
       "label": "W2: Thermal & Nuclear Fleet",
       "words": 682,
-      "entities": 99,
+      "entities": 411,
       "citations": 8,
       "completedBranches": 4,
       "totalBranches": 4
@@ -292,7 +292,7 @@
       "wave": 6,
       "label": "W6: DER, VPPs & Solar API",
       "words": 0,
-      "entities": 0,
+      "entities": 6,
       "citations": 0,
       "completedBranches": 0,
       "totalBranches": 4
@@ -457,6 +457,19 @@
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w2-1797563521715",
+      "waveNumber": 2,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:12:01.703Z",
+      "completedAt": "2026-12-18T03:12:01.715Z",
+      "branchesCompleted": 0,
+      "wordsAdded": 0,
+      "entitiesAdded": 318,
+      "citationsAdded": 0,
+      "brokenFks": 0,
+      "summary": "Bulk USGS USPVDB All-Texas utility-scale solar PV collection (>= 5 MW): 159 facilities across WEST, SOUTH, NORTH, HOUSTON, NON_ERCOT_MISO, PANHANDLE, NON_ERCOT_WECC."
+    },
     {
       "id": "run-inaugural-w1-w2",
       "waveNumber": 2,
