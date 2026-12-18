@@ -535,6 +535,12 @@ async function startServer() {
   // 4ai. Digital Twin Calibration Benchmarks Audit (data/analytics/tx_twin_calibration_benchmarks.json)
   app.get('/api/analytics/calibration', serveAnalyticsJson('tx_twin_calibration_benchmarks.json', 'tx_twin_calibration_benchmarks.json not generated yet'));
 
+  // 4aj. TDSP Transformer & Underground Vault Resilience Audit (data/analytics/tx_tdsp_underground_and_vault_audit.json)
+  app.get('/api/analytics/tdsp-vaults', serveAnalyticsJson('tx_tdsp_underground_and_vault_audit.json', 'tx_tdsp_underground_and_vault_audit.json not generated yet'));
+
+  // 4ak. Real-Time Telemetry ICCP & 30 Hz PMU Readiness Audit (data/analytics/tx_telemetry_iccp_pmu_readiness_audit.json)
+  app.get('/api/analytics/telemetry-readiness', serveAnalyticsJson('tx_telemetry_iccp_pmu_readiness_audit.json', 'tx_telemetry_iccp_pmu_readiness_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

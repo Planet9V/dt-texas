@@ -144,6 +144,24 @@ const LtlfOilfieldLoadLab = lazy(() =>
 const ImmPeakerAndSrpRoiLab = lazy(() =>
   import('./ImmPeakerAndSrpRoiLab.tsx').then((m) => ({ default: m.ImmPeakerAndSrpRoiLab }))
 );
+const AirportMaritimeMicrogridLab = lazy(() =>
+  import('./AirportMaritimeMicrogridLab.tsx').then((m) => ({ default: m.AirportMaritimeMicrogridLab }))
+);
+const MultiUtilityCcnCorridorLab = lazy(() =>
+  import('./MultiUtilityCcnCorridorLab.tsx').then((m) => ({ default: m.MultiUtilityCcnCorridorLab }))
+);
+const MicroNuclearSmrLab = lazy(() =>
+  import('./MicroNuclearSmrLab.tsx').then((m) => ({ default: m.MicroNuclearSmrLab }))
+);
+const InertiaAndFfrLab = lazy(() =>
+  import('./InertiaAndFfrLab.tsx').then((m) => ({ default: m.InertiaAndFfrLab }))
+);
+const HostingCapacityAndVoltVarLab = lazy(() =>
+  import('./HostingCapacityAndVoltVarLab.tsx').then((m) => ({ default: m.HostingCapacityAndVoltVarLab }))
+);
+const DlrAndAmpacityLab = lazy(() =>
+  import('./DlrAndAmpacityLab.tsx').then((m) => ({ default: m.DlrAndAmpacityLab }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -491,7 +509,13 @@ export type ResilienceLabTab =
   | 'bess-nfpa855'
   | 'coop-gt-rmr'
   | 'ltlf-oilfield'
-  | 'imm-peaker-srp';
+  | 'imm-peaker-srp'
+  | 'airport-maritime-microgrid'
+  | 'multi-utility-ccn'
+  | 'micronuclear-smr'
+  | 'inertia-ffr-floor'
+  | 'hosting-voltvar'
+  | 'dlr-ieee738';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -590,6 +614,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       tabs: [
         { id: 'fta', label: 'Fault Tree Analysis (FTA)', icon: GitBranch },
         { id: 'blackstart', label: 'Inertia, SCR & Black-Start', icon: Zap },
+        { id: 'inertia-ffr-floor', label: '100 GW·s Inertia & 250ms FFR', icon: Activity },
         { id: 'subhourly-freq', label: '0.1s Sub-Hourly Frequency', icon: Activity },
         { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
         { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
@@ -603,6 +628,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       group: 'Assets, Thermal & Hazards',
       tabs: [
         { id: 'thermal-dlr', label: 'DLR, Thermal Sag & Hot-Spot', icon: ThermometerSun },
+        { id: 'dlr-ieee738', label: 'IEEE 738 DLR & Ampacity', icon: ThermometerSun },
         { id: 'lpt-health', label: 'LPT Asset Health & DGA', icon: Flame },
         { id: 'lpt-spare-pool', label: 'LPT Spare Pool & Queue', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
@@ -614,6 +640,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'bess-nfpa855', label: 'BESS NFPA 855 Fire Safety', icon: Flame },
         { id: 'solar-hail-wind', label: 'Solar Hail Stow & Wind Wake', icon: CloudHail },
         { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
+        { id: 'micronuclear-smr', label: 'Micro-Nuclear & SMR Heat', icon: Flame },
         { id: 'ownership-hazard', label: 'Ownership HHI & Hazards', icon: Building2 },
       ],
     },
@@ -622,13 +649,16 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       tabs: [
         { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
         { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
+        { id: 'multi-utility-ccn', label: 'TxDOT ROW & PUCT CCN', icon: Network },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
         { id: 'bess-rtcb', label: 'BESS & RTC+B Arbitrage', icon: BatteryCharging },
         { id: 'brownfield-ecrs', label: 'Coal Brownfield & ECRS', icon: Flame },
         { id: 'ind-chp-pun', label: 'Industrial CHP & PUN Export', icon: Flame },
         { id: 'ader-vpp-microgrid', label: 'ADER VPP & §25.52 Microgrid', icon: Sun },
+        { id: 'airport-maritime-microgrid', label: 'Airport & Port Microgrids', icon: Zap },
         { id: 'dac-ind-flex', label: 'DAC & Industrial Flex', icon: CloudCog },
         { id: 'feeder-ami', label: 'TDSP Feeder & AMI', icon: Zap },
+        { id: 'hosting-voltvar', label: 'TDSP Hosting & Volt-VAR', icon: Sun },
         { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
         { id: 'lng-crypto-clr', label: 'E-LNG & Crypto CLR', icon: Cpu },
         { id: 'ltlf-oilfield', label: 'LTLF & Oilfield Electrification', icon: TrendingUp },
@@ -1082,6 +1112,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'coop-gt-rmr' && <CoopGtDualJurisdictionRmrLab />}
         {labTab === 'ltlf-oilfield' && <LtlfOilfieldLoadLab />}
         {labTab === 'imm-peaker-srp' && <ImmPeakerAndSrpRoiLab />}
+        {labTab === 'airport-maritime-microgrid' && <AirportMaritimeMicrogridLab />}
+        {labTab === 'multi-utility-ccn' && <MultiUtilityCcnCorridorLab />}
+        {labTab === 'micronuclear-smr' && <MicroNuclearSmrLab />}
+        {labTab === 'inertia-ffr-floor' && <InertiaAndFfrLab />}
+        {labTab === 'hosting-voltvar' && <HostingCapacityAndVoltVarLab />}
+        {labTab === 'dlr-ieee738' && <DlrAndAmpacityLab />}
       </Suspense>
     </div>
   );

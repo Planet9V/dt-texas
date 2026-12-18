@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-12-18T09:04:22.478Z",
+  "cip011CeiiRedactionNotice": "PUBLIC OBSERVABILITY AUDIT ONLY (CIP-011 / 18 CFR §388.113 CEII REDACTED): Quantifies aggregate 2–4s ICCP, 15-min SMT, and IEEE C37.118 PMU readiness; excludes all ESP/EAP firewall rules, ICCP IP endpoints, DNP3 SAv5 keys, and substation breaker telemetry feeds.",
+  "statewideTotals": {
+    "telemetryStreamsConfigured": 9,
+    "openLiveStreamsConnected": 6,
+    "streamsNeedsKeyCount": 2,
+    "proprietaryCeiiGapsCount": 1,
+    "iccp2SecBessAndClrMw": 22612.9,
+    "sb6Ge75MwLflCount": 95,
+    "sb6Ge75MwLflMw": 66053,
+    "smt15MinAndUnmeteredDerMw": 309,
+    "statewideIccpCoveragePct": 51.4,
+    "recommendedTotalPmu30HzUnits": 219,
+    "lowScrSsciZonesPmuUnits": 128
+  },
+  "telemetryStreamsSummary": [
+    {
+      "id": "tel-ercot-fuelmix",
+      "name": "ERCOT Real-Time Generation by Fuel Mix & Demand",
+      "provider": "ERCOT Public Dashboard",
+      "cadence": "5-minute live",
+      "tier": "live_open_api",
+      "status": "connected"
+    },
+    {
+      "id": "tel-ercot-supply",
+      "name": "ERCOT Supply & Demand Reserve Margin Forecast",
+      "provider": "ERCOT Public Dashboard",
+      "cadence": "5-minute live",
+      "tier": "live_open_api",
+      "status": "connected"
+    },
+    {
+      "id": "tel-ercot-prices",
+      "name": "ERCOT Real-Time Settlement Point Prices (HB_NORTH, HB_HOUSTON, HB_WEST, HB_SOUTH)",
+      "provider": "ERCOT MIS / Public",
+      "cadence": "15-minute live",
+      "tier": "live_open_api",
+      "status": "connected"
+    },
+    {
+      "id": "tel-eia-930",
+      "name": "EIA API v2 — ERCO Hourly Balancing Authority Demand & Interchange",
+      "provider": "U.S. EIA Open Data",
+      "cadence": "Hourly",
+      "tier": "live_open_api",
+      "status": "ready_needs_key"
+    },
+    {
+      "id": "tel-usgs-uswtdb",
+      "name": "USGS USWTDB REST API — Texas Wind Turbines Geo-Registry",
+      "provider": "USGS",
+      "cadence": "Scheduled Wave Sync",
+      "tier": "public_portal_gis",
+      "status": "connected"
+    },
+    {
+      "id": "tel-osm-overpass",
+      "name": "OpenStreetMap Overpass API — Texas 345/138 kV Substations & Lines",
+      "provider": "OpenStreetMap",
+      "cadence": "Scheduled Wave Sync",
+      "tier": "public_portal_gis",
+      "status": "connected"
+    },
+    {
+      "id": "tel-noaa-tx",
+      "name": "NOAA / NWS Live Texas Grid Weather & Extreme Heat/Freeze Alerts",
+      "provider": "NOAA / NWS",
+      "cadence": "15-minute live",
+      "tier": "live_open_api",
+      "status": "connected"
+    },
+    {
+      "id": "tel-google-solar",
+      "name": "Google Maps Platform — Photorealistic 3D Tiles, Street View & Solar API",
+      "provider": "Google Maps Platform",
+      "cadence": "On-demand / Wave 9",
+      "tier": "public_portal_gis",
+      "status": "ready_needs_key"
+    },
+    {
+      "id": "tel-ceii-scada",
+      "name": "Substation Real-Time Breaker Telemetry & Individual ESIID 15-Min Smart Meter Feeds",
+      "provider": "ERCOT / TDSPs / SMT",
+      "cadence": "Proprietary / CEII",
+      "tier": "proprietary_ceii",
+      "status": "proprietary_gap"
+    }
+  ],
+  "byZone": [
+    {
+      "zone": "WEST",
+      "isLowScrSsciCorridor": true,
+      "operationalBessMw": 4519.3,
+      "iccp2SecBessAndClrMw": 4934.3,
+      "sb6Ge75MwLflCount": 15,
+      "sb6Ge75MwLflMw": 19052,
+      "smt15MinAndUnmeteredDerMw": 0,
+      "iccpObservabilityCoveragePct": 48.4,
+      "ehv345PlusHubsCount": 189,
+      "ibrWindSolarBessMw": 49301,
+      "recommendedPmu30HzUnits": 85,
+      "observabilityPriorityTier": "CRITICAL_PMU_SSCI_AND_ICCP"
+    },
+    {
+      "zone": "NORTH",
+      "isLowScrSsciCorridor": false,
+      "operationalBessMw": 5997.1,
+      "iccp2SecBessAndClrMw": 7007.1,
+      "sb6Ge75MwLflCount": 29,
+      "sb6Ge75MwLflMw": 15580,
+      "smt15MinAndUnmeteredDerMw": 27,
+      "iccpObservabilityCoveragePct": 55.1,
+      "ehv345PlusHubsCount": 257,
+      "ibrWindSolarBessMw": 32838.8,
+      "recommendedPmu30HzUnits": 51,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "isLowScrSsciCorridor": true,
+      "operationalBessMw": 0,
+      "iccp2SecBessAndClrMw": 0,
+      "sb6Ge75MwLflCount": 2,
+      "sb6Ge75MwLflMw": 465,
+      "smt15MinAndUnmeteredDerMw": 0,
+      "iccpObservabilityCoveragePct": 35,
+      "ehv345PlusHubsCount": 55,
+      "ibrWindSolarBessMw": 4910.8,
+      "recommendedPmu30HzUnits": 25,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    },
+    {
+      "zone": "SOUTH",
+      "isLowScrSsciCorridor": false,
+      "operationalBessMw": 4620.7,
+      "iccp2SecBessAndClrMw": 5070.7,
+      "sb6Ge75MwLflCount": 24,
+      "sb6Ge75MwLflMw": 15303,
+      "smt15MinAndUnmeteredDerMw": 211,
+      "iccpObservabilityCoveragePct": 50.7,
+      "ehv345PlusHubsCount": 105,
+      "ibrWindSolarBessMw": 25622,
+      "recommendedPmu30HzUnits": 21,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    },
+    {
+      "zone": "PANHANDLE",
+      "isLowScrSsciCorridor": true,
+      "operationalBessMw": 300,
+      "iccp2SecBessAndClrMw": 465,
+      "sb6Ge75MwLflCount": 4,
+      "sb6Ge75MwLflMw": 2325,
+      "smt15MinAndUnmeteredDerMw": 0,
+      "iccpObservabilityCoveragePct": 45.8,
+      "ehv345PlusHubsCount": 39,
+      "ibrWindSolarBessMw": 9425.5,
+      "recommendedPmu30HzUnits": 18,
+      "observabilityPriorityTier": "CRITICAL_PMU_SSCI_AND_ICCP"
+    },
+    {
+      "zone": "HOUSTON",
+      "isLowScrSsciCorridor": false,
+      "operationalBessMw": 5135.8,
+      "iccp2SecBessAndClrMw": 5135.8,
+      "sb6Ge75MwLflCount": 16,
+      "sb6Ge75MwLflMw": 10763,
+      "smt15MinAndUnmeteredDerMw": 71,
+      "iccpObservabilityCoveragePct": 55.7,
+      "ehv345PlusHubsCount": 73,
+      "ibrWindSolarBessMw": 13097.7,
+      "recommendedPmu30HzUnits": 15,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "isLowScrSsciCorridor": false,
+      "operationalBessMw": 0,
+      "iccp2SecBessAndClrMw": 0,
+      "sb6Ge75MwLflCount": 2,
+      "sb6Ge75MwLflMw": 1500,
+      "smt15MinAndUnmeteredDerMw": 0,
+      "iccpObservabilityCoveragePct": 35,
+      "ehv345PlusHubsCount": 6,
+      "ibrWindSolarBessMw": 190.4,
+      "recommendedPmu30HzUnits": 2,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "isLowScrSsciCorridor": false,
+      "operationalBessMw": 0,
+      "iccp2SecBessAndClrMw": 0,
+      "sb6Ge75MwLflCount": 3,
+      "sb6Ge75MwLflMw": 1065,
+      "smt15MinAndUnmeteredDerMw": 0,
+      "iccpObservabilityCoveragePct": 35,
+      "ehv345PlusHubsCount": 10,
+      "ibrWindSolarBessMw": 519.8,
+      "recommendedPmu30HzUnits": 2,
+      "observabilityPriorityTier": "HIGH_SB6_ICCP_EXPANSION"
+    }
+  ]
+}

@@ -180,6 +180,12 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave49Wisun.length >= 1);
     const wave50Msr = filterTexasOsintSignals({ query: 'Natura MSR-1' });
     assert.ok(wave50Msr.length >= 1);
+    const wave51Epss = filterTexasOsintSignals({ query: 'EPSS' });
+    assert.ok(wave51Epss.length >= 1);
+    const wave52Ffr = filterTexasOsintSignals({ query: '59.85 Hz' });
+    assert.ok(wave52Ffr.length >= 1);
+    const wave53Dlr = filterTexasOsintSignals({ query: 'IEEE 738-2023' });
+    assert.ok(wave53Dlr.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -335,10 +341,18 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       '43 TAC §21',
       'Natura',
       'FLiBe',
+      'W40–W45',
+      '59.85 Hz',
+      '§117.8100',
+      'Volt-VAR',
+      'XLPE',
+      'OPGW-DTS',
+      '§39.169',
+      'Blue Ammonia',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–50 tech search match for '${term}'`
+        `Expected Wave 22–53 tech search match for '${term}'`
       );
     }
   });

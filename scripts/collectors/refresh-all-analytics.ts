@@ -54,6 +54,9 @@ import { runCoopAndMouCoverageAudit } from './tx-coop-and-mou-territory-coverage
 import { runBessFireSafetyAudit } from './tx-bess-fire-safety-and-county-setback-audit.ts';
 import { runWindSolarRampVolatilityAudit } from './tx-ercot-wind-solar-derate-and-ramp-volatility-audit.ts';
 import { runTwinCalibrationBenchmarksAudit } from './tx-eia930-hourly-profile-calibration-audit.ts';
+import { runTdspUndergroundAndVaultAudit } from './tx-tdsp-transformer-and-underground-vault-resilience-audit.ts';
+import { runTelemetryIccpPmuReadinessAudit } from './tx-telemetry-iccp-pmu-readiness-audit.ts';
+import { runNoxPeakerSitingAudit } from './tx-nox-air-attainment-and-peaker-siting-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -392,6 +395,33 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runTwinCalibrationBenchmarksAudit();
       return `Grade=${r.overallCalibrationReadiness.overallGrade}, Coords=${r.overallCalibrationReadiness.coordinateCompletenessPct}%, Counties=${r.overallCalibrationReadiness.countyCoverageCount}/254, MeanFuelDev=${r.overallCalibrationReadiness.meanAbsoluteFuelParityDeviationPct}%`;
+    },
+  },
+  {
+    key: 'tdsp-underground-vaults',
+    label: 'TDSP Undergrounding, CBD Vaults & HB 2555',
+    outputArtifact: 'data/analytics/tx_tdsp_underground_and_vault_audit.json',
+    run: () => {
+      const r = runTdspUndergroundAndVaultAudit();
+      return `254 counties, CBD Vaults=${r.statewideTotals.cbdSpotNetworkVaultsTotal}, CoastalSubs=${r.statewideTotals.coastalFloodplainSubstationsCount}, SRP=$${r.statewideTotals.hb2555TrackedSrpCapexBillionsUsd}B`;
+    },
+  },
+  {
+    key: 'telemetry-iccp-pmu',
+    label: 'ICCP 2s Telemetry & IEEE C37.118 PMU Audit',
+    outputArtifact: 'data/analytics/tx_telemetry_iccp_pmu_readiness_audit.json',
+    run: () => {
+      const r = runTelemetryIccpPmuReadinessAudit();
+      return `Streams=${r.statewideTotals.openLiveStreamsConnected}/${r.statewideTotals.telemetryStreamsConfigured}, ICCP=${r.statewideTotals.statewideIccpCoveragePct}%, PMU30Hz=${r.statewideTotals.recommendedTotalPmu30HzUnits} (${r.statewideTotals.lowScrSsciZonesPmuUnits} low-SCR)`;
+    },
+  },
+  {
+    key: 'nox-air-attainment',
+    label: 'TCEQ NOx Nonattainment & Peaker Siting',
+    outputArtifact: 'data/analytics/tx_nox_peaker_siting_audit.json',
+    run: () => {
+      const r = runNoxPeakerSitingAudit();
+      return `${r.statewideTotals.gasFacilitiesAudited} gas plants, Nonattainment=${r.statewideTotals.nonattainmentShareOfTotalGasPct}%, SCR=${r.statewideTotals.scr30Tac117RetrofitCandidatesMw.toLocaleString()}MW, BESS10m=${r.statewideTotals.bess10MinHybridPeakerCandidatesMw.toLocaleString()}MW`;
     },
   },
   {

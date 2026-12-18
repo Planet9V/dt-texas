@@ -28,11 +28,27 @@ import {
   type LtlfRegimeId,
 } from '../utils/texasPeakForecastAndOilfieldElectrificationEngine.ts';
 
-const REGIMES: { id: LtlfRegimeId; label: string }[] = [
-  { id: 'summer_105f_ercot_heat_dome', label: 'Summer 105°F Heat Dome' },
-  { id: 'winter_15f_electric_heat_elasticity', label: 'Winter 15°F Heat Elasticity' },
-  { id: 'delaware_oilfield_2030_ramp', label: 'Delaware Oilfield 2030' },
-  { id: 'moderate_shoulder_day', label: 'Moderate Shoulder Day' },
+const REGIMES: { id: LtlfRegimeId; label: string; preset: Partial<LtlfOilfieldInput> }[] = [
+  {
+    id: 'summer_105f_ercot_heat_dome',
+    label: 'Summer 105°F Heat Dome',
+    preset: { ambientTempF: 105, permianElectrifiedMw: 8400, gasGenerationThermalDeratePct: 8, forecastHorizonYears: 4 },
+  },
+  {
+    id: 'winter_15f_electric_heat_elasticity',
+    label: 'Winter 15°F Heat Elasticity',
+    preset: { ambientTempF: 15, electricHeatSharePct: 72, gasGenerationThermalDeratePct: 22, forecastHorizonYears: 4 },
+  },
+  {
+    id: 'delaware_oilfield_2030_ramp',
+    label: 'Delaware Oilfield 2030',
+    preset: { ambientTempF: 103, permianElectrifiedMw: 17200, aiCoLocatedBatchZeroFactorPct: 15, forecastHorizonYears: 5 },
+  },
+  {
+    id: 'moderate_shoulder_day',
+    label: 'Moderate Shoulder Day',
+    preset: { ambientTempF: 72, permianElectrifiedMw: 6400, gasGenerationThermalDeratePct: 2, forecastHorizonYears: 2 },
+  },
 ];
 
 export const LtlfOilfieldLoadLab: React.FC = () => {
@@ -79,7 +95,7 @@ export const LtlfOilfieldLoadLab: React.FC = () => {
             <button
               key={r.id}
               type="button"
-              onClick={() => setInput((p) => ({ ...p, regime: r.id }))}
+              onClick={() => setInput((p) => ({ ...p, ...r.preset, regime: r.id }))}
               className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
                 input.regime === r.id ? 'tx-pill-active' : 'tx-pill-idle'
               }`}

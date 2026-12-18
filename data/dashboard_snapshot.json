@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T08:57:56.670Z",
+  "generatedAt": "2026-12-18T09:04:36.029Z",
   "kpis": {
-    "totalWords": 65791,
-    "completedBranches": 200,
-    "totalBranches": 204,
-    "canonicalEntities": 21500,
+    "totalWords": 69043,
+    "completedBranches": 208,
+    "totalBranches": 212,
+    "canonicalEntities": 21512,
     "tableCount": 10,
-    "liveWebCitations": 218,
-    "uniqueUrls": 189,
+    "liveWebCitations": 226,
+    "uniqueUrls": 194,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 81,
@@ -18,7 +18,7 @@
     "generationCount": 1718,
     "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 107
+    "cascadeArcsCount": 111
   },
   "coverageByDomain": [
     {
@@ -26,10 +26,10 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 7348,
-      "entities": 271,
-      "citations": 22,
-      "completedBranches": 22,
+      "words": 7758,
+      "entities": 272,
+      "citations": 23,
+      "completedBranches": 23,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -40,10 +40,10 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 6042,
+      "words": 6448,
       "entities": 792,
-      "citations": 20,
-      "completedBranches": 17,
+      "citations": 21,
+      "completedBranches": 18,
       "targetBranches": 4,
       "targetEntities": 45,
       "completionPct": 100,
@@ -54,10 +54,10 @@
       "code": "D03",
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
-      "words": 6043,
+      "words": 6451,
       "entities": 2469,
-      "citations": 19,
-      "completedBranches": 19,
+      "citations": 20,
+      "completedBranches": 20,
       "targetBranches": 4,
       "targetEntities": 60,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 9824,
-      "entities": 17475,
-      "citations": 30,
-      "completedBranches": 28,
+      "words": 10632,
+      "entities": 17476,
+      "citations": 32,
+      "completedBranches": 30,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -82,10 +82,10 @@
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "shortName": "TDSP & AMI",
-      "words": 7460,
+      "words": 7868,
       "entities": 46,
-      "citations": 25,
-      "completedBranches": 23,
+      "citations": 26,
+      "completedBranches": 24,
       "targetBranches": 4,
       "targetEntities": 35,
       "completionPct": 100,
@@ -124,10 +124,10 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 8348,
-      "entities": 46,
-      "citations": 27,
-      "completedBranches": 26,
+      "words": 8754,
+      "entities": 47,
+      "citations": 28,
+      "completedBranches": 27,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -152,10 +152,10 @@
       "code": "D10",
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
-      "words": 5108,
-      "entities": 27,
-      "citations": 18,
-      "completedBranches": 15,
+      "words": 5514,
+      "entities": 28,
+      "citations": 19,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -209,17 +209,17 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 218
+      "count": 226
+    },
+    {
+      "table": "infra_constraints",
+      "label": "infra_constraints",
+      "count": 111
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
       "count": 109
-    },
-    {
-      "table": "infra_constraints",
-      "label": "infra_constraints",
-      "count": 107
     },
     {
       "table": "org_and_osint_entities",
@@ -714,6 +714,24 @@
     {
       "wave": 53,
       "label": "Wave 53",
+      "words": 1626,
+      "entities": 2,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 54,
+      "label": "Wave 54",
+      "words": 1626,
+      "entities": 2,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
+    },
+    {
+      "wave": 55,
+      "label": "Wave 55",
       "words": 0,
       "entities": 0,
       "citations": 0,
@@ -733,63 +751,89 @@
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 34,
-      "count": 90,
+      "count": 94,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
       "pct": 44,
-      "count": 119,
+      "count": 123,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 52,
+      "count": 54,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [
     {
-      "branchId": "custom_1797584276603",
-      "code": "C53.55",
-      "title": "Gulf Coast Blue Ammonia & Industrial Carbon Capture Compressor Electrification (Baytown, Freeport, Corpus Christi)",
-      "domainName": "Thermal & Nuclear Generation",
-      "wave": 53,
-      "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 53 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797584276306",
-      "code": "C53.59",
-      "title": "Texas Co-Located AI Campus BTM Power Structures vs. Grid-Connected Sleeved PPAs (FERC EL24-148 & PUCT SB 6 Standby Rules)",
+      "branchId": "custom_1797584675653",
+      "code": "C55.19",
+      "title": "Texas Institutional Supercomputing & HPC Power Hubs (TACC Horizon 20 MW Round Rock, TAMU Cryogenic Cooling & Sub-Cycle UPS)",
       "domainName": "Gas-Electric, Water & Cooling",
-      "wave": 53,
+      "wave": 55,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 53 automated 2-hour collector"
+      "reason": "Queued for Wave 55 automated 2-hour collector"
     },
     {
-      "branchId": "custom_1797584276427",
-      "code": "C53.88",
-      "title": "Permian-to-Gulf Coast Underground & Hybrid HVDC Cable Permitting (345/500 kV XLPE, Thermal Soil Resistivity & ROW Trenching)",
+      "branchId": "custom_1797584675770",
+      "code": "C55.28",
+      "title": "Texas HTLS Advanced Conductor Reconductoring (ACCC, ACCR, ACSS) Across Oncor/CenterPoint/LCRA Corridors Without CCN Delay",
       "domainName": "Transmission Lines & Substations",
-      "wave": 53,
+      "wave": 55,
       "targetTable": "transmission_corridors",
-      "reason": "Queued for Wave 53 automated 2-hour collector"
+      "reason": "Queued for Wave 55 automated 2-hour collector"
     },
     {
-      "branchId": "custom_1797584276530",
-      "code": "C53.96",
-      "title": "ERCOT IEEE 738 Dynamic Line Rating (DLR), Ambient-Adjusted Ratings (FERC Order 881 Equivalence) & OPGW/PMU Telemetry",
+      "branchId": "custom_1797584675951",
+      "code": "C55.77",
+      "title": "ERCOT AGC 4-Second Regulation Telemetry, State Estimator Residuals & Topology-Error Detection Across QSEs",
       "domainName": "Live Telemetry & Grid Operations",
-      "wave": 53,
+      "wave": 55,
       "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 53 automated 2-hour collector"
+      "reason": "Queued for Wave 55 automated 2-hour collector"
+    },
+    {
+      "branchId": "custom_1797584675861",
+      "code": "C55.94",
+      "title": "Texas Gas Pipeline Pressure-Letdown Turboexpanders & Industrial Waste-Heat Recovery Generation (Permian, Katy, Waha Hubs)",
+      "domainName": "Thermal & Nuclear Generation",
+      "wave": 55,
+      "targetTable": "fixed_assets",
+      "reason": "Queued for Wave 55 automated 2-hour collector"
     }
   ],
   "waveRuns": [
+    {
+      "id": "run-w54-1797584651263",
+      "waveNumber": 54,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:04:09.133Z",
+      "completedAt": "2026-12-18T09:04:11.263Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1626,
+      "entitiesAdded": 2,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 54 REP/POLR §25.43/§25.107, Heavy-Duty EV Depots, 765 kV Schnabel/Breaker Fault Limits & Texas Agrivoltaics/Soiling (208/208 branches): POLR mass-transition & Nov 2026 §25.107 collateral, I-35/I-10/Port Houston 1–15 MW EV depot make-ready, 765 kV Schnabel rail autotransformer transport & 63–80 kA breakers, and Texas solar sheep-grazing agrivoltaics + West TX dust soiling."
+    },
+    {
+      "id": "run-w53-1797584648124",
+      "waveNumber": 53,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T09:04:05.703Z",
+      "completedAt": "2026-12-18T09:04:08.124Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1626,
+      "entitiesAdded": 2,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 53 Co-Located AI BTM vs Sleeved PPAs, Underground HVDC Soil/ROW, IEEE 738 DLR/Order 881 & Gulf Blue Ammonia/CCS (204/204 branches): FERC EL24-148 vs PURA §39.169 / Project Kilby 2.67 GW, 345/500 kV XLPE soil resistivity & TxDOT ROW trenching, IEEE 738 DLR (10–40% uplift) & OPGW-DTS telemetry, and Baytown 1M tpy Blue Ammonia + 896/1,200 MW NGCC CCS compressors."
+    },
     {
       "id": "run-w52-1797584128263",
       "waveNumber": 52,
@@ -1153,32 +1197,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 25 Grid Hardening, Bioenergy, Campus/Defense Microgrids & GFM Inverters (Custom Registered Branches): CenterPoint GHRI 25k poles & 4,500 FLISR devices, Austin Energy 115 MW Nacogdoches biomass & TCEQ LFG/RNG, UT Austin 138 MW CHP & TAMU/DoD microgrids, and ERCOT GFM/UNIFI V3/PRC-029-2 roadmap."
-    },
-    {
-      "id": "run-w24-1797566805074",
-      "waveNumber": 24,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T04:06:44.158Z",
-      "completedAt": "2026-12-18T04:06:45.074Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 632,
-      "entitiesAdded": 5,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 24 Nuclear Fuel, Co-ops Wave 2, Wind Repowering & Texas Grid Manufacturing (Custom Registered Branches): enCore Energy Alta Mesa & Rosita ISR uranium (685k lbs U3O8), Bluebonnet/Magic Valley/Brownsville PUB/GVEC/UCS/NBU co-ops & munis, Sweetwater wind repowering & blade waste, and Prysmian-Encore Wire McKinney / Powell Houston."
-    },
-    {
-      "id": "run-w23-1797566677135",
-      "waveNumber": 23,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T04:04:36.360Z",
-      "completedAt": "2026-12-18T04:04:37.135Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 639,
-      "entitiesAdded": 53,
-      "citationsAdded": 5,
-      "brokenFks": 0,
-      "summary": "Wave 23 Domain Closure (12/12 Domains at 100% Healthy): Adds 26 verified Texas hyperscale/AI/CLR/electrolyzer mega-loads to dom-datacenters (D07 -> 47/40 entities, 100%) and 27 verified OT hardware/software vendors & open-source simulation toolchains to dom-tech-sim (D12 -> 29/25 entities, 100%)."
     }
   ]
 }
