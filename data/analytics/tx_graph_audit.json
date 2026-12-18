@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T03:41:39.547Z",
+  "generatedAt": "2026-12-18T04:15:16.903Z",
   "rawCorridorGraph": {
-    "totalAssetNodes": 7944,
-    "substationAndDcTieNodes": 6210,
+    "totalAssetNodes": 7953,
+    "substationAndDcTieNodes": 6212,
     "totalCorridors": 5033,
     "fullyLinkedCorridors": 5032,
     "partiallyUnlinkedCorridors": 1,
     "nonSingletonComponentsCount": 69,
-    "isolatedSingletonsCount": 4396,
+    "isolatedSingletonsCount": 4405,
     "largestComponentNodeCount": 3312,
     "largestComponentEdgeCount": 4552,
     "largestComponentShareOfLinkedNodesPct": 93.35,
@@ -286,20 +286,20 @@
     ]
   },
   "yardBridgedSubstationGraph": {
-    "substationAndDcTieCount": 6210,
-    "colocated250mYardBridgesAdded": 2108,
+    "substationAndDcTieCount": 6212,
+    "colocated250mYardBridgesAdded": 2112,
     "nonSingletonComponentsCount": 209,
-    "largestComponentNodeCount": 4585,
-    "largestComponentPctOfSubstations": 73.83,
+    "largestComponentNodeCount": 4587,
+    "largestComponentPctOfSubstations": 73.84,
     "topComponents": [
       {
         "componentIndex": 1,
-        "nodeCount": 4585,
-        "substationCount": 4585,
-        "edgeCount": 6452,
+        "nodeCount": 4587,
+        "substationCount": 4587,
+        "edgeCount": 6456,
         "zones": {
-          "WEST": 600,
-          "NORTH": 1345,
+          "WEST": 601,
+          "NORTH": 1346,
           "SOUTH": 988,
           "HOUSTON": 913,
           "PANHANDLE": 68,
@@ -307,7 +307,7 @@
           "NON_ERCOT_SPP": 327
         },
         "primaryZone": "NORTH",
-        "totalCapacityMw": 17056,
+        "totalCapacityMw": 21556,
         "sampleNodes": [
           "Odessa EHV 345/138 kV Switching Station",
           "Morgan Creek 345 kV Switching Station",
@@ -553,6 +553,20 @@
         "ercotZone": "SOUTH",
         "voltageKv": 138,
         "capacityMw": 36
+      },
+      {
+        "id": "tx-dc-southern-spirit",
+        "name": "Southern Spirit Transmission 3,000 MW ±525 kV HVDC Converter Terminal (Rusk Co. -> MISO/SERC)",
+        "ercotZone": "NORTH",
+        "voltageKv": 525,
+        "capacityMw": 3000
+      },
+      {
+        "id": "tx-dc-pecos-west",
+        "name": "Grid United Pecos West 1,500 MW HVDC Intertie (Pecos/Bakersfield -> El Paso WECC)",
+        "ercotZone": "WEST",
+        "voltageKv": 345,
+        "capacityMw": 1500
       }
     ],
     "crossZoneCorridorsCount": 152,
@@ -677,12 +691,12 @@
     }
   ],
   "derAndLoadLinkage": {
-    "totalDerAndLoads": 51,
-    "linkedCount": 51,
+    "totalDerAndLoads": 95,
+    "linkedCount": 95,
     "unlinkedCount": 0,
     "invalidFkCount": 0,
     "linkCoveragePct": 100,
-    "totalLinkedMw": 36301
+    "totalLinkedMw": 57140
   },
   "residualGaps": {
     "unlinkedCorridors": [

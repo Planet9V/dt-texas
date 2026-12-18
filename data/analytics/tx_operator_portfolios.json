@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-18T03:44:29.405Z",
-  "totalDistinctCanonicalOperators": 951,
+  "generatedAt": "2026-12-18T04:15:17.025Z",
+  "totalDistinctCanonicalOperators": 960,
   "unattributedGenericPool": {
     "assetCount": 4833,
     "generationMw": 28920.95,
@@ -14,22 +14,26 @@
       "roles": [
         "ai_lfl",
         "distribution",
+        "generation",
         "transmission"
       ],
-      "totalEntities": 2300,
-      "generationFacilities": 0,
+      "totalEntities": 2317,
+      "generationFacilities": 1,
       "substationAndDcTieCount": 348,
       "corridorCount": 1949,
-      "derAndLflCount": 3,
-      "totalGenerationMw": 0,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {},
+      "derAndLflCount": 19,
+      "totalGenerationMw": 317,
+      "bessEnergyMwh": 16000,
+      "mwByFuel": {
+        "bess": 317
+      },
       "corridorTotalMva": 789420,
       "corridorTotalKm": 25101.21,
-      "derAndLflTotalMw": 6592,
-      "flexibleCurtailableMw": 880,
-      "countiesServedCount": 66,
+      "derAndLflTotalMw": 16455,
+      "flexibleCurtailableMw": 2720,
+      "countiesServedCount": 69,
       "countiesServed": [
+        "Anderson",
         "Andrews",
         "Angelina",
         "Archer",
@@ -38,6 +42,7 @@
         "Borden",
         "Bosque",
         "Brown",
+        "Carson",
         "Cherokee",
         "Collin",
         "Comanche",
@@ -52,9 +57,7 @@
         "Ellis",
         "Erath",
         "Fannin",
-        "Freestone",
-        "Glasscock",
-        "Hale"
+        "Freestone"
       ],
       "zones": [
         "HOUSTON",
@@ -67,38 +70,39 @@
       ],
       "rawAliases": [
         "AEP / Oncor",
-        "Oncor",
-        "Oncor / CenterPoint",
-        "Oncor / CoServ / GP&L Customers",
-        "Oncor / ETT",
-        "Oncor / TNMP / Permian O&G Operators",
-        "Oncor Electric Delivery",
-        "Oncor Electric Delivery / Smart Meter Texas",
-        "Oncor Electric Delivery Co.",
-        "Oncor Electric Delivery Company Llc",
-        "Sharyland / Oncor",
-        "Wind Energy Transmission Texas (WETT) / Oncor"
+        "Aligned Data Centers / Lambda Cloud / Oncor",
+        "Apex CAES / Oncor New Bethel 138 kV Tie",
+        "Bitdeer Technologies Group / Oncor",
+        "Crow Holdings / Oncor",
+        "Crusoe / OpenAI Stargate / Oncor",
+        "DataBank / Oncor",
+        "Digital Realty / Oncor / GP&L",
+        "Equinix Inc. / Oncor",
+        "Google LLC / Lone Star / Oncor",
+        "IREN Limited / Oncor / AEP TX",
+        "Meta Platforms / Oncor"
       ]
     },
     {
       "rank": 2,
       "canonicalOperator": "CenterPoint Energy",
       "roles": [
+        "ai_lfl",
         "distribution",
         "transmission"
       ],
-      "totalEntities": 959,
+      "totalEntities": 964,
       "generationFacilities": 0,
       "substationAndDcTieCount": 210,
       "corridorCount": 748,
-      "derAndLflCount": 1,
+      "derAndLflCount": 6,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 263610,
       "corridorTotalKm": 6104.25,
-      "derAndLflTotalMw": 980,
-      "flexibleCurtailableMw": 180,
+      "derAndLflTotalMw": 2613,
+      "flexibleCurtailableMw": 532,
       "countiesServedCount": 12,
       "countiesServed": [
         "Austin",
@@ -121,12 +125,17 @@
         "SOUTH"
       ],
       "rawAliases": [
+        "Air Liquide / Linde / CenterPoint Energy",
+        "Amazon Web Services / CenterPoint / AEP TX",
         "CenterPoint / AEP / CPS",
         "CenterPoint / Cross Texas / Garland",
         "CenterPoint Energy",
         "CenterPoint Energy / Smart Meter Texas",
         "Centerpoint Energy",
         "Centerpoint Energy Houston Electric, Llc",
+        "Chevron / Equinor / ExxonMobil Denbury / Entergy & CenterPoint",
+        "Dow Chemical Company / CenterPoint Energy",
+        "Port Houston Authority / CenterPoint Energy",
         "Texas-New Mexico Power (TNMP) / CenterPoint"
       ]
     },
@@ -196,14 +205,15 @@
       "rank": 4,
       "canonicalOperator": "NRG Energy",
       "roles": [
+        "distribution",
         "generation",
         "transmission"
       ],
-      "totalEntities": 21,
+      "totalEntities": 22,
       "generationFacilities": 16,
       "substationAndDcTieCount": 5,
       "corridorCount": 0,
-      "derAndLflCount": 0,
+      "derAndLflCount": 1,
       "totalGenerationMw": 18976.6,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -213,8 +223,8 @@
       },
       "corridorTotalMva": 0,
       "corridorTotalKm": 0,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
+      "derAndLflTotalMw": 1000,
+      "flexibleCurtailableMw": 850,
       "countiesServedCount": 9,
       "countiesServed": [
         "Chambers",
@@ -236,6 +246,7 @@
       "rawAliases": [
         "NRG Cedar Bayou Development Company LLC",
         "NRG Energy",
+        "NRG Energy (Reliant/Vivint) · Renew Home · Google Cloud · ecobee",
         "NRG Energy Inc",
         "NRG Energy Inc.",
         "NRG Greens Bayou 6 LLC",
@@ -247,24 +258,26 @@
       "rank": 5,
       "canonicalOperator": "AEP Texas / ETT",
       "roles": [
+        "ai_lfl",
         "transmission"
       ],
-      "totalEntities": 625,
+      "totalEntities": 628,
       "generationFacilities": 0,
       "substationAndDcTieCount": 125,
       "corridorCount": 500,
-      "derAndLflCount": 0,
+      "derAndLflCount": 3,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 188100,
       "corridorTotalKm": 9792.82,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 40,
+      "derAndLflTotalMw": 518,
+      "flexibleCurtailableMw": 383,
+      "countiesServedCount": 41,
       "countiesServed": [
         "Baylor",
         "Bowie",
+        "Brooks",
         "Callahan",
         "Cameron",
         "Childress",
@@ -286,8 +299,7 @@
         "Matagorda",
         "Maverick",
         "Nolan",
-        "Nueces",
-        "Pecos"
+        "Nueces"
       ],
       "zones": [
         "HOUSTON",
@@ -314,6 +326,60 @@
     },
     {
       "rank": 6,
+      "canonicalOperator": "CPS Energy",
+      "roles": [
+        "ai_lfl",
+        "distribution",
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 27,
+      "generationFacilities": 20,
+      "substationAndDcTieCount": 1,
+      "corridorCount": 3,
+      "derAndLflCount": 3,
+      "totalGenerationMw": 15133.1,
+      "bessEnergyMwh": 10,
+      "mwByFuel": {
+        "nuclear": 2560,
+        "natural_gas": 10768.6,
+        "coal": 1488.5,
+        "solar": 6,
+        "bess": 10,
+        "gas_power": 300
+      },
+      "corridorTotalMva": 840,
+      "corridorTotalKm": 34.54,
+      "derAndLflTotalMw": 880,
+      "flexibleCurtailableMw": 122,
+      "countiesServedCount": 8,
+      "countiesServed": [
+        "Bexar",
+        "Brazoria",
+        "Galveston",
+        "Guadalupe",
+        "Harris",
+        "Matagorda",
+        "Nueces",
+        "Webb"
+      ],
+      "zones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "rawAliases": [
+        "CPS Energy",
+        "CPS Energy Customers",
+        "City Of San Antonio - (Tx)",
+        "City of San Antonio - (TX)",
+        "Constellation / CPS Energy / Austin Energy",
+        "Microsoft Corp / CPS Energy",
+        "ProEnergy Services / CPS Energy",
+        "U.S. Air Force / Ameresco / CPS Energy"
+      ]
+    },
+    {
+      "rank": 7,
       "canonicalOperator": "Fermi America",
       "roles": [
         "generation"
@@ -346,67 +412,18 @@
       ]
     },
     {
-      "rank": 7,
-      "canonicalOperator": "CPS Energy",
-      "roles": [
-        "distribution",
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 25,
-      "generationFacilities": 19,
-      "substationAndDcTieCount": 1,
-      "corridorCount": 3,
-      "derAndLflCount": 2,
-      "totalGenerationMw": 14833.1,
-      "bessEnergyMwh": 10,
-      "mwByFuel": {
-        "nuclear": 2560,
-        "natural_gas": 10768.6,
-        "coal": 1488.5,
-        "solar": 6,
-        "bess": 10
-      },
-      "corridorTotalMva": 840,
-      "corridorTotalKm": 34.54,
-      "derAndLflTotalMw": 530,
-      "flexibleCurtailableMw": 87,
-      "countiesServedCount": 8,
-      "countiesServed": [
-        "Bexar",
-        "Brazoria",
-        "Galveston",
-        "Guadalupe",
-        "Harris",
-        "Matagorda",
-        "Nueces",
-        "Webb"
-      ],
-      "zones": [
-        "HOUSTON",
-        "SOUTH"
-      ],
-      "rawAliases": [
-        "CPS Energy",
-        "CPS Energy Customers",
-        "City Of San Antonio - (Tx)",
-        "City of San Antonio - (TX)",
-        "Constellation / CPS Energy / Austin Energy",
-        "U.S. Air Force / Ameresco / CPS Energy"
-      ]
-    },
-    {
       "rank": 8,
       "canonicalOperator": "Entergy Texas (MISO)",
       "roles": [
+        "ai_lfl",
         "generation",
         "transmission"
       ],
-      "totalEntities": 354,
+      "totalEntities": 356,
       "generationFacilities": 13,
       "substationAndDcTieCount": 99,
       "corridorCount": 242,
-      "derAndLflCount": 0,
+      "derAndLflCount": 2,
       "totalGenerationMw": 6137.9,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -416,8 +433,8 @@
       },
       "corridorTotalMva": 86540,
       "corridorTotalKm": 2369.26,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
+      "derAndLflTotalMw": 415,
+      "flexibleCurtailableMw": 65,
       "countiesServedCount": 17,
       "countiesServed": [
         "Brazos",
@@ -444,26 +461,29 @@
         "SOUTH"
       ],
       "rawAliases": [
+        "Chevron New Energies / HyVelocity Consortium / Entergy TX",
         "Entergy",
         "Entergy Louisiana LLC",
         "Entergy Texas",
         "Entergy Texas Inc.",
-        "Entergy Texas, Inc."
+        "Entergy Texas, Inc.",
+        "NeuVentus / Enbridge Moss Bluff Hub / Entergy TX"
       ]
     },
     {
       "rank": 9,
       "canonicalOperator": "Xcel Energy / SPS (SPP)",
       "roles": [
+        "ai_lfl",
         "distribution",
         "generation",
         "transmission"
       ],
-      "totalEntities": 243,
+      "totalEntities": 244,
       "generationFacilities": 10,
       "substationAndDcTieCount": 26,
       "corridorCount": 207,
-      "derAndLflCount": 0,
+      "derAndLflCount": 1,
       "totalGenerationMw": 5328.9,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -475,8 +495,8 @@
       },
       "corridorTotalMva": 68590,
       "corridorTotalKm": 3233.89,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
+      "derAndLflTotalMw": 320,
+      "flexibleCurtailableMw": 140,
       "countiesServedCount": 15,
       "countiesServed": [
         "Childress",
@@ -502,6 +522,7 @@
       "rawAliases": [
         "Excel Advantage Services, LLC",
         "North Plains Electric Cooperative / Xcel SPS (SPP)",
+        "South Plains EC / Swisher EC / Lamb County EC / Xcel SPS",
         "Southwestern Public Service Co",
         "Southwestern Public Service Co.",
         "Southwestern Public Service Company",
@@ -681,25 +702,27 @@
       "rank": 13,
       "canonicalOperator": "LCRA TSC",
       "roles": [
+        "ai_lfl",
         "generation",
         "transmission"
       ],
-      "totalEntities": 139,
-      "generationFacilities": 13,
+      "totalEntities": 141,
+      "generationFacilities": 14,
       "substationAndDcTieCount": 123,
       "corridorCount": 3,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 4772.1,
+      "derAndLflCount": 1,
+      "totalGenerationMw": 5067.1,
       "bessEnergyMwh": 0,
       "mwByFuel": {
         "cooling_reservoir": 289.5,
         "natural_gas": 2792.6,
-        "coal": 1690
+        "coal": 1690,
+        "hydro": 295
       },
       "corridorTotalMva": 2760,
       "corridorTotalKm": 421.47,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
+      "derAndLflTotalMw": 750,
+      "flexibleCurtailableMw": 100,
       "countiesServedCount": 37,
       "countiesServed": [
         "Austin",
@@ -738,21 +761,23 @@
         "LCRA TSC",
         "LCRA Transmission Services",
         "Lower Colorado River Authority",
-        "Lower Colorado River Authority (LCRA)"
+        "Lower Colorado River Authority (LCRA)",
+        "SpaceX / EdgeConneX (CoreWeave) / AWS / Bluebonnet EC / LCRA"
       ]
     },
     {
       "rank": 14,
       "canonicalOperator": "AEP / SWEPCO (SPP)",
       "roles": [
+        "ai_lfl",
         "generation",
         "transmission"
       ],
-      "totalEntities": 77,
+      "totalEntities": 78,
       "generationFacilities": 6,
       "substationAndDcTieCount": 12,
       "corridorCount": 59,
-      "derAndLflCount": 0,
+      "derAndLflCount": 1,
       "totalGenerationMw": 4115.6,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -762,9 +787,9 @@
       },
       "corridorTotalMva": 21120,
       "corridorTotalKm": 585.66,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 13,
+      "derAndLflTotalMw": 145,
+      "flexibleCurtailableMw": 15,
+      "countiesServedCount": 14,
       "countiesServed": [
         "Baylor",
         "Bowie",
@@ -774,6 +799,7 @@
         "Harrison",
         "Houston",
         "Marion",
+        "Panola",
         "Shelby",
         "Titus",
         "Wheeler",
@@ -785,6 +811,7 @@
       ],
       "rawAliases": [
         "AEP Southwestern Electric Power Co. (SWEPCO)",
+        "East Texas Midstream / SWEPCO / Panola-Harrison EC",
         "Southwestern Electric Power Co",
         "Southwestern Electric Power Co.",
         "Southwestern Electric Power Company"
@@ -799,11 +826,11 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 64,
+      "totalEntities": 65,
       "generationFacilities": 8,
       "substationAndDcTieCount": 1,
       "corridorCount": 54,
-      "derAndLflCount": 1,
+      "derAndLflCount": 2,
       "totalGenerationMw": 3103.1,
       "bessEnergyMwh": 0,
       "mwByFuel": {
@@ -812,8 +839,8 @@
       },
       "corridorTotalMva": 12800,
       "corridorTotalKm": 542.39,
-      "derAndLflTotalMw": 1000,
-      "flexibleCurtailableMw": 100,
+      "derAndLflTotalMw": 1500,
+      "flexibleCurtailableMw": 150,
       "countiesServedCount": 2,
       "countiesServed": [
         "El Paso",
@@ -826,8 +853,9 @@
         "El Paso Electric Co",
         "El Paso Electric Co.",
         "El Paso Electric Power Company",
-        "Meta Platforms / U.S. Army / El Paso Electric",
-        "Rio Grande Electric Cooperative / El Paso Electric"
+        "Meta Platforms / El Paso Electric (366 MW Plant)",
+        "Rio Grande Electric Cooperative / El Paso Electric",
+        "U.S. Army / El Paso Electric"
       ]
     },
     {
@@ -950,6 +978,55 @@
     },
     {
       "rank": 19,
+      "canonicalOperator": "TNMP (Texas-New Mexico Power)",
+      "roles": [
+        "ai_lfl",
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 153,
+      "generationFacilities": 1,
+      "substationAndDcTieCount": 67,
+      "corridorCount": 83,
+      "derAndLflCount": 2,
+      "totalGenerationMw": 200,
+      "bessEnergyMwh": 800,
+      "mwByFuel": {
+        "bess": 200
+      },
+      "corridorTotalMva": 25080,
+      "corridorTotalKm": 368.32,
+      "derAndLflTotalMw": 840,
+      "flexibleCurtailableMw": 320,
+      "countiesServedCount": 9,
+      "countiesServed": [
+        "Bosque",
+        "Brazoria",
+        "Crockett",
+        "Denton",
+        "Galveston",
+        "Pecos",
+        "Reeves",
+        "Ward",
+        "Winkler"
+      ],
+      "zones": [
+        "HOUSTON",
+        "NORTH",
+        "WEST"
+      ],
+      "rawAliases": [
+        "Delaware Basin CLR / TNMP",
+        "Marathon Petroleum / Valero / INEOS / Texas-New Mexico Power (TNMP)",
+        "Texas-New Mexico Power",
+        "Texas-New Mexico Power (TNMP)",
+        "Texas-New Mexico Power Co",
+        "Texas-New Mexico Power Co.",
+        "West Texas Hybrid Storage Developers / TNMP"
+      ]
+    },
+    {
+      "rank": 20,
       "canonicalOperator": "Intersect Power",
       "roles": [
         "generation"
@@ -988,7 +1065,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 21,
       "canonicalOperator": "ENGIE North America",
       "roles": [
         "generation"
@@ -1046,7 +1123,55 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 22,
+      "canonicalOperator": "Golden Spread Electric Coop",
+      "roles": [
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 32,
+      "generationFacilities": 8,
+      "substationAndDcTieCount": 24,
+      "corridorCount": 0,
+      "derAndLflCount": 0,
+      "totalGenerationMw": 3545.9,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {
+        "natural_gas": 2729.7,
+        "wind": 78.2,
+        "gas_power": 738
+      },
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 0,
+      "flexibleCurtailableMw": 0,
+      "countiesServedCount": 12,
+      "countiesServed": [
+        "Callahan",
+        "Collingsworth",
+        "Dawson",
+        "Fisher",
+        "Hale",
+        "Irion",
+        "Nolan",
+        "Oldham",
+        "Shackelford",
+        "Taylor",
+        "Tom Green",
+        "Yoakum"
+      ],
+      "zones": [
+        "NON_ERCOT_SPP",
+        "WEST"
+      ],
+      "rawAliases": [
+        "Golden Spread Electric Cooperative",
+        "Golden Spread Electric Cooperative (GSEC)",
+        "Golden Spread Electric Cooperative, Inc"
+      ]
+    },
+    {
+      "rank": 23,
       "canonicalOperator": "Vesper Energy",
       "roles": [
         "generation"
@@ -1085,117 +1210,30 @@
       ]
     },
     {
-      "rank": 22,
-      "canonicalOperator": "TNMP (Texas-New Mexico Power)",
-      "roles": [
-        "transmission"
-      ],
-      "totalEntities": 150,
-      "generationFacilities": 0,
-      "substationAndDcTieCount": 67,
-      "corridorCount": 83,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 0,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {},
-      "corridorTotalMva": 25080,
-      "corridorTotalKm": 368.32,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 9,
-      "countiesServed": [
-        "Bosque",
-        "Brazoria",
-        "Crockett",
-        "Denton",
-        "Galveston",
-        "Pecos",
-        "Reeves",
-        "Ward",
-        "Winkler"
-      ],
-      "zones": [
-        "HOUSTON",
-        "NORTH",
-        "WEST"
-      ],
-      "rawAliases": [
-        "Texas-New Mexico Power",
-        "Texas-New Mexico Power (TNMP)",
-        "Texas-New Mexico Power Co",
-        "Texas-New Mexico Power Co."
-      ]
-    },
-    {
-      "rank": 23,
-      "canonicalOperator": "Golden Spread Electric Coop",
-      "roles": [
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 31,
-      "generationFacilities": 7,
-      "substationAndDcTieCount": 24,
-      "corridorCount": 0,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 2807.9,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {
-        "natural_gas": 2729.7,
-        "wind": 78.2
-      },
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 12,
-      "countiesServed": [
-        "Callahan",
-        "Collingsworth",
-        "Dawson",
-        "Fisher",
-        "Hale",
-        "Irion",
-        "Nolan",
-        "Oldham",
-        "Shackelford",
-        "Taylor",
-        "Tom Green",
-        "Yoakum"
-      ],
-      "zones": [
-        "NON_ERCOT_SPP",
-        "WEST"
-      ],
-      "rawAliases": [
-        "Golden Spread Electric Cooperative",
-        "Golden Spread Electric Cooperative (GSEC)",
-        "Golden Spread Electric Cooperative, Inc"
-      ]
-    },
-    {
       "rank": 24,
       "canonicalOperator": "Austin Energy",
       "roles": [
+        "ai_lfl",
         "distribution",
         "generation",
         "transmission"
       ],
-      "totalEntities": 71,
-      "generationFacilities": 6,
+      "totalEntities": 73,
+      "generationFacilities": 7,
       "substationAndDcTieCount": 61,
       "corridorCount": 0,
-      "derAndLflCount": 4,
-      "totalGenerationMw": 1029,
+      "derAndLflCount": 5,
+      "totalGenerationMw": 1144,
       "bessEnergyMwh": 8,
       "mwByFuel": {
         "natural_gas": 1022.5,
-        "bess": 6.5
+        "bess": 6.5,
+        "other_gen": 115
       },
       "corridorTotalMva": 0,
       "corridorTotalKm": 0,
-      "derAndLflTotalMw": 636,
-      "flexibleCurtailableMw": 200,
+      "derAndLflTotalMw": 1086,
+      "flexibleCurtailableMw": 245,
       "countiesServedCount": 5,
       "countiesServed": [
         "Bastrop",
@@ -1209,7 +1247,9 @@
         "SOUTH"
       ],
       "rawAliases": [
+        "Amazon Web Services / Austin Energy",
         "Austin Energy",
+        "Austin Energy (acquired from Southern Power)",
         "Austin Energy / Base Power / Tesla",
         "Austin Energy / Pedernales EC Customers",
         "CapMetro / Austin Energy / Holt Renewables",
@@ -1218,6 +1258,35 @@
     },
     {
       "rank": 25,
+      "canonicalOperator": "Microsoft / Chevron / Engine No. 1 / GE Vernova",
+      "roles": [
+        "ai_lfl"
+      ],
+      "totalEntities": 1,
+      "generationFacilities": 0,
+      "substationAndDcTieCount": 0,
+      "corridorCount": 0,
+      "derAndLflCount": 1,
+      "totalGenerationMw": 0,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {},
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 2500,
+      "flexibleCurtailableMw": 250,
+      "countiesServedCount": 1,
+      "countiesServed": [
+        "Ector"
+      ],
+      "zones": [
+        "WEST"
+      ],
+      "rawAliases": [
+        "Microsoft / Chevron / Engine No. 1 / GE Vernova"
+      ]
+    },
+    {
+      "rank": 26,
       "canonicalOperator": "STP Nuclear Operating Co",
       "roles": [
         "generation"
@@ -1248,7 +1317,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 27,
       "canonicalOperator": "Lancium / Crusoe AI Campuses",
       "roles": [
         "ai_lfl"
@@ -1278,7 +1347,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 28,
       "canonicalOperator": "Deriva Energy",
       "roles": [
         "generation"
@@ -1323,7 +1392,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 29,
       "canonicalOperator": "Pacifico Energy / Amazon Tenant",
       "roles": [
         "ai_lfl"
@@ -1352,7 +1421,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 30,
       "canonicalOperator": "Pedernales Electric Coop",
       "roles": [
         "generation",
@@ -1394,7 +1463,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 31,
       "canonicalOperator": "Hecate Energy",
       "roles": [
         "generation"
@@ -1437,7 +1506,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 32,
       "canonicalOperator": "Cypress Creek Renewables",
       "roles": [
         "generation"
@@ -1486,7 +1555,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 33,
       "canonicalOperator": "Repsol Renewables NA",
       "roles": [
         "generation"
@@ -1522,7 +1591,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 34,
       "canonicalOperator": "Parliament Energy Holdings",
       "roles": [
         "generation"
@@ -1556,7 +1625,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 35,
       "canonicalOperator": "Southern Power",
       "roles": [
         "generation",
@@ -1600,7 +1669,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 36,
       "canonicalOperator": "Lightsource Renewable Energy Asset Management",
       "roles": [
         "generation"
@@ -1642,7 +1711,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 37,
       "canonicalOperator": "Brazos Electric Power Coop",
       "roles": [
         "transmission"
@@ -1699,7 +1768,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 38,
       "canonicalOperator": "RIC Development",
       "roles": [
         "generation"
@@ -1743,7 +1812,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 39,
       "canonicalOperator": "Google / Compass / DataBank / Vantage",
       "roles": [
         "ai_lfl"
@@ -1772,7 +1841,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 40,
       "canonicalOperator": "Midlothian Energy",
       "roles": [
         "generation"
@@ -1803,7 +1872,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 41,
       "canonicalOperator": "Vantage Data Centers",
       "roles": [
         "ai_lfl"
@@ -1832,7 +1901,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 42,
       "canonicalOperator": "Acciona Energy USA Global",
       "roles": [
         "generation"
@@ -1872,7 +1941,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 43,
       "canonicalOperator": "Red River Clean Energy",
       "roles": [
         "generation"
@@ -1910,7 +1979,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 44,
       "canonicalOperator": "Enel Green Power",
       "roles": [
         "generation",
@@ -1953,7 +2022,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 45,
       "canonicalOperator": "Temple Generation Holdings",
       "roles": [
         "generation"
@@ -1984,7 +2053,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 46,
       "canonicalOperator": "STEC (South Texas Electric Coop)",
       "roles": [
         "generation",
@@ -2026,7 +2095,7 @@
       ]
     },
     {
-      "rank": 46,
+      "rank": 47,
       "canonicalOperator": "Sunraycer Assets I",
       "roles": [
         "generation"
@@ -2065,7 +2134,7 @@
       ]
     },
     {
-      "rank": 47,
+      "rank": 48,
       "canonicalOperator": "Belltown Power Texas 2",
       "roles": [
         "generation"
@@ -2105,7 +2174,7 @@
       ]
     },
     {
-      "rank": 48,
+      "rank": 49,
       "canonicalOperator": "Upshur Rural Elec Coop",
       "roles": [
         "transmission"
@@ -2133,7 +2202,7 @@
       ]
     },
     {
-      "rank": 49,
+      "rank": 50,
       "canonicalOperator": "Avangrid Power",
       "roles": [
         "generation"
@@ -2167,37 +2236,6 @@
       ],
       "rawAliases": [
         "Avangrid Power LLC"
-      ]
-    },
-    {
-      "rank": 50,
-      "canonicalOperator": "Freestone Power Generation",
-      "roles": [
-        "generation"
-      ],
-      "totalEntities": 2,
-      "generationFacilities": 2,
-      "substationAndDcTieCount": 0,
-      "corridorCount": 0,
-      "derAndLflCount": 0,
-      "totalGenerationMw": 1480,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {
-        "natural_gas": 1480
-      },
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 0,
-      "flexibleCurtailableMw": 0,
-      "countiesServedCount": 1,
-      "countiesServed": [
-        "Freestone"
-      ],
-      "zones": [
-        "NORTH"
-      ],
-      "rawAliases": [
-        "Freestone Power Generation LLC"
       ]
     }
   ]

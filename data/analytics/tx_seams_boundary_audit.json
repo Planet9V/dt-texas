@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:03:03.497Z",
+  "generatedAt": "2026-12-18T04:15:19.151Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -138,14 +138,15 @@
       },
       "ehvSubstationsGe230Kv": 116,
       "subtransSharePctLe115Kv": 64.1,
-      "generationCount": 68,
-      "totalGenerationMw": 18464.5,
+      "generationCount": 69,
+      "totalGenerationMw": 19202.5,
       "generationMwByFuel": {
         "natural_gas": 9343.2,
         "coal": 3367.8,
         "wind": 4451.6,
         "solar": 459.2,
-        "bess": 842.7
+        "bess": 842.7,
+        "gas_power": 738
       },
       "corridorCount": 327,
       "corridorTotalMva": 115310,
@@ -265,8 +266,8 @@
       "corridorTotalMva": 152630,
       "corridorTotalKm": 4146.14,
       "borderAdjacentCrossZoneCorridorsCount": 26,
-      "derAndLflCount": 2,
-      "derAndLflMw": 970,
+      "derAndLflCount": 3,
+      "derAndLflMw": 1065,
       "topSeamSubstations": [
         {
           "id": "hifld-sub-306010",
@@ -369,8 +370,8 @@
       "corridorTotalMva": 14200,
       "corridorTotalKm": 588.82,
       "borderAdjacentCrossZoneCorridorsCount": 0,
-      "derAndLflCount": 1,
-      "derAndLflMw": 1000,
+      "derAndLflCount": 2,
+      "derAndLflMw": 1500,
       "topSeamSubstations": [
         {
           "id": "hifld-sub-301139",
@@ -663,7 +664,7 @@
       "seam": "NON_ERCOT_SPP (Panhandle / East TX)",
       "severity": "high",
       "title": "High 69/115 kV Radial Exposure & Panhandle Wildfire / CREZ Seam Overlap",
-      "quantifiedMetric": "64.1% of SPP TX substations at <=115 kV (563 subs, 18,464.5 MW gen)",
+      "quantifiedMetric": "64.1% of SPP TX substations at <=115 kV (563 subs, 19,202.5 MW gen)",
       "engineeringSummary": "Over 60% of Texas SPP substations operate on 69/115 kV rural prairie networks facing Smokehouse Creek-class wildfire/PSPS shutoff exposure while physically traversing counties shared with ERCOT Panhandle 345 kV CREZ wind collectors."
     },
     {
@@ -671,7 +672,7 @@
       "seam": "NON_ERCOT_MISO (Entergy Texas)",
       "severity": "critical",
       "title": "Golden Triangle Hurricane Surge & Heavy Industrial/LNG Load Concentration",
-      "quantifiedMetric": "152,630 MVA across 430 corridors serving 970 MW LNG/H2 export load",
+      "quantifiedMetric": "152,630 MVA across 430 corridors serving 1065 MW LNG/H2 export load",
       "engineeringSummary": "Entergy Texas operates 500/230/138 kV coastal corridors feeding Jefferson/Orange petrochemical and LNG export hubs (Golden Pass, Port Arthur, HyVelocity H2) with zero ERCOT emergency tie during Gulf hurricanes or MISO South transmission islanding."
     },
     {
@@ -679,7 +680,7 @@
       "seam": "NON_ERCOT_WECC (El Paso / Hudspeth)",
       "severity": "high",
       "title": "Isolated Far-West Texas WECC Island & Hyperscale AI Load Surge",
-      "quantifiedMetric": "72 subs, 3644.3 MW local gen vs. 1000 MW Meta/Ft. Bliss AI cluster",
+      "quantifiedMetric": "72 subs, 3644.3 MW local gen vs. 1500 MW Meta/Ft. Bliss AI cluster",
       "engineeringSummary": "El Paso Electric serves Far-West Texas via 345/115 kV WECC corridors physically isolated from ERCOT West. Rapid 1,000 MW AI data center growth elevates reserve dependency on remote New Mexico/Arizona WECC imports until the 1,500 MW Pecos West HVDC link is built."
     }
   ]

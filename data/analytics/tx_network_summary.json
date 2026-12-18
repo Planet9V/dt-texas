@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-18T03:38:51.143Z",
+  "generatedAt": "2026-12-18T04:15:16.531Z",
   "totals": {
-    "fixedAssets": 7940,
+    "fixedAssets": 7953,
     "corridors": 5033,
-    "derAndLoads": 48,
-    "totalGenerationMw": 370018.05,
+    "derAndLoads": 95,
+    "totalGenerationMw": 372133.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 29337,
+    "totalAiLflMw": 49493,
     "coveredCounties": 254
   },
   "zones": [
     {
       "zone": "NORTH",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 2162,
+      "fixedAssetsCount": 2165,
       "substationCount": 1729,
-      "dcTieCount": 2,
+      "dcTieCount": 3,
       "gasHubCount": 0,
-      "generatorFacilitiesCount": 431,
-      "totalNameplateMw": 94087.95,
-      "operationalMw": 73770.25,
+      "generatorFacilitiesCount": 433,
+      "totalNameplateMw": 94519.95,
+      "operationalMw": 73885.25,
       "underConstructionMw": 8869.3,
       "plannedQueueMw": 11448.4,
-      "bessEnergyMwh": 8594.8,
+      "bessEnergyMwh": 24594.8,
       "byCategory": {
         "nuclear": {
           "count": 2,
@@ -41,16 +41,16 @@
           "mw": 31826.6
         },
         "bess": {
-          "count": 93,
-          "mw": 12637.5
+          "count": 94,
+          "mw": 12954.5
         },
         "substation": {
           "count": 1729,
           "mw": 6600
         },
         "dc_tie": {
-          "count": 2,
-          "mw": 820
+          "count": 3,
+          "mw": 3820
         },
         "wind": {
           "count": 40,
@@ -59,26 +59,30 @@
         "cooling_reservoir": {
           "count": 3,
           "mw": 148.9
+        },
+        "other_gen": {
+          "count": 1,
+          "mw": 115
         }
       },
       "corridorCount": 1696,
       "corridorTotalMva": 704580,
       "corridorTotalKm": 24410.25,
-      "derAndLflCount": 19,
-      "derAndLflMw": 11662,
-      "aiDatacenterLflMw": 7785,
-      "flexibleCurtailableMw": 3762
+      "derAndLflCount": 30,
+      "derAndLflMw": 15487,
+      "aiDatacenterLflMw": 11610,
+      "flexibleCurtailableMw": 4177
     },
     {
       "zone": "HOUSTON",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1293,
+      "fixedAssetsCount": 1294,
       "substationCount": 1000,
       "dcTieCount": 0,
       "gasHubCount": 1,
-      "generatorFacilitiesCount": 292,
-      "totalNameplateMw": 67131.7,
-      "operationalMw": 55228.8,
+      "generatorFacilitiesCount": 293,
+      "totalNameplateMw": 67431.7,
+      "operationalMw": 55528.8,
       "underConstructionMw": 6555,
       "plannedQueueMw": 5347.9,
       "bessEnergyMwh": 8871,
@@ -114,29 +118,33 @@
         "wind": {
           "count": 5,
           "mw": 959.9
+        },
+        "gas_power": {
+          "count": 1,
+          "mw": 300
         }
       },
       "corridorCount": 782,
       "corridorTotalMva": 274700,
       "corridorTotalKm": 6796.69,
-      "derAndLflCount": 7,
-      "derAndLflMw": 2426,
-      "aiDatacenterLflMw": 1180,
-      "flexibleCurtailableMw": 615
+      "derAndLflCount": 15,
+      "derAndLflMw": 5899,
+      "aiDatacenterLflMw": 3653,
+      "flexibleCurtailableMw": 2102
     },
     {
       "zone": "WEST",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1506,
+      "fixedAssetsCount": 1508,
       "substationCount": 1104,
-      "dcTieCount": 0,
+      "dcTieCount": 1,
       "gasHubCount": 1,
-      "generatorFacilitiesCount": 401,
-      "totalNameplateMw": 72408.9,
+      "generatorFacilitiesCount": 402,
+      "totalNameplateMw": 72608.9,
       "operationalMw": 52819.2,
       "underConstructionMw": 11492.2,
       "plannedQueueMw": 8097.5,
-      "bessEnergyMwh": 7699.2,
+      "bessEnergyMwh": 8499.2,
       "byCategory": {
         "wind": {
           "count": 117,
@@ -147,8 +155,8 @@
           "mw": 29066.6
         },
         "bess": {
-          "count": 96,
-          "mw": 8395.9
+          "count": 97,
+          "mw": 8595.9
         },
         "substation": {
           "count": 1104,
@@ -169,26 +177,30 @@
         "nuclear": {
           "count": 1,
           "mw": 1
+        },
+        "dc_tie": {
+          "count": 1,
+          "mw": 1500
         }
       },
       "corridorCount": 560,
       "corridorTotalMva": 237900,
       "corridorTotalKm": 14514.63,
-      "derAndLflCount": 5,
-      "derAndLflMw": 10532,
-      "aiDatacenterLflMw": 10532,
-      "flexibleCurtailableMw": 1440
+      "derAndLflCount": 13,
+      "derAndLflMw": 18037,
+      "aiDatacenterLflMw": 18037,
+      "flexibleCurtailableMw": 2875
     },
     {
       "zone": "SOUTH",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1622,
+      "fixedAssetsCount": 1624,
       "substationCount": 1189,
       "dcTieCount": 3,
       "gasHubCount": 1,
-      "generatorFacilitiesCount": 429,
-      "totalNameplateMw": 72277.6,
-      "operationalMw": 54242.8,
+      "generatorFacilitiesCount": 431,
+      "totalNameplateMw": 72722.6,
+      "operationalMw": 54537.8,
       "underConstructionMw": 5451.5,
       "plannedQueueMw": 12583.3,
       "bessEnergyMwh": 10210.6,
@@ -232,21 +244,29 @@
         "nuclear": {
           "count": 1,
           "mw": 320
+        },
+        "other_gen": {
+          "count": 1,
+          "mw": 150
+        },
+        "hydro": {
+          "count": 1,
+          "mw": 295
         }
       },
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
       "corridorTotalKm": 17255.34,
-      "derAndLflCount": 14,
-      "derAndLflMw": 9003,
-      "aiDatacenterLflMw": 7650,
-      "flexibleCurtailableMw": 1590
+      "derAndLflCount": 27,
+      "derAndLflMw": 13362,
+      "aiDatacenterLflMw": 11838,
+      "flexibleCurtailableMw": 2599
     },
     {
       "zone": "PANHANDLE",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 173,
-      "substationCount": 109,
+      "fixedAssetsCount": 174,
+      "substationCount": 110,
       "dcTieCount": 0,
       "gasHubCount": 0,
       "generatorFacilitiesCount": 64,
@@ -265,7 +285,7 @@
           "mw": 6158
         },
         "substation": {
-          "count": 109,
+          "count": 110,
           "mw": 0
         },
         "bess": {
@@ -284,27 +304,27 @@
       "corridorCount": 68,
       "corridorTotalMva": 32510,
       "corridorTotalKm": 2793.15,
-      "derAndLflCount": 1,
-      "derAndLflMw": 540,
-      "aiDatacenterLflMw": 540,
-      "flexibleCurtailableMw": 90
+      "derAndLflCount": 3,
+      "derAndLflMw": 1325,
+      "aiDatacenterLflMw": 1325,
+      "flexibleCurtailableMw": 330
     },
     {
       "zone": "NON_ERCOT_SPP",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 630,
-      "substationCount": 562,
+      "fixedAssetsCount": 632,
+      "substationCount": 563,
       "dcTieCount": 0,
       "gasHubCount": 0,
-      "generatorFacilitiesCount": 68,
-      "totalNameplateMw": 18464.5,
-      "operationalMw": 16072,
+      "generatorFacilitiesCount": 69,
+      "totalNameplateMw": 19202.5,
+      "operationalMw": 16810,
       "underConstructionMw": 349.8,
       "plannedQueueMw": 2042.7,
       "bessEnergyMwh": 0,
       "byCategory": {
         "substation": {
-          "count": 562,
+          "count": 563,
           "mw": 0
         },
         "natural_gas": {
@@ -326,21 +346,25 @@
         "bess": {
           "count": 6,
           "mw": 842.7
+        },
+        "gas_power": {
+          "count": 1,
+          "mw": 738
         }
       },
       "corridorCount": 327,
       "corridorTotalMva": 115310,
       "corridorTotalKm": 4903.21,
-      "derAndLflCount": 0,
-      "derAndLflMw": 0,
-      "aiDatacenterLflMw": 0,
-      "flexibleCurtailableMw": 0
+      "derAndLflCount": 2,
+      "derAndLflMw": 465,
+      "aiDatacenterLflMw": 465,
+      "flexibleCurtailableMw": 155
     },
     {
       "zone": "NON_ERCOT_MISO",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 467,
-      "substationCount": 437,
+      "fixedAssetsCount": 468,
+      "substationCount": 438,
       "dcTieCount": 0,
       "gasHubCount": 0,
       "generatorFacilitiesCount": 30,
@@ -355,7 +379,7 @@
           "mw": 1280.8
         },
         "substation": {
-          "count": 437,
+          "count": 438,
           "mw": 0
         },
         "natural_gas": {
@@ -370,16 +394,16 @@
       "corridorCount": 430,
       "corridorTotalMva": 152630,
       "corridorTotalKm": 4146.14,
-      "derAndLflCount": 1,
-      "derAndLflMw": 650,
-      "aiDatacenterLflMw": 650,
-      "flexibleCurtailableMw": 80
+      "derAndLflCount": 3,
+      "derAndLflMw": 1065,
+      "aiDatacenterLflMw": 1065,
+      "flexibleCurtailableMw": 145
     },
     {
       "zone": "NON_ERCOT_WECC",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 87,
-      "substationCount": 71,
+      "fixedAssetsCount": 88,
+      "substationCount": 72,
       "dcTieCount": 0,
       "gasHubCount": 0,
       "generatorFacilitiesCount": 16,
@@ -394,7 +418,7 @@
           "mw": 542.6
         },
         "substation": {
-          "count": 71,
+          "count": 72,
           "mw": 0
         },
         "natural_gas": {
@@ -409,10 +433,10 @@
       "corridorCount": 61,
       "corridorTotalMva": 14200,
       "corridorTotalKm": 588.82,
-      "derAndLflCount": 1,
-      "derAndLflMw": 1000,
-      "aiDatacenterLflMw": 1000,
-      "flexibleCurtailableMw": 100
+      "derAndLflCount": 2,
+      "derAndLflMw": 1500,
+      "aiDatacenterLflMw": 1500,
+      "flexibleCurtailableMw": 150
     }
   ],
   "top50SubstationsByExposure": [
@@ -475,6 +499,25 @@
     },
     {
       "rank": 4,
+      "id": "hifld-sub-308749",
+      "name": "Watermill",
+      "category": "substation",
+      "ercotZone": "NORTH",
+      "county": "Dallas",
+      "voltageKv": 345,
+      "lat": 32.55854,
+      "lon": -96.72618,
+      "connectedCorridorCount": 12,
+      "connectedCorridorMva": 10720,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 3,
+      "nearbyAiLflMw15Km": 2050,
+      "compositeExposureScore": 13795
+    },
+    {
+      "rank": 5,
       "id": "hifld-sub-300261",
       "name": "Parker",
       "category": "substation",
@@ -493,7 +536,7 @@
       "compositeExposureScore": 13760
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "hifld-sub-310361",
       "name": "Royse",
       "category": "substation",
@@ -510,25 +553,6 @@
       "nearbyAiLflCount15Km": 0,
       "nearbyAiLflMw15Km": 0,
       "compositeExposureScore": 13680
-    },
-    {
-      "rank": 6,
-      "id": "hifld-sub-308749",
-      "name": "Watermill",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Dallas",
-      "voltageKv": 345,
-      "lat": 32.55854,
-      "lon": -96.72618,
-      "connectedCorridorCount": 12,
-      "connectedCorridorMva": 10720,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 2,
-      "nearbyAiLflMw15Km": 1810,
-      "compositeExposureScore": 13435
     },
     {
       "rank": 7,
@@ -551,6 +575,25 @@
     },
     {
       "rank": 8,
+      "id": "hifld-sub-301009",
+      "name": "Odessa",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "voltageKv": 345,
+      "lat": 31.83623,
+      "lon": -102.32951,
+      "connectedCorridorCount": 13,
+      "connectedCorridorMva": 9160,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 2500,
+      "compositeExposureScore": 12910
+    },
+    {
+      "rank": 9,
       "id": "tx-sub-morgancreek",
       "name": "Morgan Creek 345 kV Switching Station",
       "category": "substation",
@@ -569,7 +612,7 @@
       "compositeExposureScore": 12730
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "hifld-sub-300138",
       "name": "Comanche Peak",
       "category": "substation",
@@ -588,7 +631,7 @@
       "compositeExposureScore": 12600
     },
     {
-      "rank": 10,
+      "rank": 11,
       "id": "tx-sub-lonhill",
       "name": "Lon Hill 345/138 kV Substation",
       "category": "substation",
@@ -602,12 +645,12 @@
       "maxConnectedKv": 345,
       "directLinkedDerLflCount": 2,
       "directLinkedDerLflMw": 5420,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 45,
       "compositeExposureScore": 12380
     },
     {
-      "rank": 11,
+      "rank": 12,
       "id": "hifld-sub-309190",
       "name": "Tule Canyon",
       "category": "substation",
@@ -626,7 +669,7 @@
       "compositeExposureScore": 12000
     },
     {
-      "rank": 12,
+      "rank": 13,
       "id": "hifld-sub-310354",
       "name": "Tonkawa",
       "category": "substation",
@@ -645,7 +688,26 @@
       "compositeExposureScore": 12000
     },
     {
-      "rank": 13,
+      "rank": 14,
+      "id": "tx-sub-odessa",
+      "name": "Odessa EHV 345/138 kV Switching Station",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "voltageKv": 345,
+      "lat": 31.8358,
+      "lon": -102.3822,
+      "connectedCorridorCount": 2,
+      "connectedCorridorMva": 4500,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 3,
+      "directLinkedDerLflMw": 4720,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 2720,
+      "compositeExposureScore": 11580
+    },
+    {
+      "rank": 15,
       "id": "hifld-sub-304795",
       "name": "Sotex5",
       "category": "substation",
@@ -664,7 +726,7 @@
       "compositeExposureScore": 11360
     },
     {
-      "rank": 14,
+      "rank": 16,
       "id": "hifld-sub-309007",
       "name": "Greens Bayou 345",
       "category": "substation",
@@ -683,7 +745,7 @@
       "compositeExposureScore": 11120
     },
     {
-      "rank": 15,
+      "rank": 17,
       "id": "hifld-sub-309962",
       "name": "Everman",
       "category": "substation",
@@ -702,7 +764,26 @@
       "compositeExposureScore": 11000
     },
     {
-      "rank": 16,
+      "rank": 18,
+      "id": "hifld-sub-303485",
+      "name": "Cedar Hill Sw",
+      "category": "substation",
+      "ercotZone": "NORTH",
+      "county": "Dallas",
+      "voltageKv": 345,
+      "lat": 32.66553,
+      "lon": -96.96106,
+      "connectedCorridorCount": 12,
+      "connectedCorridorMva": 7960,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 2000,
+      "compositeExposureScore": 10960
+    },
+    {
+      "rank": 19,
       "id": "hifld-sub-301401",
       "name": "Abilene Mulberry Creek",
       "category": "substation",
@@ -721,7 +802,7 @@
       "compositeExposureScore": 10910
     },
     {
-      "rank": 17,
+      "rank": 20,
       "id": "hifld-sub-306657",
       "name": "Corbet 345 kV Substation (HIFLD #306657)",
       "category": "substation",
@@ -740,7 +821,7 @@
       "compositeExposureScore": 10480
     },
     {
-      "rank": 18,
+      "rank": 21,
       "id": "hifld-sub-306010",
       "name": "Hartburg",
       "category": "substation",
@@ -759,7 +840,7 @@
       "compositeExposureScore": 10150
     },
     {
-      "rank": 19,
+      "rank": 22,
       "id": "hifld-sub-302893",
       "name": "Zorn",
       "category": "substation",
@@ -778,7 +859,26 @@
       "compositeExposureScore": 10080
     },
     {
-      "rank": 20,
+      "rank": 23,
+      "id": "hifld-sub-303706",
+      "name": "Odessa 345",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "voltageKv": 345,
+      "lat": 31.83392,
+      "lon": -102.3261,
+      "connectedCorridorCount": 5,
+      "connectedCorridorMva": 6000,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 2500,
+      "compositeExposureScore": 9750
+    },
+    {
+      "rank": 24,
       "id": "hifld-sub-300077",
       "name": "Singleton",
       "category": "substation",
@@ -797,7 +897,7 @@
       "compositeExposureScore": 9600
     },
     {
-      "rank": 21,
+      "rank": 25,
       "id": "hifld-sub-301811",
       "name": "Sweetwater East",
       "category": "substation",
@@ -816,7 +916,7 @@
       "compositeExposureScore": 9600
     },
     {
-      "rank": 22,
+      "rank": 26,
       "id": "hifld-sub-303564",
       "name": "Brown",
       "category": "substation",
@@ -835,7 +935,7 @@
       "compositeExposureScore": 9600
     },
     {
-      "rank": 23,
+      "rank": 27,
       "id": "hifld-sub-300376",
       "name": "Oklaunion 345 kV Substation (HIFLD #300376)",
       "category": "substation",
@@ -854,26 +954,83 @@
       "compositeExposureScore": 9520
     },
     {
-      "rank": 24,
-      "id": "hifld-sub-301009",
-      "name": "Odessa",
+      "rank": 28,
+      "id": "hifld-sub-306801",
+      "name": "Northwest Carrollton",
       "category": "substation",
-      "ercotZone": "WEST",
-      "county": "Ector",
+      "ercotZone": "NORTH",
+      "county": "Dallas",
       "voltageKv": 345,
-      "lat": 31.83623,
-      "lon": -102.32951,
-      "connectedCorridorCount": 13,
-      "connectedCorridorMva": 9160,
+      "lat": 32.98446,
+      "lon": -96.9385,
+      "connectedCorridorCount": 12,
+      "connectedCorridorMva": 8880,
       "maxConnectedKv": 345,
       "directLinkedDerLflCount": 0,
       "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 9160
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 220,
+      "compositeExposureScore": 9210
     },
     {
-      "rank": 25,
+      "rank": 29,
+      "id": "hifld-sub-303708",
+      "name": "Ph Robinson",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Galveston",
+      "voltageKv": 345,
+      "lat": 29.48752,
+      "lon": -94.98242,
+      "connectedCorridorCount": 16,
+      "connectedCorridorMva": 8160,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 655,
+      "compositeExposureScore": 9142.5
+    },
+    {
+      "rank": 30,
+      "id": "hifld-sub-307106",
+      "name": "Arlington 345 kV Substation (HIFLD #307106)",
+      "category": "substation",
+      "ercotZone": "NORTH",
+      "county": "Tarrant",
+      "voltageKv": 345,
+      "lat": 32.60511,
+      "lon": -97.08078,
+      "connectedCorridorCount": 5,
+      "connectedCorridorMva": 6000,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 2000,
+      "compositeExposureScore": 9000
+    },
+    {
+      "rank": 31,
+      "id": "hifld-sub-304964",
+      "name": "Cagnon Road",
+      "category": "substation",
+      "ercotZone": "SOUTH",
+      "county": "Bexar",
+      "voltageKv": 345,
+      "lat": 29.41614,
+      "lon": -98.71819,
+      "connectedCorridorCount": 13,
+      "connectedCorridorMva": 7320,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 1070,
+      "compositeExposureScore": 8925
+    },
+    {
+      "rank": 32,
       "id": "hifld-sub-300812",
       "name": "Colorado City 345 kV Substation (HIFLD #300812)",
       "category": "substation",
@@ -892,26 +1049,7 @@
       "compositeExposureScore": 8880
     },
     {
-      "rank": 26,
-      "id": "hifld-sub-306801",
-      "name": "Northwest Carrollton",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Dallas",
-      "voltageKv": 345,
-      "lat": 32.98446,
-      "lon": -96.9385,
-      "connectedCorridorCount": 12,
-      "connectedCorridorMva": 8880,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8880
-    },
-    {
-      "rank": 27,
+      "rank": 33,
       "id": "hifld-sub-302968",
       "name": "Skyline",
       "category": "substation",
@@ -930,7 +1068,26 @@
       "compositeExposureScore": 8800
     },
     {
-      "rank": 28,
+      "rank": 34,
+      "id": "hifld-sub-307083",
+      "name": "Moss Switchyard",
+      "category": "substation",
+      "ercotZone": "WEST",
+      "county": "Ector",
+      "voltageKv": 345,
+      "lat": 31.81304,
+      "lon": -102.49551,
+      "connectedCorridorCount": 10,
+      "connectedCorridorMva": 4640,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 2720,
+      "compositeExposureScore": 8720
+    },
+    {
+      "rank": 35,
       "id": "hifld-sub-301020",
       "name": "Scurry",
       "category": "substation",
@@ -949,7 +1106,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 29,
+      "rank": 36,
       "id": "hifld-sub-304015",
       "name": "Graham 345 kV Substation (HIFLD #304015)",
       "category": "substation",
@@ -968,7 +1125,7 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 30,
+      "rank": 37,
       "id": "hifld-sub-310452",
       "name": "Edith Clark",
       "category": "substation",
@@ -987,7 +1144,26 @@
       "compositeExposureScore": 8680
     },
     {
-      "rank": 31,
+      "rank": 38,
+      "id": "hifld-sub-300463",
+      "name": "Dow Velasco",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Brazoria",
+      "voltageKv": 345,
+      "lat": 28.98593,
+      "lon": -95.35814,
+      "connectedCorridorCount": 10,
+      "connectedCorridorMva": 6480,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 1,
+      "directLinkedDerLflMw": 498,
+      "nearbyAiLflCount15Km": 3,
+      "nearbyAiLflMw15Km": 1458,
+      "compositeExposureScore": 8667
+    },
+    {
+      "rank": 39,
       "id": "tx-sub-solstice",
       "name": "AEP Texas Solstice 765/345/138 kV Permian Hub",
       "category": "substation",
@@ -1006,7 +1182,7 @@
       "compositeExposureScore": 8500
     },
     {
-      "rank": 32,
+      "rank": 40,
       "id": "hifld-sub-300276",
       "name": "Elm Creek",
       "category": "substation",
@@ -1025,7 +1201,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 33,
+      "rank": 41,
       "id": "hifld-sub-301751",
       "name": "Twin Oak",
       "category": "substation",
@@ -1044,7 +1220,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 34,
+      "rank": 42,
       "id": "hifld-sub-304658",
       "name": "Slidell 345 kV Substation (HIFLD #304658)",
       "category": "substation",
@@ -1063,7 +1239,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 35,
+      "rank": 43,
       "id": "hifld-sub-307734",
       "name": "Clear Crossing",
       "category": "substation",
@@ -1082,26 +1258,7 @@
       "compositeExposureScore": 8400
     },
     {
-      "rank": 36,
-      "id": "hifld-sub-304964",
-      "name": "Cagnon Road",
-      "category": "substation",
-      "ercotZone": "SOUTH",
-      "county": "Bexar",
-      "voltageKv": 345,
-      "lat": 29.41614,
-      "lon": -98.71819,
-      "connectedCorridorCount": 13,
-      "connectedCorridorMva": 7320,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 1,
-      "nearbyAiLflMw15Km": 720,
-      "compositeExposureScore": 8400
-    },
-    {
-      "rank": 37,
+      "rank": 44,
       "id": "hifld-sub-306109",
       "name": "Anna",
       "category": "substation",
@@ -1120,7 +1277,45 @@
       "compositeExposureScore": 8320
     },
     {
-      "rank": 38,
+      "rank": 45,
+      "id": "hifld-sub-302357",
+      "name": "Cedar Bayou Plant",
+      "category": "substation",
+      "ercotZone": "HOUSTON",
+      "county": "Chambers",
+      "voltageKv": 345,
+      "lat": 29.74806,
+      "lon": -94.9249,
+      "connectedCorridorCount": 15,
+      "connectedCorridorMva": 7880,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 240,
+      "compositeExposureScore": 8240
+    },
+    {
+      "rank": 46,
+      "id": "hifld-sub-308746",
+      "name": "Mansfield 345 kV Substation (HIFLD #308746)",
+      "category": "substation",
+      "ercotZone": "NORTH",
+      "county": "Tarrant",
+      "voltageKv": 345,
+      "lat": 32.55133,
+      "lon": -97.0773,
+      "connectedCorridorCount": 4,
+      "connectedCorridorMva": 4800,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 2,
+      "nearbyAiLflMw15Km": 2285,
+      "compositeExposureScore": 8227.5
+    },
+    {
+      "rank": 47,
       "id": "tx-sub-zenith",
       "name": "Zenith 345 kV Substation",
       "category": "substation",
@@ -1139,26 +1334,7 @@
       "compositeExposureScore": 8167.5
     },
     {
-      "rank": 39,
-      "id": "hifld-sub-303708",
-      "name": "Ph Robinson",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Galveston",
-      "voltageKv": 345,
-      "lat": 29.48752,
-      "lon": -94.98242,
-      "connectedCorridorCount": 16,
-      "connectedCorridorMva": 8160,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8160
-    },
-    {
-      "rank": 40,
+      "rank": 48,
       "id": "hifld-sub-302987",
       "name": "El Mar",
       "category": "substation",
@@ -1177,7 +1353,7 @@
       "compositeExposureScore": 8108
     },
     {
-      "rank": 41,
+      "rank": 49,
       "id": "hifld-sub-304994",
       "name": "Cason 345 kV Substation (HIFLD #304994)",
       "category": "substation",
@@ -1196,7 +1372,7 @@
       "compositeExposureScore": 8040
     },
     {
-      "rank": 42,
+      "rank": 50,
       "id": "hifld-sub-305879",
       "name": "Lytton Springs",
       "category": "substation",
@@ -1213,176 +1389,11 @@
       "nearbyAiLflCount15Km": 0,
       "nearbyAiLflMw15Km": 0,
       "compositeExposureScore": 8040
-    },
-    {
-      "rank": 43,
-      "id": "tx-sub-limestone",
-      "name": "Limestone 345 kV Switching Hub",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Limestone",
-      "voltageKv": 345,
-      "lat": 31.4256,
-      "lon": -96.254,
-      "connectedCorridorCount": 3,
-      "connectedCorridorMva": 6330,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 3,
-      "directLinkedDerLflMw": 1122,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8013
-    },
-    {
-      "rank": 44,
-      "id": "hifld-sub-303485",
-      "name": "Cedar Hill Sw",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Dallas",
-      "voltageKv": 345,
-      "lat": 32.66553,
-      "lon": -96.96106,
-      "connectedCorridorCount": 12,
-      "connectedCorridorMva": 7960,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 7960
-    },
-    {
-      "rank": 45,
-      "id": "hifld-sub-307293",
-      "name": "Zenith",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Harris",
-      "voltageKv": 345,
-      "lat": 29.91004,
-      "lon": -95.77808,
-      "connectedCorridorCount": 6,
-      "connectedCorridorMva": 7200,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 1,
-      "nearbyAiLflMw15Km": 480,
-      "compositeExposureScore": 7920
-    },
-    {
-      "rank": 46,
-      "id": "hifld-sub-302357",
-      "name": "Cedar Bayou Plant",
-      "category": "substation",
-      "ercotZone": "HOUSTON",
-      "county": "Chambers",
-      "voltageKv": 345,
-      "lat": 29.74806,
-      "lon": -94.9249,
-      "connectedCorridorCount": 15,
-      "connectedCorridorMva": 7880,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 7880
-    },
-    {
-      "rank": 47,
-      "id": "hifld-sub-303219",
-      "name": "Trinidad",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Henderson",
-      "voltageKv": 345,
-      "lat": 32.12632,
-      "lon": -96.10575,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 7760,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 7760
-    },
-    {
-      "rank": 48,
-      "id": "hifld-sub-303445",
-      "name": "Jewett",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Leon",
-      "voltageKv": 345,
-      "lat": 31.37132,
-      "lon": -96.1328,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 7760,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 7760
-    },
-    {
-      "rank": 49,
-      "id": "hifld-sub-310398",
-      "name": "Rocky Mound 345 kV Substation (HIFLD #310398)",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Titus",
-      "voltageKv": 345,
-      "lat": 33.09166,
-      "lon": -95.04203,
-      "connectedCorridorCount": 8,
-      "connectedCorridorMva": 7760,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 7760
-    },
-    {
-      "rank": 50,
-      "id": "hifld-sub-301956",
-      "name": "Roanoke",
-      "category": "substation",
-      "ercotZone": "NORTH",
-      "county": "Denton",
-      "voltageKv": 345,
-      "lat": 32.99193,
-      "lon": -97.26156,
-      "connectedCorridorCount": 7,
-      "connectedCorridorMva": 5640,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 2,
-      "nearbyAiLflMw15Km": 1280,
-      "compositeExposureScore": 7560
     }
   ],
   "next15CountyGapTargets": [
     {
       "rank": 1,
-      "county": "Hemphill",
-      "primaryZone": "NON_ERCOT_SPP",
-      "fixedAssetsCount": 1,
-      "generatorCount": 0,
-      "substationCount": 1,
-      "totalGenerationMw": 0,
-      "corridorEndpointCount": 0,
-      "derAndLflCount": 0,
-      "gapSeverityScore": 92,
-      "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
-    },
-    {
-      "rank": 2,
       "county": "Jeff Davis",
       "primaryZone": "WEST",
       "fixedAssetsCount": 1,
@@ -1395,7 +1406,7 @@
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 3,
+      "rank": 2,
       "county": "McMullen",
       "primaryZone": "SOUTH",
       "fixedAssetsCount": 1,
@@ -1408,7 +1419,7 @@
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 4,
+      "rank": 3,
       "county": "Terrell",
       "primaryZone": "WEST",
       "fixedAssetsCount": 1,
@@ -1421,20 +1432,20 @@
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 5,
-      "county": "San Augustine",
-      "primaryZone": "NON_ERCOT_MISO",
-      "fixedAssetsCount": 1,
+      "rank": 4,
+      "county": "Hemphill",
+      "primaryZone": "NON_ERCOT_SPP",
+      "fixedAssetsCount": 2,
       "generatorCount": 0,
-      "substationCount": 1,
+      "substationCount": 2,
       "totalGenerationMw": 0,
-      "corridorEndpointCount": 3,
+      "corridorEndpointCount": 0,
       "derAndLflCount": 0,
-      "gapSeverityScore": 86,
-      "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
+      "gapSeverityScore": 84,
+      "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 6,
+      "rank": 5,
       "county": "King",
       "primaryZone": "PANHANDLE",
       "fixedAssetsCount": 2,
@@ -1445,6 +1456,19 @@
       "derAndLflCount": 0,
       "gapSeverityScore": 82,
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
+    },
+    {
+      "rank": 6,
+      "county": "San Augustine",
+      "primaryZone": "NON_ERCOT_MISO",
+      "fixedAssetsCount": 2,
+      "generatorCount": 0,
+      "substationCount": 2,
+      "totalGenerationMw": 0,
+      "corridorEndpointCount": 3,
+      "derAndLflCount": 0,
+      "gapSeverityScore": 78,
+      "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
     },
     {
       "rank": 7,
@@ -1474,19 +1498,6 @@
     },
     {
       "rank": 9,
-      "county": "Motley",
-      "primaryZone": "PANHANDLE",
-      "fixedAssetsCount": 1,
-      "generatorCount": 1,
-      "substationCount": 0,
-      "totalGenerationMw": 250,
-      "corridorEndpointCount": 0,
-      "derAndLflCount": 0,
-      "gapSeverityScore": 74,
-      "recommendedOsintFocus": "Expand TDSP feeder, co-op substation & intrastate gas lateral metadata"
-    },
-    {
-      "rank": 10,
       "county": "Lavaca",
       "primaryZone": "SOUTH",
       "fixedAssetsCount": 3,
@@ -1499,20 +1510,7 @@
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 11,
-      "county": "Hudspeth",
-      "primaryZone": "NON_ERCOT_WECC",
-      "fixedAssetsCount": 3,
-      "generatorCount": 0,
-      "substationCount": 3,
-      "totalGenerationMw": 0,
-      "corridorEndpointCount": 3,
-      "derAndLflCount": 0,
-      "gapSeverityScore": 70,
-      "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
-    },
-    {
-      "rank": 12,
+      "rank": 10,
       "county": "Aransas",
       "primaryZone": "SOUTH",
       "fixedAssetsCount": 3,
@@ -1525,7 +1523,7 @@
       "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
     },
     {
-      "rank": 13,
+      "rank": 11,
       "county": "Hall",
       "primaryZone": "PANHANDLE",
       "fixedAssetsCount": 3,
@@ -1538,7 +1536,7 @@
       "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
     },
     {
-      "rank": 14,
+      "rank": 12,
       "county": "Lipscomb",
       "primaryZone": "NON_ERCOT_SPP",
       "fixedAssetsCount": 4,
@@ -1551,7 +1549,20 @@
       "recommendedOsintFocus": "Rural 69/138 kV distribution feeders, co-op substations & DER/storage potential"
     },
     {
-      "rank": 15,
+      "rank": 13,
+      "county": "Motley",
+      "primaryZone": "PANHANDLE",
+      "fixedAssetsCount": 2,
+      "generatorCount": 1,
+      "substationCount": 1,
+      "totalGenerationMw": 250,
+      "corridorEndpointCount": 0,
+      "derAndLflCount": 0,
+      "gapSeverityScore": 66,
+      "recommendedOsintFocus": "Expand TDSP feeder, co-op substation & intrastate gas lateral metadata"
+    },
+    {
+      "rank": 14,
       "county": "Jim Hogg",
       "primaryZone": "SOUTH",
       "fixedAssetsCount": 2,
@@ -1562,6 +1573,19 @@
       "derAndLflCount": 0,
       "gapSeverityScore": 64,
       "recommendedOsintFocus": "Expand TDSP feeder, co-op substation & intrastate gas lateral metadata"
+    },
+    {
+      "rank": 15,
+      "county": "Hartley",
+      "primaryZone": "NON_ERCOT_SPP",
+      "fixedAssetsCount": 4,
+      "generatorCount": 0,
+      "substationCount": 4,
+      "totalGenerationMw": 0,
+      "corridorEndpointCount": 3,
+      "derAndLflCount": 0,
+      "gapSeverityScore": 62,
+      "recommendedOsintFocus": "Verify utility-scale solar/wind/BESS queue & transmission tap load"
     }
   ]
 }

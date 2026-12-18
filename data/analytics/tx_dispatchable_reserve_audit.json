@@ -1,0 +1,587 @@
+{
+  "generatedAt": "2026-12-18T04:15:19.195Z",
+  "statewideTotals": {
+    "totalGenerationFacilities": 1735,
+    "operationalFirmMw": 137621.5,
+    "operationalIbrMw": 135905.95,
+    "operationalTotalMw": 273527.45,
+    "operationalIbrSharePct": 49.7,
+    "underConstructionMw": 34594.1,
+    "plannedQueueMw": 62678.5,
+    "totalPipelineMw": 97272.6,
+    "pipelineFirmMw": 28838.9,
+    "pipelineIbrMw": 68433.7,
+    "estimatedStatewidePeakLoadMw": 98658,
+    "statewideFirmToLoadRatio": 1.39
+  },
+  "byFuelAndStatus": [
+    {
+      "category": "natural_gas",
+      "resourceClass": "dispatchable_firm",
+      "operationalCount": 377,
+      "operationalMw": 107696.4,
+      "underConstructionCount": 19,
+      "underConstructionMw": 8522.6,
+      "plannedQueueCount": 9,
+      "plannedQueueMw": 15377.3,
+      "totalPipelineMw": 23899.9,
+      "totalAllMw": 131596.3
+    },
+    {
+      "category": "solar",
+      "resourceClass": "ibr_variable_storage",
+      "operationalCount": 415,
+      "operationalMw": 60711,
+      "underConstructionCount": 66,
+      "underConstructionMw": 15774.6,
+      "plannedQueueCount": 104,
+      "plannedQueueMw": 23013.2,
+      "totalPipelineMw": 38787.8,
+      "totalAllMw": 99498.8
+    },
+    {
+      "category": "wind",
+      "resourceClass": "ibr_variable_storage",
+      "operationalCount": 262,
+      "operationalMw": 54622.05,
+      "underConstructionCount": 8,
+      "underConstructionMw": 1797.8,
+      "plannedQueueCount": 11,
+      "plannedQueueMw": 2853.9,
+      "totalPipelineMw": 4651.7,
+      "totalAllMw": 59273.75
+    },
+    {
+      "category": "bess",
+      "resourceClass": "ibr_variable_storage",
+      "operationalCount": 273,
+      "operationalMw": 20572.9,
+      "underConstructionCount": 59,
+      "underConstructionMw": 8178.1,
+      "plannedQueueCount": 92,
+      "plannedQueueMw": 16816.1,
+      "totalPipelineMw": 24994.2,
+      "totalAllMw": 45567.1
+    },
+    {
+      "category": "coal",
+      "resourceClass": "dispatchable_firm",
+      "operationalCount": 14,
+      "operationalMw": 18996.7,
+      "underConstructionCount": 0,
+      "underConstructionMw": 0,
+      "plannedQueueCount": 0,
+      "plannedQueueMw": 0,
+      "totalPipelineMw": 0,
+      "totalAllMw": 18996.7
+    },
+    {
+      "category": "nuclear",
+      "resourceClass": "dispatchable_firm",
+      "operationalCount": 4,
+      "operationalMw": 10098.6,
+      "underConstructionCount": 2,
+      "underConstructionMw": 321,
+      "plannedQueueCount": 1,
+      "plannedQueueMw": 4468,
+      "totalPipelineMw": 4789,
+      "totalAllMw": 14887.6
+    },
+    {
+      "category": "cooling_reservoir",
+      "resourceClass": "dispatchable_firm",
+      "operationalCount": 17,
+      "operationalMw": 714.8,
+      "underConstructionCount": 0,
+      "underConstructionMw": 0,
+      "plannedQueueCount": 0,
+      "plannedQueueMw": 0,
+      "totalPipelineMw": 0,
+      "totalAllMw": 714.8
+    },
+    {
+      "category": "other_gen",
+      "resourceClass": "dispatchable_firm",
+      "operationalCount": 1,
+      "operationalMw": 115,
+      "underConstructionCount": 0,
+      "underConstructionMw": 0,
+      "plannedQueueCount": 1,
+      "plannedQueueMw": 150,
+      "totalPipelineMw": 150,
+      "totalAllMw": 265
+    }
+  ],
+  "byZone": [
+    {
+      "zone": "PANHANDLE",
+      "tdspBaselineLoadMw": 1850,
+      "energizedAndActiveLflMw": 185,
+      "queuedLflMw": 1140,
+      "estimatedPeakLoadMw": 1896.3,
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 9425.5,
+      "operationalTotalMw": 9425.5,
+      "pipelineFirmMw": 16147.3,
+      "pipelineIbrMw": 6390.2,
+      "pipelineTotalMw": 22537.5,
+      "ibrShareOfOperationalPct": 100,
+      "firmToPeakLoadRatio": 0,
+      "totalGenToPeakLoadRatio": 4.97,
+      "synchronousInertiaStatus": "CRITICAL_INERTIA_DEFICIT"
+    },
+    {
+      "zone": "WEST",
+      "tdspBaselineLoadMw": 10400,
+      "energizedAndActiveLflMw": 5532,
+      "queuedLflMw": 12505,
+      "estimatedPeakLoadMw": 11783,
+      "operationalFirmMw": 3518.2,
+      "operationalIbrMw": 49301,
+      "operationalTotalMw": 52819.2,
+      "pipelineFirmMw": 5047.7,
+      "pipelineIbrMw": 14742,
+      "pipelineTotalMw": 19789.7,
+      "ibrShareOfOperationalPct": 93.3,
+      "firmToPeakLoadRatio": 0.3,
+      "totalGenToPeakLoadRatio": 4.48,
+      "synchronousInertiaStatus": "CRITICAL_INERTIA_DEFICIT"
+    },
+    {
+      "zone": "SOUTH",
+      "tdspBaselineLoadMw": 18600,
+      "energizedAndActiveLflMw": 2081,
+      "queuedLflMw": 9757,
+      "estimatedPeakLoadMw": 19120.3,
+      "operationalFirmMw": 28620.8,
+      "operationalIbrMw": 25622,
+      "operationalTotalMw": 54242.8,
+      "pipelineFirmMw": 2547.6,
+      "pipelineIbrMw": 15637.2,
+      "pipelineTotalMw": 18184.8,
+      "ibrShareOfOperationalPct": 47.2,
+      "firmToPeakLoadRatio": 1.5,
+      "totalGenToPeakLoadRatio": 2.84,
+      "synchronousInertiaStatus": "ELEVATED_IBR_WATCH"
+    },
+    {
+      "zone": "NORTH",
+      "tdspBaselineLoadMw": 29500,
+      "energizedAndActiveLflMw": 4175,
+      "queuedLflMw": 7435,
+      "estimatedPeakLoadMw": 30543.8,
+      "operationalFirmMw": 41046.5,
+      "operationalIbrMw": 32838.75,
+      "operationalTotalMw": 73885.25,
+      "pipelineFirmMw": 613.4,
+      "pipelineIbrMw": 20021.3,
+      "pipelineTotalMw": 20634.7,
+      "ibrShareOfOperationalPct": 44.4,
+      "firmToPeakLoadRatio": 1.34,
+      "totalGenToPeakLoadRatio": 2.42,
+      "synchronousInertiaStatus": "SYNCHRONOUS_SURPLUS"
+    },
+    {
+      "zone": "NON_ERCOT_SPP",
+      "tdspBaselineLoadMw": 4200,
+      "energizedAndActiveLflMw": 465,
+      "queuedLflMw": 0,
+      "estimatedPeakLoadMw": 4316.3,
+      "operationalFirmMw": 11161.2,
+      "operationalIbrMw": 4910.8,
+      "operationalTotalMw": 16072,
+      "pipelineFirmMw": 1549.8,
+      "pipelineIbrMw": 842.7,
+      "pipelineTotalMw": 2392.5,
+      "ibrShareOfOperationalPct": 30.6,
+      "firmToPeakLoadRatio": 2.59,
+      "totalGenToPeakLoadRatio": 3.72,
+      "synchronousInertiaStatus": "SYNCHRONOUS_SURPLUS"
+    },
+    {
+      "zone": "HOUSTON",
+      "tdspBaselineLoadMw": 24400,
+      "energizedAndActiveLflMw": 2593,
+      "queuedLflMw": 1060,
+      "estimatedPeakLoadMw": 25048.3,
+      "operationalFirmMw": 42131.1,
+      "operationalIbrMw": 13097.7,
+      "operationalTotalMw": 55228.8,
+      "pipelineFirmMw": 2465.8,
+      "pipelineIbrMw": 9437.1,
+      "pipelineTotalMw": 11902.9,
+      "ibrShareOfOperationalPct": 23.7,
+      "firmToPeakLoadRatio": 1.68,
+      "totalGenToPeakLoadRatio": 2.2,
+      "synchronousInertiaStatus": "SYNCHRONOUS_SURPLUS"
+    },
+    {
+      "zone": "NON_ERCOT_WECC",
+      "tdspBaselineLoadMw": 2150,
+      "energizedAndActiveLflMw": 0,
+      "queuedLflMw": 1500,
+      "estimatedPeakLoadMw": 2150,
+      "operationalFirmMw": 2851.7,
+      "operationalIbrMw": 190.4,
+      "operationalTotalMw": 3042.1,
+      "pipelineFirmMw": 0,
+      "pipelineIbrMw": 602.2,
+      "pipelineTotalMw": 602.2,
+      "ibrShareOfOperationalPct": 6.3,
+      "firmToPeakLoadRatio": 1.33,
+      "totalGenToPeakLoadRatio": 1.41,
+      "synchronousInertiaStatus": "SYNCHRONOUS_SURPLUS"
+    },
+    {
+      "zone": "NON_ERCOT_MISO",
+      "tdspBaselineLoadMw": 3800,
+      "energizedAndActiveLflMw": 0,
+      "queuedLflMw": 1065,
+      "estimatedPeakLoadMw": 3800,
+      "operationalFirmMw": 8292,
+      "operationalIbrMw": 519.8,
+      "operationalTotalMw": 8811.8,
+      "pipelineFirmMw": 467.3,
+      "pipelineIbrMw": 761,
+      "pipelineTotalMw": 1228.3,
+      "ibrShareOfOperationalPct": 5.9,
+      "firmToPeakLoadRatio": 2.18,
+      "totalGenToPeakLoadRatio": 2.32,
+      "synchronousInertiaStatus": "SYNCHRONOUS_SURPLUS"
+    }
+  ],
+  "top25CountiesByPipelineMw": [
+    {
+      "county": "Carson",
+      "primaryZone": "PANHANDLE",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 1611.5,
+      "underConstructionMw": 300,
+      "plannedQueueMw": 15847.3,
+      "totalPipelineMw": 16147.3,
+      "pipelineByFuel": {
+        "natural_gas": 11679.3,
+        "nuclear": 4468
+      }
+    },
+    {
+      "county": "Ward",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 467,
+      "operationalIbrMw": 130.7,
+      "underConstructionMw": 4544.9,
+      "plannedQueueMw": 0,
+      "totalPipelineMw": 4544.9,
+      "pipelineByFuel": {
+        "natural_gas": 4544.9
+      }
+    },
+    {
+      "county": "Brazoria",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 3483.1,
+      "operationalIbrMw": 3811.1,
+      "underConstructionMw": 1123,
+      "plannedQueueMw": 1235.9,
+      "totalPipelineMw": 2358.9,
+      "pipelineByFuel": {
+        "solar": 923,
+        "bess": 1235.9,
+        "wind": 200
+      }
+    },
+    {
+      "county": "Haskell",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 2105.6,
+      "underConstructionMw": 1928,
+      "plannedQueueMw": 375.5,
+      "totalPipelineMw": 2303.5,
+      "pipelineByFuel": {
+        "wind": 225.6,
+        "bess": 915.3,
+        "solar": 1162.6
+      }
+    },
+    {
+      "county": "Wharton",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 1986.3,
+      "operationalIbrMw": 3615.7,
+      "underConstructionMw": 1070.6,
+      "plannedQueueMw": 1058,
+      "totalPipelineMw": 2128.6,
+      "pipelineByFuel": {
+        "solar": 1609.6,
+        "bess": 519
+      }
+    },
+    {
+      "county": "Deaf Smith",
+      "primaryZone": "PANHANDLE",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 709.8,
+      "underConstructionMw": 406.6,
+      "plannedQueueMw": 1685.5,
+      "totalPipelineMw": 2092.1,
+      "pipelineByFuel": {
+        "solar": 1421.6,
+        "wind": 670.5
+      }
+    },
+    {
+      "county": "Navarro",
+      "primaryZone": "NORTH",
+      "operationalFirmMw": 1.2,
+      "operationalIbrMw": 1826.7,
+      "underConstructionMw": 1634.8,
+      "plannedQueueMw": 378.3,
+      "totalPipelineMw": 2013.1,
+      "pipelineByFuel": {
+        "wind": 440,
+        "solar": 1323.1,
+        "bess": 250
+      }
+    },
+    {
+      "county": "Chambers",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 5975.3,
+      "operationalIbrMw": 0,
+      "underConstructionMw": 1442,
+      "plannedQueueMw": 359.1,
+      "totalPipelineMw": 1801.1,
+      "pipelineByFuel": {
+        "solar": 188.2,
+        "bess": 170.9,
+        "natural_gas": 1442
+      }
+    },
+    {
+      "county": "Matagorda",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 5269.8,
+      "operationalIbrMw": 424,
+      "underConstructionMw": 447.4,
+      "plannedQueueMw": 1327.4,
+      "totalPipelineMw": 1774.8,
+      "pipelineByFuel": {
+        "bess": 1013.4,
+        "solar": 761.4
+      }
+    },
+    {
+      "county": "Hill",
+      "primaryZone": "NORTH",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 1861.1,
+      "underConstructionMw": 615,
+      "plannedQueueMw": 1008.6,
+      "totalPipelineMw": 1623.6,
+      "pipelineByFuel": {
+        "solar": 976.2,
+        "bess": 647.4
+      }
+    },
+    {
+      "county": "Wilson",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 7,
+      "underConstructionMw": 1200,
+      "plannedQueueMw": 400,
+      "totalPipelineMw": 1600,
+      "pipelineByFuel": {
+        "bess": 800,
+        "solar": 800
+      }
+    },
+    {
+      "county": "Harris",
+      "primaryZone": "HOUSTON",
+      "operationalFirmMw": 13680.4,
+      "operationalIbrMw": 847.7,
+      "underConstructionMw": 1421.8,
+      "plannedQueueMw": 0,
+      "totalPipelineMw": 1421.8,
+      "pipelineByFuel": {
+        "bess": 519.8,
+        "natural_gas": 902
+      }
+    },
+    {
+      "county": "Jones",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 1.2,
+      "operationalIbrMw": 400,
+      "underConstructionMw": 1418.5,
+      "plannedQueueMw": 0,
+      "totalPipelineMw": 1418.5,
+      "pipelineByFuel": {
+        "solar": 1218.5,
+        "bess": 200
+      }
+    },
+    {
+      "county": "Milam",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 1980,
+      "underConstructionMw": 1040.7,
+      "plannedQueueMw": 330,
+      "totalPipelineMw": 1370.7,
+      "pipelineByFuel": {
+        "bess": 430,
+        "solar": 940.7
+      }
+    },
+    {
+      "county": "La Salle",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 19.8,
+      "underConstructionMw": 0,
+      "plannedQueueMw": 1300,
+      "totalPipelineMw": 1300,
+      "pipelineByFuel": {
+        "bess": 600,
+        "solar": 700
+      }
+    },
+    {
+      "county": "Lee",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 0,
+      "underConstructionMw": 0,
+      "plannedQueueMw": 1290,
+      "totalPipelineMw": 1290,
+      "pipelineByFuel": {
+        "natural_gas": 1290
+      }
+    },
+    {
+      "county": "Lamar",
+      "primaryZone": "NORTH",
+      "operationalFirmMw": 1378.2,
+      "operationalIbrMw": 3939.5,
+      "underConstructionMw": 676.2,
+      "plannedQueueMw": 590,
+      "totalPipelineMw": 1266.2,
+      "pipelineByFuel": {
+        "bess": 152.5,
+        "solar": 1113.7
+      }
+    },
+    {
+      "county": "Nueces",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 2613.1,
+      "operationalIbrMw": 794.4,
+      "underConstructionMw": 28.6,
+      "plannedQueueMw": 1200,
+      "totalPipelineMw": 1228.6,
+      "pipelineByFuel": {
+        "bess": 700,
+        "solar": 500,
+        "natural_gas": 28.6
+      }
+    },
+    {
+      "county": "Cameron",
+      "primaryZone": "SOUTH",
+      "operationalFirmMw": 179.7,
+      "operationalIbrMw": 1726.7,
+      "underConstructionMw": 190,
+      "plannedQueueMw": 1026.2,
+      "totalPipelineMw": 1216.2,
+      "pipelineByFuel": {
+        "bess": 835.7,
+        "solar": 380.5
+      }
+    },
+    {
+      "county": "Pecos",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 1.3,
+      "operationalIbrMw": 5803.1,
+      "underConstructionMw": 238.4,
+      "plannedQueueMw": 860.1,
+      "totalPipelineMw": 1098.5,
+      "pipelineByFuel": {
+        "natural_gas": 10,
+        "bess": 228.4,
+        "solar": 749.7,
+        "wind": 110.4
+      }
+    },
+    {
+      "county": "Hardeman",
+      "primaryZone": "PANHANDLE",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 400.4,
+      "underConstructionMw": 0,
+      "plannedQueueMw": 1000,
+      "totalPipelineMw": 1000,
+      "pipelineByFuel": {
+        "bess": 500,
+        "solar": 500
+      }
+    },
+    {
+      "county": "Reeves",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 920.6,
+      "underConstructionMw": 761.9,
+      "plannedQueueMw": 209.9,
+      "totalPipelineMw": 971.8,
+      "pipelineByFuel": {
+        "natural_gas": 471.8,
+        "solar": 300,
+        "bess": 200
+      }
+    },
+    {
+      "county": "Freestone",
+      "primaryZone": "NORTH",
+      "operationalFirmMw": 2980,
+      "operationalIbrMw": 10,
+      "underConstructionMw": 280,
+      "plannedQueueMw": 678.8,
+      "totalPipelineMw": 958.8,
+      "pipelineByFuel": {
+        "solar": 758.8,
+        "bess": 200
+      }
+    },
+    {
+      "county": "Borden",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 2346.1,
+      "underConstructionMw": 0,
+      "plannedQueueMw": 945.4,
+      "totalPipelineMw": 945.4,
+      "pipelineByFuel": {
+        "bess": 400,
+        "solar": 545.4
+      }
+    },
+    {
+      "county": "Glasscock",
+      "primaryZone": "WEST",
+      "operationalFirmMw": 0,
+      "operationalIbrMw": 1101.8,
+      "underConstructionMw": 470.1,
+      "plannedQueueMw": 450.8,
+      "totalPipelineMw": 920.9,
+      "pipelineByFuel": {
+        "wind": 162.1,
+        "bess": 301.3,
+        "solar": 457.5
+      }
+    }
+  ]
+}

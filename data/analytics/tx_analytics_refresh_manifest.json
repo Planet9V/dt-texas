@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-18T04:15:19.874Z",
+  "totalDurationMs": 5578,
+  "stagesPassed": 14,
+  "stagesFailed": 0,
+  "stagesTotal": 14,
+  "bundleBytes": 89270,
+  "bundleWithin150KbLimit": true,
+  "stages": [
+    {
+      "key": "county-audit",
+      "label": "254-County Coverage Audit",
+      "status": "PASS",
+      "durationMs": 1998,
+      "outputArtifact": "stdout (in-memory)",
+      "summary": "254/254 spatial, 254/254 direct"
+    },
+    {
+      "key": "network-analytics",
+      "label": "8-Zone Network Summary",
+      "status": "PASS",
+      "durationMs": 253,
+      "outputArtifact": "data/analytics/tx_network_summary.json",
+      "summary": "7953 assets, 372,133.05 MW gen, Top=Venus"
+    },
+    {
+      "key": "dedup",
+      "label": "Cross-Source Entity Resolution",
+      "status": "PASS",
+      "durationMs": 130,
+      "outputArtifact": "data/analytics/tx_entity_resolution.json",
+      "summary": "1339 clusters (1295 HIFLD<->OSM, 33 EIA<->USGS)"
+    },
+    {
+      "key": "graph-integrity",
+      "label": "BFS Graph Integrity Audit",
+      "status": "PASS",
+      "durationMs": 236,
+      "outputArtifact": "data/analytics/tx_graph_audit.json",
+      "summary": "backbone=3312 nodes, yardBridged=73.84%, DER=100%"
+    },
+    {
+      "key": "operator-rollup",
+      "label": "Operator Portfolio Rollup",
+      "status": "PASS",
+      "durationMs": 113,
+      "outputArtifact": "data/analytics/tx_operator_portfolios.json",
+      "summary": "960 canonical operators (#1 Oncor Electric Delivery)"
+    },
+    {
+      "key": "gen-proximity",
+      "label": "Generation Proximity Audit",
+      "status": "PASS",
+      "durationMs": 1232,
+      "outputArtifact": "data/analytics/tx_generation_proximity.json",
+      "summary": "1733 plants, median=11.43km, stranded>30km=200"
+    },
+    {
+      "key": "substation-hosting",
+      "label": ">=138kV LFL/BESS Hosting Rank",
+      "status": "PASS",
+      "durationMs": 312,
+      "outputArtifact": "data/analytics/tx_substation_lfl_hosting.json",
+      "summary": "4999 subs, avg=782MW (#1 Parish)"
+    },
+    {
+      "key": "imagery-coverage",
+      "label": "Imagery & GeoJSON/KML Parity",
+      "status": "PASS",
+      "durationMs": 474,
+      "outputArtifact": "data/analytics/tx_imagery_coverage.json",
+      "summary": "7953/7953 views, geoParity=true"
+    },
+    {
+      "key": "seams-boundary",
+      "label": "Grid Seams & HVDC Ties Audit",
+      "status": "PASS",
+      "durationMs": 108,
+      "outputArtifact": "data/analytics/tx_seams_boundary_audit.json",
+      "summary": "1106MW ops -> 5606MW planned, 64 cross-seam"
+    },
+    {
+      "key": "dispatchable-reserve",
+      "label": "Dispatchable vs IBR Reserves",
+      "status": "PASS",
+      "durationMs": 45,
+      "outputArtifact": "data/analytics/tx_dispatchable_reserve_audit.json",
+      "summary": "firm=137,621.5MW vs IBR=135,905.95MW (49.7% IBR)"
+    },
+    {
+      "key": "tdsp-ami",
+      "label": "TDSP / Co-op & Smart Meter AMI",
+      "status": "PASS",
+      "durationMs": 142,
+      "outputArtifact": "data/analytics/tx_tdsp_ami_audit.json",
+      "summary": "99.43% AMI (7 TDSPs, 15 co-op/munis)"
+    },
+    {
+      "key": "quality-provenance",
+      "label": "Corpus QA & Provenance Audit",
+      "status": "PASS",
+      "durationMs": 130,
+      "outputArtifact": "data/analytics/tx_quality_and_provenance_audit.json",
+      "summary": "108/108 branches, 80 hosts, gates=true"
+    },
+    {
+      "key": "pypsa-matpower-cli",
+      "label": "PyPSA + MATPOWER CLI Export",
+      "status": "PASS",
+      "durationMs": 361,
+      "outputArtifact": "data/sim/case_dt_texas_alltx.m",
+      "summary": "6641 buses, 4734 lines, 1716 gens, 0 loops/zero-X"
+    },
+    {
+      "key": "tx-analytics-bundle",
+      "label": "Compact Unified Bundle (<150KB)",
+      "status": "PASS",
+      "durationMs": 44,
+      "outputArtifact": "data/analytics/tx_corpus_analytics_bundle.json",
+      "summary": "87.2 KB (< 150 KB cap)"
+    }
+  ]
+}
