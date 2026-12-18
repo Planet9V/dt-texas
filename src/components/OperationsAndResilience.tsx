@@ -162,6 +162,24 @@ const HostingCapacityAndVoltVarLab = lazy(() =>
 const DlrAndAmpacityLab = lazy(() =>
   import('./DlrAndAmpacityLab.tsx').then((m) => ({ default: m.DlrAndAmpacityLab }))
 );
+const NoxAttainmentPeakerLab = lazy(() =>
+  import('./NoxAttainmentPeakerLab.tsx').then((m) => ({ default: m.NoxAttainmentPeakerLab }))
+);
+const ColocatedAiBtmLab = lazy(() =>
+  import('./ColocatedAiBtmLab.tsx').then((m) => ({ default: m.ColocatedAiBtmLab }))
+);
+const HtlsReconductoringLab = lazy(() =>
+  import('./HtlsReconductoringLab.tsx').then((m) => ({ default: m.HtlsReconductoringLab }))
+);
+const RepPolrStressLab = lazy(() =>
+  import('./RepPolrStressLab.tsx').then((m) => ({ default: m.RepPolrStressLab }))
+);
+const SaltCavernGasStorageLab = lazy(() =>
+  import('./SaltCavernGasStorageLab.tsx').then((m) => ({ default: m.SaltCavernGasStorageLab }))
+);
+const TexasCalibrationAndTelemetryView = lazy(() =>
+  import('./TexasCalibrationAndTelemetryView.tsx').then((m) => ({ default: m.TexasCalibrationAndTelemetryView }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -515,7 +533,13 @@ export type ResilienceLabTab =
   | 'micronuclear-smr'
   | 'inertia-ffr-floor'
   | 'hosting-voltvar'
-  | 'dlr-ieee738';
+  | 'dlr-ieee738'
+  | 'nox-peakers'
+  | 'colocated-ai-btm'
+  | 'htls-765kv-fault'
+  | 'rep-polr-collateral'
+  | 'salt-cavern-gas'
+  | 'calibration-vaults';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -603,9 +627,11 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'horizon', label: '2026–2035 Horizon Benchmarks', icon: Compass },
         { id: 'stress-audit', label: 'Executive Stress Audit', icon: ShieldAlert },
         { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
+        { id: 'calibration-vaults', label: 'Calibration & Vaults', icon: Building2 },
         { id: 'drrs-ldes', label: 'DRRS & 120h LDES Adequacy', icon: BatteryCharging },
         { id: 'crr-basis-scarcity', label: 'CRR Basis & RTC+B Scarcity', icon: ArrowLeftRight },
         { id: 'post-uri-credit', label: 'HB 4492 & QSE Credit', icon: FileText },
+        { id: 'rep-polr-collateral', label: 'REP & POLR Collateral', icon: FileText },
         { id: 'imm-peaker-srp', label: 'IMM PNM & HB 2555 SRP ROI', icon: TrendingUp },
       ],
     },
@@ -629,11 +655,14 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
       tabs: [
         { id: 'thermal-dlr', label: 'DLR, Thermal Sag & Hot-Spot', icon: ThermometerSun },
         { id: 'dlr-ieee738', label: 'IEEE 738 DLR & Ampacity', icon: ThermometerSun },
+        { id: 'htls-765kv-fault', label: 'HTLS & 765 kV Fault', icon: Network },
         { id: 'lpt-health', label: 'LPT Asset Health & DGA', icon: Flame },
         { id: 'lpt-spare-pool', label: 'LPT Spare Pool & Queue', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
         { id: 'water-drought-ai', label: 'D4 Drought & AI Cooling', icon: Droplets },
         { id: 'gas-freeze-ffss', label: 'Gas Freeze-Off & FFSS', icon: Flame },
+        { id: 'salt-cavern-gas', label: 'Salt-Cavern Gas', icon: Flame },
+        { id: 'nox-peakers', label: 'NOx Peakers', icon: Flame },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
         { id: 'extreme-weather', label: '5-Band Extreme Weather', icon: CloudLightning },
         { id: 'coastal-surge-gis', label: 'Coastal Surge & GIS', icon: CloudLightning },
@@ -662,6 +691,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'helics-td', label: 'HELICS T&D & Seams', icon: Radio },
         { id: 'lng-crypto-clr', label: 'E-LNG & Crypto CLR', icon: Cpu },
         { id: 'ltlf-oilfield', label: 'LTLF & Oilfield Electrification', icon: TrendingUp },
+        { id: 'colocated-ai-btm', label: 'Co-Located AI BTM', icon: Cpu },
         { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
         { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
       ],
@@ -1118,6 +1148,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'inertia-ffr-floor' && <InertiaAndFfrLab />}
         {labTab === 'hosting-voltvar' && <HostingCapacityAndVoltVarLab />}
         {labTab === 'dlr-ieee738' && <DlrAndAmpacityLab />}
+        {labTab === 'nox-peakers' && <NoxAttainmentPeakerLab />}
+        {labTab === 'colocated-ai-btm' && <ColocatedAiBtmLab />}
+        {labTab === 'htls-765kv-fault' && <HtlsReconductoringLab />}
+        {labTab === 'rep-polr-collateral' && <RepPolrStressLab />}
+        {labTab === 'salt-cavern-gas' && <SaltCavernGasStorageLab />}
+        {labTab === 'calibration-vaults' && <TexasCalibrationAndTelemetryView />}
       </Suspense>
     </div>
   );

@@ -27,11 +27,27 @@ import {
   type InertiaFfrResult,
 } from '../utils/texasSynchronousInertiaAndFfrTriggerEngine.ts';
 
-const REGIMES: { id: InertiaFfrRegimeId; label: string }[] = [
-  { id: 'spring_night_low_inertia_2026', label: 'Spring Night Low Inertia' },
-  { id: 'summer_peak_thermal_heavy', label: 'Summer Peak Thermal Heavy' },
-  { id: 'winter_stpnoc_largest_n1_2750mw', label: 'Winter 2,750 MW N-2' },
-  { id: 'west_tx_ibr_island_disturbance', label: 'West TX IBR Disturbance' },
+const REGIMES: { id: InertiaFfrRegimeId; label: string; preset: Partial<InertiaFfrInput> }[] = [
+  {
+    id: 'spring_night_low_inertia_2026',
+    label: 'Spring Night Low Inertia',
+    preset: { onlineSynchronousInertiaGws: 112, contingencyLossMw: 2750, ffrArmedCapacityMw: 750, gfmVirtualInertiaBessGw: 3.5 },
+  },
+  {
+    id: 'summer_peak_thermal_heavy',
+    label: 'Summer Peak Thermal Heavy',
+    preset: { onlineSynchronousInertiaGws: 245, contingencyLossMw: 2100, ffrArmedCapacityMw: 550, gfmVirtualInertiaBessGw: 2.0 },
+  },
+  {
+    id: 'winter_stpnoc_largest_n1_2750mw',
+    label: 'Winter 2,750 MW N-2',
+    preset: { onlineSynchronousInertiaGws: 165, contingencyLossMw: 2850, ffrArmedCapacityMw: 950, gfmVirtualInertiaBessGw: 5.0 },
+  },
+  {
+    id: 'west_tx_ibr_island_disturbance',
+    label: 'West TX IBR Disturbance',
+    preset: { onlineSynchronousInertiaGws: 88, contingencyLossMw: 1850, ffrArmedCapacityMw: 1100, gfmVirtualInertiaBessGw: 8.5 },
+  },
 ];
 
 export const InertiaAndFfrLab: React.FC = () => {
@@ -78,7 +94,7 @@ export const InertiaAndFfrLab: React.FC = () => {
             <button
               key={r.id}
               type="button"
-              onClick={() => setInput((p) => ({ ...p, regime: r.id }))}
+              onClick={() => setInput((p) => ({ ...p, ...r.preset, regime: r.id }))}
               className={`px-3 py-1.5 rounded-lg text-xs transition-all ${
                 input.regime === r.id ? 'tx-pill-active' : 'tx-pill-idle'
               }`}

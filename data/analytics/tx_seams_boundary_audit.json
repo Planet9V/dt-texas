@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:04:18.129Z",
+  "generatedAt": "2026-12-18T09:11:29.925Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -353,7 +353,14 @@
           "connectedMva": 2520
         }
       ],
-      "activeConstraints": []
+      "activeConstraints": [
+        {
+          "id": "con-tx-glo-bayou-bend-ccus-compression",
+          "name": "Texas GLO Offshore CO2 Leasing & Bayou Bend CCUS (20–25 Mtpa) Compressor Load Gate",
+          "severity": "medium",
+          "limitMw": 300
+        }
+      ]
     },
     {
       "zone": "NON_ERCOT_WECC",

@@ -57,6 +57,8 @@ import { runTwinCalibrationBenchmarksAudit } from './tx-eia930-hourly-profile-ca
 import { runTdspUndergroundAndVaultAudit } from './tx-tdsp-transformer-and-underground-vault-resilience-audit.ts';
 import { runTelemetryIccpPmuReadinessAudit } from './tx-telemetry-iccp-pmu-readiness-audit.ts';
 import { runNoxPeakerSitingAudit } from './tx-nox-air-attainment-and-peaker-siting-audit.ts';
+import { runHtlsAnd765KvFaultDutyAudit } from './tx-htls-reconductoring-and-765kv-fault-duty-audit.ts';
+import { runRepPolrAndRetailAudit } from './tx-rep-polr-and-retail-customer-exposure-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -422,6 +424,24 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runNoxPeakerSitingAudit();
       return `${r.statewideTotals.gasFacilitiesAudited} gas plants, Nonattainment=${r.statewideTotals.nonattainmentShareOfTotalGasPct}%, SCR=${r.statewideTotals.scr30Tac117RetrofitCandidatesMw.toLocaleString()}MW, BESS10m=${r.statewideTotals.bess10MinHybridPeakerCandidatesMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'htls-reconductoring-765kv',
+    label: 'HTLS Reconductoring & 765 kV Fault Duty',
+    outputArtifact: 'data/analytics/tx_htls_reconductoring_765kv_audit.json',
+    run: () => {
+      const r = runHtlsAnd765KvFaultDutyAudit();
+      return `${r.statewideTotals.corridorsGe138KvAudited} corridors >=138kV, Top25 HTLS=+${r.statewideTotals.top25HtlsUnlockedMva.toLocaleString()}MVA, 63-80kA Hubs=${r.statewideTotals.hubsRequiring63To80KaUpgradeCount}`;
+    },
+  },
+  {
+    key: 'rep-polr-retail',
+    label: 'Competitive REP POLR & NOIE Exposure',
+    outputArtifact: 'data/analytics/tx_rep_polr_collateral_audit.json',
+    run: () => {
+      const r = runRepPolrAndRetailAudit();
+      return `${r.statewideTotals.territoriesAudited} territories (${(r.statewideTotals.totalRetailCustomers / 1e6).toFixed(2)}M cust), Comp=${r.statewideTotals.competitiveChoiceSharePct}%, POLR=${r.statewideTotals.estimatedPolrMassTransitionReserveCustomers.toLocaleString()}, Buf=$${r.statewideTotals.recommendedSystemRepLiquidityBufferUsdM}M`;
     },
   },
   {

@@ -186,6 +186,12 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave52Ffr.length >= 1);
     const wave53Dlr = filterTexasOsintSignals({ query: 'IEEE 738-2023' });
     assert.ok(wave53Dlr.length >= 1);
+    const wave54Polr = filterTexasOsintSignals({ query: '§25.107' });
+    assert.ok(wave54Polr.length >= 1);
+    const wave55Agc = filterTexasOsintSignals({ query: '4-Second' });
+    assert.ok(wave55Agc.length >= 1);
+    const wave56Salt = filterTexasOsintSignals({ query: 'Bayou Bend' });
+    assert.ok(wave56Salt.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -349,10 +355,18 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'OPGW-DTS',
       '§39.169',
       'Blue Ammonia',
+      'POLR',
+      '63–80 kA',
+      'BAL-001-2',
+      'TACC',
+      'Bayou Bend',
+      'CIP-013',
+      'CIP-015',
+      'INSM',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–53 tech search match for '${term}'`
+        `Expected Wave 22–56 tech search match for '${term}'`
       );
     }
   });

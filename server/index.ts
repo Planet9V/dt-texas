@@ -541,6 +541,15 @@ async function startServer() {
   // 4ak. Real-Time Telemetry ICCP & 30 Hz PMU Readiness Audit (data/analytics/tx_telemetry_iccp_pmu_readiness_audit.json)
   app.get('/api/analytics/telemetry-readiness', serveAnalyticsJson('tx_telemetry_iccp_pmu_readiness_audit.json', 'tx_telemetry_iccp_pmu_readiness_audit.json not generated yet'));
 
+  // 4al. TCEQ NOx Air-Attainment & Quick-Start Peaker Siting Audit (data/analytics/tx_nox_peaker_siting_audit.json)
+  app.get('/api/analytics/nox-peaker', serveAnalyticsJson('tx_nox_peaker_siting_audit.json', 'tx_nox_peaker_siting_audit.json not generated yet'));
+
+  // 4am. HTLS Reconductoring & 765 kV Fault-Duty Audit (data/analytics/tx_htls_reconductoring_765kv_audit.json)
+  app.get('/api/analytics/htls-765kv', serveAnalyticsJson('tx_htls_reconductoring_765kv_audit.json', 'tx_htls_reconductoring_765kv_audit.json not generated yet'));
+
+  // 4an. REP Collateral (§25.107) & POLR (§25.43) Exposure Audit (data/analytics/tx_rep_polr_collateral_audit.json)
+  app.get('/api/analytics/rep-polr', serveAnalyticsJson('tx_rep_polr_collateral_audit.json', 'tx_rep_polr_collateral_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {
