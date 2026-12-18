@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:34:57.822Z",
+  "generatedAt": "2026-12-18T08:45:13.109Z",
   "summary": {
     "totalTexasCounties": 254,
     "countiesWithAssetsCount": 254,
     "extremeExposureCountiesCount": 13,
     "highExposureCountiesCount": 46,
     "outOfBoundsSkippedCount": 0,
-    "statewideAvgHazardScore": 39.9
+    "statewideAvgHazardScore": 40
   },
   "byHazardBand": [
     {
@@ -17,9 +17,9 @@
       "totalExposedWindMw": 17392.2,
       "totalExposedSolarMw": 48352.7,
       "totalExposedThermalNuclearMw": 61745.8,
-      "totalExposedAiLflMw": 19695,
+      "totalExposedAiLflMw": 20315,
       "totalEhv345PlusSubs": 308,
-      "avgCompositeHazardScore": 39.9
+      "avgCompositeHazardScore": 40
     },
     {
       "hazardBand": "gulf_coast_hurricane_surge",
@@ -2398,6 +2398,29 @@
     },
     {
       "rank": 77,
+      "county": "Orange",
+      "primaryZone": "NON_ERCOT_MISO",
+      "primaryHazardBand": "gulf_coast_hurricane_surge",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 45,
+      "ehv345PlusSubsCount": 1,
+      "windMw": 0,
+      "solarMw": 0,
+      "thermalNuclearMw": 2408.3,
+      "bessMw": 0,
+      "aiAndLflMw": 0,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.72,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.25,
+        "permian_freeze_and_heat_derate": 0.2,
+        "urban_flash_flood_vault": 0.1
+      },
+      "compositeHazardScore": 45.1,
+      "hazardTier": "MODERATE_EXPOSURE"
+    },
+    {
+      "rank": 78,
       "county": "Fannin",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -2417,29 +2440,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 45.1,
-      "hazardTier": "MODERATE_EXPOSURE"
-    },
-    {
-      "rank": 78,
-      "county": "Orange",
-      "primaryZone": "NON_ERCOT_MISO",
-      "primaryHazardBand": "gulf_coast_hurricane_surge",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 44,
-      "ehv345PlusSubsCount": 1,
-      "windMw": 0,
-      "solarMw": 0,
-      "thermalNuclearMw": 2408.3,
-      "bessMw": 0,
-      "aiAndLflMw": 0,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.72,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.25,
-        "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 45,
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
@@ -3479,6 +3479,29 @@
     },
     {
       "rank": 124,
+      "county": "Karnes",
+      "primaryZone": "SOUTH",
+      "primaryHazardBand": "central_hail_convective_solar",
+      "secondaryHazardBand": null,
+      "fixedAssetsCount": 14,
+      "ehv345PlusSubsCount": 2,
+      "windMw": 0,
+      "solarMw": 20,
+      "thermalNuclearMw": 0,
+      "bessMw": 19.8,
+      "aiAndLflMw": 620,
+      "hazardSeverityWeights": {
+        "gulf_coast_hurricane_surge": 0.1,
+        "panhandle_wildfire_and_icing": 0.15,
+        "central_hail_convective_solar": 0.84,
+        "permian_freeze_and_heat_derate": 0.2,
+        "urban_flash_flood_vault": 0.1
+      },
+      "compositeHazardScore": 36.4,
+      "hazardTier": "MODERATE_EXPOSURE"
+    },
+    {
+      "rank": 125,
       "county": "Johnson",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3501,7 +3524,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 125,
+      "rank": 126,
       "county": "Mills",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3524,7 +3547,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 126,
+      "rank": 127,
       "county": "Dickens",
       "primaryZone": "PANHANDLE",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -3547,7 +3570,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 127,
+      "rank": 128,
       "county": "Callahan",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -3570,7 +3593,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 128,
+      "rank": 129,
       "county": "Lee",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3593,7 +3616,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 129,
+      "rank": 130,
       "county": "Crosby",
       "primaryZone": "PANHANDLE",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -3616,7 +3639,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 130,
+      "rank": 131,
       "county": "Kinney",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3639,7 +3662,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 131,
+      "rank": 132,
       "county": "Marion",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -3662,7 +3685,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 132,
+      "rank": 133,
       "county": "Nacogdoches",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3685,7 +3708,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 133,
+      "rank": 134,
       "county": "Llano",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3708,7 +3731,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 134,
+      "rank": 135,
       "county": "Dawson",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -3731,7 +3754,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 135,
+      "rank": 136,
       "county": "Anderson",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3754,7 +3777,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 136,
+      "rank": 137,
       "county": "Gray",
       "primaryZone": "PANHANDLE",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -3777,7 +3800,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 137,
+      "rank": 138,
       "county": "Crane",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -3800,7 +3823,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 138,
+      "rank": 139,
       "county": "Culberson",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -3823,7 +3846,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 139,
+      "rank": 140,
       "county": "Cherokee",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3846,7 +3869,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 140,
+      "rank": 141,
       "county": "Jackson",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3869,7 +3892,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 141,
+      "rank": 142,
       "county": "Smith",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3892,7 +3915,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 142,
+      "rank": 143,
       "county": "Medina",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3915,7 +3938,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 143,
+      "rank": 144,
       "county": "Cooke",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3938,7 +3961,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 144,
+      "rank": 145,
       "county": "Winkler",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -3961,7 +3984,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 145,
+      "rank": 146,
       "county": "Kleberg",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -3984,7 +4007,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 146,
+      "rank": 147,
       "county": "Austin",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4007,7 +4030,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 147,
+      "rank": 148,
       "county": "Refugio",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4030,7 +4053,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 148,
+      "rank": 149,
       "county": "Ochiltree",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4053,7 +4076,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 149,
+      "rank": 150,
       "county": "Comanche",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4076,7 +4099,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 150,
+      "rank": 151,
       "county": "Stonewall",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4099,7 +4122,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 151,
+      "rank": 152,
       "county": "Liberty",
       "primaryZone": "NON_ERCOT_MISO",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4122,7 +4145,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 152,
+      "rank": 153,
       "county": "Baylor",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4145,7 +4168,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 153,
+      "rank": 154,
       "county": "Polk",
       "primaryZone": "NON_ERCOT_MISO",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4168,7 +4191,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 154,
+      "rank": 155,
       "county": "Roberts",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4191,7 +4214,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 155,
+      "rank": 156,
       "county": "Val Verde",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4214,7 +4237,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 156,
+      "rank": 157,
       "county": "Zapata",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4237,7 +4260,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 157,
+      "rank": 158,
       "county": "Clay",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4260,7 +4283,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 158,
+      "rank": 159,
       "county": "Burnet",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4283,7 +4306,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 159,
+      "rank": 160,
       "county": "Palo Pinto",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4306,7 +4329,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 160,
+      "rank": 161,
       "county": "Erath",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4329,7 +4352,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 161,
+      "rank": 162,
       "county": "Comal",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4352,7 +4375,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 162,
+      "rank": 163,
       "county": "Morris",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4375,7 +4398,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 163,
+      "rank": 164,
       "county": "Coleman",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4398,7 +4421,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 164,
+      "rank": 165,
       "county": "Hutchinson",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4421,7 +4444,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 165,
+      "rank": 166,
       "county": "Maverick",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4444,7 +4467,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 166,
+      "rank": 167,
       "county": "Red River",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4467,7 +4490,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 167,
+      "rank": 168,
       "county": "Hardin",
       "primaryZone": "NON_ERCOT_MISO",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4490,7 +4513,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 168,
+      "rank": 169,
       "county": "Parmer",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4513,7 +4536,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 169,
+      "rank": 170,
       "county": "Rockwall",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4536,7 +4559,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 170,
+      "rank": 171,
       "county": "Madison",
       "primaryZone": "NON_ERCOT_MISO",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4559,7 +4582,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 171,
+      "rank": 172,
       "county": "Delta",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4582,7 +4605,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 172,
+      "rank": 173,
       "county": "San Jacinto",
       "primaryZone": "NON_ERCOT_MISO",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4605,7 +4628,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 173,
+      "rank": 174,
       "county": "Donley",
       "primaryZone": "PANHANDLE",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4628,7 +4651,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 174,
+      "rank": 175,
       "county": "Van Zandt",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4651,7 +4674,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 175,
+      "rank": 176,
       "county": "Zavala",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4674,7 +4697,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 176,
+      "rank": 177,
       "county": "Dimmit",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4697,7 +4720,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 177,
+      "rank": 178,
       "county": "Rains",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4720,7 +4743,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 178,
+      "rank": 179,
       "county": "Martin",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4743,7 +4766,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 179,
+      "rank": 180,
       "county": "Waller",
       "primaryZone": "HOUSTON",
       "primaryHazardBand": "gulf_coast_hurricane_surge",
@@ -4766,7 +4789,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 180,
+      "rank": 181,
       "county": "Schleicher",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4789,7 +4812,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 181,
+      "rank": 182,
       "county": "Gregg",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4812,7 +4835,7 @@
       "hazardTier": "MODERATE_EXPOSURE"
     },
     {
-      "rank": 182,
+      "rank": 183,
       "county": "Kendall",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4835,7 +4858,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 183,
+      "rank": 184,
       "county": "McCulloch",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4858,7 +4881,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 184,
+      "rank": 185,
       "county": "Reagan",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4881,7 +4904,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 185,
+      "rank": 186,
       "county": "Motley",
       "primaryZone": "PANHANDLE",
       "primaryHazardBand": "panhandle_wildfire_and_icing",
@@ -4904,7 +4927,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 186,
+      "rank": 187,
       "county": "Duval",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4927,7 +4950,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 187,
+      "rank": 188,
       "county": "Irion",
       "primaryZone": "WEST",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -4950,7 +4973,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 188,
+      "rank": 189,
       "county": "Jim Wells",
       "primaryZone": "SOUTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4973,7 +4996,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 189,
+      "rank": 190,
       "county": "Hamilton",
       "primaryZone": "NORTH",
       "primaryHazardBand": "central_hail_convective_solar",
@@ -4996,7 +5019,7 @@
       "hazardTier": "LOW_EXPOSURE"
     },
     {
-      "rank": 190,
+      "rank": 191,
       "county": "Cochran",
       "primaryZone": "NON_ERCOT_SPP",
       "primaryHazardBand": "permian_freeze_and_heat_derate",
@@ -5016,29 +5039,6 @@
         "urban_flash_flood_vault": 0.1
       },
       "compositeHazardScore": 26.2,
-      "hazardTier": "LOW_EXPOSURE"
-    },
-    {
-      "rank": 191,
-      "county": "Karnes",
-      "primaryZone": "SOUTH",
-      "primaryHazardBand": "central_hail_convective_solar",
-      "secondaryHazardBand": null,
-      "fixedAssetsCount": 14,
-      "ehv345PlusSubsCount": 2,
-      "windMw": 0,
-      "solarMw": 20,
-      "thermalNuclearMw": 0,
-      "bessMw": 19.8,
-      "aiAndLflMw": 0,
-      "hazardSeverityWeights": {
-        "gulf_coast_hurricane_surge": 0.1,
-        "panhandle_wildfire_and_icing": 0.15,
-        "central_hail_convective_solar": 0.84,
-        "permian_freeze_and_heat_derate": 0.2,
-        "urban_flash_flood_vault": 0.1
-      },
-      "compositeHazardScore": 25.9,
       "hazardTier": "LOW_EXPOSURE"
     },
     {

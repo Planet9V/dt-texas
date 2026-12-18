@@ -1,7 +1,7 @@
 function mpc = case_dt_texas_alltx
 % MATPOWER Case File exported by Planet9V/dt-texas
 % Convention: TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA
-% Generated: 2026-12-18T08:34:59.745Z
+% Generated: 2026-12-18T08:45:15.473Z
 
 mpc.version = '2';
 mpc.baseMVA = 100;

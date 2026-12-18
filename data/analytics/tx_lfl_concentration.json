@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-18T08:34:56.783Z",
+  "generatedAt": "2026-12-18T08:45:12.201Z",
   "summary": {
     "totalTexasCounties": 254,
-    "countiesWithLflCount": 44,
-    "totalLflProjects": 80,
-    "totalLflMw": 56898,
+    "countiesWithLflCount": 45,
+    "totalLflProjects": 81,
+    "totalLflMw": 57518,
     "activeEnergizedLflMw": 15451,
-    "queuedOrConstructionLflMw": 41447,
+    "queuedOrConstructionLflMw": 42067,
     "aiHyperscaleMw": 37815,
-    "industrialCryptoMw": 19083,
-    "flexibleCurtailableMw": 11050,
-    "curtailableSharePct": 19.4,
+    "industrialCryptoMw": 19703,
+    "flexibleCurtailableMw": 11110,
+    "curtailableSharePct": 19.3,
     "criticalConcentrationCountiesCount": 12,
-    "highConcentrationCountiesCount": 18,
-    "totalSaturationRiskCorridors": 123,
+    "highConcentrationCountiesCount": 19,
+    "totalSaturationRiskCorridors": 125,
     "outOfBoundsSkippedCount": 0,
     "byZone": {
       "NORTH": {
@@ -41,12 +41,12 @@
         "flexibleCurtailableMw": 3005
       },
       "SOUTH": {
-        "countiesWithLfl": 12,
-        "lflProjectsCount": 17,
-        "totalLflMw": 12258,
+        "countiesWithLfl": 13,
+        "lflProjectsCount": 18,
+        "totalLflMw": 12878,
         "activeEnergizedLflMw": 2501,
-        "queuedOrConstructionLflMw": 9757,
-        "flexibleCurtailableMw": 2138
+        "queuedOrConstructionLflMw": 10377,
+        "flexibleCurtailableMw": 2198
       },
       "PANHANDLE": {
         "countiesWithLfl": 3,
@@ -138,7 +138,7 @@
       "linkedCorridorsCount": 550,
       "linkedCorridorMva": 191340,
       "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6835,
+      "estimatedHostingHeadroomMw": 6725,
       "concentrationRatio": 0.08,
       "saturationRiskCorridorsCount": 3,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -878,7 +878,7 @@
       "linkedCorridorsCount": 16,
       "linkedCorridorMva": 13960,
       "localOperationalGenMw": 2105.6,
-      "estimatedHostingHeadroomMw": 846,
+      "estimatedHostingHeadroomMw": 736,
       "concentrationRatio": 0.16,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1032,32 +1032,32 @@
     },
     {
       "rank": 25,
-      "county": "Galveston",
-      "primaryZone": "HOUSTON",
+      "county": "Karnes",
+      "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 620,
-      "queuedOrConstructionLflMw": 0,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 620,
       "totalLflMw": 620,
       "aiHyperscaleOnlyMw": 0,
       "industrialCryptoLflMw": 620,
-      "flexibleCurtailableMw": 145,
-      "curtailableSharePct": 23.4,
-      "substationsGe138KvCount": 80,
+      "flexibleCurtailableMw": 60,
+      "curtailableSharePct": 9.7,
+      "substationsGe138KvCount": 7,
       "substations345KvPlusCount": 2,
-      "linkedCorridorsCount": 84,
-      "linkedCorridorMva": 27200,
-      "localOperationalGenMw": 2963.6,
+      "linkedCorridorsCount": 13,
+      "linkedCorridorMva": 11000,
+      "localOperationalGenMw": 39.8,
       "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.07,
-      "saturationRiskCorridorsCount": 4,
+      "concentrationRatio": 0.16,
+      "saturationRiskCorridorsCount": 2,
       "saturationTier": "HIGH_CONCENTRATION",
       "topProjects": [
         {
-          "id": "load-ind-texascity-tnmp-petrochem",
-          "name": "Texas City & Brazosport Refining / Petrochemical Corridor (TNMP Gulf Coast)",
+          "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+          "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
           "loadType": "industrial_load",
           "mw": 620,
-          "queueStatus": "energized"
+          "queueStatus": "operational_growing"
         }
       ]
     }
@@ -1118,7 +1118,7 @@
       "linkedCorridorsCount": 550,
       "linkedCorridorMva": 191340,
       "localOperationalGenMw": 14828.1,
-      "estimatedHostingHeadroomMw": 6835,
+      "estimatedHostingHeadroomMw": 6725,
       "concentrationRatio": 0.08,
       "saturationRiskCorridorsCount": 3,
       "saturationTier": "CRITICAL_CONCENTRATION",
@@ -1858,7 +1858,7 @@
       "linkedCorridorsCount": 16,
       "linkedCorridorMva": 13960,
       "localOperationalGenMw": 2105.6,
-      "estimatedHostingHeadroomMw": 846,
+      "estimatedHostingHeadroomMw": 736,
       "concentrationRatio": 0.16,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -2012,6 +2012,37 @@
     },
     {
       "rank": 25,
+      "county": "Karnes",
+      "primaryZone": "SOUTH",
+      "lflProjectsCount": 1,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 620,
+      "totalLflMw": 620,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 620,
+      "flexibleCurtailableMw": 60,
+      "curtailableSharePct": 9.7,
+      "substationsGe138KvCount": 7,
+      "substations345KvPlusCount": 2,
+      "linkedCorridorsCount": 13,
+      "linkedCorridorMva": 11000,
+      "localOperationalGenMw": 39.8,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.16,
+      "saturationRiskCorridorsCount": 2,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+          "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+          "loadType": "industrial_load",
+          "mw": 620,
+          "queueStatus": "operational_growing"
+        }
+      ]
+    },
+    {
+      "rank": 26,
       "county": "Galveston",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -2042,7 +2073,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 27,
       "county": "Armstrong",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -2073,7 +2104,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 28,
       "county": "Wharton",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -2104,7 +2135,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 29,
       "county": "Williamson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2135,7 +2166,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 30,
       "county": "Grayson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2166,7 +2197,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 31,
       "county": "Travis",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2197,7 +2228,7 @@
       ]
     },
     {
-      "rank": 31,
+      "rank": 32,
       "county": "San Patricio",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2228,7 +2259,7 @@
       ]
     },
     {
-      "rank": 32,
+      "rank": 33,
       "county": "Navarro",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2259,7 +2290,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 34,
       "county": "Collin",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -2304,7 +2335,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 35,
       "county": "Chambers",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 2,
@@ -2320,7 +2351,7 @@
       "linkedCorridorsCount": 54,
       "linkedCorridorMva": 21560,
       "localOperationalGenMw": 5975.3,
-      "estimatedHostingHeadroomMw": 6598,
+      "estimatedHostingHeadroomMw": 6488,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "MODERATE_GROWTH",
@@ -2342,7 +2373,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 36,
       "county": "Kleberg",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -2380,7 +2411,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 37,
       "county": "Hale",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 1,
@@ -2411,7 +2442,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 38,
       "county": "Reeves",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -2449,7 +2480,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 39,
       "county": "Medina",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2480,7 +2511,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 40,
       "county": "Matagorda",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -2496,7 +2527,7 @@
       "linkedCorridorsCount": 31,
       "linkedCorridorMva": 19280,
       "localOperationalGenMw": 5693.8,
-      "estimatedHostingHeadroomMw": 4912,
+      "estimatedHostingHeadroomMw": 4802,
       "concentrationRatio": 0.03,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "MODERATE_GROWTH",
@@ -2511,7 +2542,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 41,
       "county": "Panola",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 1,
@@ -2542,7 +2573,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 42,
       "county": "Franklin",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2573,7 +2604,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 43,
       "county": "Liberty",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 1,
@@ -2604,7 +2635,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 44,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2635,7 +2666,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 45,
       "county": "Brooks",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2666,7 +2697,7 @@
       ]
     },
     {
-      "rank": 45,
+      "rank": 46,
       "county": "Anderson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2689,7 +2720,7 @@
       "topProjects": []
     },
     {
-      "rank": 46,
+      "rank": 47,
       "county": "Andrews",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -2712,7 +2743,7 @@
       "topProjects": []
     },
     {
-      "rank": 47,
+      "rank": 48,
       "county": "Angelina",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2735,7 +2766,7 @@
       "topProjects": []
     },
     {
-      "rank": 48,
+      "rank": 49,
       "county": "Aransas",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2758,7 +2789,7 @@
       "topProjects": []
     },
     {
-      "rank": 49,
+      "rank": 50,
       "county": "Archer",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2781,7 +2812,7 @@
       "topProjects": []
     },
     {
-      "rank": 50,
+      "rank": 51,
       "county": "Atascosa",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2804,7 +2835,7 @@
       "topProjects": []
     },
     {
-      "rank": 51,
+      "rank": 52,
       "county": "Austin",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 0,
@@ -2827,7 +2858,7 @@
       "topProjects": []
     },
     {
-      "rank": 52,
+      "rank": 53,
       "county": "Bailey",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -2850,7 +2881,7 @@
       "topProjects": []
     },
     {
-      "rank": 53,
+      "rank": 54,
       "county": "Bandera",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2873,7 +2904,7 @@
       "topProjects": []
     },
     {
-      "rank": 54,
+      "rank": 55,
       "county": "Baylor",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2896,7 +2927,7 @@
       "topProjects": []
     },
     {
-      "rank": 55,
+      "rank": 56,
       "county": "Bee",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2919,7 +2950,7 @@
       "topProjects": []
     },
     {
-      "rank": 56,
+      "rank": 57,
       "county": "Bell",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2942,7 +2973,7 @@
       "topProjects": []
     },
     {
-      "rank": 57,
+      "rank": 58,
       "county": "Blanco",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2965,7 +2996,7 @@
       "topProjects": []
     },
     {
-      "rank": 58,
+      "rank": 59,
       "county": "Borden",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -2988,7 +3019,7 @@
       "topProjects": []
     },
     {
-      "rank": 59,
+      "rank": 60,
       "county": "Bosque",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3011,7 +3042,7 @@
       "topProjects": []
     },
     {
-      "rank": 60,
+      "rank": 61,
       "county": "Bowie",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3034,7 +3065,7 @@
       "topProjects": []
     },
     {
-      "rank": 61,
+      "rank": 62,
       "county": "Brewster",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3057,7 +3088,7 @@
       "topProjects": []
     },
     {
-      "rank": 62,
+      "rank": 63,
       "county": "Briscoe",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -3080,7 +3111,7 @@
       "topProjects": []
     },
     {
-      "rank": 63,
+      "rank": 64,
       "county": "Brown",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3103,7 +3134,7 @@
       "topProjects": []
     },
     {
-      "rank": 64,
+      "rank": 65,
       "county": "Burleson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3126,7 +3157,7 @@
       "topProjects": []
     },
     {
-      "rank": 65,
+      "rank": 66,
       "county": "Burnet",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3149,7 +3180,7 @@
       "topProjects": []
     },
     {
-      "rank": 66,
+      "rank": 67,
       "county": "Caldwell",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3172,7 +3203,7 @@
       "topProjects": []
     },
     {
-      "rank": 67,
+      "rank": 68,
       "county": "Callahan",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3195,7 +3226,7 @@
       "topProjects": []
     },
     {
-      "rank": 68,
+      "rank": 69,
       "county": "Camp",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3218,7 +3249,7 @@
       "topProjects": []
     },
     {
-      "rank": 69,
+      "rank": 70,
       "county": "Cass",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3241,7 +3272,7 @@
       "topProjects": []
     },
     {
-      "rank": 70,
+      "rank": 71,
       "county": "Castro",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3264,7 +3295,7 @@
       "topProjects": []
     },
     {
-      "rank": 71,
+      "rank": 72,
       "county": "Cherokee",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3287,7 +3318,7 @@
       "topProjects": []
     },
     {
-      "rank": 72,
+      "rank": 73,
       "county": "Clay",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3310,7 +3341,7 @@
       "topProjects": []
     },
     {
-      "rank": 73,
+      "rank": 74,
       "county": "Cochran",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3333,7 +3364,7 @@
       "topProjects": []
     },
     {
-      "rank": 74,
+      "rank": 75,
       "county": "Coke",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3356,7 +3387,7 @@
       "topProjects": []
     },
     {
-      "rank": 75,
+      "rank": 76,
       "county": "Coleman",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3379,7 +3410,7 @@
       "topProjects": []
     },
     {
-      "rank": 76,
+      "rank": 77,
       "county": "Collingsworth",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3402,7 +3433,7 @@
       "topProjects": []
     },
     {
-      "rank": 77,
+      "rank": 78,
       "county": "Colorado",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 0,
@@ -3425,7 +3456,7 @@
       "topProjects": []
     },
     {
-      "rank": 78,
+      "rank": 79,
       "county": "Comal",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3448,7 +3479,7 @@
       "topProjects": []
     },
     {
-      "rank": 79,
+      "rank": 80,
       "county": "Comanche",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3471,7 +3502,7 @@
       "topProjects": []
     },
     {
-      "rank": 80,
+      "rank": 81,
       "county": "Concho",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3494,7 +3525,7 @@
       "topProjects": []
     },
     {
-      "rank": 81,
+      "rank": 82,
       "county": "Cooke",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3517,7 +3548,7 @@
       "topProjects": []
     },
     {
-      "rank": 82,
+      "rank": 83,
       "county": "Coryell",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3540,7 +3571,7 @@
       "topProjects": []
     },
     {
-      "rank": 83,
+      "rank": 84,
       "county": "Cottle",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -3563,7 +3594,7 @@
       "topProjects": []
     },
     {
-      "rank": 84,
+      "rank": 85,
       "county": "Crane",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3586,7 +3617,7 @@
       "topProjects": []
     },
     {
-      "rank": 85,
+      "rank": 86,
       "county": "Crockett",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3609,7 +3640,7 @@
       "topProjects": []
     },
     {
-      "rank": 86,
+      "rank": 87,
       "county": "Crosby",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -3632,7 +3663,7 @@
       "topProjects": []
     },
     {
-      "rank": 87,
+      "rank": 88,
       "county": "Culberson",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3655,7 +3686,7 @@
       "topProjects": []
     },
     {
-      "rank": 88,
+      "rank": 89,
       "county": "Dallam",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3678,7 +3709,7 @@
       "topProjects": []
     },
     {
-      "rank": 89,
+      "rank": 90,
       "county": "Dawson",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3701,7 +3732,7 @@
       "topProjects": []
     },
     {
-      "rank": 90,
+      "rank": 91,
       "county": "Deaf Smith",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3724,7 +3755,7 @@
       "topProjects": []
     },
     {
-      "rank": 91,
+      "rank": 92,
       "county": "Delta",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3747,7 +3778,7 @@
       "topProjects": []
     },
     {
-      "rank": 92,
+      "rank": 93,
       "county": "Denton",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3770,7 +3801,7 @@
       "topProjects": []
     },
     {
-      "rank": 93,
+      "rank": 94,
       "county": "DeWitt",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3793,7 +3824,7 @@
       "topProjects": []
     },
     {
-      "rank": 94,
+      "rank": 95,
       "county": "Dickens",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -3816,7 +3847,7 @@
       "topProjects": []
     },
     {
-      "rank": 95,
+      "rank": 96,
       "county": "Dimmit",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3839,7 +3870,7 @@
       "topProjects": []
     },
     {
-      "rank": 96,
+      "rank": 97,
       "county": "Donley",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -3862,7 +3893,7 @@
       "topProjects": []
     },
     {
-      "rank": 97,
+      "rank": 98,
       "county": "Duval",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3885,7 +3916,7 @@
       "topProjects": []
     },
     {
-      "rank": 98,
+      "rank": 99,
       "county": "Eastland",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3908,7 +3939,7 @@
       "topProjects": []
     },
     {
-      "rank": 99,
+      "rank": 100,
       "county": "Edwards",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3931,7 +3962,7 @@
       "topProjects": []
     },
     {
-      "rank": 100,
+      "rank": 101,
       "county": "Erath",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3954,7 +3985,7 @@
       "topProjects": []
     },
     {
-      "rank": 101,
+      "rank": 102,
       "county": "Falls",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3977,7 +4008,7 @@
       "topProjects": []
     },
     {
-      "rank": 102,
+      "rank": 103,
       "county": "Fannin",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4000,7 +4031,7 @@
       "topProjects": []
     },
     {
-      "rank": 103,
+      "rank": 104,
       "county": "Fayette",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4023,7 +4054,7 @@
       "topProjects": []
     },
     {
-      "rank": 104,
+      "rank": 105,
       "county": "Fisher",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4046,7 +4077,7 @@
       "topProjects": []
     },
     {
-      "rank": 105,
+      "rank": 106,
       "county": "Floyd",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -4069,7 +4100,7 @@
       "topProjects": []
     },
     {
-      "rank": 106,
+      "rank": 107,
       "county": "Foard",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -4092,7 +4123,7 @@
       "topProjects": []
     },
     {
-      "rank": 107,
+      "rank": 108,
       "county": "Fort Bend",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 0,
@@ -4108,14 +4139,14 @@
       "linkedCorridorsCount": 76,
       "linkedCorridorMva": 37840,
       "localOperationalGenMw": 12416,
-      "estimatedHostingHeadroomMw": 8031,
+      "estimatedHostingHeadroomMw": 7921,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
       "topProjects": []
     },
     {
-      "rank": 108,
+      "rank": 109,
       "county": "Freestone",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4138,7 +4169,7 @@
       "topProjects": []
     },
     {
-      "rank": 109,
+      "rank": 110,
       "county": "Frio",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4161,7 +4192,7 @@
       "topProjects": []
     },
     {
-      "rank": 110,
+      "rank": 111,
       "county": "Gaines",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4184,7 +4215,7 @@
       "topProjects": []
     },
     {
-      "rank": 111,
+      "rank": 112,
       "county": "Garza",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4207,7 +4238,7 @@
       "topProjects": []
     },
     {
-      "rank": 112,
+      "rank": 113,
       "county": "Gillespie",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4230,7 +4261,7 @@
       "topProjects": []
     },
     {
-      "rank": 113,
+      "rank": 114,
       "county": "Glasscock",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4253,7 +4284,7 @@
       "topProjects": []
     },
     {
-      "rank": 114,
+      "rank": 115,
       "county": "Goliad",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4276,7 +4307,7 @@
       "topProjects": []
     },
     {
-      "rank": 115,
+      "rank": 116,
       "county": "Gonzales",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4299,7 +4330,7 @@
       "topProjects": []
     },
     {
-      "rank": 116,
+      "rank": 117,
       "county": "Gray",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -4322,7 +4353,7 @@
       "topProjects": []
     },
     {
-      "rank": 117,
+      "rank": 118,
       "county": "Gregg",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4345,7 +4376,7 @@
       "topProjects": []
     },
     {
-      "rank": 118,
+      "rank": 119,
       "county": "Grimes",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4368,7 +4399,7 @@
       "topProjects": []
     },
     {
-      "rank": 119,
+      "rank": 120,
       "county": "Guadalupe",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4391,7 +4422,7 @@
       "topProjects": []
     },
     {
-      "rank": 120,
+      "rank": 121,
       "county": "Hall",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -4414,7 +4445,7 @@
       "topProjects": []
     },
     {
-      "rank": 121,
+      "rank": 122,
       "county": "Hamilton",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4437,7 +4468,7 @@
       "topProjects": []
     },
     {
-      "rank": 122,
+      "rank": 123,
       "county": "Hansford",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4460,7 +4491,7 @@
       "topProjects": []
     },
     {
-      "rank": 123,
+      "rank": 124,
       "county": "Hardeman",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -4483,7 +4514,7 @@
       "topProjects": []
     },
     {
-      "rank": 124,
+      "rank": 125,
       "county": "Hardin",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 0,
@@ -4506,7 +4537,7 @@
       "topProjects": []
     },
     {
-      "rank": 125,
+      "rank": 126,
       "county": "Harrison",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4529,7 +4560,7 @@
       "topProjects": []
     },
     {
-      "rank": 126,
+      "rank": 127,
       "county": "Hartley",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4552,7 +4583,7 @@
       "topProjects": []
     },
     {
-      "rank": 127,
+      "rank": 128,
       "county": "Hays",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4575,7 +4606,7 @@
       "topProjects": []
     },
     {
-      "rank": 128,
+      "rank": 129,
       "county": "Hemphill",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4598,7 +4629,7 @@
       "topProjects": []
     },
     {
-      "rank": 129,
+      "rank": 130,
       "county": "Henderson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4621,7 +4652,7 @@
       "topProjects": []
     },
     {
-      "rank": 130,
+      "rank": 131,
       "county": "Hidalgo",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4644,7 +4675,7 @@
       "topProjects": []
     },
     {
-      "rank": 131,
+      "rank": 132,
       "county": "Hill",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4667,7 +4698,7 @@
       "topProjects": []
     },
     {
-      "rank": 132,
+      "rank": 133,
       "county": "Hockley",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4690,7 +4721,7 @@
       "topProjects": []
     },
     {
-      "rank": 133,
+      "rank": 134,
       "county": "Hood",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4713,7 +4744,7 @@
       "topProjects": []
     },
     {
-      "rank": 134,
+      "rank": 135,
       "county": "Hopkins",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4736,7 +4767,7 @@
       "topProjects": []
     },
     {
-      "rank": 135,
+      "rank": 136,
       "county": "Houston",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 0,
@@ -4759,7 +4790,7 @@
       "topProjects": []
     },
     {
-      "rank": 136,
+      "rank": 137,
       "county": "Howard",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4782,7 +4813,7 @@
       "topProjects": []
     },
     {
-      "rank": 137,
+      "rank": 138,
       "county": "Hudspeth",
       "primaryZone": "NON_ERCOT_WECC",
       "lflProjectsCount": 0,
@@ -4805,7 +4836,7 @@
       "topProjects": []
     },
     {
-      "rank": 138,
+      "rank": 139,
       "county": "Hunt",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4828,7 +4859,7 @@
       "topProjects": []
     },
     {
-      "rank": 139,
+      "rank": 140,
       "county": "Hutchinson",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -4851,7 +4882,7 @@
       "topProjects": []
     },
     {
-      "rank": 140,
+      "rank": 141,
       "county": "Irion",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4874,7 +4905,7 @@
       "topProjects": []
     },
     {
-      "rank": 141,
+      "rank": 142,
       "county": "Jack",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -4897,7 +4928,7 @@
       "topProjects": []
     },
     {
-      "rank": 142,
+      "rank": 143,
       "county": "Jackson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4920,7 +4951,7 @@
       "topProjects": []
     },
     {
-      "rank": 143,
+      "rank": 144,
       "county": "Jasper",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 0,
@@ -4943,7 +4974,7 @@
       "topProjects": []
     },
     {
-      "rank": 144,
+      "rank": 145,
       "county": "Jeff Davis",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -4966,7 +4997,7 @@
       "topProjects": []
     },
     {
-      "rank": 145,
+      "rank": 146,
       "county": "Jim Hogg",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -4989,7 +5020,7 @@
       "topProjects": []
     },
     {
-      "rank": 146,
+      "rank": 147,
       "county": "Jim Wells",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -5012,7 +5043,7 @@
       "topProjects": []
     },
     {
-      "rank": 147,
+      "rank": 148,
       "county": "Johnson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -5035,7 +5066,7 @@
       "topProjects": []
     },
     {
-      "rank": 148,
+      "rank": 149,
       "county": "Jones",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -5051,29 +5082,6 @@
       "linkedCorridorsCount": 14,
       "linkedCorridorMva": 9440,
       "localOperationalGenMw": 401.2,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0,
-      "saturationRiskCorridorsCount": 0,
-      "saturationTier": "ZERO_LFL_FRONTIER",
-      "topProjects": []
-    },
-    {
-      "rank": 149,
-      "county": "Karnes",
-      "primaryZone": "SOUTH",
-      "lflProjectsCount": 0,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 0,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 0,
-      "flexibleCurtailableMw": 0,
-      "curtailableSharePct": 0,
-      "substationsGe138KvCount": 7,
-      "substations345KvPlusCount": 2,
-      "linkedCorridorsCount": 13,
-      "linkedCorridorMva": 11000,
-      "localOperationalGenMw": 39.8,
       "estimatedHostingHeadroomMw": 0,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
@@ -5833,7 +5841,7 @@
       "linkedCorridorsCount": 25,
       "linkedCorridorMva": 22560,
       "localOperationalGenMw": 687.5,
-      "estimatedHostingHeadroomMw": 950,
+      "estimatedHostingHeadroomMw": 840,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6178,7 +6186,7 @@
       "linkedCorridorsCount": 45,
       "linkedCorridorMva": 18900,
       "localOperationalGenMw": 1554.7,
-      "estimatedHostingHeadroomMw": 6135,
+      "estimatedHostingHeadroomMw": 6085,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6247,7 +6255,7 @@
       "linkedCorridorsCount": 40,
       "linkedCorridorMva": 9050,
       "localOperationalGenMw": 166.5,
-      "estimatedHostingHeadroomMw": 5561,
+      "estimatedHostingHeadroomMw": 5511,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -6592,7 +6600,7 @@
       "linkedCorridorsCount": 30,
       "linkedCorridorMva": 25880,
       "localOperationalGenMw": 3710,
-      "estimatedHostingHeadroomMw": 1798,
+      "estimatedHostingHeadroomMw": 1688,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",

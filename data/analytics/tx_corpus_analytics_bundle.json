@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:34:59.867Z",
+  "generatedAt": "2026-12-18T08:45:15.621Z",
   "totals": {
-    "fixedAssets": 7961,
+    "fixedAssets": 7962,
     "corridors": 5033,
-    "derAndLoads": 107,
-    "totalGenerationMw": 374583.05,
+    "derAndLoads": 108,
+    "totalGenerationMw": 375798.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 56898,
+    "totalAiLflMw": 57518,
     "coveredCounties": 254
   },
   "zones": [
@@ -72,7 +72,7 @@
       "bessEnergyMwh": 10210.6,
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
-      "aiDatacenterLflMw": 12258
+      "aiDatacenterLflMw": 12878
     },
     {
       "zone": "PANHANDLE",
@@ -109,13 +109,13 @@
     {
       "zone": "NON_ERCOT_MISO",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 469,
+      "fixedAssetsCount": 470,
       "substationCount": 439,
       "dcTieCount": 0,
-      "generatorFacilitiesCount": 30,
-      "totalNameplateMw": 10040.1,
+      "generatorFacilitiesCount": 31,
+      "totalNameplateMw": 11255.1,
       "operationalMw": 8811.8,
-      "underConstructionMw": 150,
+      "underConstructionMw": 1365,
       "plannedQueueMw": 1078.3,
       "bessEnergyMwh": 0,
       "corridorCount": 430,
@@ -141,7 +141,7 @@
   ],
   "graphAudit": {
     "rawCorridorGraph": {
-      "totalAssetNodes": 7961,
+      "totalAssetNodes": 7962,
       "totalCorridors": 5033,
       "fullyLinkedCorridors": 5032,
       "nonSingletonComponentsCount": 69,
@@ -329,12 +329,12 @@
       }
     ],
     "derAndLoadLinkage": {
-      "totalDerAndLoads": 107,
-      "linkedCount": 107,
+      "totalDerAndLoads": 108,
+      "linkedCount": 108,
       "unlinkedCount": 0,
       "invalidFkCount": 0,
       "linkCoveragePct": 100,
-      "totalLinkedMw": 65715
+      "totalLinkedMw": 66335
     }
   },
   "dedupSummary": {
@@ -479,13 +479,13 @@
         "ai_lfl",
         "transmission"
       ],
-      "totalEntities": 632,
+      "totalEntities": 633,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "corridorTotalMva": 188100,
-      "derAndLflTotalMw": 938,
+      "derAndLflTotalMw": 1558,
       "substationAndDcTieCount": 128,
-      "countiesServedCount": 43,
+      "countiesServedCount": 44,
       "zones": [
         "HOUSTON",
         "NON_ERCOT_SPP",
@@ -497,6 +497,27 @@
     },
     {
       "rank": 6,
+      "canonicalOperator": "Entergy Texas (MISO)",
+      "roles": [
+        "ai_lfl",
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 358,
+      "totalGenerationMw": 7352.9,
+      "bessEnergyMwh": 0,
+      "corridorTotalMva": 86540,
+      "derAndLflTotalMw": 415,
+      "substationAndDcTieCount": 100,
+      "countiesServedCount": 17,
+      "zones": [
+        "HOUSTON",
+        "NON_ERCOT_MISO",
+        "SOUTH"
+      ]
+    },
+    {
+      "rank": 7,
       "canonicalOperator": "CPS Energy",
       "roles": [
         "ai_lfl",
@@ -517,7 +538,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 8,
       "canonicalOperator": "Fermi America",
       "roles": [
         "generation"
@@ -531,27 +552,6 @@
       "countiesServedCount": 1,
       "zones": [
         "PANHANDLE"
-      ]
-    },
-    {
-      "rank": 8,
-      "canonicalOperator": "Entergy Texas (MISO)",
-      "roles": [
-        "ai_lfl",
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 357,
-      "totalGenerationMw": 6137.9,
-      "bessEnergyMwh": 0,
-      "corridorTotalMva": 86540,
-      "derAndLflTotalMw": 415,
-      "substationAndDcTieCount": 100,
-      "countiesServedCount": 17,
-      "zones": [
-        "HOUSTON",
-        "NON_ERCOT_MISO",
-        "SOUTH"
       ]
     },
     {
@@ -908,7 +908,7 @@
       "totalGenerationMw": 372535.05,
       "ehvHubsCount": 731,
       "gasInfraTargetsCount": 6,
-      "aiLflTargetsCount": 80,
+      "aiLflTargetsCount": 81,
       "medianDistTo345KvKm": 11.4,
       "strandedOver30KmCount": 200,
       "strandedOver30KmMw": 30535.67,
@@ -970,8 +970,8 @@
           "mw": 6731.4
         }
       },
-      "within15KmOfAiLflCount": 350,
-      "within15KmOfAiLflMw": 78802.6
+      "within15KmOfAiLflCount": 354,
+      "within15KmOfAiLflMw": 79054.4
     },
     "top15StrandedOver30Km": [
       {
@@ -1281,14 +1281,14 @@
   "substationHosting": {
     "summary": {
       "evaluatedSubstationsGe138Kv": 5005,
-      "avgEstimatedHostingHeadroomMw": 669,
+      "avgEstimatedHostingHeadroomMw": 649,
       "topZoneByAvgHeadroom": "HOUSTON",
       "byZone": {
         "WEST": {
           "substationsCount": 867,
-          "avgHeadroomMw": 9,
-          "maxHeadroomMw": 1798,
-          "gtcPenaltyMw": 1750
+          "avgHeadroomMw": 7,
+          "maxHeadroomMw": 1688,
+          "gtcPenaltyMw": 1860
         },
         "NORTH": {
           "substationsCount": 1462,
@@ -1298,27 +1298,27 @@
         },
         "HOUSTON": {
           "substationsCount": 963,
-          "avgHeadroomMw": 2214,
-          "maxHeadroomMw": 8031,
-          "gtcPenaltyMw": 110
+          "avgHeadroomMw": 2122,
+          "maxHeadroomMw": 7921,
+          "gtcPenaltyMw": 220
         },
         "SOUTH": {
           "substationsCount": 1078,
-          "avgHeadroomMw": 350,
+          "avgHeadroomMw": 349,
           "maxHeadroomMw": 4077,
           "gtcPenaltyMw": 270
         },
         "NON_ERCOT_MISO": {
           "substationsCount": 361,
-          "avgHeadroomMw": 536,
+          "avgHeadroomMw": 535,
           "maxHeadroomMw": 3396,
           "gtcPenaltyMw": 0
         },
         "NON_ERCOT_SPP": {
           "substationsCount": 202,
-          "avgHeadroomMw": 697,
-          "maxHeadroomMw": 6135,
-          "gtcPenaltyMw": 50
+          "avgHeadroomMw": 656,
+          "maxHeadroomMw": 6085,
+          "gtcPenaltyMw": 100
         },
         "NON_ERCOT_WECC": {
           "substationsCount": 9,
@@ -1346,10 +1346,10 @@
         "dispatchableGen25KmMw": 12716.9,
         "renewableGen25KmMw": 879.6,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 8031,
-        "lflHostingScore": 11430.4,
-        "gfmBessSitingScore": 4731.9
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 7921,
+        "lflHostingScore": 11320.4,
+        "gfmBessSitingScore": 4885.9
       },
       {
         "rank": 2,
@@ -1362,10 +1362,10 @@
         "dispatchableGen25KmMw": 18715.9,
         "renewableGen25KmMw": 257.3,
         "existingAiLfl25KmMw": 335,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6835,
-        "lflHostingScore": 9002,
-        "gfmBessSitingScore": 1744.1
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 6725,
+        "lflHostingScore": 8892,
+        "gfmBessSitingScore": 1898.1
       },
       {
         "rank": 3,
@@ -1378,10 +1378,10 @@
         "dispatchableGen25KmMw": 15350.8,
         "renewableGen25KmMw": 410.4,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6598,
-        "lflHostingScore": 8952.6,
-        "gfmBessSitingScore": 2567.6
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 6488,
+        "lflHostingScore": 8842.6,
+        "gfmBessSitingScore": 2721.6
       },
       {
         "rank": 4,
@@ -1410,10 +1410,10 @@
         "dispatchableGen25KmMw": 17702,
         "renewableGen25KmMw": 170.6,
         "existingAiLfl25KmMw": 185,
-        "gtcPenaltyMw": 50,
-        "estimatedHostingHeadroomMw": 6135,
-        "lflHostingScore": 8085.9,
-        "gfmBessSitingScore": 1167.2
+        "gtcPenaltyMw": 100,
+        "estimatedHostingHeadroomMw": 6085,
+        "lflHostingScore": 8035.9,
+        "gfmBessSitingScore": 1237.2
       },
       {
         "rank": 6,
@@ -1426,10 +1426,10 @@
         "dispatchableGen25KmMw": 10880.6,
         "renewableGen25KmMw": 1.9,
         "existingAiLfl25KmMw": 1150,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5667,
-        "lflHostingScore": 8032.9,
-        "gfmBessSitingScore": 3234.7
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5557,
+        "lflHostingScore": 7922.9,
+        "gfmBessSitingScore": 3388.7
       },
       {
         "rank": 7,
@@ -1442,10 +1442,10 @@
         "dispatchableGen25KmMw": 18609.8,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 1520,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 6079,
-        "lflHostingScore": 7963.8,
-        "gfmBessSitingScore": 1495.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5969,
+        "lflHostingScore": 7853.8,
+        "gfmBessSitingScore": 1649.5
       },
       {
         "rank": 8,
@@ -1458,10 +1458,10 @@
         "dispatchableGen25KmMw": 17702,
         "renewableGen25KmMw": 170.6,
         "existingAiLfl25KmMw": 185,
-        "gtcPenaltyMw": 50,
-        "estimatedHostingHeadroomMw": 5985,
-        "lflHostingScore": 7845.9,
-        "gfmBessSitingScore": 1017.2
+        "gtcPenaltyMw": 100,
+        "estimatedHostingHeadroomMw": 5935,
+        "lflHostingScore": 7795.9,
+        "gfmBessSitingScore": 1087.2
       },
       {
         "rank": 9,
@@ -1474,10 +1474,10 @@
         "dispatchableGen25KmMw": 18623.3,
         "renewableGen25KmMw": 192.5,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5964,
-        "lflHostingScore": 7776.4,
-        "gfmBessSitingScore": 951.4
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5854,
+        "lflHostingScore": 7666.4,
+        "gfmBessSitingScore": 1105.4
       },
       {
         "rank": 10,
@@ -1490,10 +1490,10 @@
         "dispatchableGen25KmMw": 19429.2,
         "renewableGen25KmMw": 192.5,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5995,
-        "lflHostingScore": 7745.8,
-        "gfmBessSitingScore": 741.4
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5885,
+        "lflHostingScore": 7635.8,
+        "gfmBessSitingScore": 895.4
       },
       {
         "rank": 11,
@@ -1506,10 +1506,10 @@
         "dispatchableGen25KmMw": 18715.9,
         "renewableGen25KmMw": 259.7,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5929,
-        "lflHostingScore": 7706.8,
-        "gfmBessSitingScore": 904.9
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5819,
+        "lflHostingScore": 7596.8,
+        "gfmBessSitingScore": 1058.9
       },
       {
         "rank": 12,
@@ -1522,10 +1522,10 @@
         "dispatchableGen25KmMw": 18611,
         "renewableGen25KmMw": 190.6,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5750,
-        "lflHostingScore": 7435.4,
-        "gfmBessSitingScore": 740.7
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5640,
+        "lflHostingScore": 7325.4,
+        "gfmBessSitingScore": 894.7
       },
       {
         "rank": 13,
@@ -1538,10 +1538,10 @@
         "dispatchableGen25KmMw": 18597.3,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5723,
-        "lflHostingScore": 7407.3,
-        "gfmBessSitingScore": 675.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5613,
+        "lflHostingScore": 7297.3,
+        "gfmBessSitingScore": 829.5
       },
       {
         "rank": 14,
@@ -1554,10 +1554,10 @@
         "dispatchableGen25KmMw": 19434.2,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5764,
-        "lflHostingScore": 7389.2,
-        "gfmBessSitingScore": 465.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5654,
+        "lflHostingScore": 7279.2,
+        "gfmBessSitingScore": 619.5
       },
       {
         "rank": 15,
@@ -1570,10 +1570,10 @@
         "dispatchableGen25KmMw": 19434.2,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5764,
-        "lflHostingScore": 7389.2,
-        "gfmBessSitingScore": 465.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5654,
+        "lflHostingScore": 7279.2,
+        "gfmBessSitingScore": 619.5
       },
       {
         "rank": 16,
@@ -1586,10 +1586,10 @@
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5764,
-        "lflHostingScore": 7389.1,
-        "gfmBessSitingScore": 465.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5654,
+        "lflHostingScore": 7279.1,
+        "gfmBessSitingScore": 619.5
       },
       {
         "rank": 17,
@@ -1602,10 +1602,10 @@
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5764,
-        "lflHostingScore": 7389.1,
-        "gfmBessSitingScore": 465.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5654,
+        "lflHostingScore": 7279.1,
+        "gfmBessSitingScore": 619.5
       },
       {
         "rank": 18,
@@ -1618,10 +1618,10 @@
         "dispatchableGen25KmMw": 19432.9,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5764,
-        "lflHostingScore": 7389.1,
-        "gfmBessSitingScore": 465.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5654,
+        "lflHostingScore": 7279.1,
+        "gfmBessSitingScore": 619.5
       },
       {
         "rank": 19,
@@ -1634,10 +1634,10 @@
         "dispatchableGen25KmMw": 18618.5,
         "renewableGen25KmMw": 192.5,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5682,
-        "lflHostingScore": 7326,
-        "gfmBessSitingScore": 671.4
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5572,
+        "lflHostingScore": 7216,
+        "gfmBessSitingScore": 825.4
       },
       {
         "rank": 20,
@@ -1650,10 +1650,10 @@
         "dispatchableGen25KmMw": 19429.2,
         "renewableGen25KmMw": 190.6,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5715,
-        "lflHostingScore": 7297.8,
-        "gfmBessSitingScore": 460.7
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5605,
+        "lflHostingScore": 7187.8,
+        "gfmBessSitingScore": 614.7
       },
       {
         "rank": 21,
@@ -1666,10 +1666,10 @@
         "dispatchableGen25KmMw": 18714.7,
         "renewableGen25KmMw": 259.7,
         "existingAiLfl25KmMw": 335,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5665,
-        "lflHostingScore": 7279.9,
-        "gfmBessSitingScore": 624.9
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5555,
+        "lflHostingScore": 7169.9,
+        "gfmBessSitingScore": 778.9
       },
       {
         "rank": 22,
@@ -1682,10 +1682,10 @@
         "dispatchableGen25KmMw": 19434.2,
         "renewableGen25KmMw": 4.3,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5694,
-        "lflHostingScore": 7277.2,
-        "gfmBessSitingScore": 395.5
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5584,
+        "lflHostingScore": 7167.2,
+        "gfmBessSitingScore": 549.5
       },
       {
         "rank": 23,
@@ -1698,10 +1698,10 @@
         "dispatchableGen25KmMw": 18773.3,
         "renewableGen25KmMw": 192.5,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5659,
-        "lflHostingScore": 7273.4,
-        "gfmBessSitingScore": 601.4
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5549,
+        "lflHostingScore": 7163.4,
+        "gfmBessSitingScore": 755.4
       },
       {
         "rank": 24,
@@ -1714,10 +1714,10 @@
         "dispatchableGen25KmMw": 18715.9,
         "renewableGen25KmMw": 259.7,
         "existingAiLfl25KmMw": 370,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5649,
-        "lflHostingScore": 7258.8,
-        "gfmBessSitingScore": 624.9
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5539,
+        "lflHostingScore": 7148.8,
+        "gfmBessSitingScore": 778.9
       },
       {
         "rank": 25,
@@ -1730,10 +1730,10 @@
         "dispatchableGen25KmMw": 18381.9,
         "renewableGen25KmMw": 257.3,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
-        "estimatedHostingHeadroomMw": 5645,
-        "lflHostingScore": 7241.6,
-        "gfmBessSitingScore": 554.1
+        "gtcPenaltyMw": 220,
+        "estimatedHostingHeadroomMw": 5535,
+        "lflHostingScore": 7131.6,
+        "gfmBessSitingScore": 708.1
       }
     ]
   },
@@ -1959,7 +1959,7 @@
         "interconnection": "MISO",
         "substationCount": 439,
         "subtransSharePctLe115Kv": 17.8,
-        "totalGenerationMw": 10040.1,
+        "totalGenerationMw": 11255.1,
         "corridorTotalMva": 152630,
         "derAndLflMw": 1065
       },
@@ -2163,7 +2163,7 @@
         "zone": "SOUTH",
         "tdspBaselineLoadMw": 18600,
         "energizedAndActiveLflMw": 2501,
-        "queuedLflMw": 9757,
+        "queuedLflMw": 10377,
         "estimatedPeakLoadMw": 19225.3,
         "operationalFirmMw": 28620.8,
         "operationalIbrMw": 25622,
@@ -2722,15 +2722,15 @@
     "corpusTotals": {
       "domainsCount": 12,
       "domainsAt100Pct": 12,
-      "branchesCount": 168,
-      "completedBranchesCount": 168,
-      "totalWords": 52741,
-      "avgWordsPerBranch": 314,
-      "totalBranchEntities": 21253,
-      "totalCitations": 245,
-      "provenanceSourcesCount": 186,
-      "distinctHostnamesCount": 100,
-      "maxWaveNumber": 44
+      "branchesCount": 184,
+      "completedBranchesCount": 184,
+      "totalWords": 59285,
+      "avgWordsPerBranch": 322,
+      "totalBranchEntities": 21270,
+      "totalCitations": 261,
+      "provenanceSourcesCount": 202,
+      "distinctHostnamesCount": 106,
+      "maxWaveNumber": 48
     },
     "domainBalance": [
       {
@@ -2738,70 +2738,70 @@
         "code": "D01",
         "name": "Grid Governance, ERCOT & OSINT",
         "targetBranches": 4,
-        "actualBranches": 18,
-        "completedBranches": 18,
+        "actualBranches": 20,
+        "completedBranches": 20,
         "branchCompletionPct": 100,
-        "totalWords": 5708,
-        "avgWordsPerBranch": 317,
-        "totalBranchEntities": 267,
-        "totalCitations": 28,
-        "provenanceSourcesCount": 18
+        "totalWords": 6536,
+        "avgWordsPerBranch": 327,
+        "totalBranchEntities": 269,
+        "totalCitations": 30,
+        "provenanceSourcesCount": 20
       },
       {
         "domainId": "dom-thermal",
         "code": "D02",
         "name": "Thermal & Nuclear Generation",
         "targetBranches": 4,
-        "actualBranches": 13,
-        "completedBranches": 13,
+        "actualBranches": 15,
+        "completedBranches": 15,
         "branchCompletionPct": 100,
-        "totalWords": 4416,
-        "avgWordsPerBranch": 340,
-        "totalBranchEntities": 787,
-        "totalCitations": 22,
-        "provenanceSourcesCount": 16
+        "totalWords": 5236,
+        "avgWordsPerBranch": 349,
+        "totalBranchEntities": 790,
+        "totalCitations": 25,
+        "provenanceSourcesCount": 18
       },
       {
         "domainId": "dom-renewables",
         "code": "D03",
         "name": "Wind, Solar & Grid-Scale BESS",
         "targetBranches": 4,
-        "actualBranches": 15,
-        "completedBranches": 15,
+        "actualBranches": 17,
+        "completedBranches": 17,
         "branchCompletionPct": 100,
-        "totalWords": 4413,
-        "avgWordsPerBranch": 294,
-        "totalBranchEntities": 2466,
-        "totalCitations": 24,
-        "provenanceSourcesCount": 15
+        "totalWords": 5239,
+        "avgWordsPerBranch": 308,
+        "totalBranchEntities": 2468,
+        "totalCitations": 26,
+        "provenanceSourcesCount": 17
       },
       {
         "domainId": "dom-transmission",
         "code": "D04",
         "name": "Transmission Lines & Substations",
         "targetBranches": 4,
-        "actualBranches": 24,
-        "completedBranches": 24,
+        "actualBranches": 26,
+        "completedBranches": 26,
         "branchCompletionPct": 100,
-        "totalWords": 8205,
-        "avgWordsPerBranch": 342,
-        "totalBranchEntities": 17471,
-        "totalCitations": 42,
-        "provenanceSourcesCount": 26
+        "totalWords": 9012,
+        "avgWordsPerBranch": 347,
+        "totalBranchEntities": 17473,
+        "totalCitations": 44,
+        "provenanceSourcesCount": 28
       },
       {
         "domainId": "dom-distribution",
         "code": "D05",
         "name": "Distribution, TDSPs & Smart Meters",
         "targetBranches": 4,
-        "actualBranches": 18,
-        "completedBranches": 18,
+        "actualBranches": 21,
+        "completedBranches": 21,
         "branchCompletionPct": 100,
-        "totalWords": 5411,
-        "avgWordsPerBranch": 301,
-        "totalBranchEntities": 42,
-        "totalCitations": 24,
-        "provenanceSourcesCount": 20
+        "totalWords": 6631,
+        "avgWordsPerBranch": 316,
+        "totalBranchEntities": 45,
+        "totalCitations": 27,
+        "provenanceSourcesCount": 23
       },
       {
         "domainId": "dom-der-vpp",
@@ -2836,42 +2836,42 @@
         "code": "D08",
         "name": "Gas-Electric, Water & Cooling",
         "targetBranches": 4,
-        "actualBranches": 22,
-        "completedBranches": 22,
+        "actualBranches": 24,
+        "completedBranches": 24,
         "branchCompletionPct": 100,
-        "totalWords": 6722,
-        "avgWordsPerBranch": 306,
-        "totalBranchEntities": 41,
-        "totalCitations": 26,
-        "provenanceSourcesCount": 23
+        "totalWords": 7539,
+        "avgWordsPerBranch": 314,
+        "totalBranchEntities": 44,
+        "totalCitations": 28,
+        "provenanceSourcesCount": 25
       },
       {
         "domainId": "dom-geospatial",
         "code": "D09",
         "name": "Google Maps/Earth Imagery & Classifier",
         "targetBranches": 4,
-        "actualBranches": 9,
-        "completedBranches": 9,
+        "actualBranches": 10,
+        "completedBranches": 10,
         "branchCompletionPct": 100,
-        "totalWords": 3238,
-        "avgWordsPerBranch": 360,
+        "totalWords": 3646,
+        "avgWordsPerBranch": 365,
         "totalBranchEntities": 15,
         "totalCitations": 9,
-        "provenanceSourcesCount": 8
+        "provenanceSourcesCount": 9
       },
       {
         "domainId": "dom-telemetry",
         "code": "D10",
         "name": "Live Telemetry & Grid Operations",
         "targetBranches": 4,
-        "actualBranches": 11,
-        "completedBranches": 11,
+        "actualBranches": 13,
+        "completedBranches": 13,
         "branchCompletionPct": 100,
-        "totalWords": 3469,
-        "avgWordsPerBranch": 315,
-        "totalBranchEntities": 23,
-        "totalCitations": 17,
-        "provenanceSourcesCount": 14
+        "totalWords": 4287,
+        "avgWordsPerBranch": 330,
+        "totalBranchEntities": 25,
+        "totalCitations": 19,
+        "provenanceSourcesCount": 16
       },
       {
         "domainId": "dom-resilience",
@@ -2905,13 +2905,13 @@
     "provenanceDiversity": {
       "byTier": {
         "live_open_api": 7,
-        "regulatory_filing": 100,
-        "public_portal_gis": 77,
+        "regulatory_filing": 111,
+        "public_portal_gis": 82,
         "proprietary_ceii": 2
       },
       "keyInstitutionalDomains": {
-        "ercot.com": 32,
-        "puc.texas.gov": 16,
+        "ercot.com": 37,
+        "puc.texas.gov": 18,
         "eia.gov": 5,
         "usgs.gov": 2,
         "ferc.gov": 3,
@@ -2919,14 +2919,14 @@
         "rrc.texas.gov": 4,
         "tceq.texas.gov": 1,
         "sec.gov / investor IR": 6,
-        "energy.gov / regulations.gov / .gov": 57,
+        "energy.gov / regulations.gov / .gov": 61,
         "tamu.edu / utexas.edu / .edu": 6,
-        "potomaceconomics / epri / ieee": 2
+        "potomaceconomics / epri / ieee": 3
       },
       "top10Hostnames": [
         {
           "hostname": "ercot.com",
-          "count": 30,
+          "count": 35,
           "publishers": [
             "ERCOT",
             "ERCOT / PUCT",
@@ -2936,7 +2936,7 @@
         },
         {
           "hostname": "energy.gov",
-          "count": 7,
+          "count": 8,
           "publishers": [
             "U.S. Department of Energy / CenterPoint SRP / PUCT OEGP",
             "U.S. Department of Energy / Pattern Energy / Grid United",
@@ -2972,6 +2972,16 @@
             "U.S. Energy Information Administration (EIA)",
             "U.S. Department of Energy / FERC / EIA Texas Energy Profile",
             "U.S. Energy Information Administration"
+          ]
+        },
+        {
+          "hostname": "ftp.puc.texas.gov",
+          "count": 5,
+          "publishers": [
+            "Public Utility Commission of Texas",
+            "PUCT / Reed Smith / Energy Solutions",
+            "PUCT Biennial Report / Seeking Alpha",
+            "PUCT Biennial Report / Project 48377"
           ]
         },
         {
@@ -3012,23 +3022,14 @@
             "enCore Energy Corp (SEC Form 10-Q / 10-K)",
             "CenterPoint Energy Inc. (SEC Form 10-K)"
           ]
-        },
-        {
-          "hostname": "comptroller.texas.gov",
-          "count": 3,
-          "publishers": [
-            "Texas Comptroller / Office of the Texas Governor / VLSI",
-            "Texas Comptroller / Dallas Innovates / SueDataCenters (Nov–Dec 2026)",
-            "Texas Comptroller / PUCT §25.194"
-          ]
         }
       ]
     },
     "geospatialAndFkQualityGates": {
-      "fixedAssetsCount": 7961,
+      "fixedAssetsCount": 7962,
       "corridorsCount": 5033,
-      "derAndLoadsCount": 107,
-      "imageryViewsCount": 7961,
+      "derAndLoadsCount": 108,
+      "imageryViewsCount": 7962,
       "nullCoordinatesCount": 0,
       "outOfTexasBoundsCount": 0,
       "brokenAssetSourceOrBranchFk": 0,
@@ -3588,7 +3589,7 @@
       "extremeExposureCountiesCount": 13,
       "highExposureCountiesCount": 46,
       "outOfBoundsSkippedCount": 0,
-      "statewideAvgHazardScore": 39.9
+      "statewideAvgHazardScore": 40
     },
     "byHazardBand": [
       {
@@ -3599,9 +3600,9 @@
         "totalExposedWindMw": 17392.2,
         "totalExposedSolarMw": 48352.7,
         "totalExposedThermalNuclearMw": 61745.8,
-        "totalExposedAiLflMw": 19695,
+        "totalExposedAiLflMw": 20315,
         "totalEhv345PlusSubs": 308,
-        "avgCompositeHazardScore": 39.9
+        "avgCompositeHazardScore": 40
       },
       {
         "hazardBand": "gulf_coast_hurricane_surge",
@@ -4050,16 +4051,16 @@
   },
   "lflLngProximitySummary": {
     "statewideTotals": {
-      "totalLoadsAudited": 107,
-      "totalDemandMw": 65715,
+      "totalLoadsAudited": 108,
+      "totalDemandMw": 66335,
       "dual345KvMeshedReadyCount": 76,
       "dual345KvMeshedReadyMw": 44752,
-      "singleSubRadialRiskCount": 11,
-      "singleSubRadialRiskMw": 9368,
+      "singleSubRadialRiskCount": 12,
+      "singleSubRadialRiskMw": 9988,
       "dist138KvConstrainedCount": 20,
       "dist138KvConstrainedMw": 11595,
       "medianDistToAnySubKm": 0.78,
-      "medianDistTo345KvSubKm": 6.11,
+      "medianDistTo345KvSubKm": 6.02,
       "outOfBoundsSkippedCount": 0
     },
     "byZone": [
@@ -4091,16 +4092,16 @@
       },
       {
         "zone": "SOUTH",
-        "totalLoadsCount": 30,
-        "totalDemandMw": 14767,
+        "totalLoadsCount": 31,
+        "totalDemandMw": 15387,
         "dual345KvMeshedCount": 15,
         "dual345KvMeshedMw": 4487,
-        "singleSubRadialCount": 4,
-        "singleSubRadialMw": 1600,
+        "singleSubRadialCount": 5,
+        "singleSubRadialMw": 2220,
         "dist138KvConstrainedCount": 11,
         "dist138KvConstrainedMw": 8680,
-        "medianDistTo345KvKm": 12.29,
-        "avg50KmNetHeadroomMw": 2780.9
+        "medianDistTo345KvKm": 11.72,
+        "avg50KmNetHeadroomMw": 2723.4
       },
       {
         "zone": "HOUSTON",
@@ -4391,8 +4392,8 @@
       "substationsGe500KvCount": 8,
       "substations765KvCount": 3,
       "totalImpliedTransformerBankMva": 1223280,
-      "tier1Cip014CriticalHubsCount": 405,
-      "tier2Regional345HubsCount": 329,
+      "tier1Cip014CriticalHubsCount": 406,
+      "tier2Regional345HubsCount": 328,
       "tier3138KvHubsCount": 4271
     },
     "byStepInterface": [
@@ -4425,8 +4426,8 @@
         "connectedCorridorsCount": 1782,
         "impliedTransformerBankMva": 432000,
         "attachedCorridorMva": 1444590,
-        "nearby25KmGenMw": 1807313,
-        "nearby25KmAiLflMw": 545916,
+        "nearby25KmGenMw": 1809743,
+        "nearby25KmAiLflMw": 547156,
         "assumedOemLeadTimeMonths": "36–48 mo"
       },
       {
@@ -4447,8 +4448,8 @@
         "connectedCorridorsCount": 7205,
         "impliedTransformerBankMva": 768780,
         "attachedCorridorMva": 2101050,
-        "nearby25KmGenMw": 13612107.6,
-        "nearby25KmAiLflMw": 4773886,
+        "nearby25KmGenMw": 13705662.6,
+        "nearby25KmAiLflMw": 4775746,
         "assumedOemLeadTimeMonths": "24–36 mo"
       }
     ],
@@ -4536,7 +4537,7 @@
         "substationsGe500Kv": 0,
         "impliedTransformerMva": 18840,
         "corridorMva": 2520,
-        "attachedGen25KmMw": 148757.8,
+        "attachedGen25KmMw": 163337.8,
         "attachedAiLflMw": 11740,
         "tier1Cip014CriticalHubsCount": 0,
         "zones": [
@@ -4550,18 +4551,18 @@
       "basinsAudited": 9,
       "thermalNuclearFacilitiesCount": 448,
       "totalThermalNuclearMw": 167948.4,
-      "aiCryptoElngH2LoadsCount": 80,
-      "aiCryptoElngH2TotalMw": 56898,
+      "aiCryptoElngH2LoadsCount": 81,
+      "aiCryptoElngH2TotalMw": 57518,
       "thermalWaterDrawAcreFtYr": 769552.1,
       "thermalWaterDrawMgd": 687.02,
-      "baselineLoadWaterDrawAcreFtYr": 320503.2,
-      "baselineLoadWaterDrawMgd": 286.12,
-      "totalBaselineWaterDrawAcreFtYr": 1090055.3,
-      "totalBaselineWaterDrawMgd": 973.14,
+      "baselineLoadWaterDrawAcreFtYr": 321626,
+      "baselineLoadWaterDrawMgd": 287.12,
+      "totalBaselineWaterDrawAcreFtYr": 1091178.1,
+      "totalBaselineWaterDrawMgd": 974.14,
       "d4ExceptionalDroughtDerateRiskMw": 28524,
-      "directToChipAndDryCoolingOffsetAcreFtYr": 267767.2,
-      "directToChipAndDryCoolingOffsetMgd": 239.06,
-      "retrofitSavingsPct": 83.5,
+      "directToChipAndDryCoolingOffsetAcreFtYr": 268066.6,
+      "directToChipAndDryCoolingOffsetMgd": 239.33,
+      "retrofitSavingsPct": 83.3,
       "outOfBoundsSkippedCount": 0
     },
     "byBasin": [
@@ -4606,9 +4607,9 @@
         "d4DroughtSeverityTier": "HIGH_D4_RESERVOIR_WATCH",
         "totalThermalNuclearMw": 8241.3,
         "d4ExceptionalDroughtDerateRiskMw": 1401,
-        "totalBaselineWaterDrawAcreFtYr": 87351.5,
-        "totalBaselineWaterDrawMgd": 77.98,
-        "directToChipAndDryCoolingOffsetAcreFtYr": 43451.9
+        "totalBaselineWaterDrawAcreFtYr": 88474.3,
+        "totalBaselineWaterDrawMgd": 78.98,
+        "directToChipAndDryCoolingOffsetAcreFtYr": 43751.3
       },
       {
         "basin": "SABINE",
@@ -4811,6 +4812,59 @@
         "estimatedClrFlexibleMw": 97.4,
         "winterRiskTier": "STANDARD_GULF_STEAM_HOST",
         "corridorCluster": "Calhoun / Seadrift–Point Comfort"
+      }
+    ]
+  },
+  "curtailmentBasisRiskSummary": {
+    "statewideTotals": {
+      "operationalWindSolarMw": 115333.1,
+      "pipelineWindSolarMw": 45439.5,
+      "operationalBessMw": 20572.9,
+      "estimatedAnnualCurtailedGwh": 55960.8,
+      "estimatedAnnualBasisRevenueAtRiskUsdM": 6492.1,
+      "criticalAndHighBasisZonesCount": 5
+    },
+    "topCrrPath": {
+      "pathKey": "WEST -> HOUSTON",
+      "estimatedAvgBasisSpreadUsdMwh": 38.64,
+      "recommendedPtpOptionSharePct": 80
+    }
+  },
+  "semiconductorEvLoadSummary": {
+    "statewideTotals": {
+      "totalGrowthFacilitiesAudited": 57,
+      "totalDemandMw": 43272,
+      "dual345KvRedundantMw": 32976,
+      "dual345KvRedundancySharePct": 76.2,
+      "singleSubstationSagRiskMw": 10296,
+      "sb6Ge75MwRegulatedCount": 51,
+      "sb6Ge75MwRegulatedMw": 43135,
+      "outOfBoundsSkippedCount": 0
+    },
+    "bySegment": [
+      {
+        "segment": "SEMICONDUCTOR_FAB_SEMI_F47",
+        "facilitiesCount": 3,
+        "totalDemandMw": 1710,
+        "dual345KvRedundancySharePct": 33.9
+      },
+      {
+        "segment": "HYPERSCALE_AI_DATACENTER",
+        "facilitiesCount": 40,
+        "totalDemandMw": 37815,
+        "dual345KvRedundancySharePct": 79.5
+      },
+      {
+        "segment": "EV_FAST_CHARGING_CORRIDOR",
+        "facilitiesCount": 7,
+        "totalDemandMw": 817,
+        "dual345KvRedundancySharePct": 99.3
+      },
+      {
+        "segment": "HYDROGEN_AND_DESALINATION",
+        "facilitiesCount": 7,
+        "totalDemandMw": 2930,
+        "dual345KvRedundancySharePct": 52.6
       }
     ]
   },

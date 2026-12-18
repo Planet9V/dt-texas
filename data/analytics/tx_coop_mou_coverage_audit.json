@@ -1,0 +1,713 @@
+{
+  "generatedAt": "2026-12-18T08:45:15.232Z",
+  "statewideTotals": {
+    "utilitiesAudited": 30,
+    "iouTdspCount": 10,
+    "mouMunicipalCount": 8,
+    "coopGtCount": 12,
+    "dualJurisdictionUtilitiesCount": 9,
+    "totalAttributedCorridorMva": 1582660,
+    "totalAttributedSubstationsGe138Kv": 1346,
+    "totalAttributedSubstationsGe345Kv": 197,
+    "totalAttributedGenMw": 48219,
+    "totalAttributedAiLflMw": 33572
+  },
+  "byGovernanceTier": [
+    {
+      "governanceTier": "IOU_TDSP",
+      "displayName": "Investor-Owned TDSPs & Seam IOUs",
+      "utilitiesCount": 10,
+      "fixedAssetsCount": 979,
+      "substationsGe138Kv": 935,
+      "substationsGe345Kv": 165,
+      "corridorsCount": 3849,
+      "corridorThermalMva": 1459980,
+      "generationMw": 19202.5,
+      "aiAndLflExposureMw": 28991,
+      "distributionCustomers": 8175000,
+      "dualJurisdictionUtilitiesCount": 6
+    },
+    {
+      "governanceTier": "MOU_MUNICIPAL",
+      "displayName": "Municipally Owned Utilities (MOUs)",
+      "utilitiesCount": 8,
+      "fixedAssetsCount": 139,
+      "substationsGe138Kv": 110,
+      "substationsGe345Kv": 11,
+      "corridorsCount": 43,
+      "corridorThermalMva": 12960,
+      "generationMw": 16869.6,
+      "aiAndLflExposureMw": 3686,
+      "distributionCustomers": 1500000,
+      "dualJurisdictionUtilitiesCount": 0
+    },
+    {
+      "governanceTier": "COOP_GT",
+      "displayName": "Electric Cooperatives, G&Ts & River Authorities",
+      "utilitiesCount": 12,
+      "fixedAssetsCount": 338,
+      "substationsGe138Kv": 301,
+      "substationsGe345Kv": 21,
+      "corridorsCount": 244,
+      "corridorThermalMva": 109720,
+      "generationMw": 12146.9,
+      "aiAndLflExposureMw": 895,
+      "distributionCustomers": 410000,
+      "dualJurisdictionUtilitiesCount": 3
+    }
+  ],
+  "utilities": [
+    {
+      "rank": 1,
+      "canonicalUtility": "Oncor Electric Delivery",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 350,
+      "substationsGe138Kv": 349,
+      "substationsGe345Kv": 87,
+      "corridorsCount": 1949,
+      "corridorThermalMva": 789420,
+      "generationMw": 317,
+      "aiAndLflExposureMw": 17875,
+      "distributionCustomers": 4000000,
+      "distributionPeakLoadMw": 29500,
+      "countiesCount": 67,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_MISO",
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 2,
+      "canonicalUtility": "CenterPoint Energy",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 211,
+      "substationsGe138Kv": 211,
+      "substationsGe345Kv": 24,
+      "corridorsCount": 748,
+      "corridorThermalMva": 263610,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 6338,
+      "distributionCustomers": 2800000,
+      "distributionPeakLoadMw": 21800,
+      "countiesCount": 13,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_MISO"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 3,
+      "canonicalUtility": "AEP Texas / ETT",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 128,
+      "substationsGe138Kv": 127,
+      "substationsGe345Kv": 25,
+      "corridorsCount": 500,
+      "corridorThermalMva": 188100,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 1558,
+      "distributionCustomers": 1100000,
+      "distributionPeakLoadMw": 7400,
+      "countiesCount": 41,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 4,
+      "canonicalUtility": "Entergy Texas (MISO)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 114,
+      "substationsGe138Kv": 100,
+      "substationsGe345Kv": 2,
+      "corridorsCount": 242,
+      "corridorThermalMva": 86540,
+      "generationMw": 6137.9,
+      "aiAndLflExposureMw": 415,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 17,
+      "ercotZones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_MISO"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 5,
+      "canonicalUtility": "CPS Energy",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 22,
+      "substationsGe138Kv": 1,
+      "substationsGe345Kv": 1,
+      "corridorsCount": 3,
+      "corridorThermalMva": 840,
+      "generationMw": 15583.1,
+      "aiAndLflExposureMw": 880,
+      "distributionCustomers": 950000,
+      "distributionPeakLoadMw": 5600,
+      "countiesCount": 8,
+      "ercotZones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 6,
+      "canonicalUtility": "Xcel Energy / SPS (SPP)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 36,
+      "substationsGe138Kv": 24,
+      "substationsGe345Kv": 3,
+      "corridorsCount": 207,
+      "corridorThermalMva": 68590,
+      "generationMw": 5328.9,
+      "aiAndLflExposureMw": 320,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 15,
+      "ercotZones": [
+        "PANHANDLE"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 7,
+      "canonicalUtility": "LCRA TSC",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 137,
+      "substationsGe138Kv": 123,
+      "substationsGe345Kv": 18,
+      "corridorsCount": 3,
+      "corridorThermalMva": 2760,
+      "generationMw": 5067.1,
+      "aiAndLflExposureMw": 750,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 37,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 8,
+      "canonicalUtility": "AEP / SWEPCO (SPP)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 18,
+      "substationsGe138Kv": 12,
+      "substationsGe345Kv": 3,
+      "corridorsCount": 59,
+      "corridorThermalMva": 21120,
+      "generationMw": 4115.6,
+      "aiAndLflExposureMw": 145,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 13,
+      "ercotZones": [],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 9,
+      "canonicalUtility": "Bluebonnet Electric Co-op",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 15,
+      "substationsGe138Kv": 14,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 131,
+      "corridorThermalMva": 60600,
+      "generationMw": 9.9,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 7,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 10,
+      "canonicalUtility": "El Paso Electric (WECC)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 9,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 54,
+      "corridorThermalMva": 12800,
+      "generationMw": 3103.1,
+      "aiAndLflExposureMw": 1500,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 2,
+      "ercotZones": [],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_WECC"
+      ],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 11,
+      "canonicalUtility": "TNMP (Texas-New Mexico Power)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 68,
+      "substationsGe138Kv": 67,
+      "substationsGe345Kv": 2,
+      "corridorsCount": 83,
+      "corridorThermalMva": 25080,
+      "generationMw": 200,
+      "aiAndLflExposureMw": 840,
+      "distributionCustomers": 275000,
+      "distributionPeakLoadMw": 2600,
+      "countiesCount": 9,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 12,
+      "canonicalUtility": "Golden Spread Electric Co-op (GSEC)",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 32,
+      "substationsGe138Kv": 24,
+      "substationsGe345Kv": 1,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 3545.9,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 12,
+      "ercotZones": [
+        "WEST"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 13,
+      "canonicalUtility": "Pedernales Electric Co-op (PEC)",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 42,
+      "substationsGe138Kv": 41,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 53,
+      "corridorThermalMva": 19440,
+      "generationMw": 2.3,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 410000,
+      "distributionPeakLoadMw": 2450,
+      "countiesCount": 8,
+      "ercotZones": [
+        "NORTH",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 14,
+      "canonicalUtility": "Austin Energy",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 68,
+      "substationsGe138Kv": 61,
+      "substationsGe345Kv": 3,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 1144,
+      "aiAndLflExposureMw": 1086,
+      "distributionCustomers": 550000,
+      "distributionPeakLoadMw": 3150,
+      "countiesCount": 5,
+      "ercotZones": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 15,
+      "canonicalUtility": "Brazos Electric Power Co-op",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 89,
+      "substationsGe138Kv": 89,
+      "substationsGe345Kv": 2,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 25,
+      "ercotZones": [
+        "HOUSTON",
+        "NORTH",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_MISO"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 16,
+      "canonicalUtility": "GVEC (Guadalupe Valley EC)",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 0,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 43,
+      "corridorThermalMva": 16640,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 45,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 0,
+      "ercotZones": [
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 17,
+      "canonicalUtility": "South Texas Electric Co-op (STEC)",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 10,
+      "substationsGe138Kv": 5,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 1,
+      "corridorThermalMva": 280,
+      "generationMw": 1386.8,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 8,
+      "ercotZones": [
+        "HOUSTON",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 18,
+      "canonicalUtility": "Rayburn Country Electric Co-op",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 2,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 1373.2,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "NORTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 19,
+      "canonicalUtility": "Brownsville PUB",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 1,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 40,
+      "corridorThermalMva": 12120,
+      "generationMw": 142.5,
+      "aiAndLflExposureMw": 850,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 20,
+      "canonicalUtility": "Sharyland Utilities",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 36,
+      "substationsGe138Kv": 36,
+      "substationsGe345Kv": 10,
+      "corridorsCount": 7,
+      "corridorThermalMva": 4720,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 15,
+      "ercotZones": [
+        "NORTH",
+        "PANHANDLE",
+        "SOUTH",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_SPP"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 21,
+      "canonicalUtility": "Tri-County Electric Co-op",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 1,
+      "substationsGe138Kv": 1,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 13,
+      "corridorThermalMva": 10000,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "NORTH",
+        "PANHANDLE"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 22,
+      "canonicalUtility": "San Miguel Electric Co-op",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 3,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 563,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 23,
+      "canonicalUtility": "Garland Power & Light",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 18,
+      "substationsGe138Kv": 18,
+      "substationsGe345Kv": 2,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 220,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 3,
+      "ercotZones": [
+        "NORTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 24,
+      "canonicalUtility": "Bryan Texas Utilities (BTU)",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 15,
+      "substationsGe138Kv": 15,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 650,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 2,
+      "ercotZones": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 25,
+      "canonicalUtility": "East Texas Electric Co-op (ETEC)",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 6,
+      "substationsGe138Kv": 4,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 196.7,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 6,
+      "ercotZones": [
+        "NORTH"
+      ],
+      "nonErcotSeamZones": [
+        "NON_ERCOT_MISO"
+      ],
+      "dualJurisdictionErcotAndSeam": true
+    },
+    {
+      "rank": 26,
+      "canonicalUtility": "Wind Energy Transmission Texas (WETT)",
+      "governanceTier": "IOU_TDSP",
+      "fixedAssetsCount": 9,
+      "substationsGe138Kv": 9,
+      "substationsGe345Kv": 9,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 6,
+      "ercotZones": [
+        "PANHANDLE",
+        "WEST"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 27,
+      "canonicalUtility": "Denton Municipal Electric",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 6,
+      "substationsGe138Kv": 6,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "NORTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 28,
+      "canonicalUtility": "Lubbock Power & Light (LP&L)",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 6,
+      "substationsGe138Kv": 6,
+      "substationsGe345Kv": 3,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "WEST"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 29,
+      "canonicalUtility": "TMPA (Texas Municipal Power Agency)",
+      "governanceTier": "MOU_MUNICIPAL",
+      "fixedAssetsCount": 3,
+      "substationsGe138Kv": 3,
+      "substationsGe345Kv": 2,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 0,
+      "aiAndLflExposureMw": 0,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 2,
+      "ercotZones": [
+        "NORTH",
+        "SOUTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    },
+    {
+      "rank": 30,
+      "canonicalUtility": "CoServ Electric",
+      "governanceTier": "COOP_GT",
+      "fixedAssetsCount": 1,
+      "substationsGe138Kv": 0,
+      "substationsGe345Kv": 0,
+      "corridorsCount": 0,
+      "corridorThermalMva": 0,
+      "generationMw": 2,
+      "aiAndLflExposureMw": 100,
+      "distributionCustomers": 0,
+      "distributionPeakLoadMw": 0,
+      "countiesCount": 1,
+      "ercotZones": [
+        "NORTH"
+      ],
+      "nonErcotSeamZones": [],
+      "dualJurisdictionErcotAndSeam": false
+    }
+  ]
+}

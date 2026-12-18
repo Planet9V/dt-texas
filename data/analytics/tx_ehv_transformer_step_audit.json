@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:34:59.400Z",
+  "generatedAt": "2026-12-18T08:45:14.644Z",
   "ceiiRedactionNotice": "PUBLIC ANALYTICS ONLY (CEII REDACTED — 18 CFR §388.113): Aggregated voltage-step counts, implied autotransformer MVA, and public CIP-014 N-2 criticality tiers derived from HIFLD/OSM/PUCT filings; contains zero protection relay settings, physical barrier schematics, or non-public CIP-014 R1/R2 study records.",
   "statewideTotals": {
     "substationsGe138KvAudited": 5005,
@@ -7,8 +7,8 @@
     "substationsGe500KvCount": 8,
     "substations765KvCount": 3,
     "totalImpliedTransformerBankMva": 1223280,
-    "tier1Cip014CriticalHubsCount": 405,
-    "tier2Regional345HubsCount": 329,
+    "tier1Cip014CriticalHubsCount": 406,
+    "tier2Regional345HubsCount": 328,
     "tier3138KvHubsCount": 4271
   },
   "byStepInterface": [
@@ -41,8 +41,8 @@
       "connectedCorridorsCount": 1782,
       "impliedTransformerBankMva": 432000,
       "attachedCorridorMva": 1444590,
-      "nearby25KmGenMw": 1807313,
-      "nearby25KmAiLflMw": 545916,
+      "nearby25KmGenMw": 1809743,
+      "nearby25KmAiLflMw": 547156,
       "assumedOemLeadTimeMonths": "36–48 mo"
     },
     {
@@ -63,8 +63,8 @@
       "connectedCorridorsCount": 7205,
       "impliedTransformerBankMva": 768780,
       "attachedCorridorMva": 2101050,
-      "nearby25KmGenMw": 13612107.6,
-      "nearby25KmAiLflMw": 4773886,
+      "nearby25KmGenMw": 13705662.6,
+      "nearby25KmAiLflMw": 4775746,
       "assumedOemLeadTimeMonths": "24–36 mo"
     }
   ],
@@ -116,8 +116,8 @@
       "substationsGe500Kv": 4,
       "substations765Kv": 0,
       "impliedTransformerMva": 72780,
-      "tier1Cip014CriticalHubs": 5,
-      "tier2Regional345Hubs": 5
+      "tier1Cip014CriticalHubs": 6,
+      "tier2Regional345Hubs": 4
     },
     {
       "zone": "NON_ERCOT_SPP",
@@ -234,7 +234,7 @@
       "substationsGe500Kv": 0,
       "impliedTransformerMva": 18840,
       "corridorMva": 2520,
-      "attachedGen25KmMw": 148757.8,
+      "attachedGen25KmMw": 163337.8,
       "attachedAiLflMw": 11740,
       "tier1Cip014CriticalHubsCount": 0,
       "zones": [

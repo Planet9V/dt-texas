@@ -48,6 +48,9 @@ import { runGasStorageAndThermalProximityAudit } from './tx-gas-storage-and-ther
 import { runEhvTransformerStepAudit } from './tx-ehv-transformer-and-step-upgrade-audit.ts';
 import { runTwdbWaterCoolingDroughtAudit } from './tx-water-cooling-and-drought-nexus-audit.ts';
 import { runChpAndIndustrialExportAudit } from './tx-cogeneration-and-industrial-chp-audit.ts';
+import { runRenewableCurtailmentAndBasisAudit } from './tx-renewable-curtailment-and-basis-risk-audit.ts';
+import { runSemiconductorAndEvLoadAudit } from './tx-semiconductor-and-ev-load-growth-audit.ts';
+import { runCoopAndMouCoverageAudit } from './tx-coop-and-mou-territory-coverage-audit.ts';
 import { runPypsaMatpowerCli } from './tx-pypsa-matpower-cli.ts';
 import { MAX_BUNDLE_BYTES, runAnalyticsBundleBuilder } from './tx-analytics-bundle.ts';
 
@@ -332,6 +335,33 @@ export const ANALYTICS_PIPELINE_STAGES: PipelineStageDefinition[] = [
     run: () => {
       const r = runChpAndIndustrialExportAudit();
       return `${r.statewideTotals.chpFacilitiesCount} CHP/QF (${r.statewideTotals.totalInstalledChpMw.toLocaleString()}MW), NetExport=${r.statewideTotals.netEmergencyGridExportHeadroomMw.toLocaleString()}MW, CLR=${r.statewideTotals.clrSharePct}%`;
+    },
+  },
+  {
+    key: 'curtailment-basis-risk',
+    label: 'Renewable Basis Risk & CRR Hedging',
+    outputArtifact: 'data/analytics/tx_curtailment_basis_risk_audit.json',
+    run: () => {
+      const r = runRenewableCurtailmentAndBasisAudit();
+      return `curtailed=${r.statewideTotals.estimatedAnnualCurtailedGwh.toLocaleString()}GWh/yr, BasisAtRisk=$${r.statewideTotals.estimatedAnnualBasisRevenueAtRiskUsdM.toLocaleString()}M/yr, #1=${r.crrHedgingPriorities[0]?.pathKey}`;
+    },
+  },
+  {
+    key: 'semiconductor-ev-load',
+    label: 'Semiconductor SEMI F47, AI, EV & H2 Growth',
+    outputArtifact: 'data/analytics/tx_semiconductor_ev_load_audit.json',
+    run: () => {
+      const r = runSemiconductorAndEvLoadAudit();
+      return `${r.statewideTotals.totalGrowthFacilitiesAudited} loads (${r.statewideTotals.totalDemandMw.toLocaleString()}MW), Dual345=${r.statewideTotals.dual345KvRedundancySharePct}%, SB6=${r.statewideTotals.sb6Ge75MwRegulatedMw.toLocaleString()}MW`;
+    },
+  },
+  {
+    key: 'coop-mou-coverage',
+    label: 'IOU TDSP, MOU & Electric Co-op/G&T Audit',
+    outputArtifact: 'data/analytics/tx_coop_mou_coverage_audit.json',
+    run: () => {
+      const r = runCoopAndMouCoverageAudit();
+      return `${r.statewideTotals.utilitiesAudited} utilities (IOU=${r.statewideTotals.iouTdspCount}, MOU=${r.statewideTotals.mouMunicipalCount}, COOP=${r.statewideTotals.coopGtCount}), dualSeam=${r.statewideTotals.dualJurisdictionUtilitiesCount}, MVA=${r.statewideTotals.totalAttributedCorridorMva.toLocaleString()}`;
     },
   },
   {

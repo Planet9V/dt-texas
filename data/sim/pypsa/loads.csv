@@ -61,6 +61,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-delaware-water-midstream","bus-hifld-sub-302987",850,85,industrial_load
 "load-ind-dow-freeport-chp","bus-hifld-sub-300463",498,160,industrial_load
 "load-ind-dow-seadrift","bus-hifld-sub-301241",360,40,industrial_load
+"load-ind-eagleford-karnes-lasalle-oilfield","bus-hifld-sub-301065",620,60,industrial_load
 "load-ind-encore-altamesa-rosita","bus-hifld-sub-307608",18,3,industrial_load
 "load-ind-formosa-point-comfort","bus-hifld-sub-301247",420,85,industrial_load
 "load-ind-freeport-airliquide-electrolyzer","bus-hifld-sub-300917",260,90,industrial_load

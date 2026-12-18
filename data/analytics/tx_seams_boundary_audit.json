@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:34:56.318Z",
+  "generatedAt": "2026-12-18T08:45:11.754Z",
   "asyncHvdcAndVftTies": {
     "operationalCount": 5,
     "operationalCapacityMw": 1106,
@@ -238,6 +238,12 @@
           "name": "Non-ERCOT 4-IOU Seam Perimeter (Entergy MISO, SPS SPP, SWEPCO SPP, EPE WECC — 1.3M Customers)",
           "severity": "medium",
           "limitMw": 17000
+        },
+        {
+          "id": "con-tx-coop-gt-split-iso-seams",
+          "name": "Texas Co-op G&T Split-RTO Seams (STEC, GSEC ERCOT/SPP, ETEC ERCOT/SPP/MISO)",
+          "severity": "medium",
+          "limitMw": 4200
         }
       ]
     },
@@ -261,12 +267,13 @@
       },
       "ehvSubstationsGe230Kv": 53,
       "subtransSharePctLe115Kv": 17.8,
-      "generationCount": 30,
-      "totalGenerationMw": 10040.1,
+      "generationCount": 31,
+      "totalGenerationMw": 11255.1,
       "generationMwByFuel": {
         "solar": 1280.8,
         "natural_gas": 8599.6,
-        "cooling_reservoir": 159.7
+        "cooling_reservoir": 159.7,
+        "gas_ccgt": 1215
       },
       "corridorCount": 430,
       "corridorTotalMva": 152630,

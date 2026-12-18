@@ -34,6 +34,8 @@ import type { GasStorageThermalProximityReport } from './tx-gas-storage-and-ther
 import type { EhvTransformerStepAuditReport } from './tx-ehv-transformer-and-step-upgrade-audit.ts';
 import type { TwdbWaterCoolingDroughtReport } from './tx-water-cooling-and-drought-nexus-audit.ts';
 import type { ChpIndustrialExportReport } from './tx-cogeneration-and-industrial-chp-audit.ts';
+import type { RenewableCurtailmentAndBasisReport } from './tx-renewable-curtailment-and-basis-risk-audit.ts';
+import type { SemiconductorAndEvLoadReport } from './tx-semiconductor-and-ev-load-growth-audit.ts';
 
 const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
 export const MAX_BUNDLE_BYTES = 150 * 1024;
@@ -60,6 +62,8 @@ export interface CompactAnalyticsBundleInput {
   ehvTransformerStep?: EhvTransformerStepAuditReport | null;
   waterCoolingDrought?: TwdbWaterCoolingDroughtReport | null;
   chpIndustrialExport?: ChpIndustrialExportReport | null;
+  curtailmentBasisRisk?: RenewableCurtailmentAndBasisReport | null;
+  semiconductorEvLoad?: SemiconductorAndEvLoadReport | null;
 }
 
 export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
@@ -85,6 +89,8 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
     ehvTransformerStep,
     waterCoolingDrought,
     chpIndustrialExport,
+    curtailmentBasisRisk,
+    semiconductorEvLoad,
   } = input;
 
   const bundle = {
@@ -378,6 +384,31 @@ export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) 
           top5ChpHubs: chpIndustrialExport.top20ChpAndPunFacilities.slice(0, 5),
         }
       : null,
+    curtailmentBasisRiskSummary: curtailmentBasisRisk
+      ? {
+          statewideTotals: curtailmentBasisRisk.statewideTotals,
+          topCrrPath: curtailmentBasisRisk.crrHedgingPriorities[0]
+            ? {
+                pathKey: curtailmentBasisRisk.crrHedgingPriorities[0].pathKey,
+                estimatedAvgBasisSpreadUsdMwh:
+                  curtailmentBasisRisk.crrHedgingPriorities[0].estimatedAvgBasisSpreadUsdMwh,
+                recommendedPtpOptionSharePct:
+                  curtailmentBasisRisk.crrHedgingPriorities[0].recommendedPtpOptionSharePct,
+              }
+            : null,
+        }
+      : null,
+    semiconductorEvLoadSummary: semiconductorEvLoad
+      ? {
+          statewideTotals: semiconductorEvLoad.statewideTotals,
+          bySegment: semiconductorEvLoad.bySegment.map((s) => ({
+            segment: s.segment,
+            facilitiesCount: s.facilitiesCount,
+            totalDemandMw: s.totalDemandMw,
+            dual345KvRedundancySharePct: s.dual345KvRedundancySharePct,
+          })),
+        }
+      : null,
     eiaTelemetryStatus: eiaTelemetry
       ? {
           status: eiaTelemetry.status,
@@ -433,6 +464,8 @@ export function runAnalyticsBundleBuilder(outPath?: string) {
     ehvTransformerStep: readJsonOptional<EhvTransformerStepAuditReport>('tx_ehv_transformer_step_audit.json'),
     waterCoolingDrought: readJsonOptional<TwdbWaterCoolingDroughtReport>('tx_water_cooling_drought_audit.json'),
     chpIndustrialExport: readJsonOptional<ChpIndustrialExportReport>('tx_chp_industrial_export_audit.json'),
+    curtailmentBasisRisk: readJsonOptional<RenewableCurtailmentAndBasisReport>('tx_curtailment_basis_risk_audit.json'),
+    semiconductorEvLoad: readJsonOptional<SemiconductorAndEvLoadReport>('tx_semiconductor_ev_load_audit.json'),
   });
 
   const jsonStr = JSON.stringify(bundle, null, 2);

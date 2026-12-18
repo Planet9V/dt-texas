@@ -514,6 +514,15 @@ async function startServer() {
   // 4ab. TWDB Water Cooling & Exceptional Drought Audit (data/analytics/tx_water_cooling_drought_audit.json)
   app.get('/api/analytics/water-drought', serveAnalyticsJson('tx_water_cooling_drought_audit.json', 'tx_water_cooling_drought_audit.json not generated yet'));
 
+  // 4ac. Industrial Cogeneration (CHP / QF / PUN) Export Audit (data/analytics/tx_chp_industrial_export_audit.json)
+  app.get('/api/analytics/chp-export', serveAnalyticsJson('tx_chp_industrial_export_audit.json', 'tx_chp_industrial_export_audit.json not generated yet'));
+
+  // 4ad. Renewable Curtailment & CRR Basis Risk Audit (data/analytics/tx_curtailment_basis_risk_audit.json)
+  app.get('/api/analytics/curtailment-basis', serveAnalyticsJson('tx_curtailment_basis_risk_audit.json', 'tx_curtailment_basis_risk_audit.json not generated yet'));
+
+  // 4ae. Semiconductor Fabs & EV Fast-Charging Load Growth Audit (data/analytics/tx_semiconductor_ev_load_audit.json)
+  app.get('/api/analytics/semiconductor-ev', serveAnalyticsJson('tx_semiconductor_ev_load_audit.json', 'tx_semiconductor_ev_load_audit.json not generated yet'));
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

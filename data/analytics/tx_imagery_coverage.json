@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T08:34:56.195Z",
+  "generatedAt": "2026-12-18T08:45:11.635Z",
   "parity": {
-    "fixedAssetsCount": 7961,
-    "imageryViewsCount": 7961,
-    "derAndLoadsCount": 107,
+    "fixedAssetsCount": 7962,
+    "imageryViewsCount": 7962,
+    "derAndLoadsCount": 108,
     "corridorsCount": 5033,
     "missingImageryRows": 0,
     "orphanedImageryRows": 0,
     "cachedPngCount": 0,
     "verificationStatusBreakdown": {
-      "verified_coords": 7961
+      "verified_coords": 7962
     }
   },
   "urlAndCoordinateValidation": {
@@ -52,8 +52,8 @@
       "validUrlPct": 100
     },
     "NON_ERCOT_MISO": {
-      "fixedAssets": 469,
-      "imageryViews": 469,
+      "fixedAssets": 470,
+      "imageryViews": 470,
       "cachedPngs": 0,
       "validUrlPct": 100
     },
@@ -76,13 +76,13 @@
   },
   "geoArtifactsParity": {
     "assetsGeojsonExists": true,
-    "assetsGeojsonTotal": 8068,
-    "assetsGeojsonFixedAssets": 7961,
-    "assetsGeojsonDerAndLoads": 107,
+    "assetsGeojsonTotal": 8070,
+    "assetsGeojsonFixedAssets": 7962,
+    "assetsGeojsonDerAndLoads": 108,
     "corridorsGeojsonExists": true,
     "corridorsGeojsonTotal": 5033,
     "kmlExists": true,
-    "kmlPlacemarksTotal": 13101,
+    "kmlPlacemarksTotal": 13103,
     "matchesSqliteAssets": true,
     "matchesSqliteCorridors": true,
     "matchesKmlTotal": true
@@ -1739,6 +1739,23 @@
     },
     {
       "rank": 98,
+      "id": "tx-gas-ocaps-bridge-city-1215mw",
+      "entityType": "fixed_asset",
+      "name": "Entergy Texas Orange County Advanced Power Station (OCAPS, 1,215 MW H2-Ready M501JAC)",
+      "category": "gas_ccgt",
+      "ercotZone": "NON_ERCOT_MISO",
+      "county": "Orange",
+      "lat": 30.0255,
+      "lon": -93.833,
+      "capacityOrDemandMw": 1215,
+      "recommendedZoom": 16,
+      "priorityScore": 1020,
+      "cachedOnDisk": false,
+      "googleEarthUrl": "https://earth.google.com/web/@30.025500,-93.833000,220a,1100d,35y,0h,45t,0r",
+      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.025500,-93.833000"
+    },
+    {
+      "rank": 99,
       "id": "load-dc-gwranch-pecos",
       "entityType": "ai_lfl_campus",
       "name": "Pacifico Energy GW Ranch AI Campus (Fort Stockton)",
@@ -1755,7 +1772,7 @@
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=30.890000,-102.878000"
     },
     {
-      "rank": 99,
+      "rank": 100,
       "id": "load-dc-iren-sweetwater-nolan",
       "entityType": "ai_lfl_campus",
       "name": "IREN Sweetwater 2,000 MW West Texas AI & Compute Hub (Nolan Co.)",
@@ -1770,23 +1787,6 @@
       "cachedOnDisk": false,
       "googleEarthUrl": "https://earth.google.com/web/@32.392000,-100.382000,220a,900d,35y,0h,45t,0r",
       "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.392000,-100.382000"
-    },
-    {
-      "rank": 100,
-      "id": "load-dc-powerhouse-grandprairie",
-      "entityType": "ai_lfl_campus",
-      "name": "Provident / PowerHouse Grand Prairie 768-Acre Campus (2,000 MW)",
-      "category": "ai_datacenter",
-      "ercotZone": "NORTH",
-      "county": "Ellis",
-      "lat": 32.625,
-      "lon": -97.022,
-      "capacityOrDemandMw": 2000,
-      "recommendedZoom": 16,
-      "priorityScore": 920,
-      "cachedOnDisk": false,
-      "googleEarthUrl": "https://earth.google.com/web/@32.625000,-97.022000,220a,900d,35y,0h,45t,0r",
-      "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=32.625000,-97.022000"
     }
   ]
 }

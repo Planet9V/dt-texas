@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T08:34:55.315Z",
+  "generatedAt": "2026-12-18T08:45:10.674Z",
   "summary": {
     "totalGenerationAssets": 1734,
     "totalGenerationMw": 372535.05,
     "ehvHubsCount": 731,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 80,
+    "aiLflTargetsCount": 81,
     "medianDistTo345KvKm": 11.4,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 350,
-    "within15KmOfAiLflMw": 78802.6
+    "within15KmOfAiLflCount": 354,
+    "within15KmOfAiLflMw": 79054.4
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -5084,11 +5084,11 @@
         "distKm": 99.72
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 87.44
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 49.97
       },
       "ehvRemoteOver30Km": false
     },
@@ -5113,11 +5113,11 @@
         "distKm": 99.72
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 87.44
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 49.97
       },
       "ehvRemoteOver30Km": false
     },
@@ -7694,11 +7694,11 @@
         "distKm": 46.65
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 83.17
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 72.89
       },
       "ehvRemoteOver30Km": false
     },
@@ -10159,11 +10159,11 @@
         "distKm": 84.65
       },
       "nearestAiLfl": {
-        "id": "load-ind-corpus-lng",
-        "name": "Cheniere Corpus Christi LNG Trains 1–3 & Stage 3 Modular Expansion",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 420,
-        "distKm": 64.47
+        "demandMw": 620,
+        "distKm": 50.21
       },
       "ehvRemoteOver30Km": false
     },
@@ -10478,11 +10478,11 @@
         "distKm": 84.01
       },
       "nearestAiLfl": {
-        "id": "load-ind-corpus-lng",
-        "name": "Cheniere Corpus Christi LNG Trains 1–3 & Stage 3 Modular Expansion",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 420,
-        "distKm": 63.28
+        "demandMw": 620,
+        "distKm": 51.36
       },
       "ehvRemoteOver30Km": false
     },
@@ -11812,11 +11812,11 @@
         "distKm": 71.91
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 90.55
+        "demandMw": 620,
+        "distKm": 28.85
       },
       "ehvRemoteOver30Km": false
     },
@@ -12305,11 +12305,11 @@
         "distKm": 85.29
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 86.93
+        "demandMw": 620,
+        "distKm": 20.91
       },
       "ehvRemoteOver30Km": false
     },
@@ -12827,11 +12827,11 @@
         "distKm": 65.4
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 85.18
+        "demandMw": 620,
+        "distKm": 35.3
       },
       "ehvRemoteOver30Km": false
     },
@@ -13175,11 +13175,11 @@
         "distKm": 70.99
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 96.15
+        "demandMw": 620,
+        "distKm": 31.05
       },
       "ehvRemoteOver30Km": false
     },
@@ -20309,11 +20309,11 @@
         "distKm": 109.89
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 63.2
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 51.29
       },
       "ehvRemoteOver30Km": false
     },
@@ -20338,11 +20338,11 @@
         "distKm": 109.89
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 63.2
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 51.29
       },
       "ehvRemoteOver30Km": false
     },
@@ -29386,11 +29386,11 @@
         "distKm": 110.35
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 101.94
+        "demandMw": 620,
+        "distKm": 10.38
       },
       "ehvRemoteOver30Km": false
     },
@@ -29415,11 +29415,11 @@
         "distKm": 110.35
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 101.94
+        "demandMw": 620,
+        "distKm": 10.38
       },
       "ehvRemoteOver30Km": false
     },
@@ -30198,11 +30198,11 @@
         "distKm": 43.56
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 89.29
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 71.84
       },
       "ehvRemoteOver30Km": false
     },
@@ -30749,11 +30749,11 @@
         "distKm": 67.96
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 63.78
+        "demandMw": 620,
+        "distKm": 44.08
       },
       "ehvRemoteOver30Km": true
     },
@@ -33968,11 +33968,11 @@
         "distKm": 67.96
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 63.78
+        "demandMw": 620,
+        "distKm": 44.08
       },
       "ehvRemoteOver30Km": true
     },
@@ -35534,11 +35534,11 @@
         "distKm": 54.34
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 74.85
+        "demandMw": 620,
+        "distKm": 46.77
       },
       "ehvRemoteOver30Km": true
     },
@@ -35563,11 +35563,11 @@
         "distKm": 58.07
       },
       "nearestAiLfl": {
-        "id": "load-ind-cc-desal-cluster",
-        "name": "Corpus Christi Industrial & Municipal Desalination Cluster (CC Polymers 9 MGD + Inner Harbor 30 MGD)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 45,
-        "distKm": 68.95
+        "demandMw": 620,
+        "distKm": 45.16
       },
       "ehvRemoteOver30Km": true
     },
@@ -39391,11 +39391,11 @@
         "distKm": 108.06
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 99.3
+        "demandMw": 620,
+        "distKm": 7.38
       },
       "ehvRemoteOver30Km": false
     },
@@ -40261,11 +40261,11 @@
         "distKm": 108.23
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 99.22
+        "demandMw": 620,
+        "distKm": 7.55
       },
       "ehvRemoteOver30Km": false
     },
@@ -43915,11 +43915,11 @@
         "distKm": 84.52
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 79.57
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 38.37
       },
       "ehvRemoteOver30Km": false
     },
@@ -43973,11 +43973,11 @@
         "distKm": 118.99
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 94.53
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 27.29
       },
       "ehvRemoteOver30Km": false
     },
@@ -47337,11 +47337,11 @@
         "distKm": 46.68
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 83.21
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 72.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -51948,11 +51948,11 @@
         "distKm": 106.12
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 63.64
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 49.82
       },
       "ehvRemoteOver30Km": false
     },
@@ -51977,11 +51977,11 @@
         "distKm": 106.03
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 63.61
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 49.83
       },
       "ehvRemoteOver30Km": false
     },
@@ -52006,11 +52006,11 @@
         "distKm": 105.96
       },
       "nearestAiLfl": {
-        "id": "load-dc-microsoft-sat93-sat94",
-        "name": "Microsoft San Antonio SAT93/SAT94 & Texas Research Park ($1.7B, 350 MW)",
-        "loadType": "ai_datacenter",
-        "demandMw": 350,
-        "distKm": 63.62
+        "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+        "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+        "loadType": "industrial_load",
+        "demandMw": 620,
+        "distKm": 49.81
       },
       "ehvRemoteOver30Km": false
     },

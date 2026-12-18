@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:34:53.355Z",
+  "generatedAt": "2026-12-18T08:45:08.800Z",
   "totals": {
-    "fixedAssets": 7961,
+    "fixedAssets": 7962,
     "corridors": 5033,
-    "derAndLoads": 107,
-    "totalGenerationMw": 374583.05,
+    "derAndLoads": 108,
+    "totalGenerationMw": 375798.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 56898,
+    "totalAiLflMw": 57518,
     "coveredCounties": 254
   },
   "zones": [
@@ -261,10 +261,10 @@
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
       "corridorTotalKm": 17255.34,
-      "derAndLflCount": 30,
-      "derAndLflMw": 14767,
-      "aiDatacenterLflMw": 12258,
-      "flexibleCurtailableMw": 2904
+      "derAndLflCount": 31,
+      "derAndLflMw": 15387,
+      "aiDatacenterLflMw": 12878,
+      "flexibleCurtailableMw": 2964
     },
     {
       "zone": "PANHANDLE",
@@ -367,14 +367,14 @@
     {
       "zone": "NON_ERCOT_MISO",
       "gridType": "NON_ERCOT_SEAM",
-      "fixedAssetsCount": 469,
+      "fixedAssetsCount": 470,
       "substationCount": 439,
       "dcTieCount": 0,
       "gasHubCount": 0,
-      "generatorFacilitiesCount": 30,
-      "totalNameplateMw": 10040.1,
+      "generatorFacilitiesCount": 31,
+      "totalNameplateMw": 11255.1,
       "operationalMw": 8811.8,
-      "underConstructionMw": 150,
+      "underConstructionMw": 1365,
       "plannedQueueMw": 1078.3,
       "bessEnergyMwh": 0,
       "byCategory": {
@@ -393,6 +393,10 @@
         "cooling_reservoir": {
           "count": 3,
           "mw": 159.7
+        },
+        "gas_ccgt": {
+          "count": 1,
+          "mw": 1215
         }
       },
       "corridorCount": 430,

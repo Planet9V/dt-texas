@@ -108,6 +108,24 @@ const GasFreezeOffAndFfssLab = lazy(() =>
 const AderVppAndMicrogridLab = lazy(() =>
   import('./AderVppAndMicrogridLab.tsx').then((m) => ({ default: m.AderVppAndMicrogridLab }))
 );
+const WaterDroughtAndAiCoolingLab = lazy(() =>
+  import('./WaterDroughtAndAiCoolingLab.tsx').then((m) => ({ default: m.WaterDroughtAndAiCoolingLab }))
+);
+const IndustrialChpAndPunLab = lazy(() =>
+  import('./IndustrialChpAndPunLab.tsx').then((m) => ({ default: m.IndustrialChpAndPunLab }))
+);
+const SemiFabVoltageSagLab = lazy(() =>
+  import('./SemiFabVoltageSagLab.tsx').then((m) => ({ default: m.SemiFabVoltageSagLab }))
+);
+const SolarHailAndWindWakeLab = lazy(() =>
+  import('./SolarHailAndWindWakeLab.tsx').then((m) => ({ default: m.SolarHailAndWindWakeLab }))
+);
+const CrrBasisAndScarcityLab = lazy(() =>
+  import('./CrrBasisAndScarcityLab.tsx').then((m) => ({ default: m.CrrBasisAndScarcityLab }))
+);
+const BrownfieldRepowerAndEcrsLab = lazy(() =>
+  import('./BrownfieldRepowerAndEcrsLab.tsx').then((m) => ({ default: m.BrownfieldRepowerAndEcrsLab }))
+);
 
 export interface LiveErcotData {
   source: string;
@@ -443,7 +461,13 @@ export type ResilienceLabTab =
   | 'lpt-spare-pool'
   | 'pmu-ssci-gfm'
   | 'gas-freeze-ffss'
-  | 'ader-vpp-microgrid';
+  | 'ader-vpp-microgrid'
+  | 'water-drought-ai'
+  | 'ind-chp-pun'
+  | 'semifab-sag-upw'
+  | 'solar-hail-wind'
+  | 'crr-basis-scarcity'
+  | 'brownfield-ecrs';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -532,6 +556,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'stress-audit', label: 'Executive Stress Audit', icon: ShieldAlert },
         { id: 'gtc-lfl-queue', label: 'GTC, LFL & Queue Audit', icon: TrendingUp },
         { id: 'drrs-ldes', label: 'DRRS & 120h LDES Adequacy', icon: BatteryCharging },
+        { id: 'crr-basis-scarcity', label: 'CRR Basis & RTC+B Scarcity', icon: ArrowLeftRight },
       ],
     },
     {
@@ -544,6 +569,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'permian-blackstart', label: '765 kV STEP & Black-Start', icon: Network },
         { id: 'reactive-pv-qv', label: 'P–V / Q–V & FIDVR', icon: Zap },
         { id: 'pmu-ssci-gfm', label: 'PMU SSCI & GFM BESS', icon: Radio },
+        { id: 'semifab-sag-upw', label: 'SemiFab SEMI F47 & UPW', icon: Cpu },
       ],
     },
     {
@@ -553,9 +579,11 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'lpt-health', label: 'LPT Asset Health & DGA', icon: Flame },
         { id: 'lpt-spare-pool', label: 'LPT Spare Pool & Queue', icon: Flame },
         { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
+        { id: 'water-drought-ai', label: 'D4 Drought & AI Cooling', icon: Droplets },
         { id: 'gas-freeze-ffss', label: 'Gas Freeze-Off & FFSS', icon: Flame },
         { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
         { id: 'extreme-weather', label: '5-Band Extreme Weather', icon: CloudLightning },
+        { id: 'solar-hail-wind', label: 'Solar Hail Stow & Wind Wake', icon: CloudHail },
         { id: 'gas-nuclear-h2', label: 'Gas Hydraulics & Xe-100 H2', icon: Flame },
         { id: 'ownership-hazard', label: 'Ownership HHI & Hazards', icon: Building2 },
       ],
@@ -567,6 +595,8 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         { id: 'dc-powerflow', label: 'DC Power Flow & N-1', icon: TrendingUp },
         { id: 'duck-curve', label: '24h Seasonal Duck Curve', icon: Sun },
         { id: 'bess-rtcb', label: 'BESS & RTC+B Arbitrage', icon: BatteryCharging },
+        { id: 'brownfield-ecrs', label: 'Coal Brownfield & ECRS', icon: Flame },
+        { id: 'ind-chp-pun', label: 'Industrial CHP & PUN Export', icon: Flame },
         { id: 'ader-vpp-microgrid', label: 'ADER VPP & §25.52 Microgrid', icon: Sun },
         { id: 'dac-ind-flex', label: 'DAC & Industrial Flex', icon: CloudCog },
         { id: 'feeder-ami', label: 'TDSP Feeder & AMI', icon: Zap },
@@ -1010,6 +1040,12 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
         {labTab === 'pmu-ssci-gfm' && <PmuSsciAndGfmLab />}
         {labTab === 'gas-freeze-ffss' && <GasFreezeOffAndFfssLab />}
         {labTab === 'ader-vpp-microgrid' && <AderVppAndMicrogridLab />}
+        {labTab === 'water-drought-ai' && <WaterDroughtAndAiCoolingLab />}
+        {labTab === 'ind-chp-pun' && <IndustrialChpAndPunLab />}
+        {labTab === 'semifab-sag-upw' && <SemiFabVoltageSagLab />}
+        {labTab === 'solar-hail-wind' && <SolarHailAndWindWakeLab />}
+        {labTab === 'crr-basis-scarcity' && <CrrBasisAndScarcityLab />}
+        {labTab === 'brownfield-ecrs' && <BrownfieldRepowerAndEcrsLab />}
       </Suspense>
     </div>
   );

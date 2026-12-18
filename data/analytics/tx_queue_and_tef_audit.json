@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:34:57.338Z",
+  "generatedAt": "2026-12-18T08:45:12.738Z",
   "generationQueueSummary": {
     "operationalMw": 275310.4,
     "underConstructionMw": 34594.1,
@@ -189,20 +189,20 @@
     "securityDepositPerMwUsd": 50000,
     "studyFeePerProjectUsd": 100000,
     "activeLflMw": 15451,
-    "queuedLflCountTotal": 48,
-    "queuedLflMwTotal": 41447,
-    "queuedLflCountGe75Mw": 47,
-    "queuedLflMwGe75Mw": 41402,
-    "impliedSecurityDepositUsdMillions": 2070.1,
-    "impliedStudyFeesUsdMillions": 4.7,
-    "expectedSpeculativeBatchZeroDropoutMw": 17407.7,
-    "survivingExpectedLflMw": 24039.3
+    "queuedLflCountTotal": 49,
+    "queuedLflMwTotal": 42067,
+    "queuedLflCountGe75Mw": 48,
+    "queuedLflMwGe75Mw": 42022,
+    "impliedSecurityDepositUsdMillions": 2101.1,
+    "impliedStudyFeesUsdMillions": 4.8,
+    "expectedSpeculativeBatchZeroDropoutMw": 17668.1,
+    "survivingExpectedLflMw": 24398.9
   },
   "ehvTransformerSupplyBacklog": {
     "queuedGenGsuMva": 111185.3,
-    "queuedLflStepDownMva": 47612.3,
+    "queuedLflStepDownMva": 48325.3,
     "planned765AndHvdcMva": 22450,
-    "totalEhvTransformerBacklogMva": 181247.6,
+    "totalEhvTransformerBacklogMva": 181960.6,
     "assumedLptLeadTimeMonths": "36–48 mo (345 kV LPT) / 36–60 mo (765 kV & HVDC)"
   },
   "byZone": [
@@ -237,10 +237,10 @@
       "plannedQueueGenMw": 12733.3,
       "expectedSurvivingGenMw": 7591.8,
       "expectedDropoutGenMw": 10593,
-      "queuedLflCountGe75Mw": 10,
-      "queuedLflMwGe75Mw": 9712,
-      "sb6SecurityDepositRequiredUsdMillions": 485.6,
-      "impliedGsuAndLptBacklogMva": 31535.8
+      "queuedLflCountGe75Mw": 11,
+      "queuedLflMwGe75Mw": 10332,
+      "sb6SecurityDepositRequiredUsdMillions": 516.6,
+      "impliedGsuAndLptBacklogMva": 32248.8
     },
     {
       "zone": "PANHANDLE",

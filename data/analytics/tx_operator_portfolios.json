@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:34:54.035Z",
+  "generatedAt": "2026-12-18T08:45:09.409Z",
   "totalDistinctCanonicalOperators": 962,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -265,19 +265,19 @@
         "ai_lfl",
         "transmission"
       ],
-      "totalEntities": 632,
+      "totalEntities": 633,
       "generationFacilities": 0,
       "substationAndDcTieCount": 128,
       "corridorCount": 500,
-      "derAndLflCount": 4,
+      "derAndLflCount": 5,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 188100,
       "corridorTotalKm": 9792.82,
-      "derAndLflTotalMw": 938,
-      "flexibleCurtailableMw": 468,
-      "countiesServedCount": 43,
+      "derAndLflTotalMw": 1558,
+      "flexibleCurtailableMw": 528,
+      "countiesServedCount": 44,
       "countiesServed": [
         "Baylor",
         "Bowie",
@@ -299,11 +299,11 @@
         "Hidalgo",
         "Irion",
         "Jones",
+        "Karnes",
         "Kenedy",
         "Kimble",
         "Knox",
-        "Matagorda",
-        "Maverick"
+        "Matagorda"
       ],
       "zones": [
         "HOUSTON",
@@ -321,15 +321,77 @@
         "AEP Texas / ETT / STEC",
         "AEP Texas / Electric Transmission Texas (ETT)",
         "AEP Texas / Rio Grande Electric Cooperative",
+        "AEP Texas / STEC / Karnes & La Salle Midstream Operators",
         "AEP Texas Inc.",
         "Aep Texas",
         "Aep Texas Central",
-        "Aep Texas Central Co.",
-        "Aep Texas Central Company"
+        "Aep Texas Central Co."
       ]
     },
     {
       "rank": 6,
+      "canonicalOperator": "Entergy Texas (MISO)",
+      "roles": [
+        "ai_lfl",
+        "generation",
+        "transmission"
+      ],
+      "totalEntities": 358,
+      "generationFacilities": 14,
+      "substationAndDcTieCount": 100,
+      "corridorCount": 242,
+      "derAndLflCount": 2,
+      "totalGenerationMw": 7352.9,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {
+        "natural_gas": 5745.9,
+        "cooling_reservoir": 81,
+        "solar": 311,
+        "gas_ccgt": 1215
+      },
+      "corridorTotalMva": 86540,
+      "corridorTotalKm": 2369.26,
+      "derAndLflTotalMw": 415,
+      "flexibleCurtailableMw": 65,
+      "countiesServedCount": 17,
+      "countiesServed": [
+        "Brazos",
+        "Chambers",
+        "Grimes",
+        "Hardin",
+        "Harris",
+        "Jasper",
+        "Jefferson",
+        "Liberty",
+        "Madison",
+        "Montgomery",
+        "Newton",
+        "Orange",
+        "Polk",
+        "San Jacinto",
+        "Trinity",
+        "Tyler",
+        "Walker"
+      ],
+      "zones": [
+        "HOUSTON",
+        "NON_ERCOT_MISO",
+        "SOUTH"
+      ],
+      "rawAliases": [
+        "Chevron New Energies / HyVelocity Consortium / Entergy TX",
+        "Entergy",
+        "Entergy Louisiana LLC",
+        "Entergy Texas",
+        "Entergy Texas / Golden Pass LNG / Port Arthur LNG",
+        "Entergy Texas Inc.",
+        "Entergy Texas, Inc.",
+        "Entergy Texas, Inc. (MISO South)",
+        "NeuVentus / Enbridge Moss Bluff Hub / Entergy TX"
+      ]
+    },
+    {
+      "rank": 7,
       "canonicalOperator": "CPS Energy",
       "roles": [
         "ai_lfl",
@@ -384,7 +446,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 8,
       "canonicalOperator": "Fermi America",
       "roles": [
         "generation"
@@ -414,66 +476,6 @@
       "rawAliases": [
         "Fermi America",
         "Fermi Nuclear"
-      ]
-    },
-    {
-      "rank": 8,
-      "canonicalOperator": "Entergy Texas (MISO)",
-      "roles": [
-        "ai_lfl",
-        "generation",
-        "transmission"
-      ],
-      "totalEntities": 357,
-      "generationFacilities": 13,
-      "substationAndDcTieCount": 100,
-      "corridorCount": 242,
-      "derAndLflCount": 2,
-      "totalGenerationMw": 6137.9,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {
-        "natural_gas": 5745.9,
-        "cooling_reservoir": 81,
-        "solar": 311
-      },
-      "corridorTotalMva": 86540,
-      "corridorTotalKm": 2369.26,
-      "derAndLflTotalMw": 415,
-      "flexibleCurtailableMw": 65,
-      "countiesServedCount": 17,
-      "countiesServed": [
-        "Brazos",
-        "Chambers",
-        "Grimes",
-        "Hardin",
-        "Harris",
-        "Jasper",
-        "Jefferson",
-        "Liberty",
-        "Madison",
-        "Montgomery",
-        "Newton",
-        "Orange",
-        "Polk",
-        "San Jacinto",
-        "Trinity",
-        "Tyler",
-        "Walker"
-      ],
-      "zones": [
-        "HOUSTON",
-        "NON_ERCOT_MISO",
-        "SOUTH"
-      ],
-      "rawAliases": [
-        "Chevron New Energies / HyVelocity Consortium / Entergy TX",
-        "Entergy",
-        "Entergy Louisiana LLC",
-        "Entergy Texas",
-        "Entergy Texas / Golden Pass LNG / Port Arthur LNG",
-        "Entergy Texas Inc.",
-        "Entergy Texas, Inc.",
-        "NeuVentus / Enbridge Moss Bluff Hub / Entergy TX"
       ]
     },
     {

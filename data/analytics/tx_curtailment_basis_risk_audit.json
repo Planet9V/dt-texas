@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T08:35:16.497Z",
+  "generatedAt": "2026-12-18T08:45:14.810Z",
   "statewideTotals": {
     "operationalWindSolarMw": 115333.1,
     "pipelineWindSolarMw": 45439.5,
     "operationalBessMw": 20572.9,
-    "estimatedAnnualCurtailedGwh": 55392.5,
-    "estimatedAnnualBasisRevenueAtRiskUsdM": 6422.8,
-    "criticalAndHighBasisZonesCount": 4
+    "estimatedAnnualCurtailedGwh": 55960.8,
+    "estimatedAnnualBasisRevenueAtRiskUsdM": 6492.1,
+    "criticalAndHighBasisZonesCount": 5
   },
   "byZone": [
     {
@@ -71,13 +71,13 @@
       "pipelineWindSolarMw": 0,
       "operationalBessMw": 0,
       "outboundInterZoneExportMva": 26460,
-      "gtcLimitMw": 17000,
-      "exportCongestionRatio": 0.29,
-      "estimatedAnnualCurtailedGwh": 149.7,
-      "estimatedNegativeLmpHoursYr": 84,
-      "estimatedBasisSpreadVsHoustonUsdMwh": 7.75,
-      "estimatedAnnualBasisRevenueAtRiskUsdM": 95.5,
-      "basisRiskTier": "LOW_BASIS_RISK"
+      "gtcLimitMw": 4200,
+      "exportCongestionRatio": 1.17,
+      "estimatedAnnualCurtailedGwh": 718,
+      "estimatedNegativeLmpHoursYr": 310,
+      "estimatedBasisSpreadVsHoustonUsdMwh": 14.02,
+      "estimatedAnnualBasisRevenueAtRiskUsdM": 164.8,
+      "basisRiskTier": "HIGH_BASIS_VOLATILITY"
     },
     {
       "zone": "HOUSTON",

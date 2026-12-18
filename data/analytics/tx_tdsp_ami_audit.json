@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:34:56.518Z",
+  "generatedAt": "2026-12-18T08:45:11.948Z",
   "totals": {
     "distributionZonesCount": 7,
     "totalTdspCustomers": 10085000,
@@ -349,8 +349,8 @@
       "matchedCorridorsCount": 1,
       "matchedCorridorsMva": 280,
       "matchedCorridorsKm": 12.12,
-      "matchedDerOrLflCount": 0,
-      "matchedDerOrLflMw": 0,
+      "matchedDerOrLflCount": 1,
+      "matchedDerOrLflMw": 620,
       "orgRegistryCount": 1,
       "waveCoverage": [
         13

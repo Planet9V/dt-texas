@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-18T08:34:58.785Z",
+  "generatedAt": "2026-12-18T08:45:14.040Z",
   "statewideTotals": {
-    "totalLoadsAudited": 107,
-    "totalDemandMw": 65715,
+    "totalLoadsAudited": 108,
+    "totalDemandMw": 66335,
     "dual345KvMeshedReadyCount": 76,
     "dual345KvMeshedReadyMw": 44752,
-    "singleSubRadialRiskCount": 11,
-    "singleSubRadialRiskMw": 9368,
+    "singleSubRadialRiskCount": 12,
+    "singleSubRadialRiskMw": 9988,
     "dist138KvConstrainedCount": 20,
     "dist138KvConstrainedMw": 11595,
     "medianDistToAnySubKm": 0.78,
-    "medianDistTo345KvSubKm": 6.11,
+    "medianDistTo345KvSubKm": 6.02,
     "outOfBoundsSkippedCount": 0
   },
   "byZone": [
@@ -42,16 +42,16 @@
     },
     {
       "zone": "SOUTH",
-      "totalLoadsCount": 30,
-      "totalDemandMw": 14767,
+      "totalLoadsCount": 31,
+      "totalDemandMw": 15387,
       "dual345KvMeshedCount": 15,
       "dual345KvMeshedMw": 4487,
-      "singleSubRadialCount": 4,
-      "singleSubRadialMw": 1600,
+      "singleSubRadialCount": 5,
+      "singleSubRadialMw": 2220,
       "dist138KvConstrainedCount": 11,
       "dist138KvConstrainedMw": 8680,
-      "medianDistTo345KvKm": 12.29,
-      "avg50KmNetHeadroomMw": 2780.9
+      "medianDistTo345KvKm": 11.72,
+      "avg50KmNetHeadroomMw": 2723.4
     },
     {
       "zone": "HOUSTON",
@@ -1249,6 +1249,30 @@
       "competingLoadWithin50KmMw": 9510,
       "net50KmGenMinusLoadHeadroomMw": 2036.8,
       "redundancyTier": "DUAL_345KV_MESHED_READY"
+    },
+    {
+      "id": "load-ind-eagleford-karnes-lasalle-oilfield",
+      "name": "Eagle Ford Shale Oilfield & Compressor Electrification Cluster (Karnes / La Salle / Dimmit)",
+      "loadType": "industrial_load",
+      "loadSegment": "INDUSTRIAL_DAC_H2",
+      "operator": "AEP Texas / STEC / Karnes & La Salle Midstream Operators",
+      "county": "Karnes",
+      "ercotZone": "SOUTH",
+      "demandOrCapacityMw": 620,
+      "flexibleCurtailableMw": 60,
+      "queueStatus": "operational_growing",
+      "nearestSubstationName": "Choate 345 kV Substation (HIFLD #301065)",
+      "nearestSubstationKv": 345,
+      "nearestSubstationDistKm": 0,
+      "nearest345KvSubName": "Choate 345 kV Substation (HIFLD #301065)",
+      "nearest345KvSubDistKm": 0,
+      "subsGe138KvWithin15Km": 3,
+      "subsGe345KvWithin15Km": 1,
+      "operationalGenWithin50KmMw": 912.4,
+      "queuedGenWithin50KmMw": 2013.6,
+      "competingLoadWithin50KmMw": 0,
+      "net50KmGenMinusLoadHeadroomMw": 997.2,
+      "redundancyTier": "SINGLE_SUB_RADIAL_RISK"
     },
     {
       "id": "load-ind-texascity-tnmp-petrochem",

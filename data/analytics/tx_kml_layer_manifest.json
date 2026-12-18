@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T08:34:57.090Z",
+  "generatedAt": "2026-12-18T08:45:12.523Z",
   "totalLayers": 5,
-  "totalPlacemarksAcrossLayers": 5628,
-  "totalBytesAcrossLayers": 5007476,
+  "totalPlacemarksAcrossLayers": 5631,
+  "totalBytesAcrossLayers": 5010633,
   "allValidKmlEnvelopes": true,
   "layers": [
     {
@@ -71,13 +71,13 @@
       "filename": "layer_04_datacenters_ai_lfl_der.kml",
       "relativePath": "data/geo/layer_04_datacenters_ai_lfl_der.kml",
       "documentName": "TX Layer 04 — Hyperscale AI Data Centers, Crypto LFLs, ADER VPPs & POI Subs",
-      "placemarkCount": 177,
-      "pointCount": 177,
+      "placemarkCount": 179,
+      "pointCount": 179,
       "lineStringCount": 0,
-      "bytes": 181712,
-      "kilobytes": 177.5,
+      "bytes": 183789,
+      "kilobytes": 179.5,
       "categoriesOrZonesSummary": {
-        "industrial_load": 34,
+        "industrial_load": 35,
         "ai_datacenter": 24,
         "ai_cluster": 6,
         "hyperscale_dc": 10,
@@ -92,7 +92,7 @@
         "ev_depot_v2g": 1,
         "ader_vpp": 7,
         "vpp_der": 2,
-        "linked_poi_substation": 70
+        "linked_poi_substation": 71
       },
       "validKmlEnvelope": true
     },
@@ -101,14 +101,14 @@
       "filename": "layer_05_non_ercot_seams_spp_miso_wecc.kml",
       "relativePath": "data/geo/layer_05_non_ercot_seams_spp_miso_wecc.kml",
       "documentName": "TX Layer 05 — Non-ERCOT Seams (SPP, MISO, WECC) & Async DC Ties",
-      "placemarkCount": 2185,
-      "pointCount": 1203,
+      "placemarkCount": 2186,
+      "pointCount": 1204,
       "lineStringCount": 982,
-      "bytes": 1887342,
-      "kilobytes": 1843.1,
+      "bytes": 1888422,
+      "kilobytes": 1844.2,
       "categoriesOrZonesSummary": {
         "NON_ERCOT_SPP": 959,
-        "NON_ERCOT_MISO": 899,
+        "NON_ERCOT_MISO": 900,
         "NON_ERCOT_WECC": 149,
         "SOUTH": 9,
         "NORTH": 49,

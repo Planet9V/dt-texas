@@ -125,8 +125,9 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
       'STPNOC',
       'Comanche Peak',
       'Enchanted Rock',
+      'Air Liquide',
     ]) {
-      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–40 keyword '${needle}' in TEXAS_ORG_TREE`);
+      assert.ok(wave34Orgs.includes(needle), `Missing Wave 22–46 keyword '${needle}' in TEXAS_ORG_TREE`);
     }
 
     const saltSignals = filterTexasOsintSignals({ query: 'Moss Bluff' });
@@ -165,6 +166,14 @@ describe('Texas Org & OSINT Catalog Integrity (Waves 1–29)', () => {
     assert.ok(wave42Sb6.length >= 1);
     const wave43Rtca = filterTexasOsintSignals({ query: 'Bulletin 1171' });
     assert.ok(wave43Rtca.length >= 1);
+    const wave44Hb4492 = filterTexasOsintSignals({ query: 'HB 4492' });
+    assert.ok(wave44Hb4492.length >= 1);
+    const wave45MultiSpeak = filterTexasOsintSignals({ query: 'MultiSpeak' });
+    assert.ok(wave45MultiSpeak.length >= 1);
+    const wave46Pg5 = filterTexasOsintSignals({ query: 'Planning Guide §5' });
+    assert.ok(wave46Pg5.length >= 1);
+    const wave47Nfpa = filterTexasOsintSignals({ query: 'NFPA 855' });
+    assert.ok(wave47Nfpa.length >= 1);
 
     assert.ok(getSignalsForTexasOrgNode('org-ercot').length >= 1);
     assert.ok(getSinglePointsForTexasOrgNode('org-oncor').length >= 1);
@@ -299,10 +308,23 @@ describe('Texas Technology Catalog Integrity (Waves 1–31)', () => {
       'RTCA',
       'SEMI F47',
       'UPW',
+      'IP68',
+      'MultiSpeak',
+      'NPRR 1014',
+      'CIM',
+      'Brownfield',
+      'USACE',
+      'Clean-Air GIS',
+      'Subchapter M',
+      'Planning Guide §5',
+      'NFPA 855',
+      'UL 9540A',
+      'OCAPS',
+      'GSEC',
     ]) {
       assert.ok(
         filterAndSortTexasTechnologies(catalog, { search: term }).length >= 1,
-        `Expected Wave 22–43 tech search match for '${term}'`
+        `Expected Wave 22–47 tech search match for '${term}'`
       );
     }
   });
