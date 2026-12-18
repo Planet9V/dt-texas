@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -18,11 +18,12 @@ import {
   Compass,
   Download,
   Filter,
+  Layers,
   Loader2,
   MapPin,
+  Network,
   PlusCircle,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import type {
   DerAndLoad,
@@ -187,6 +188,62 @@ export const TexasCountyExplorer: React.FC<TexasCountyExplorerProps> = ({
   const [visibleLimit, setVisibleLimit] = useState<number>(60);
   const [queueingCounty, setQueueingCounty] = useState<string | null>(null);
   const [queuedMap, setQueuedMap] = useState<Record<string, { ok: boolean; msg: string }>>({});
+  const [networkTopHubs, setNetworkTopHubs] = useState<
+    Array<{
+      rank: number;
+      id: string;
+      name: string;
+      ercotZone: string;
+      county: string;
+      voltageKv: number;
+      connectedCorridorCount: number;
+      connectedCorridorMva: number;
+      directLinkedDerLflMw: number;
+      nearbyAiLflMw15Km: number;
+      compositeExposureScore: number;
+    }>
+  >([]);
+  const [dedupSummary, setDedupSummary] = useState<{
+    totalAssetsScanned?: number;
+    summary?: {
+      totalCrossSourceClusters: number;
+      substationHifldOsmClusters: number;
+      renewableEiaUsgsClusters: number;
+      otherCrossSourceClusters: number;
+      totalClusteredAssets: number;
+    };
+    substationClusters?: Array<{
+      clusterId: string;
+      canonicalName: string;
+      ercotZone: string;
+      county: string;
+      maxSpreadMeters: number;
+      sources: string[];
+    }>;
+  } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/analytics/network')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d && Array.isArray(d.topSubstations)) {
+          setNetworkTopHubs(d.topSubstations.slice(0, 10));
+        }
+      })
+      .catch(() => {});
+    fetch('/api/analytics/dedup?limit=12')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d && d.summary) {
+          setDedupSummary(d);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Compute all 254 Texas county rollups + 8 interconnection region rollups in O(N + E)
   const { countyRows, regionalRows, metrics } = useMemo(() => {
@@ -933,6 +990,115 @@ export const TexasCountyExplorer: React.FC<TexasCountyExplorerProps> = ({
           </div>
         )}
       </div>
+
+      {/* Top 10 Exposure Hubs & Cross-Source Dedup Clusters (/api/analytics/network + /api/analytics/dedup) */}
+      {(networkTopHubs.length > 0 || dedupSummary?.summary) && (
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4" data-testid="top-hubs-dedup-card">
+          <div className="tx-card p-5 xl:col-span-7 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <Network className="w-4 h-4 text-orange-400" />
+                Top 10 Exposure Hubs (Corridor MVA + AI/LFL Exposure)
+              </h3>
+              <span className="text-[10px] font-mono text-zinc-500">GET /api/analytics/network</span>
+            </div>
+            {networkTopHubs.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead className="bg-zinc-950 text-zinc-400 font-mono text-[10px] border-b border-white/10">
+                    <tr>
+                      <th className="p-2">#</th>
+                      <th className="p-2">Substation Hub</th>
+                      <th className="p-2">Zone / County</th>
+                      <th className="p-2 text-right">Corridors</th>
+                      <th className="p-2 text-right">AI/LFL MW</th>
+                      <th className="p-2 text-right">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5">
+                    {networkTopHubs.map((hub) => (
+                      <tr key={hub.id} className="hover:bg-white/[0.02]">
+                        <td className="p-2 font-mono text-orange-400">{hub.rank}</td>
+                        <td className="p-2 font-semibold text-white">{hub.name}</td>
+                        <td className="p-2 font-mono text-[11px] text-zinc-400">
+                          {hub.ercotZone} · {hub.county}
+                        </td>
+                        <td className="p-2 text-right font-mono text-sky-300 tabular-nums">
+                          {hub.connectedCorridorCount} ({hub.connectedCorridorMva.toLocaleString()} MVA)
+                        </td>
+                        <td className="p-2 text-right font-mono text-red-300 tabular-nums">
+                          {hub.directLinkedDerLflMw + hub.nearbyAiLflMw15Km > 0
+                            ? `${(hub.directLinkedDerLflMw + hub.nearbyAiLflMw15Km).toLocaleString()} MW`
+                            : '—'}
+                        </td>
+                        <td className="p-2 text-right font-mono text-emerald-400 font-bold tabular-nums">
+                          {hub.compositeExposureScore.toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="text-xs text-zinc-500">Network exposure summary pending.</div>
+            )}
+          </div>
+
+          <div className="tx-card p-5 xl:col-span-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-sky-400" />
+                Cross-Source Dedup Clusters (≤250m)
+              </h3>
+              <span className="text-[10px] font-mono text-zinc-500">GET /api/analytics/dedup</span>
+            </div>
+            {dedupSummary?.summary ? (
+              <>
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="p-2.5 rounded-lg bg-zinc-950 border border-white/10">
+                    <div className="text-[10px] text-zinc-400">Total Clusters</div>
+                    <div className="text-base font-bold font-mono text-white tabular-nums">
+                      {dedupSummary.summary.totalCrossSourceClusters.toLocaleString()}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950 border border-white/10">
+                    <div className="text-[10px] text-zinc-400">HIFLD ↔ OSM</div>
+                    <div className="text-base font-bold font-mono text-sky-400 tabular-nums">
+                      {dedupSummary.summary.substationHifldOsmClusters.toLocaleString()}
+                    </div>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-zinc-950 border border-white/10">
+                    <div className="text-[10px] text-zinc-400">EIA ↔ USGS</div>
+                    <div className="text-base font-bold font-mono text-emerald-400 tabular-nums">
+                      {dedupSummary.summary.renewableEiaUsgsClusters.toLocaleString()}
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-1.5 max-h-[260px] overflow-y-auto pr-1">
+                  {(dedupSummary.substationClusters || []).slice(0, 8).map((cl) => (
+                    <div
+                      key={cl.clusterId}
+                      className="p-2.5 rounded-lg bg-zinc-950 border border-white/5 flex items-center justify-between gap-2 text-[11px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-semibold text-white truncate">{cl.canonicalName}</div>
+                        <div className="font-mono text-[10px] text-zinc-400">
+                          {cl.ercotZone} · {cl.county} · {cl.sources.join(' + ')}
+                        </div>
+                      </div>
+                      <span className="font-mono text-[10px] text-emerald-400 shrink-0">
+                        {cl.maxSpreadMeters}m
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="text-xs text-zinc-500">Entity resolution clusters pending.</div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

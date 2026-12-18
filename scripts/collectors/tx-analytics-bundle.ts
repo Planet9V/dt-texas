@@ -1,0 +1,202 @@
+/**
+ * Compact Unified Texas Corpus Analytics Bundle Generator (< 150 KB)
+ * - Combines outputs from:
+ *   - `tx_network_summary.json` (8-zone capacity & Top 15 county gap targets)
+ *   - `tx_graph_audit.json` (BFS connected components, DC ties, 8 voltage tiers, DER linkage)
+ *   - `tx_operator_portfolios.json` (Top 25 corporate operator portfolios)
+ *   - `tx_generation_proximity.json` (>30km stranded generation stats + Top 15 stranded & AI-colocated plants)
+ *   - `tx_substation_lfl_hosting.json` (Top 25 LFL & GFM-BESS hosting siting hubs)
+ *   - `tx_entity_resolution.json` (1,337 cross-source dedup clusters summary)
+ *   - `eia_live_erco_telemetry.json` (EIA API v2 status)
+ * - Writes `data/analytics/tx_corpus_analytics_bundle.json` (< 150 KB) for `/api/analytics/summary`
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT_DIR } from './tx-geo-utils.ts';
+import type { NetworkAnalyticsReport } from './tx-network-analytics.ts';
+import type { GraphIntegrityAuditReport } from './tx-graph-integrity-audit.ts';
+import type { OperatorPortfoliosReport } from './tx-operator-and-fuel-rollup.ts';
+import type { GenerationProximityReport } from './tx-generation-proximity.ts';
+import type { SubstationHostingReport } from './tx-substation-hosting-rank.ts';
+import type { EntityResolutionReport } from './tx-cross-source-dedup.ts';
+import type { EiaTelemetryReport } from './eia-api-v2.ts';
+
+const ANALYTICS_DIR = path.join(ROOT_DIR, 'data', 'analytics');
+export const MAX_BUNDLE_BYTES = 150 * 1024;
+
+export interface CompactAnalyticsBundleInput {
+  network: NetworkAnalyticsReport;
+  graph: GraphIntegrityAuditReport;
+  operators: OperatorPortfoliosReport;
+  proximity: GenerationProximityReport;
+  hosting: SubstationHostingReport;
+  dedup?: EntityResolutionReport | null;
+  eiaTelemetry?: EiaTelemetryReport | null;
+}
+
+export function buildCompactAnalyticsBundle(input: CompactAnalyticsBundleInput) {
+  const { network, graph, operators, proximity, hosting, dedup, eiaTelemetry } = input;
+
+  const bundle = {
+    generatedAt: new Date().toISOString(),
+    totals: network.totals,
+    zones: network.zones.map((z) => ({
+      zone: z.zone,
+      gridType: z.gridType,
+      fixedAssetsCount: z.fixedAssetsCount,
+      substationCount: z.substationCount,
+      dcTieCount: z.dcTieCount,
+      generatorFacilitiesCount: z.generatorFacilitiesCount,
+      totalNameplateMw: z.totalNameplateMw,
+      operationalMw: z.operationalMw,
+      underConstructionMw: z.underConstructionMw,
+      plannedQueueMw: z.plannedQueueMw,
+      bessEnergyMwh: z.bessEnergyMwh,
+      corridorCount: z.corridorCount,
+      corridorTotalMva: z.corridorTotalMva,
+      aiDatacenterLflMw: z.aiDatacenterLflMw,
+    })),
+    graphAudit: {
+      rawCorridorGraph: {
+        totalAssetNodes: graph.rawCorridorGraph.totalAssetNodes,
+        totalCorridors: graph.rawCorridorGraph.totalCorridors,
+        fullyLinkedCorridors: graph.rawCorridorGraph.fullyLinkedCorridors,
+        nonSingletonComponentsCount: graph.rawCorridorGraph.nonSingletonComponentsCount,
+        largestComponentNodeCount: graph.rawCorridorGraph.largestComponentNodeCount,
+        largestComponentEdgeCount: graph.rawCorridorGraph.largestComponentEdgeCount,
+        largestComponentShareOfLinkedNodesPct:
+          graph.rawCorridorGraph.largestComponentShareOfLinkedNodesPct,
+      },
+      yardBridgedSubstationGraph: {
+        substationAndDcTieCount: graph.yardBridgedSubstationGraph.substationAndDcTieCount,
+        colocated250mYardBridgesAdded: graph.yardBridgedSubstationGraph.colocated250mYardBridgesAdded,
+        largestComponentNodeCount: graph.yardBridgedSubstationGraph.largestComponentNodeCount,
+        largestComponentPctOfSubstations:
+          graph.yardBridgedSubstationGraph.largestComponentPctOfSubstations,
+      },
+      crossSeamAndDcTies: graph.crossSeamAndDcTies,
+      voltageTierAudit: graph.voltageTierAudit,
+      derAndLoadLinkage: graph.derAndLoadLinkage,
+    },
+    dedupSummary: dedup
+      ? {
+          thresholdMeters: dedup.thresholdMeters,
+          ...dedup.summary,
+        }
+      : null,
+    top25Operators: operators.top50Operators.slice(0, 25).map((o) => ({
+      rank: o.rank,
+      canonicalOperator: o.canonicalOperator,
+      roles: o.roles,
+      totalEntities: o.totalEntities,
+      totalGenerationMw: o.totalGenerationMw,
+      bessEnergyMwh: o.bessEnergyMwh,
+      corridorTotalMva: o.corridorTotalMva,
+      derAndLflTotalMw: o.derAndLflTotalMw,
+      substationAndDcTieCount: o.substationAndDcTieCount,
+      countiesServedCount: o.countiesServedCount,
+      zones: o.zones,
+    })),
+    unattributedGenericPool: operators.unattributedGenericPool,
+    generationProximity: {
+      summary: proximity.summary,
+      top15StrandedOver30Km: proximity.top30StrandedOver30KmByMw.slice(0, 15).map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        ercotZone: p.ercotZone,
+        county: p.county,
+        capacityMw: p.capacityMw,
+        dist345KvKm: p.nearestEhv345Hub?.distKm ?? null,
+        nearest345HubName: p.nearestEhv345Hub?.name ?? null,
+      })),
+      top15NearAiLfl: proximity.top30ColocatedNearAiLflByMw.slice(0, 15).map((p) => ({
+        id: p.id,
+        name: p.name,
+        category: p.category,
+        ercotZone: p.ercotZone,
+        capacityMw: p.capacityMw,
+        nearestAiName: p.nearestAiLfl?.name ?? null,
+        nearestAiMw: p.nearestAiLfl?.demandMw ?? null,
+        distKm: p.nearestAiLfl?.distKm ?? null,
+      })),
+    },
+    substationHosting: {
+      summary: hosting.summary,
+      top25LflAndBessHostingHubs: hosting.top100LflAndBessHostingSubstations.slice(0, 25).map((h) => ({
+        rank: h.rank,
+        id: h.id,
+        name: h.name,
+        ercotZone: h.ercotZone,
+        county: h.county,
+        voltageKv: h.voltageKv,
+        connectedCorridorMva: h.connectedCorridorMva,
+        dispatchableGen25KmMw: h.dispatchableGen25KmMw,
+        renewableGen25KmMw: h.renewableGen25KmMw,
+        existingAiLfl25KmMw: h.existingAiLfl25KmMw,
+        gtcPenaltyMw: h.gtcPenaltyMw,
+        estimatedHostingHeadroomMw: h.estimatedHostingHeadroomMw,
+        lflHostingScore: h.lflHostingScore,
+        gfmBessSitingScore: h.gfmBessSitingScore,
+      })),
+    },
+    next15CountyGapTargets: network.next15CountyGapTargets,
+    eiaTelemetryStatus: eiaTelemetry
+      ? {
+          status: eiaTelemetry.status,
+          httpStatus: eiaTelemetry.httpStatus,
+          errorCode: eiaTelemetry.errorCode,
+          generatedAt: eiaTelemetry.generatedAt,
+          respondentsQueried: eiaTelemetry.respondentsQueried,
+          latestByRespondent: eiaTelemetry.latestByRespondent,
+        }
+      : null,
+  };
+
+  return bundle;
+}
+
+function readJsonRequired<T>(fileName: string): T {
+  const full = path.join(ANALYTICS_DIR, fileName);
+  if (!fs.existsSync(full)) {
+    throw new Error(`Required analytics file missing: ${full}`);
+  }
+  return JSON.parse(fs.readFileSync(full, 'utf8')) as T;
+}
+
+function readJsonOptional<T>(fileName: string): T | null {
+  const full = path.join(ANALYTICS_DIR, fileName);
+  if (!fs.existsSync(full)) return null;
+  return JSON.parse(fs.readFileSync(full, 'utf8')) as T;
+}
+
+export function runAnalyticsBundleBuilder(outPath?: string) {
+  const bundle = buildCompactAnalyticsBundle({
+    network: readJsonRequired<NetworkAnalyticsReport>('tx_network_summary.json'),
+    graph: readJsonRequired<GraphIntegrityAuditReport>('tx_graph_audit.json'),
+    operators: readJsonRequired<OperatorPortfoliosReport>('tx_operator_portfolios.json'),
+    proximity: readJsonRequired<GenerationProximityReport>('tx_generation_proximity.json'),
+    hosting: readJsonRequired<SubstationHostingReport>('tx_substation_lfl_hosting.json'),
+    dedup: readJsonOptional<EntityResolutionReport>('tx_entity_resolution.json'),
+    eiaTelemetry: readJsonOptional<EiaTelemetryReport>('eia_live_erco_telemetry.json'),
+  });
+
+  const jsonStr = JSON.stringify(bundle, null, 2);
+  const byteSize = Buffer.byteLength(jsonStr, 'utf8');
+  if (byteSize >= MAX_BUNDLE_BYTES) {
+    throw new Error(`Bundle size ${byteSize} bytes exceeds strict 150 KB cap (${MAX_BUNDLE_BYTES})`);
+  }
+
+  const finalPath = outPath || path.join(ANALYTICS_DIR, 'tx_corpus_analytics_bundle.json');
+  fs.mkdirSync(path.dirname(finalPath), { recursive: true });
+  fs.writeFileSync(finalPath, jsonStr, 'utf8');
+
+  console.log(
+    `[tx-analytics-bundle] Wrote compact unified bundle (${(byteSize / 1024).toFixed(1)} KB < 150 KB) -> ${finalPath}`
+  );
+  return { bundle, byteSize, finalPath };
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runAnalyticsBundleBuilder();
+}

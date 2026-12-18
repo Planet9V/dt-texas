@@ -254,6 +254,183 @@ async function startServer() {
     }
   });
 
+  // 4e. Safe read-only analytics summary (cross-source dedup clusters, EIA-930 BA status, network analytics)
+  app.get('/api/analytics/summary', (_req, res) => {
+    const analyticsDir = path.join(DATA_DIR, 'analytics');
+    const readSafeJson = (file: string) => {
+      const p = path.join(analyticsDir, file);
+      if (!fs.existsSync(p)) return null;
+      try {
+        return JSON.parse(fs.readFileSync(p, 'utf8'));
+      } catch {
+        return null;
+      }
+    };
+
+    const dedup = readSafeJson('tx_entity_resolution.json') as {
+      generatedAt?: string;
+      thresholdMeters?: number;
+      totalAssetsScanned?: number;
+      summary?: unknown;
+      substationClusters?: Array<{
+        clusterId: string;
+        canonicalName: string;
+        ercotZone: string;
+        county: string;
+        maxSpreadMeters: number;
+        maxVoltageKv: number | null;
+        sources: string[];
+        memberCount: number;
+      }>;
+      renewableClusters?: Array<{
+        clusterId: string;
+        canonicalName: string;
+        ercotZone: string;
+        county: string;
+        maxSpreadMeters: number;
+        maxCapacityMw: number | null;
+        sources: string[];
+        memberCount: number;
+      }>;
+    } | null;
+
+    const eia = readSafeJson('eia_live_erco_telemetry.json') as {
+      generatedAt?: string;
+      status?: string;
+      httpStatus?: number;
+      errorCode?: string;
+      errorMessage?: string;
+      respondentsQueried?: string[];
+      latestByRespondent?: Record<string, unknown>;
+      ercoHourlySeries?: Array<Record<string, unknown>>;
+      ercoLatestFuelMix?: Record<string, unknown> | null;
+    } | null;
+
+    const network = readSafeJson('tx_network_summary.json') as Record<string, unknown> | null;
+
+    res.json({
+      entityResolution: dedup
+        ? {
+            generatedAt: dedup.generatedAt,
+            thresholdMeters: dedup.thresholdMeters,
+            totalAssetsScanned: dedup.totalAssetsScanned,
+            summary: dedup.summary,
+            sampleSubstationClusters: (dedup.substationClusters || []).slice(0, 12).map((c) => ({
+              clusterId: c.clusterId,
+              canonicalName: c.canonicalName,
+              ercotZone: c.ercotZone,
+              county: c.county,
+              maxSpreadMeters: c.maxSpreadMeters,
+              maxVoltageKv: c.maxVoltageKv,
+              sources: c.sources,
+              memberCount: c.memberCount,
+            })),
+            sampleRenewableClusters: (dedup.renewableClusters || []).slice(0, 8).map((c) => ({
+              clusterId: c.clusterId,
+              canonicalName: c.canonicalName,
+              ercotZone: c.ercotZone,
+              county: c.county,
+              maxSpreadMeters: c.maxSpreadMeters,
+              maxCapacityMw: c.maxCapacityMw,
+              sources: c.sources,
+              memberCount: c.memberCount,
+            })),
+          }
+        : null,
+      eiaTelemetry: eia
+        ? {
+            generatedAt: eia.generatedAt,
+            status: eia.status,
+            httpStatus: eia.httpStatus,
+            errorCode: eia.errorCode,
+            errorMessage: eia.errorMessage,
+            respondentsQueried: eia.respondentsQueried || [],
+            latestByRespondent: eia.latestByRespondent || {},
+            ercoHourlySeries: (eia.ercoHourlySeries || []).slice(0, 24),
+            ercoLatestFuelMix: eia.ercoLatestFuelMix || null,
+          }
+        : null,
+      networkSummary: network || null,
+    });
+  });
+
+  // 4f. Dedicated Network & Top-50 Substation Exposure Analytics (data/analytics/tx_network_summary.json)
+  app.get('/api/analytics/network', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_network_summary.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_network_summary.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4g. Dedicated Cross-Source Entity Resolution Clusters (data/analytics/tx_entity_resolution.json)
+  app.get('/api/analytics/dedup', (req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_entity_resolution.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_entity_resolution.json not generated yet' });
+    }
+    try {
+      const limitParam = req.query.limit ? Number(req.query.limit) : null;
+      if (!limitParam || Number.isNaN(limitParam) || limitParam <= 0) {
+        res.setHeader('Cache-Control', 'public, max-age=120');
+        return res.sendFile(p);
+      }
+      const parsed = JSON.parse(fs.readFileSync(p, 'utf8')) as {
+        generatedAt?: string;
+        thresholdMeters?: number;
+        totalAssetsScanned?: number;
+        summary?: unknown;
+        substationClusters?: unknown[];
+        renewableClusters?: unknown[];
+        otherClusters?: unknown[];
+      };
+      return res.json({
+        generatedAt: parsed.generatedAt,
+        thresholdMeters: parsed.thresholdMeters,
+        totalAssetsScanned: parsed.totalAssetsScanned,
+        summary: parsed.summary,
+        substationClusters: (parsed.substationClusters || []).slice(0, limitParam),
+        renewableClusters: (parsed.renewableClusters || []).slice(0, limitParam),
+        otherClusters: (parsed.otherClusters || []).slice(0, limitParam),
+      });
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4h. Dedicated Graph Topology & 8-Zone Voltage Tier Audit (data/analytics/tx_graph_audit.json)
+  app.get('/api/analytics/graph', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_graph_audit.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_graph_audit.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 4i. Unified <150 KB Corpus Analytics Bundle (operators, stranded gen, LFL/BESS hosting)
+  app.get('/api/analytics/bundle', (_req, res) => {
+    const p = path.join(DATA_DIR, 'analytics', 'tx_corpus_analytics_bundle.json');
+    if (!fs.existsSync(p)) {
+      return res.status(404).json({ available: false, error: 'tx_corpus_analytics_bundle.json not generated yet' });
+    }
+    try {
+      res.setHeader('Cache-Control', 'public, max-age=120');
+      return res.sendFile(p);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
   // 5. Queue a custom research branch (picked up by the next 2-hour automated wave!)
   app.post('/api/branches/custom', (req, res) => {
     try {

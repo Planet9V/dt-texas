@@ -1,13 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { TopNav, type WorkspaceTab } from './components/TopNav.tsx';
-import { CorpusAndSchema } from './components/CorpusAndSchema.tsx';
-import { DigitalTwinMap } from './components/DigitalTwinMap.tsx';
-import { FacilityImageryView } from './components/FacilityImageryView.tsx';
-import {
-  OperationsCenter,
-  ResilienceLab,
-  type LiveErcotData,
-} from './components/OperationsAndResilience.tsx';
+import type { LiveErcotData } from './components/OperationsAndResilience.tsx';
 import type {
   DashboardSnapshot,
   DerAndLoad,
@@ -23,6 +16,22 @@ import type {
   TelemetryStream,
   TransmissionCorridor,
 } from './types.ts';
+
+const CorpusAndSchema = lazy(() =>
+  import('./components/CorpusAndSchema.tsx').then((m) => ({ default: m.CorpusAndSchema }))
+);
+const DigitalTwinMap = lazy(() =>
+  import('./components/DigitalTwinMap.tsx').then((m) => ({ default: m.DigitalTwinMap }))
+);
+const FacilityImageryView = lazy(() =>
+  import('./components/FacilityImageryView.tsx').then((m) => ({ default: m.FacilityImageryView }))
+);
+const OperationsCenter = lazy(() =>
+  import('./components/OperationsAndResilience.tsx').then((m) => ({ default: m.OperationsCenter }))
+);
+const ResilienceLab = lazy(() =>
+  import('./components/OperationsAndResilience.tsx').then((m) => ({ default: m.ResilienceLab }))
+);
 
 interface CorpusPayload {
   domains: ResearchDomain[];
@@ -95,7 +104,13 @@ export default function App() {
             Loading Texas Energy Digital Twin SQLite corpus...
           </div>
         ) : (
-          <>
+          <Suspense
+            fallback={
+              <div className="tx-card p-10 text-center text-xs text-zinc-400 font-mono">
+                Loading Texas Digital Twin module...
+              </div>
+            }
+          >
             {activeTab === 'corpus' && (
               <CorpusAndSchema
                 snapshot={snapshot}
@@ -127,6 +142,9 @@ export default function App() {
                 telemetryStreams={corpus.telemetryStreams}
                 distributionZones={corpus.distributionZones}
                 derAndLoads={corpus.derAndLoads}
+                fixedAssets={corpus.fixedAssets}
+                corridors={corpus.corridors}
+                infraConstraints={corpus.infraConstraints}
               />
             )}
             {activeTab === 'resilience' && (
@@ -139,7 +157,7 @@ export default function App() {
                 infraConstraints={corpus.infraConstraints}
               />
             )}
-          </>
+          </Suspense>
         )}
       </main>
     </div>

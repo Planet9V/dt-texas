@@ -687,10 +687,11 @@ const GRID_SIZE = GRID_COLS * GRID_ROWS;
 function findNearestHubIdx(
   lat: number,
   lon: number,
+  scaledLon: number,
   cellOffsets: Int32Array,
   cellHubIds: Int32Array,
   hubLat: Float64Array,
-  hubLon: Float64Array
+  hubScaledLon: Float64Array
 ): number {
   let baseR = Math.floor((lat - 25.0) * INV_CELL_STEP);
   let baseC = Math.floor((lon + 107.5) * INV_CELL_STEP);
@@ -708,7 +709,7 @@ function findNearestHubIdx(
   for (let p = cStart; p < cEnd; p++) {
     const candIdx = cellHubIds[p];
     const dLat = hubLat[candIdx] - lat;
-    const dLon = (hubLon[candIdx] - lon) * 0.85;
+    const dLon = hubScaledLon[candIdx] - scaledLon;
     const dSq = dLat * dLat + dLon * dLon;
     if (dSq < bestDistSq) {
       bestDistSq = dSq;
@@ -742,7 +743,7 @@ function findNearestHubIdx(
       for (let p = start; p < end; p++) {
         const candIdx = cellHubIds[p];
         const dLat = hubLat[candIdx] - lat;
-        const dLon = (hubLon[candIdx] - lon) * 0.85;
+        const dLon = hubScaledLon[candIdx] - scaledLon;
         const dSq = dLat * dLat + dLon * dLon;
         if (dSq < bestDistSq) {
           bestDistSq = dSq;
@@ -789,7 +790,7 @@ export function scoreTexasN1N2Criticality(
     hubNodes.push(a);
     hubIndexById.set(a.id, hIdx);
     hubLat[hIdx] = a.lat;
-    hubLon[hIdx] = a.lon;
+    hubLon[hIdx] = a.lon * 0.85;
 
     let r = Math.floor((a.lat - 25.0) * INV_CELL_STEP);
     let c = Math.floor((a.lon + 107.5) * INV_CELL_STEP);
@@ -853,10 +854,26 @@ export function scoreTexasN1N2Criticality(
     const corr = corridors[i];
     const fromIdx =
       (corr.fromAssetId !== null ? hubIndexById.get(corr.fromAssetId) : undefined) ??
-      findNearestHubIdx(corr.fromLat, corr.fromLon, cellOffsets, cellHubIds, hubLat, hubLon);
+      findNearestHubIdx(
+        corr.fromLat,
+        corr.fromLon,
+        corr.fromLon * 0.85,
+        cellOffsets,
+        cellHubIds,
+        hubLat,
+        hubLon
+      );
     let toIdx =
       (corr.toAssetId !== null ? hubIndexById.get(corr.toAssetId) : undefined) ??
-      findNearestHubIdx(corr.toLat, corr.toLon, cellOffsets, cellHubIds, hubLat, hubLon);
+      findNearestHubIdx(
+        corr.toLat,
+        corr.toLon,
+        corr.toLon * 0.85,
+        cellOffsets,
+        cellHubIds,
+        hubLat,
+        hubLon
+      );
     if (toIdx === fromIdx) toIdx = -1;
 
     const kv = corr.voltageKv ?? (corr.corridorType === 'gas_trunkline' ? 0 : 138);
@@ -889,7 +906,15 @@ export function scoreTexasN1N2Criticality(
   for (let i = 0; i < fixedAssets.length; i++) {
     const a = fixedAssets[i];
     if (a.category === 'wind' || a.category === 'solar' || a.category === 'bess') {
-      const hIdx = findNearestHubIdx(a.lat, a.lon, cellOffsets, cellHubIds, hubLat, hubLon);
+      const hIdx = findNearestHubIdx(
+        a.lat,
+        a.lon,
+        a.lon * 0.85,
+        cellOffsets,
+        cellHubIds,
+        hubLat,
+        hubLon
+      );
       if (hIdx >= 0) {
         downGen[hIdx] += a.capacityMw ?? 0;
       }
@@ -903,7 +928,15 @@ export function scoreTexasN1N2Criticality(
       (l.nearestSubstationId !== null
         ? hubIndexById.get(l.nearestSubstationId)
         : undefined) ??
-      findNearestHubIdx(l.lat, l.lon, cellOffsets, cellHubIds, hubLat, hubLon);
+      findNearestHubIdx(
+        l.lat,
+        l.lon,
+        l.lon * 0.85,
+        cellOffsets,
+        cellHubIds,
+        hubLat,
+        hubLon
+      );
     if (hIdx < 0) continue;
     if (
       l.loadType === 'ai_datacenter' ||

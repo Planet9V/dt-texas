@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -13,6 +13,8 @@ import {
   Activity,
   AlertTriangle,
   BatteryCharging,
+  Clock,
+  CloudHail,
   CloudLightning,
   Cpu,
   Droplets,
@@ -24,6 +26,8 @@ import {
   ShieldAlert,
   Sliders,
   Sun,
+  ThermometerSun,
+  TrendingUp,
   Zap,
 } from 'lucide-react';
 import type {
@@ -40,6 +44,12 @@ import { SimulationExportAndCascadeView } from './SimulationExportAndCascadeView
 import { ReliabilityMetricsAndN1View } from './ReliabilityMetricsAndN1View.tsx';
 import { GasWaterNexusView } from './GasWaterNexusView.tsx';
 import { DerVppSmartMeterView } from './DerVppSmartMeterView.tsx';
+import { LmpMarketAndRtcView } from './LmpMarketAndRtcView.tsx';
+import { DataCenterAndLoadQueueLab } from './DataCenterAndLoadQueueLab.tsx';
+import { BlackStartAndProtectionView } from './BlackStartAndProtectionView.tsx';
+import { SupplyChainAndQueueLab } from './SupplyChainAndQueueLab.tsx';
+import { ConductorThermalAndSagLab } from './ConductorThermalAndSagLab.tsx';
+import { WildfireHailHurricaneLab } from './WildfireHailHurricaneLab.tsx';
 
 export interface LiveErcotData {
   source: string;
@@ -53,13 +63,49 @@ export interface LiveErcotData {
   weatherAlerts: { event: string; area: string; severity: string }[];
 }
 
+interface EiaAnalyticsSummary {
+  generatedAt?: string;
+  status?: string;
+  httpStatus?: number;
+  errorCode?: string;
+  respondentsQueried?: string[];
+  ercoHourlySeries?: Array<{ period: string; demandMw?: number; netGenMw?: number }>;
+}
+
 export const OperationsCenter: React.FC<{
   liveData: LiveErcotData | null;
   telemetryStreams: TelemetryStream[];
   distributionZones: DistributionZone[];
   derAndLoads?: DerAndLoad[];
-}> = ({ liveData, telemetryStreams, distributionZones, derAndLoads = [] }) => {
-  const [opsTab, setOpsTab] = useState<'live' | 'der-vpp'>('live');
+  fixedAssets?: FixedAsset[];
+  corridors?: TransmissionCorridor[];
+  infraConstraints?: InfraConstraint[];
+}> = ({
+  liveData,
+  telemetryStreams,
+  distributionZones,
+  derAndLoads = [],
+  fixedAssets = [],
+  corridors = [],
+  infraConstraints = [],
+}) => {
+  const [opsTab, setOpsTab] = useState<'live' | 'der-vpp' | 'lmp-rtc'>('live');
+  const [eiaSummary, setEiaSummary] = useState<EiaAnalyticsSummary | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/analytics/summary')
+      .then((r) => r.json())
+      .then((data: { eiaTelemetry?: EiaAnalyticsSummary | null }) => {
+        if (!cancelled && data.eiaTelemetry) {
+          setEiaSummary(data.eiaTelemetry);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <div className="space-y-4">
@@ -79,6 +125,17 @@ export const OperationsCenter: React.FC<{
           </button>
           <button
             type="button"
+            data-testid="ops-subtab-lmp-rtc"
+            onClick={() => setOpsTab('lmp-rtc')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition-all ${
+              opsTab === 'lmp-rtc' ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <TrendingUp className="w-3.5 h-3.5" />
+            Nodal LMP &amp; RTC+B Markets
+          </button>
+          <button
+            type="button"
             data-testid="ops-subtab-der-vpp"
             onClick={() => setOpsTab('der-vpp')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs transition-all ${
@@ -90,11 +147,17 @@ export const OperationsCenter: React.FC<{
           </button>
         </div>
         <span className="text-[11px] font-mono text-zinc-500">
-          ERCOT 5-min · NOAA NWS · TDSP Hosting · Smart Meter Texas AMI
+          ERCOT 5-min · RTC+B · NOAA NWS · Smart Meter Texas AMI
         </span>
       </div>
 
-      {opsTab === 'der-vpp' ? (
+      {opsTab === 'lmp-rtc' ? (
+        <LmpMarketAndRtcView
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          infraConstraints={infraConstraints}
+        />
+      ) : opsTab === 'der-vpp' ? (
         <DerVppSmartMeterView
           distributionZones={distributionZones}
           derAndLoads={derAndLoads}
@@ -230,6 +293,46 @@ export const OperationsCenter: React.FC<{
           ))}
         </div>
       </div>
+
+      {/* EIA-930 Balancing Authority & Seam Feed (/api/analytics/summary) */}
+      {eiaSummary && (
+        <div className="tx-card p-5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
+              <TrendingUp className="w-4 h-4 text-sky-400" />
+              EIA-930 Hourly Balancing Authority &amp; Texas Seam Feed ({(eiaSummary.respondentsQueried || []).join(' · ')})
+            </h3>
+            <span
+              className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
+                eiaSummary.status === 'ok'
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                  : 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+              }`}
+            >
+              {eiaSummary.status === 'ok'
+                ? 'LIVE EIA-930 CONNECTED'
+                : `HTTP ${eiaSummary.httpStatus || 403} (${eiaSummary.errorCode || 'KEY_CHECK'})`}
+            </span>
+          </div>
+          {eiaSummary.ercoHourlySeries && eiaSummary.ercoHourlySeries.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+              {eiaSummary.ercoHourlySeries.slice(0, 4).map((pt, idx) => (
+                <div key={idx} className="p-2.5 rounded-lg bg-zinc-950 border border-white/10">
+                  <div className="text-[10px] text-zinc-500">{pt.period}</div>
+                  <div className="text-orange-300 font-bold">
+                    {pt.demandMw ? `${pt.demandMw.toLocaleString()} MW` : '--'}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-zinc-400">
+              Configured respondents: <code className="text-zinc-200">ERCO, SWPP, MISO, EPE</code>. Last sync check ({eiaSummary.generatedAt ? new Date(eiaSummary.generatedAt).toLocaleTimeString() : 'recent'}) returned{' '}
+              <code className="text-amber-300">{eiaSummary.errorCode || 'pending'}</code>; ERCOT MIS &amp; NOAA NWS public feeds continue running directly above.
+            </p>
+          )}
+        </div>
+      )}
         </>
       )}
     </div>
@@ -242,7 +345,12 @@ export type ResilienceLabTab =
   | 'replay'
   | 'sim-graph'
   | 'adequacy'
-  | 'gas-water';
+  | 'gas-water'
+  | 'ai-dc'
+  | 'blackstart'
+  | 'queue-supply'
+  | 'thermal-dlr'
+  | 'weather-hazard';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -325,6 +433,11 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
     { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
     { id: 'adequacy', label: 'LOLP / ELCC / 4CP & N-1', icon: Gauge },
     { id: 'gas-water', label: 'Gas-Electric & Water Nexus', icon: Droplets },
+    { id: 'ai-dc', label: 'AI Data Centers & Power Quality', icon: Cpu },
+    { id: 'blackstart', label: 'Inertia, SCR & Black-Start', icon: Zap },
+    { id: 'queue-supply', label: '465.8 GW Queue & Supply Chain', icon: Clock },
+    { id: 'thermal-dlr', label: 'DLR, Thermal Sag & Hot-Spot', icon: ThermometerSun },
+    { id: 'weather-hazard', label: 'Wildfire, Hail & Coastal Surge', icon: CloudHail },
   ];
 
   return (
@@ -600,6 +713,44 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
           fixedAssets={fixedAssets}
           corridors={corridors}
           infraConstraints={infraConstraints}
+        />
+      )}
+
+      {labTab === 'ai-dc' && (
+        <DataCenterAndLoadQueueLab
+          derAndLoads={derAndLoads}
+          fixedAssets={fixedAssets}
+          infraConstraints={infraConstraints}
+        />
+      )}
+
+      {labTab === 'blackstart' && (
+        <BlackStartAndProtectionView
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          infraConstraints={infraConstraints}
+        />
+      )}
+
+      {labTab === 'queue-supply' && (
+        <SupplyChainAndQueueLab
+          fixedAssets={fixedAssets}
+          derAndLoads={derAndLoads}
+        />
+      )}
+
+      {labTab === 'thermal-dlr' && (
+        <ConductorThermalAndSagLab
+          corridors={corridors}
+          fixedAssets={fixedAssets}
+        />
+      )}
+
+      {labTab === 'weather-hazard' && (
+        <WildfireHailHurricaneLab
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          distributionZones={distributionZones}
         />
       )}
     </div>
