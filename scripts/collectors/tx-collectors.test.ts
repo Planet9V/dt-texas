@@ -1,0 +1,249 @@
+/**
+ * Comprehensive unit test suite for dt-texas collectors (node:test + assert/strict)
+ * Covers:
+ *  - tx-geo-utils.ts: all 8 TX zones (ERCOT + SPP/MISO/WECC seams), TX border polygon & bounds,
+ *    cleanCounty, slugify, haversineKm
+ *  - xlsx-utils.ts: ZIP/XLSX reading, sharedStrings + inlineStr + XML entity decoding
+ *  - ercot-gis-queue.ts: pure-Node ERCOT GIS workbook parsing & WaveIngestPayload generation
+ *  - ingest-queue.ts: validateAndNormalizePayload pass & rejection checks
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
+import {
+  classifyTexasZone,
+  cleanCounty,
+  haversineKm,
+  isWithinTexasBounds,
+  isWithinTexasPolygon,
+  slugify,
+} from './tx-geo-utils.ts';
+import { listXlsxSheetNames, readXlsxNamedSheets } from './xlsx-utils.ts';
+import { buildErcotGisWavePayload, extractErcotGisRows } from './ercot-gis-queue.ts';
+import { validateAndNormalizePayload } from '../ingest-queue.ts';
+
+function buildSyntheticZip(files: Record<string, string>): Buffer {
+  const locals: Buffer[] = [];
+  const cds: Buffer[] = [];
+  let offset = 0;
+  const entries = Object.entries(files);
+  for (const [name, content] of entries) {
+    const data = Buffer.from(content, 'utf8');
+    const comp = zlib.deflateRawSync(data);
+    const nBuf = Buffer.from(name, 'utf8');
+    const lh = Buffer.alloc(30);
+    lh.writeUInt32LE(0x04034b50, 0);
+    lh.writeUInt16LE(20, 4);
+    lh.writeUInt16LE(8, 8);
+    lh.writeUInt32LE(comp.length, 18);
+    lh.writeUInt32LE(data.length, 22);
+    lh.writeUInt16LE(nBuf.length, 26);
+    locals.push(lh, nBuf, comp);
+
+    const cd = Buffer.alloc(46);
+    cd.writeUInt32LE(0x02014b50, 0);
+    cd.writeUInt16LE(20, 4);
+    cd.writeUInt16LE(20, 6);
+    cd.writeUInt16LE(8, 10);
+    cd.writeUInt32LE(comp.length, 20);
+    cd.writeUInt32LE(data.length, 24);
+    cd.writeUInt16LE(nBuf.length, 28);
+    cd.writeUInt32LE(offset, 42);
+    cds.push(cd, nBuf);
+    offset += 30 + nBuf.length + comp.length;
+  }
+  const cdBuf = Buffer.concat(cds);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(cdBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  return Buffer.concat([...locals, cdBuf, eocd]);
+}
+
+function colLetter(idx: number): string {
+  let n = idx + 1;
+  let s = '';
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+test('classifyTexasZone accurately resolves all 8 Texas grid zones (ERCOT + SPP/MISO/WECC)', () => {
+  // Authoritative BA overrides
+  assert.equal(classifyTexasZone({ baCode: 'EPE', county: 'El Paso', lat: 31.76, lon: -106.48 }), 'NON_ERCOT_WECC');
+  assert.equal(classifyTexasZone({ baCode: 'SWPP', county: 'Potter', lat: 35.22, lon: -101.83 }), 'NON_ERCOT_SPP');
+  assert.equal(classifyTexasZone({ baCode: 'MISO', county: 'Jefferson', lat: 30.08, lon: -94.12 }), 'NON_ERCOT_MISO');
+  assert.equal(classifyTexasZone({ baCode: 'ERCO', county: 'Harris', lat: 29.76, lon: -95.36 }), 'HOUSTON');
+  assert.equal(classifyTexasZone({ baCode: 'ERCO', county: 'Carson', lat: 35.42, lon: -101.35 }), 'PANHANDLE');
+  assert.equal(classifyTexasZone({ baCode: 'ERCO', county: 'Ector', lat: 31.85, lon: -102.37 }), 'WEST');
+  assert.equal(classifyTexasZone({ baCode: 'ERCO', county: 'Bexar', lat: 29.42, lon: -98.49 }), 'SOUTH');
+  assert.equal(classifyTexasZone({ baCode: 'ERCO', county: 'Dallas', lat: 32.78, lon: -96.80 }), 'NORTH');
+
+  // County & operator fallback when BA is absent (e.g. HIFLD / OSM)
+  assert.equal(classifyTexasZone({ county: 'Hudspeth', lat: 31.61, lon: -105.23 }), 'NON_ERCOT_WECC');
+  assert.equal(classifyTexasZone({ county: 'Bowie', lat: 33.44, lon: -94.42 }), 'NON_ERCOT_SPP');
+  assert.equal(classifyTexasZone({ county: 'Orange', lat: 30.11, lon: -93.89 }), 'NON_ERCOT_MISO');
+  assert.equal(classifyTexasZone({ operator: 'Entergy Texas Inc', lat: 30.31, lon: -95.45 }), 'NON_ERCOT_MISO');
+  assert.equal(classifyTexasZone({ county: 'Hopkins', lat: 33.10, lon: -95.39 }), 'NORTH');
+});
+
+test('Texas bounds and polygon guard keep Texas sites and reject NM/OK/LA/MX neighbors', () => {
+  // Inside Texas (extreme corners & metros)
+  assert.equal(isWithinTexasBounds(31.76, -106.48), true); // El Paso
+  assert.equal(isWithinTexasPolygon(31.76, -106.48), true); // El Paso
+  assert.equal(isWithinTexasPolygon(25.95, -97.39), true); // Brownsville
+  assert.equal(isWithinTexasPolygon(36.40, -102.50), true); // Dalhart
+  assert.equal(isWithinTexasPolygon(33.45, -94.08), true); // Texarkana
+  assert.equal(isWithinTexasPolygon(29.88, -93.93), true); // Port Arthur
+
+  // Outside Texas polygon (inside rectangular bbox, in neighboring states/country)
+  assert.equal(isWithinTexasPolygon(36.11, -106.16), false); // Ojo/Taos, New Mexico
+  assert.equal(isWithinTexasPolygon(35.46, -97.51), false); // Oklahoma City, OK
+  assert.equal(isWithinTexasPolygon(32.52, -93.75), false); // Shreveport, LA
+  assert.equal(isWithinTexasPolygon(25.90, -100.31), false); // Monterrey, Mexico
+
+  // Completely out of bounding box
+  assert.equal(isWithinTexasBounds(40.71, -74.00), false);
+  assert.equal(isWithinTexasBounds(NaN, -97.0), false);
+});
+
+test('String & geodesic helpers cleanCounty, slugify, and haversineKm work accurately', () => {
+  assert.equal(cleanCounty('FORT BEND County'), 'Fort Bend');
+  assert.equal(cleanCounty('UNKNOWN'), 'Texas (Geo-Verified)');
+  assert.equal(cleanCounty(''), 'Texas (Geo-Verified)');
+  assert.equal(slugify('Comanche Peak Nuclear (Units 1 & 2)!'), 'comanche-peak-nuclear-units-1-2');
+
+  // Austin to San Antonio ~118-120 km
+  const dist = haversineKm(30.2672, -97.7431, 29.4241, -98.4936);
+  assert.ok(dist > 110 && dist < 130, `expected ~119km, got ${dist}`);
+});
+
+test('xlsx-utils and ercot-gis-queue parse multi-tab ERCOT GIS XLSX into validated WaveIngestPayload', () => {
+  const headers = [
+    'INR',
+    'Project Name',
+    'GIM Study Phase',
+    'Interconnecting Entity',
+    'County',
+    'CDR Reporting Zone',
+    'Fuel',
+    'Technology',
+    'Capacity (MW)',
+    'Projected COD',
+    'POI Location',
+    'IA Signed',
+  ];
+  const rows = [
+    ['26INR0101', 'Sanderson Grid BESS', 'IA Signed', 'West Texas Storage LLC', 'Terrell', 'WEST', 'OTH', 'Battery Energy Storage', '250', '2027-05-01', 'Sanderson 138 kV', '2026-09-15'],
+    ['26INR0102', 'Wellington Wind & Solar', 'FIS Complete', 'Panhandle Renewables', 'Collingsworth', 'PANHANDLE', 'SOL', 'Photovoltaic Solar', '180', '2028-03-01', 'Wellington Tap 115 kV', 'No'],
+    ['26INR0103', 'Tiny Rooftop Demo', 'Screening', 'Small Dev', 'Travis', 'SOUTH', 'SOL', 'PV', '5', '2028-01-01', 'Austin 69 kV', 'No'],
+  ];
+
+  const allStrings = [...headers, ...rows.flat()];
+  const sharedXml =
+    '<?xml version="1.0" encoding="UTF-8"?>' +
+    `<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+    allStrings.map((s) => `<si><t>${s.replace(/&/g, '&amp;')}</t></si>`).join('') +
+    '</sst>';
+
+  const buildSheet = (rowOffset: number, rowCount: number) => {
+    const hdrCells = headers
+      .map((_, c) => `<c r="${colLetter(c)}1" t="s"><v>${c}</v></c>`)
+      .join('');
+    const dataRows = rows
+      .slice(rowOffset, rowOffset + rowCount)
+      .map((_, rIdx) => {
+        const base = headers.length + (rowOffset + rIdx) * headers.length;
+        const cells = headers
+          .map((__, c) => `<c r="${colLetter(c)}${rIdx + 2}" t="s"><v>${base + c}</v></c>`)
+          .join('');
+        return `<row r="${rIdx + 2}">${cells}</row>`;
+      })
+      .join('');
+    return `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1">${hdrCells}</row>${dataRows}</sheetData></worksheet>`;
+  };
+
+  const xlsx = buildSyntheticZip({
+    'xl/workbook.xml':
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheets>' +
+      '<sheet name="Project Details - Large Gen" sheetId="1" r:id="rId1"/>' +
+      '<sheet name="Project Details - Small Gen" sheetId="2" r:id="rId2"/>' +
+      '</sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Target="worksheets/sheet1.xml"/>' +
+      '<Relationship Id="rId2" Target="worksheets/sheet2.xml"/>' +
+      '</Relationships>',
+    'xl/sharedStrings.xml': sharedXml,
+    'xl/worksheets/sheet1.xml': buildSheet(0, 2),
+    'xl/worksheets/sheet2.xml': buildSheet(2, 1),
+  });
+
+  const sheetNames = listXlsxSheetNames(xlsx);
+  assert.deepEqual(sheetNames, ['Project Details - Large Gen', 'Project Details - Small Gen']);
+
+  const sheets = readXlsxNamedSheets(xlsx);
+  assert.equal(sheets.get('Project Details - Large Gen')?.length, 3);
+
+  const gisRows = extractErcotGisRows(xlsx);
+  assert.equal(gisRows.length, 3);
+  assert.equal(gisRows[1].projectName, 'Wellington Wind & Solar');
+
+  // Build payload with minMw = 20 -> filters out 5 MW demo, keeps 250 MW BESS + 180 MW Solar
+  const payload = buildErcotGisWavePayload(gisRows, 20);
+  assert.equal(payload.fixedAssets?.length, 2);
+
+  const bess = payload.fixedAssets!.find((a) => a.category === 'bess');
+  assert.ok(bess);
+  assert.equal(bess.ercotZone, 'WEST');
+  assert.equal(bess.status, 'under_construction');
+  assert.equal(bess.sourceId, 'src-ercot-gis');
+
+  const solar = payload.fixedAssets!.find((a) => a.category === 'solar');
+  assert.ok(solar);
+  assert.equal(solar.ercotZone, 'PANHANDLE');
+  assert.equal(solar.status, 'planned_queue');
+
+  const check = validateAndNormalizePayload(payload);
+  assert.equal(check.valid, true, `Validation failed: ${check.errors.join('; ')}`);
+});
+
+test('validateAndNormalizePayload rejects out-of-bounds coordinates and unknown FK sourceId', () => {
+  const badPayload = {
+    waveNumber: 9,
+    triggerType: 'manual_swarm',
+    summary: 'Invalid coordinate test',
+    fixedAssets: [
+      {
+        id: 'test-oob-asset',
+        name: 'Out of Bounds Plant',
+        category: 'solar',
+        ercotZone: 'NORTH',
+        county: 'Dallas',
+        lat: 40.5,
+        lon: -74.0,
+        voltageKv: 138,
+        capacityMw: 50,
+        capacityMwh: null,
+        fuelOrSubtype: 'PV',
+        operator: 'Test',
+        status: 'operational',
+        classificationTags: ['solar'],
+        sourceId: 'src-nonexistent-fake',
+        branchId: 'b2_2',
+        notes: 'test',
+      },
+    ],
+  };
+
+  const res = validateAndNormalizePayload(badPayload);
+  assert.equal(res.valid, false);
+  assert.ok(res.errors.some((e) => e.includes('outside Texas bounds')));
+  assert.ok(res.errors.some((e) => e.includes('sourceId')));
+});

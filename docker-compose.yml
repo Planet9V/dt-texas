@@ -5,6 +5,7 @@ services:
       dockerfile: Dockerfile
     image: planet9v/dt-texas:latest
     container_name: dt-texas-web
+    user: "${HOST_UID:-1001}:${HOST_GID:-1001}"
     restart: unless-stopped
     ports:
       - "${PORT:-3040}:3040"

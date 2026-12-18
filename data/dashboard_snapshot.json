@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-18T03:25:21.888Z",
+  "generatedAt": "2026-12-18T03:29:54.975Z",
   "kpis": {
-    "totalWords": 12748,
-    "completedBranches": 38,
+    "totalWords": 13404,
+    "completedBranches": 40,
     "totalBranches": 40,
-    "canonicalEntities": 21054,
+    "canonicalEntities": 21056,
     "tableCount": 10,
-    "liveWebCitations": 55,
-    "uniqueUrls": 50,
+    "liveWebCitations": 57,
+    "uniqueUrls": 51,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
-    "openSourceTotalityPct": 80,
-    "proprietaryBoundaryPct": 20,
+    "openSourceTotalityPct": 81,
+    "proprietaryBoundaryPct": 19,
     "researchDomainsCount": 12,
     "brokenFks": 0,
     "substationsCount": 6204,
@@ -138,14 +138,14 @@
       "code": "D09",
       "name": "Google Maps/Earth Imagery & Classifier",
       "shortName": "3D & Imagery",
-      "words": 1029,
+      "words": 1365,
       "entities": 11,
-      "citations": 2,
-      "completedBranches": 3,
+      "citations": 3,
+      "completedBranches": 4,
       "targetBranches": 4,
       "targetEntities": 50,
-      "completionPct": 75,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-telemetry",
@@ -166,14 +166,14 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 977,
+      "words": 1297,
       "entities": 14,
       "citations": 5,
-      "completedBranches": 3,
+      "completedBranches": 4,
       "targetBranches": 4,
       "targetEntities": 25,
-      "completionPct": 75,
-      "gapPriority": "moderate"
+      "completionPct": 100,
+      "gapPriority": "healthy"
     },
     {
       "domainId": "dom-tech-sim",
@@ -182,7 +182,7 @@
       "shortName": "Tech & Simulation",
       "words": 968,
       "entities": 2,
-      "citations": 4,
+      "citations": 5,
       "completedBranches": 3,
       "targetBranches": 4,
       "targetEntities": 25,
@@ -209,7 +209,7 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 55
+      "count": 57
     },
     {
       "table": "der_and_loads",
@@ -345,10 +345,10 @@
     {
       "wave": 12,
       "label": "W12: Gap Audit & Ground-Truth",
-      "words": 0,
+      "words": 656,
       "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "citations": 2,
+      "completedBranches": 2,
       "totalBranches": 2
     }
   ],
@@ -356,53 +356,60 @@
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 8,
-      "count": 5,
+      "pct": 9,
+      "count": 6,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 36,
-      "count": 24,
+      "pct": 37,
+      "count": 25,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 36,
+      "pct": 35,
       "count": 24,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
-      "pct": 20,
+      "pct": 19,
       "count": 13,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [
+  "nextRecommendedGaps": [],
+  "waveRuns": [
     {
-      "branchId": "b12_1",
-      "code": "B12.1",
-      "title": "Statewide Coordinate Bounds, Duplicate Merging & 0-Broken-FK Ground-Truth Audit",
-      "domainName": "Google Maps/Earth Imagery & Classifier",
-      "wave": 12,
-      "targetTable": "provenance_sources",
-      "reason": "Queued for Wave 12 automated 2-hour collector"
+      "id": "run-w9-1797564594934",
+      "waveNumber": 9,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:29:41.127Z",
+      "completedAt": "2026-12-18T03:29:54.934Z",
+      "branchesCompleted": 0,
+      "wordsAdded": 0,
+      "entitiesAdded": 3554,
+      "citationsAdded": 0,
+      "brokenFks": 0,
+      "summary": "County & 8-zone tag normalization: resolved 1716 coarse 'Texas (OSM Geo)' substation counties, normalized 61 county spelling variants (McLennan/DeWitt/McCulloch/La Salle/McMullen/Kent), and refined 137 OSM/HIFLD zone edges."
     },
     {
-      "branchId": "b12_2",
-      "code": "B12.2",
-      "title": "Dynamic Gap-Driven Deep Research Synthesis & Simulation Readiness Certification",
-      "domainName": "Outages, GTCs & Resilience Replay",
-      "wave": 12,
-      "targetTable": "outage_and_stress_events",
-      "reason": "Queued for Wave 12 automated 2-hour collector"
-    }
-  ],
-  "waveRuns": [
+      "id": "run-w12-1797564437524",
+      "waveNumber": 12,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T03:27:17.159Z",
+      "completedAt": "2026-12-18T03:27:17.524Z",
+      "branchesCompleted": 2,
+      "wordsAdded": 656,
+      "entitiesAdded": 0,
+      "citationsAdded": 2,
+      "brokenFks": 0,
+      "summary": "Wave 12 Final Core Certification (40/40 Branches): Statewide 254/254 Texas county bounds, cross-source HIFLD/OSM/EIA dedup & 0-broken-FK QA audit (b12_1), and end-to-end Simulation Readiness Certification across PyPSA, MATPOWER, TAMU ACTIVSg2000, OpenDSS, FTA & N-1/N-2 reliability engines (b12_2)."
+    },
     {
       "id": "run-w9-1797564321849",
       "waveNumber": 9,

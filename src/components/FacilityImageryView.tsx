@@ -105,6 +105,8 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
   const [cachedOnly, setCachedOnly] = useState(false);
   const [cachedAssetIds, setCachedAssetIds] = useState<Set<string>>(new Set());
   const [failedAssets, setFailedAssets] = useState<Set<string>>(new Set());
+  const [probedSatIds, setProbedSatIds] = useState<Set<string>>(new Set());
+  const [serverProxyMapsEnabled, setServerProxyMapsEnabled] = useState(false);
   const [loadingCache, setLoadingCache] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(60);
 
@@ -124,6 +126,12 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
 
   useEffect(() => {
     fetchCacheManifest();
+    fetch('/api/config')
+      .then((r) => r.json())
+      .then((cfg: { serverProxyMapsEnabled?: boolean }) => {
+        setServerProxyMapsEnabled(Boolean(cfg.serverProxyMapsEnabled));
+      })
+      .catch(() => {});
   }, [fetchCacheManifest]);
 
   useEffect(() => {
@@ -368,14 +376,23 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
               return (
                 <div key={v.id} className="tx-card overflow-hidden flex flex-col justify-between">
                   <div>
-                    {/* Satellite Thumbnail Frame (/api/imagery/:assetId when cached, tactical preview otherwise) */}
+                    {/* Satellite Thumbnail Frame (/api/imagery/:assetId when cached, or /api/maps/satellite/:assetId when probed) */}
                     <div className="relative h-40 bg-[#070709] border-b border-white/10 overflow-hidden">
-                      {hasCached ? (
+                      {hasCached || (probedSatIds.has(v.assetId) && !failedAssets.has(v.assetId)) ? (
                         <>
                           <img
-                            src={`/api/imagery/${v.assetId}`}
+                            src={
+                              hasCached
+                                ? `/api/imagery/${v.assetId}`
+                                : `/api/maps/satellite/${v.assetId}`
+                            }
                             alt={`Satellite view of ${v.assetName}`}
                             loading="lazy"
+                            onLoad={() => {
+                              if (!hasCached) {
+                                setCachedAssetIds((prev) => new Set(prev).add(v.assetId));
+                              }
+                            }}
                             onError={() =>
                               setFailedAssets((prev) => new Set(prev).add(v.assetId))
                             }
@@ -404,6 +421,17 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({
                           <div className="font-mono text-[10px] text-zinc-500 mt-0.5 relative z-10">
                             Heading {v.headingDeg}° · Tilt {v.tiltDeg}° · Range {v.rangeM}m
                           </div>
+                          {serverProxyMapsEnabled && !failedAssets.has(v.assetId) && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setProbedSatIds((prev) => new Set(prev).add(v.assetId))
+                              }
+                              className="mt-2 relative z-10 px-2.5 py-1 rounded bg-zinc-900/90 border border-orange-500/40 hover:bg-[#ff6b00] text-[10px] font-mono text-orange-300 hover:text-white transition-colors"
+                            >
+                              Fetch Satellite PNG
+                            </button>
+                          )}
                           <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-zinc-900/90 border border-white/10 text-zinc-400 font-mono text-[10px]">
                             LIVE EARTH LINKED
                           </span>

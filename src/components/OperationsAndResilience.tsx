@@ -16,6 +16,7 @@ import {
   CloudLightning,
   Cpu,
   Flame,
+  Gauge,
   GitBranch,
   History,
   Network,
@@ -34,6 +35,7 @@ import type {
 } from '../types.ts';
 import { FaultTreeAndReplayLab } from './FaultTreeAndReplayLab.tsx';
 import { SimulationExportAndCascadeView } from './SimulationExportAndCascadeView.tsx';
+import { ReliabilityMetricsAndN1View } from './ReliabilityMetricsAndN1View.tsx';
 
 export interface LiveErcotData {
   source: string;
@@ -187,7 +189,7 @@ export const OperationsCenter: React.FC<{
   );
 };
 
-export type ResilienceLabTab = 'what-if' | 'fta' | 'replay' | 'sim-graph';
+export type ResilienceLabTab = 'what-if' | 'fta' | 'replay' | 'sim-graph' | 'adequacy';
 
 export interface ResilienceLabProps {
   outageEvents: OutageStressEvent[];
@@ -268,6 +270,7 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
     { id: 'fta', label: 'Fault Tree Analysis (FTA)', icon: GitBranch },
     { id: 'replay', label: 'Historical Replay & Capex ROI', icon: History },
     { id: 'sim-graph', label: 'PyPSA / MATPOWER & SMT 24h', icon: Network },
+    { id: 'adequacy', label: 'LOLP / ELCC / 4CP & N-1', icon: Gauge },
   ];
 
   return (
@@ -520,6 +523,16 @@ export const ResilienceLab: React.FC<ResilienceLabProps> = ({
 
       {labTab === 'sim-graph' && (
         <SimulationExportAndCascadeView
+          fixedAssets={fixedAssets}
+          corridors={corridors}
+          derAndLoads={derAndLoads}
+          distributionZones={distributionZones}
+          infraConstraints={infraConstraints}
+        />
+      )}
+
+      {labTab === 'adequacy' && (
+        <ReliabilityMetricsAndN1View
           fixedAssets={fixedAssets}
           corridors={corridors}
           derAndLoads={derAndLoads}
