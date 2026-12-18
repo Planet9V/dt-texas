@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T04:37:36.007Z",
+  "generatedAt": "2026-12-18T08:02:28.666Z",
   "kpis": {
-    "totalWords": 32749,
-    "completedBranches": 120,
-    "totalBranches": 120,
-    "canonicalEntities": 21333,
+    "totalWords": 34561,
+    "completedBranches": 124,
+    "totalBranches": 124,
+    "canonicalEntities": 21345,
     "tableCount": 10,
-    "liveWebCitations": 138,
-    "uniqueUrls": 131,
+    "liveWebCitations": 142,
+    "uniqueUrls": 135,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
     "openSourceTotalityPct": 80,
     "proprietaryBoundaryPct": 20,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 6216,
+    "substationsCount": 6217,
     "generationCount": 1716,
     "dataCentersCount": 39,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 50
+    "cascadeArcsCount": 53
   },
   "coverageByDomain": [
     {
@@ -26,10 +26,10 @@
       "code": "D01",
       "name": "Grid Governance, ERCOT & OSINT",
       "shortName": "ERCOT & OSINT",
-      "words": 3561,
-      "entities": 261,
-      "citations": 13,
-      "completedBranches": 13,
+      "words": 4039,
+      "entities": 263,
+      "citations": 14,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -82,10 +82,10 @@
       "code": "D05",
       "name": "Distribution, TDSPs & Smart Meters",
       "shortName": "TDSP & AMI",
-      "words": 2503,
-      "entities": 34,
-      "citations": 13,
-      "completedBranches": 11,
+      "words": 2944,
+      "entities": 35,
+      "citations": 14,
+      "completedBranches": 12,
       "targetBranches": 4,
       "targetEntities": 35,
       "completionPct": 100,
@@ -124,10 +124,10 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 3401,
-      "entities": 28,
-      "citations": 15,
-      "completedBranches": 14,
+      "words": 3856,
+      "entities": 32,
+      "citations": 16,
+      "completedBranches": 15,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -166,10 +166,10 @@
       "code": "D11",
       "name": "Outages, GTCs & Resilience Replay",
       "shortName": "Outages & GTCs",
-      "words": 2455,
-      "entities": 22,
-      "citations": 8,
-      "completedBranches": 8,
+      "words": 2893,
+      "entities": 23,
+      "citations": 9,
+      "completedBranches": 9,
       "targetBranches": 4,
       "targetEntities": 25,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7958
+      "count": 7959
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7958
+      "count": 7959
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 138
+      "count": 142
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 101
+      "count": 102
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 75
+      "count": 77
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 50
+      "count": 53
     },
     {
       "table": "telemetry_streams",
@@ -530,13 +530,22 @@
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
+    },
+    {
+      "wave": 33,
+      "label": "Wave 33",
+      "words": 1812,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
+      "totalBranches": 4
     }
   ],
   "totalityMix": [
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 4,
+      "pct": 3,
       "count": 6,
       "color": "#ff6b00"
     },
@@ -544,26 +553,39 @@
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 37,
-      "count": 63,
+      "count": 65,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
       "pct": 40,
-      "count": 67,
+      "count": 69,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 20,
-      "count": 33,
+      "count": 34,
       "color": "#52525b"
     }
   ],
   "nextRecommendedGaps": [],
   "waveRuns": [
+    {
+      "id": "run-w33-1797580948612",
+      "waveNumber": 33,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T08:02:27.384Z",
+      "completedAt": "2026-12-18T08:02:28.612Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1812,
+      "entitiesAdded": 8,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 33 Market Cutover, Coastal Hardening, Ector DAC & Winter DoWP (124/124 Branches): ERCOT Dec 4–5 2025 RTC+B + IMM 2025 ASDC/FFSS audit, CenterPoint Q1 2026 GHRI (10k/35k poles, 99 mi underground, >50M min saved), 1PointFive Stratos $1.2B 500 kt/yr DAC + Swift Air 418.6 MW solar coupling, and Nov 4 2026 16 TAC §25.55 Winter DoWP (3,222+ inspections)."
+    },
     {
       "id": "run-w32-1797568655950",
       "waveNumber": 32,
@@ -940,19 +962,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 7 OSINT & Engineering Deep-Dive: PUCT Texas Energy Fund (TxEF) specific site builds, counties & OEMs (b7_1), ERCOT 765 kV STEP super-grid corridors & autotransformers (b7_2), TxDOT NEVI Phase 1/2 EV fast-charging & Buc-ee's/Tesla hubs (b7_3), and Texas Grid Tech Stack vendors & IEEE standards (b7_4)."
-    },
-    {
-      "id": "run-w6-1797563940270",
-      "waveNumber": 6,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:18:59.922Z",
-      "completedAt": "2026-12-18T03:19:00.270Z",
-      "branchesCompleted": 4,
-      "wordsAdded": 1535,
-      "entitiesAdded": 26,
-      "citationsAdded": 4,
-      "brokenFks": 0,
-      "summary": "Wave 6 OSINT & Engineering Deep-Dive: Non-ERCOT Texas interconnections & $658M/$964.5M PUCT OEGP grants (b6_1), Rooftop PV & distributed solar baselines across 6 Texas metros (b6_2), Texas Grid-Scale BESS >50 MW fleet & RTC+B/NOGRR272 rules (b6_3), and ERCOT Nov 2026 GIS Queue 465.8 GW & $4.1B TxEF awards (b6_4)."
     }
   ]
 }
