@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T04:25:06.987Z",
+  "generatedAt": "2026-12-18T04:26:39.087Z",
   "kpis": {
-    "totalWords": 29279,
-    "completedBranches": 112,
+    "totalWords": 31001,
+    "completedBranches": 116,
     "totalBranches": 116,
-    "canonicalEntities": 21307,
+    "canonicalEntities": 21319,
     "tableCount": 10,
-    "liveWebCitations": 130,
-    "uniqueUrls": 123,
+    "liveWebCitations": 134,
+    "uniqueUrls": 127,
     "liveOpenDataConnected": 6,
     "liveOpenDataTotal": 9,
-    "openSourceTotalityPct": 81,
-    "proprietaryBoundaryPct": 19,
+    "openSourceTotalityPct": 80,
+    "proprietaryBoundaryPct": 20,
     "researchDomainsCount": 12,
     "brokenFks": 0,
-    "substationsCount": 6214,
+    "substationsCount": 6215,
     "generationCount": 1716,
     "dataCentersCount": 38,
     "corridorsCount": 5033,
-    "cascadeArcsCount": 46
+    "cascadeArcsCount": 48
   },
   "coverageByDomain": [
     {
@@ -40,10 +40,10 @@
       "code": "D02",
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
-      "words": 1913,
-      "entities": 779,
-      "citations": 10,
-      "completedBranches": 7,
+      "words": 2339,
+      "entities": 781,
+      "citations": 11,
+      "completedBranches": 8,
       "targetBranches": 4,
       "targetEntities": 45,
       "completionPct": 100,
@@ -68,10 +68,10 @@
       "code": "D04",
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
-      "words": 4487,
-      "entities": 17457,
-      "citations": 17,
-      "completedBranches": 15,
+      "words": 4926,
+      "entities": 17460,
+      "citations": 18,
+      "completedBranches": 16,
       "targetBranches": 4,
       "targetEntities": 50,
       "completionPct": 100,
@@ -96,10 +96,10 @@
       "code": "D06",
       "name": "DER, Rooftop Solar, VPPs & Microgrids",
       "shortName": "DER & VPPs",
-      "words": 3061,
-      "entities": 28,
-      "citations": 15,
-      "completedBranches": 12,
+      "words": 3480,
+      "entities": 30,
+      "citations": 16,
+      "completedBranches": 13,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -124,10 +124,10 @@
       "code": "D08",
       "name": "Gas-Electric, Water & Cooling",
       "shortName": "Gas & Water Infra",
-      "words": 2963,
-      "entities": 27,
-      "citations": 14,
-      "completedBranches": 13,
+      "words": 3401,
+      "entities": 28,
+      "citations": 15,
+      "completedBranches": 14,
       "targetBranches": 4,
       "targetEntities": 30,
       "completionPct": 100,
@@ -194,12 +194,12 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 7955
+      "count": 7956
     },
     {
       "table": "imagery_and_views",
       "label": "imagery_and_views",
-      "count": 7955
+      "count": 7956
     },
     {
       "table": "transmission_corridors",
@@ -209,22 +209,22 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 130
+      "count": 134
     },
     {
       "table": "der_and_loads",
       "label": "der_and_loads",
-      "count": 97
+      "count": 99
     },
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 71
+      "count": 73
     },
     {
       "table": "infra_constraints",
       "label": "infra_constraints",
-      "count": 46
+      "count": 48
     },
     {
       "table": "telemetry_streams",
@@ -516,10 +516,10 @@
     {
       "wave": 31,
       "label": "Wave 31",
-      "words": 0,
-      "entities": 0,
-      "citations": 0,
-      "completedBranches": 0,
+      "words": 1722,
+      "entities": 8,
+      "citations": 4,
+      "completedBranches": 4,
       "totalBranches": 4
     }
   ],
@@ -535,63 +535,39 @@
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
       "pct": 38,
-      "count": 61,
+      "count": 62,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 38,
-      "count": 61,
+      "pct": 39,
+      "count": 64,
       "color": "#71717a"
     },
     {
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
-      "pct": 19,
-      "count": 31,
+      "pct": 20,
+      "count": 32,
       "color": "#52525b"
     }
   ],
-  "nextRecommendedGaps": [
-    {
-      "branchId": "custom_1797567906931",
-      "code": "C31.17",
-      "title": "Texas Gulf Coast Industrial Process Heat, Steam & Petrochem Islanding (Seadrift, Point Comfort & Freeport)",
-      "domainName": "Gas-Electric, Water & Cooling",
-      "wave": 31,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 31 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797567906742",
-      "code": "C31.39",
-      "title": "Base Power 500+ MWh / 205.5 MW Texas Residential Battery VPP & ERCOT ADER Pilot Dominance",
-      "domainName": "DER, Rooftop Solar, VPPs & Microgrids",
-      "wave": 31,
-      "targetTable": "der_and_loads",
-      "reason": "Queued for Wave 31 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797567906632",
-      "code": "C31.66",
-      "title": "Dow Seadrift Long Mott 4x80 MW Xe-100 HTGR NRC Construction Permit & Texas Energy Fund (TxEF) Loans",
-      "domainName": "Thermal & Nuclear Generation",
-      "wave": 31,
-      "targetTable": "fixed_assets",
-      "reason": "Queued for Wave 31 automated 2-hour collector"
-    },
-    {
-      "branchId": "custom_1797567906832",
-      "code": "C31.82",
-      "title": "Lower Rio Grande Valley (LRGV) 345 kV Constraints, AEP/STEC/ETT CCNs & ERCOT ICCP Telemetry Migration",
-      "domainName": "Transmission Lines & Substations",
-      "wave": 31,
-      "targetTable": "infra_constraints",
-      "reason": "Queued for Wave 31 automated 2-hour collector"
-    }
-  ],
+  "nextRecommendedGaps": [],
   "waveRuns": [
+    {
+      "id": "run-w31-1797567999035",
+      "waveNumber": 31,
+      "triggerType": "manual_swarm",
+      "startedAt": "2026-12-18T04:26:37.990Z",
+      "completedAt": "2026-12-18T04:26:39.035Z",
+      "branchesCompleted": 4,
+      "wordsAdded": 1722,
+      "entitiesAdded": 8,
+      "citationsAdded": 4,
+      "brokenFks": 0,
+      "summary": "Wave 31 Nov–Dec 2026 Verified Milestones (116/116 Branches): NRC Nov 9 2026 Long Mott 4x80 MW Xe-100 Construction Permit + TxEF >3.5 GW Gas Loans, Base Power 500+ MWh / 205.5 MW VPP (103/145 MW ADER, CoServ 100 MW, GVEC 50 MW, AE 40 MW, EPE 10 MW), LRGV 345 kV Constraints + ERCOT ICCP Migration, and Gulf Coast Industrial Steam Islanding (Dow Seadrift / Formosa Point Comfort)."
+    },
     {
       "id": "run-w30-1797567837142",
       "waveNumber": 30,
@@ -968,19 +944,6 @@
       "citationsAdded": 4,
       "brokenFks": 0,
       "summary": "Wave 5 OSINT & Engineering Deep-Dive: Houston Ship Channel cogeneration & CenterPoint post-Beryl GHRI/SRP hardening (b5_1), Austin–San Antonio I-35 growth corridor & Samsung Taylor 345 kV expansion (b5_2), South TX / Rio Grande Valley LNG, wind & border DC ties (b5_3), and TWDB thermal cooling reservoirs & river basin drought derating (b5_4)."
-    },
-    {
-      "id": "run-w9-1797563849219",
-      "waveNumber": 9,
-      "triggerType": "manual_swarm",
-      "startedAt": "2026-12-18T03:17:28.875Z",
-      "completedAt": "2026-12-18T03:17:29.219Z",
-      "branchesCompleted": 0,
-      "wordsAdded": 0,
-      "entitiesAdded": 3432,
-      "citationsAdded": 0,
-      "brokenFks": 0,
-      "summary": "Bulk OSM Overpass All-Texas 345/230/138 kV substation sweep: 1716 verified substations across NON_ERCOT_SPP, PANHANDLE, WEST, NON_ERCOT_WECC, SOUTH, NORTH, HOUSTON, NON_ERCOT_MISO (voltages: {\"138\":1384,\"230\":56,\"345\":276})."
     }
   ]
 }

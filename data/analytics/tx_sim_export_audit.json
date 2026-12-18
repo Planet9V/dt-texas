@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-18T04:15:19.722Z",
+  "generatedAt": "2026-12-18T04:26:48.196Z",
   "convention": "TAMU-ACTIVSg2000 / MATPOWER v2 / PyPSA-USA",
   "baseMva": 100,
   "slackBusNumber": 7609,
   "summary": {
-    "busCount": 6641,
+    "busCount": 6644,
     "acBranchCount": 4734,
     "dcLinkCount": 1,
     "gasLinkCount": 3,
     "generatorCount": 1716,
-    "derLoadCount": 95,
+    "derLoadCount": 99,
     "totalGenCapacityMw": 369820.3,
     "totalStorageMwh": 100830,
     "totalBaseLoadMw": 78178,
-    "totalDerAndDcLoadMw": 57140,
-    "totalCurtailableMw": 12533
+    "totalDerAndDcLoadMw": 59145,
+    "totalCurtailableMw": 13038
   },
   "integrityChecks": {
     "slackBusCount": 1,
-    "acBusesCount": 6638,
+    "acBusesCount": 6641,
     "gasBusesCount": 3,
     "pypsaGeneratorsCount": 1292,
     "pypsaStorageUnitsCount": 424,
@@ -46,12 +46,12 @@
       "branches": 762
     },
     "SOUTH": {
-      "buses": 1291,
+      "buses": 1293,
       "generators": 419,
       "genCapacityMw": 71937.4,
       "storageMwh": 23911.4,
       "basePdMw": 19883,
-      "derLoadMw": 13362,
+      "derLoadMw": 14267,
       "branches": 1051
     },
     "NON_ERCOT_MISO": {
@@ -69,7 +69,7 @@
       "genCapacityMw": 94256.05,
       "storageMwh": 37875.6,
       "basePdMw": 32730,
-      "derLoadMw": 15487,
+      "derLoadMw": 15587,
       "branches": 1614
     },
     "NON_ERCOT_WECC": {
@@ -91,20 +91,20 @@
       "branches": 525
     },
     "PANHANDLE": {
-      "buses": 113,
+      "buses": 114,
       "generators": 64,
       "genCapacityMw": 31963,
       "storageMwh": 1800,
       "basePdMw": 185,
-      "derLoadMw": 1325,
+      "derLoadMw": 2325,
       "branches": 61
     }
   },
   "exportedFiles": [
     {
       "file": "data/sim/pypsa/buses.csv",
-      "rowsOrLines": 6642,
-      "bytes": 422130
+      "rowsOrLines": 6645,
+      "bytes": 422337
     },
     {
       "file": "data/sim/pypsa/lines.csv",
@@ -118,8 +118,8 @@
     },
     {
       "file": "data/sim/pypsa/loads.csv",
-      "rowsOrLines": 96,
-      "bytes": 6887
+      "rowsOrLines": 100,
+      "bytes": 7205
     },
     {
       "file": "data/sim/pypsa/storage_units.csv",
@@ -133,8 +133,8 @@
     },
     {
       "file": "data/sim/case_dt_texas_alltx.m",
-      "rowsOrLines": 13111,
-      "bytes": 1208232
+      "rowsOrLines": 13114,
+      "bytes": 1208632
     }
   ]
 }

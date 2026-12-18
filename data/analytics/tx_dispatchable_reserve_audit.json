@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:15:19.195Z",
+  "generatedAt": "2026-12-18T04:26:47.766Z",
   "statewideTotals": {
     "totalGenerationFacilities": 1735,
     "operationalFirmMw": 137621.5,
@@ -11,7 +11,7 @@
     "totalPipelineMw": 97272.6,
     "pipelineFirmMw": 28838.9,
     "pipelineIbrMw": 68433.7,
-    "estimatedStatewidePeakLoadMw": 98658,
+    "estimatedStatewidePeakLoadMw": 98763,
     "statewideFirmToLoadRatio": 1.39
   },
   "byFuelAndStatus": [
@@ -117,7 +117,7 @@
       "zone": "PANHANDLE",
       "tdspBaselineLoadMw": 1850,
       "energizedAndActiveLflMw": 185,
-      "queuedLflMw": 1140,
+      "queuedLflMw": 2140,
       "estimatedPeakLoadMw": 1896.3,
       "operationalFirmMw": 0,
       "operationalIbrMw": 9425.5,
@@ -150,9 +150,9 @@
     {
       "zone": "SOUTH",
       "tdspBaselineLoadMw": 18600,
-      "energizedAndActiveLflMw": 2081,
+      "energizedAndActiveLflMw": 2501,
       "queuedLflMw": 9757,
-      "estimatedPeakLoadMw": 19120.3,
+      "estimatedPeakLoadMw": 19225.3,
       "operationalFirmMw": 28620.8,
       "operationalIbrMw": 25622,
       "operationalTotalMw": 54242.8,
@@ -160,8 +160,8 @@
       "pipelineIbrMw": 15637.2,
       "pipelineTotalMw": 18184.8,
       "ibrShareOfOperationalPct": 47.2,
-      "firmToPeakLoadRatio": 1.5,
-      "totalGenToPeakLoadRatio": 2.84,
+      "firmToPeakLoadRatio": 1.49,
+      "totalGenToPeakLoadRatio": 2.82,
       "synchronousInertiaStatus": "ELEVATED_IBR_WATCH"
     },
     {

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T04:15:18.568Z",
+  "generatedAt": "2026-12-18T04:26:47.276Z",
   "summary": {
-    "evaluatedSubstationsGe138Kv": 4999,
-    "avgEstimatedHostingHeadroomMw": 782,
+    "evaluatedSubstationsGe138Kv": 5002,
+    "avgEstimatedHostingHeadroomMw": 765,
     "topZoneByAvgHeadroom": "HOUSTON",
     "byZone": {
       "WEST": {
@@ -24,10 +24,10 @@
         "gtcPenaltyMw": 110
       },
       "SOUTH": {
-        "substationsCount": 1075,
-        "avgHeadroomMw": 460,
-        "maxHeadroomMw": 4237,
-        "gtcPenaltyMw": 110
+        "substationsCount": 1077,
+        "avgHeadroomMw": 380,
+        "maxHeadroomMw": 4127,
+        "gtcPenaltyMw": 220
       },
       "NON_ERCOT_MISO": {
         "substationsCount": 360,
@@ -48,8 +48,8 @@
         "gtcPenaltyMw": 0
       },
       "PANHANDLE": {
-        "substationsCount": 62,
-        "avgHeadroomMw": 611,
+        "substationsCount": 63,
+        "avgHeadroomMw": 586,
         "maxHeadroomMw": 6194,
         "gtcPenaltyMw": 290
       }
@@ -4189,13 +4189,14 @@
         "renewableGen25KmMw": 321.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
+        "gtcPenaltyMw": 220,
         "activeZoneConstraints": [
-          "con-gtc-valley"
+          "con-gtc-valley",
+          "con-ercot-sso-pow-24hz-ajo"
         ],
-        "estimatedHostingHeadroomMw": 4237,
-        "lflHostingScore": 5866,
-        "gfmBessSitingScore": 2206.4
+        "estimatedHostingHeadroomMw": 4127,
+        "lflHostingScore": 5756,
+        "gfmBessSitingScore": 2360.4
       },
       {
         "rank": 2,
@@ -4214,13 +4215,14 @@
         "renewableGen25KmMw": 4.9,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
+        "gtcPenaltyMw": 220,
         "activeZoneConstraints": [
-          "con-gtc-valley"
+          "con-gtc-valley",
+          "con-ercot-sso-pow-24hz-ajo"
         ],
-        "estimatedHostingHeadroomMw": 3901,
-        "lflHostingScore": 5743.9,
-        "gfmBessSitingScore": 2975.7
+        "estimatedHostingHeadroomMw": 3791,
+        "lflHostingScore": 5633.9,
+        "gfmBessSitingScore": 3129.7
       },
       {
         "rank": 3,
@@ -4239,13 +4241,14 @@
         "renewableGen25KmMw": 321.1,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
+        "gtcPenaltyMw": 220,
         "activeZoneConstraints": [
-          "con-gtc-valley"
+          "con-gtc-valley",
+          "con-ercot-sso-pow-24hz-ajo"
         ],
-        "estimatedHostingHeadroomMw": 3596,
-        "lflHostingScore": 4947.4,
-        "gfmBessSitingScore": 1486.4
+        "estimatedHostingHeadroomMw": 3486,
+        "lflHostingScore": 4837.4,
+        "gfmBessSitingScore": 1640.4
       },
       {
         "rank": 4,
@@ -4264,13 +4267,14 @@
         "renewableGen25KmMw": 6.6,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
+        "gtcPenaltyMw": 220,
         "activeZoneConstraints": [
-          "con-gtc-valley"
+          "con-gtc-valley",
+          "con-ercot-sso-pow-24hz-ajo"
         ],
-        "estimatedHostingHeadroomMw": 3032,
-        "lflHostingScore": 4502.9,
-        "gfmBessSitingScore": 2556.3
+        "estimatedHostingHeadroomMw": 2922,
+        "lflHostingScore": 4392.9,
+        "gfmBessSitingScore": 2710.3
       },
       {
         "rank": 5,
@@ -4289,13 +4293,14 @@
         "renewableGen25KmMw": 308.4,
         "existingAiLflCount25Km": 0,
         "existingAiLfl25KmMw": 0,
-        "gtcPenaltyMw": 110,
+        "gtcPenaltyMw": 220,
         "activeZoneConstraints": [
-          "con-gtc-valley"
+          "con-gtc-valley",
+          "con-ercot-sso-pow-24hz-ajo"
         ],
-        "estimatedHostingHeadroomMw": 3395,
-        "lflHostingScore": 4476.4,
-        "gfmBessSitingScore": 1231.9
+        "estimatedHostingHeadroomMw": 3285,
+        "lflHostingScore": 4366.4,
+        "gfmBessSitingScore": 1385.9
       }
     ],
     "WEST": [

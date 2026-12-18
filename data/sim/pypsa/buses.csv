@@ -6611,8 +6611,10 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-nuc-dow-seadrift-smr",138,AC,-96.76800,28.50800,US-TX,SOUTH
 "bus-tx-nuc-natura-acu",13,AC,-99.70800,32.47000,US-TX,WEST
 "bus-tx-nuc-stp",345,AC,-96.04810,28.79500,US-TX,HOUSTON
+"bus-tx-sub-ajo-345-ssr",345,AC,-97.78960,26.92720,US-TX,SOUTH
 "bus-tx-sub-alibates",345,AC,-101.67170,35.58200,US-TX,PANHANDLE
 "bus-tx-sub-bearkat",345,AC,-101.51200,31.84100,US-TX,WEST
+"bus-tx-sub-childress-hyper-345",230,AC,-100.22700,34.41950,US-TX,PANHANDLE
 "bus-tx-sub-clearcrossing",345,AC,-99.73400,33.15180,US-TX,WEST
 "bus-tx-sub-cowpen",345,AC,-102.89270,31.59430,US-TX,WEST
 "bus-tx-sub-hemphill-canadian",115,AC,-100.38210,35.91280,US-TX,NON_ERCOT_SPP
@@ -6622,6 +6624,7 @@ name,v_nom,carrier,x,y,country,area
 "bus-tx-sub-lapalma",138,AC,-97.70500,26.15900,US-TX,SOUTH
 "bus-tx-sub-limestone",345,AC,-96.25400,31.42560,US-TX,NORTH
 "bus-tx-sub-lonhill",345,AC,-97.60120,27.81240,US-TX,SOUTH
+"bus-tx-sub-lrgv-chalybe-345",345,AC,-98.18500,26.35100,US-TX,SOUTH
 "bus-tx-sub-morgancreek",345,AC,-100.91650,32.33720,US-TX,WEST
 "bus-tx-sub-motley-matador",138,AC,-100.82200,34.01100,US-TX,PANHANDLE
 "bus-tx-sub-odessa",345,AC,-102.38220,31.83580,US-TX,WEST

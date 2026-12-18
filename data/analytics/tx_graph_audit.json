@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T04:15:16.903Z",
+  "generatedAt": "2026-12-18T04:26:45.666Z",
   "rawCorridorGraph": {
-    "totalAssetNodes": 7953,
-    "substationAndDcTieNodes": 6212,
+    "totalAssetNodes": 7956,
+    "substationAndDcTieNodes": 6215,
     "totalCorridors": 5033,
     "fullyLinkedCorridors": 5032,
     "partiallyUnlinkedCorridors": 1,
     "nonSingletonComponentsCount": 69,
-    "isolatedSingletonsCount": 4405,
+    "isolatedSingletonsCount": 4408,
     "largestComponentNodeCount": 3312,
     "largestComponentEdgeCount": 4552,
     "largestComponentShareOfLinkedNodesPct": 93.35,
@@ -286,28 +286,28 @@
     ]
   },
   "yardBridgedSubstationGraph": {
-    "substationAndDcTieCount": 6212,
-    "colocated250mYardBridgesAdded": 2112,
-    "nonSingletonComponentsCount": 209,
-    "largestComponentNodeCount": 4587,
-    "largestComponentPctOfSubstations": 73.84,
+    "substationAndDcTieCount": 6215,
+    "colocated250mYardBridgesAdded": 2115,
+    "nonSingletonComponentsCount": 210,
+    "largestComponentNodeCount": 4588,
+    "largestComponentPctOfSubstations": 73.82,
     "topComponents": [
       {
         "componentIndex": 1,
-        "nodeCount": 4587,
-        "substationCount": 4587,
-        "edgeCount": 6456,
+        "nodeCount": 4588,
+        "substationCount": 4588,
+        "edgeCount": 6458,
         "zones": {
           "WEST": 601,
           "NORTH": 1346,
           "SOUTH": 988,
           "HOUSTON": 913,
-          "PANHANDLE": 68,
+          "PANHANDLE": 69,
           "NON_ERCOT_MISO": 344,
           "NON_ERCOT_SPP": 327
         },
         "primaryZone": "NORTH",
-        "totalCapacityMw": 21556,
+        "totalCapacityMw": 22556,
         "sampleNodes": [
           "Odessa EHV 345/138 kV Switching Station",
           "Morgan Creek 345 kV Switching Station",
@@ -691,12 +691,12 @@
     }
   ],
   "derAndLoadLinkage": {
-    "totalDerAndLoads": 95,
-    "linkedCount": 95,
+    "totalDerAndLoads": 99,
+    "linkedCount": 99,
     "unlinkedCount": 0,
     "invalidFkCount": 0,
     "linkCoveragePct": 100,
-    "totalLinkedMw": 57140
+    "totalLinkedMw": 59145
   },
   "residualGaps": {
     "unlinkedCorridors": [

@@ -9,6 +9,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-dc-compass-redoak","bus-tx-sub-venus",360,45,hyperscale_dc
 "load-dc-crow-stemmons-dallas","bus-hifld-sub-300074",245,25,ai_datacenter
 "load-dc-crusoe-abilene-p2","bus-tx-sub-morgancreek",900,150,ai_cluster
+"load-dc-crusoe-lancium-childress-1gw","bus-hifld-sub-306538",1000,200,ai_datacenter
 "load-dc-cyrusone-dfw7-ftworth","bus-tx-sub-venus",600,80,hyperscale_dc
 "load-dc-databank-plano","bus-hifld-sub-300060",120,15,ai_datacenter
 "load-dc-dfw-ftworth","bus-tx-sub-venus",680,95,hyperscale_dc
@@ -43,6 +44,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-der-houston-solar","bus-tx-sub-zenith",980,180,rooftop_solar_cluster
 "load-der-oncor-ev-v2g","bus-tx-sub-venus",640,290,ev_hub
 "load-der-sanantonio-rooftop-pv","bus-tx-sub-howard",510,75,rooftop_solar_cluster
+"load-der-solar-dsm-austin-dfw","bus-hifld-sub-300028",485,120,rooftop_solar_vpp
 "load-ev-bucees-wharton","bus-tx-gas-waparish",6,2,ev_hub
 "load-ev-capmetro-solar-depot","bus-hifld-sub-300027",18,12,ev_hub
 "load-ev-giga-megacharger","bus-tx-sub-kendall",48,18,ev_hub
@@ -56,6 +58,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-ind-dow-freeport-chp","bus-hifld-sub-300463",498,160,industrial_load
 "load-ind-dow-seadrift","bus-hifld-sub-301241",360,40,industrial_load
 "load-ind-encore-altamesa-rosita","bus-hifld-sub-307608",18,3,industrial_load
+"load-ind-formosa-point-comfort","bus-hifld-sub-301247",420,85,industrial_load
 "load-ind-freeport-airliquide-electrolyzer","bus-hifld-sub-300917",260,90,industrial_load
 "load-ind-freeport-lng","bus-tx-gas-waparish",700,150,industrial_load
 "load-ind-goldenpass-portarthur-lng","bus-tx-gas-montgomery-miso",650,80,industrial_load
@@ -89,6 +92,7 @@ name,bus,p_set,curtailable_mw,load_type
 "load-v2g-austin-isd-buses","bus-hifld-sub-300028",15,12,ev_depot_v2g
 "load-vpp-austin-powerpartner","bus-tx-sub-kendall",85,75,ader_vpp
 "load-vpp-basepower","bus-hifld-sub-306096",65,60,ader_vpp
+"load-vpp-basepower-coserv-100mw","bus-hifld-sub-300412",100,100,vpp_der
 "load-vpp-basepower-gvec","bus-tx-sub-kendall",45,40,ader_vpp
 "load-vpp-nrg-renewhome-1gw","bus-hifld-sub-300010",1000,850,vpp_der
 "load-vpp-sunrun-flex","bus-tx-sub-zenith",65,55,ader_vpp

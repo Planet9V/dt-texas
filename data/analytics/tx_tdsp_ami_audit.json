@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:15:19.338Z",
+  "generatedAt": "2026-12-18T04:26:47.875Z",
   "totals": {
     "distributionZonesCount": 7,
     "totalTdspCustomers": 10085000,
@@ -67,7 +67,7 @@
       "registeredDerMw": 410,
       "derPenetrationPctOfPeak": 5.54,
       "serviceAreaSqKm": 251000,
-      "ownedSubstationsCount": 12,
+      "ownedSubstationsCount": 15,
       "ownedGenerationMw": 1116,
       "ownedCorridorsCount": 506,
       "ownedCorridorsMva": 191220,
@@ -342,8 +342,8 @@
       "entityKey": "stec",
       "displayName": "South Texas Electric Cooperative (STEC)",
       "entityClass": "GT_COOP",
-      "primaryZone": "HOUSTON",
-      "matchedSubstationsCount": 5,
+      "primaryZone": "SOUTH",
+      "matchedSubstationsCount": 6,
       "matchedGenerationCount": 5,
       "matchedGenerationMw": 1386.8,
       "matchedCorridorsCount": 1,

@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-18T04:23:28.790Z",
+  "generatedAt": "2026-12-18T04:26:49.279Z",
   "summary": {
     "totalTexasCounties": 254,
-    "countiesWithLflCount": 43,
-    "totalLflProjects": 72,
-    "totalLflMw": 49493,
-    "activeEnergizedLflMw": 15031,
-    "queuedOrConstructionLflMw": 34462,
-    "aiHyperscaleMw": 33315,
-    "industrialCryptoMw": 16178,
-    "flexibleCurtailableMw": 9760,
+    "countiesWithLflCount": 44,
+    "totalLflProjects": 74,
+    "totalLflMw": 50913,
+    "activeEnergizedLflMw": 15451,
+    "queuedOrConstructionLflMw": 35462,
+    "aiHyperscaleMw": 34315,
+    "industrialCryptoMw": 16598,
+    "flexibleCurtailableMw": 10045,
     "curtailableSharePct": 19.7,
     "criticalConcentrationCountiesCount": 11,
-    "highConcentrationCountiesCount": 17,
-    "totalSaturationRiskCorridors": 112,
+    "highConcentrationCountiesCount": 19,
+    "totalSaturationRiskCorridors": 121,
     "outOfBoundsSkippedCount": 0,
     "byZone": {
       "NORTH": {
@@ -42,19 +42,19 @@
       },
       "SOUTH": {
         "countiesWithLfl": 12,
-        "lflProjectsCount": 16,
-        "totalLflMw": 11838,
-        "activeEnergizedLflMw": 2081,
+        "lflProjectsCount": 17,
+        "totalLflMw": 12258,
+        "activeEnergizedLflMw": 2501,
         "queuedOrConstructionLflMw": 9757,
-        "flexibleCurtailableMw": 2053
+        "flexibleCurtailableMw": 2138
       },
       "PANHANDLE": {
-        "countiesWithLfl": 2,
-        "lflProjectsCount": 3,
-        "totalLflMw": 1325,
+        "countiesWithLfl": 3,
+        "lflProjectsCount": 4,
+        "totalLflMw": 2325,
         "activeEnergizedLflMw": 185,
-        "queuedOrConstructionLflMw": 1140,
-        "flexibleCurtailableMw": 330
+        "queuedOrConstructionLflMw": 2140,
+        "flexibleCurtailableMw": 530
       },
       "NON_ERCOT_SPP": {
         "countiesWithLfl": 2,
@@ -698,7 +698,7 @@
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
       "localOperationalGenMw": 7957.8,
-      "estimatedHostingHeadroomMw": 4237,
+      "estimatedHostingHeadroomMw": 4127,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -721,6 +721,37 @@
     },
     {
       "rank": 17,
+      "county": "Childress",
+      "primaryZone": "PANHANDLE",
+      "lflProjectsCount": 1,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 1000,
+      "totalLflMw": 1000,
+      "aiHyperscaleOnlyMw": 1000,
+      "industrialCryptoLflMw": 0,
+      "flexibleCurtailableMw": 200,
+      "curtailableSharePct": 20,
+      "substationsGe138KvCount": 7,
+      "substations345KvPlusCount": 2,
+      "linkedCorridorsCount": 13,
+      "linkedCorridorMva": 8240,
+      "localOperationalGenMw": 811.6,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.35,
+      "saturationRiskCorridorsCount": 6,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-crusoe-lancium-childress-1gw",
+          "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+          "loadType": "ai_datacenter",
+          "mw": 1000,
+          "queueStatus": "under_construction"
+        }
+      ]
+    },
+    {
+      "rank": 18,
       "county": "Jefferson",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 2,
@@ -758,7 +789,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Haskell",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -789,7 +820,45 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 20,
+      "county": "Calhoun",
+      "primaryZone": "SOUTH",
+      "lflProjectsCount": 2,
+      "activeEnergizedLflMw": 780,
+      "queuedOrConstructionLflMw": 0,
+      "totalLflMw": 780,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 780,
+      "flexibleCurtailableMw": 125,
+      "curtailableSharePct": 16,
+      "substationsGe138KvCount": 16,
+      "substations345KvPlusCount": 0,
+      "linkedCorridorsCount": 32,
+      "linkedCorridorMva": 8960,
+      "localOperationalGenMw": 1975.3,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.25,
+      "saturationRiskCorridorsCount": 6,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-ind-formosa-point-comfort",
+          "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
+          "loadType": "industrial_load",
+          "mw": 420,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-dow-seadrift",
+          "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+          "loadType": "industrial_load",
+          "mw": 360,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 21,
       "county": "Bastrop",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -820,7 +889,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 22,
       "county": "Carson",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 2,
@@ -858,7 +927,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 23,
       "county": "Brazos",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -889,7 +958,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 24,
       "county": "Galveston",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -920,7 +989,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 25,
       "county": "Armstrong",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -947,68 +1016,6 @@
           "loadType": "ai_datacenter",
           "mw": 600,
           "queueStatus": "planned"
-        }
-      ]
-    },
-    {
-      "rank": 24,
-      "county": "Wharton",
-      "primaryZone": "HOUSTON",
-      "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 600,
-      "totalLflMw": 600,
-      "aiHyperscaleOnlyMw": 600,
-      "industrialCryptoLflMw": 0,
-      "flexibleCurtailableMw": 60,
-      "curtailableSharePct": 10,
-      "substationsGe138KvCount": 28,
-      "substations345KvPlusCount": 5,
-      "linkedCorridorsCount": 31,
-      "linkedCorridorMva": 12360,
-      "localOperationalGenMw": 5602,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.14,
-      "saturationRiskCorridorsCount": 2,
-      "saturationTier": "HIGH_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-ind-aws-eagle-boling-wharton",
-          "name": "AWS Project Eagle Boling Hyperscale Campus (Wharton Co.)",
-          "loadType": "ai_datacenter",
-          "mw": 600,
-          "queueStatus": "under_construction"
-        }
-      ]
-    },
-    {
-      "rank": 25,
-      "county": "Williamson",
-      "primaryZone": "SOUTH",
-      "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 580,
-      "totalLflMw": 580,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 580,
-      "flexibleCurtailableMw": 45,
-      "curtailableSharePct": 7.8,
-      "substationsGe138KvCount": 59,
-      "substations345KvPlusCount": 4,
-      "linkedCorridorsCount": 51,
-      "linkedCorridorMva": 22640,
-      "localOperationalGenMw": 214.1,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.07,
-      "saturationRiskCorridorsCount": 2,
-      "saturationTier": "HIGH_CONCENTRATION",
-      "topProjects": [
-        {
-          "id": "load-ind-samsung-taylor",
-          "name": "Samsung Taylor Semiconductor Fab & Co-Located Comal/Hutto Campuses",
-          "loadType": "industrial_load",
-          "mw": 580,
-          "queueStatus": "under_construction"
         }
       ]
     }
@@ -1629,7 +1636,7 @@
       "linkedCorridorsCount": 176,
       "linkedCorridorMva": 68300,
       "localOperationalGenMw": 7957.8,
-      "estimatedHostingHeadroomMw": 4237,
+      "estimatedHostingHeadroomMw": 4127,
       "concentrationRatio": 0.04,
       "saturationRiskCorridorsCount": 2,
       "saturationTier": "HIGH_CONCENTRATION",
@@ -1652,6 +1659,37 @@
     },
     {
       "rank": 17,
+      "county": "Childress",
+      "primaryZone": "PANHANDLE",
+      "lflProjectsCount": 1,
+      "activeEnergizedLflMw": 0,
+      "queuedOrConstructionLflMw": 1000,
+      "totalLflMw": 1000,
+      "aiHyperscaleOnlyMw": 1000,
+      "industrialCryptoLflMw": 0,
+      "flexibleCurtailableMw": 200,
+      "curtailableSharePct": 20,
+      "substationsGe138KvCount": 7,
+      "substations345KvPlusCount": 2,
+      "linkedCorridorsCount": 13,
+      "linkedCorridorMva": 8240,
+      "localOperationalGenMw": 811.6,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.35,
+      "saturationRiskCorridorsCount": 6,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-dc-crusoe-lancium-childress-1gw",
+          "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+          "loadType": "ai_datacenter",
+          "mw": 1000,
+          "queueStatus": "under_construction"
+        }
+      ]
+    },
+    {
+      "rank": 18,
       "county": "Jefferson",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 2,
@@ -1689,7 +1727,7 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 19,
       "county": "Haskell",
       "primaryZone": "WEST",
       "lflProjectsCount": 1,
@@ -1720,7 +1758,45 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 20,
+      "county": "Calhoun",
+      "primaryZone": "SOUTH",
+      "lflProjectsCount": 2,
+      "activeEnergizedLflMw": 780,
+      "queuedOrConstructionLflMw": 0,
+      "totalLflMw": 780,
+      "aiHyperscaleOnlyMw": 0,
+      "industrialCryptoLflMw": 780,
+      "flexibleCurtailableMw": 125,
+      "curtailableSharePct": 16,
+      "substationsGe138KvCount": 16,
+      "substations345KvPlusCount": 0,
+      "linkedCorridorsCount": 32,
+      "linkedCorridorMva": 8960,
+      "localOperationalGenMw": 1975.3,
+      "estimatedHostingHeadroomMw": 0,
+      "concentrationRatio": 0.25,
+      "saturationRiskCorridorsCount": 6,
+      "saturationTier": "HIGH_CONCENTRATION",
+      "topProjects": [
+        {
+          "id": "load-ind-formosa-point-comfort",
+          "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
+          "loadType": "industrial_load",
+          "mw": 420,
+          "queueStatus": "energized"
+        },
+        {
+          "id": "load-ind-dow-seadrift",
+          "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+          "loadType": "industrial_load",
+          "mw": 360,
+          "queueStatus": "energized"
+        }
+      ]
+    },
+    {
+      "rank": 21,
       "county": "Bastrop",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1751,7 +1827,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 22,
       "county": "Carson",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 2,
@@ -1789,7 +1865,7 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 23,
       "county": "Brazos",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1820,7 +1896,7 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 24,
       "county": "Galveston",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -1851,7 +1927,7 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 25,
       "county": "Armstrong",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 1,
@@ -1882,7 +1958,7 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 26,
       "county": "Wharton",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -1913,7 +1989,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 27,
       "county": "Williamson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -1944,7 +2020,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 28,
       "county": "Harris",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 2,
@@ -1982,7 +2058,7 @@
       ]
     },
     {
-      "rank": 27,
+      "rank": 29,
       "county": "Grayson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2013,7 +2089,7 @@
       ]
     },
     {
-      "rank": 28,
+      "rank": 30,
       "county": "Travis",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2044,7 +2120,7 @@
       ]
     },
     {
-      "rank": 29,
+      "rank": 31,
       "county": "San Patricio",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2075,7 +2151,7 @@
       ]
     },
     {
-      "rank": 30,
+      "rank": 32,
       "county": "Navarro",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2106,38 +2182,7 @@
       ]
     },
     {
-      "rank": 31,
-      "county": "Calhoun",
-      "primaryZone": "SOUTH",
-      "lflProjectsCount": 1,
-      "activeEnergizedLflMw": 360,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 360,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 360,
-      "flexibleCurtailableMw": 40,
-      "curtailableSharePct": 11.1,
-      "substationsGe138KvCount": 16,
-      "substations345KvPlusCount": 0,
-      "linkedCorridorsCount": 32,
-      "linkedCorridorMva": 8960,
-      "localOperationalGenMw": 1975.3,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0.11,
-      "saturationRiskCorridorsCount": 3,
-      "saturationTier": "MODERATE_GROWTH",
-      "topProjects": [
-        {
-          "id": "load-ind-dow-seadrift",
-          "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
-          "loadType": "industrial_load",
-          "mw": 360,
-          "queueStatus": "energized"
-        }
-      ]
-    },
-    {
-      "rank": 32,
+      "rank": 33,
       "county": "Collin",
       "primaryZone": "NORTH",
       "lflProjectsCount": 3,
@@ -2182,7 +2227,7 @@
       ]
     },
     {
-      "rank": 33,
+      "rank": 34,
       "county": "Kleberg",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 2,
@@ -2220,7 +2265,7 @@
       ]
     },
     {
-      "rank": 34,
+      "rank": 35,
       "county": "Hale",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 1,
@@ -2251,7 +2296,7 @@
       ]
     },
     {
-      "rank": 35,
+      "rank": 36,
       "county": "Reeves",
       "primaryZone": "WEST",
       "lflProjectsCount": 2,
@@ -2289,7 +2334,7 @@
       ]
     },
     {
-      "rank": 36,
+      "rank": 37,
       "county": "Medina",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2320,7 +2365,7 @@
       ]
     },
     {
-      "rank": 37,
+      "rank": 38,
       "county": "Chambers",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -2351,7 +2396,7 @@
       ]
     },
     {
-      "rank": 38,
+      "rank": 39,
       "county": "Matagorda",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 1,
@@ -2382,7 +2427,7 @@
       ]
     },
     {
-      "rank": 39,
+      "rank": 40,
       "county": "Panola",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 1,
@@ -2413,7 +2458,7 @@
       ]
     },
     {
-      "rank": 40,
+      "rank": 41,
       "county": "Franklin",
       "primaryZone": "NORTH",
       "lflProjectsCount": 1,
@@ -2444,7 +2489,7 @@
       ]
     },
     {
-      "rank": 41,
+      "rank": 42,
       "county": "Liberty",
       "primaryZone": "NON_ERCOT_MISO",
       "lflProjectsCount": 1,
@@ -2475,7 +2520,7 @@
       ]
     },
     {
-      "rank": 42,
+      "rank": 43,
       "county": "Nueces",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2506,7 +2551,7 @@
       ]
     },
     {
-      "rank": 43,
+      "rank": 44,
       "county": "Brooks",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 1,
@@ -2537,7 +2582,7 @@
       ]
     },
     {
-      "rank": 44,
+      "rank": 45,
       "county": "Anderson",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2560,7 +2605,7 @@
       "topProjects": []
     },
     {
-      "rank": 45,
+      "rank": 46,
       "county": "Andrews",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -2583,7 +2628,7 @@
       "topProjects": []
     },
     {
-      "rank": 46,
+      "rank": 47,
       "county": "Angelina",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2606,7 +2651,7 @@
       "topProjects": []
     },
     {
-      "rank": 47,
+      "rank": 48,
       "county": "Aransas",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2629,7 +2674,7 @@
       "topProjects": []
     },
     {
-      "rank": 48,
+      "rank": 49,
       "county": "Archer",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2652,7 +2697,7 @@
       "topProjects": []
     },
     {
-      "rank": 49,
+      "rank": 50,
       "county": "Atascosa",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2675,7 +2720,7 @@
       "topProjects": []
     },
     {
-      "rank": 50,
+      "rank": 51,
       "county": "Austin",
       "primaryZone": "HOUSTON",
       "lflProjectsCount": 0,
@@ -2698,7 +2743,7 @@
       "topProjects": []
     },
     {
-      "rank": 51,
+      "rank": 52,
       "county": "Bailey",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -2721,7 +2766,7 @@
       "topProjects": []
     },
     {
-      "rank": 52,
+      "rank": 53,
       "county": "Bandera",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2744,7 +2789,7 @@
       "topProjects": []
     },
     {
-      "rank": 53,
+      "rank": 54,
       "county": "Baylor",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2767,7 +2812,7 @@
       "topProjects": []
     },
     {
-      "rank": 54,
+      "rank": 55,
       "county": "Bee",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2790,7 +2835,7 @@
       "topProjects": []
     },
     {
-      "rank": 55,
+      "rank": 56,
       "county": "Bell",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2813,7 +2858,7 @@
       "topProjects": []
     },
     {
-      "rank": 56,
+      "rank": 57,
       "county": "Blanco",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2836,7 +2881,7 @@
       "topProjects": []
     },
     {
-      "rank": 57,
+      "rank": 58,
       "county": "Borden",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -2859,7 +2904,7 @@
       "topProjects": []
     },
     {
-      "rank": 58,
+      "rank": 59,
       "county": "Bosque",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2882,7 +2927,7 @@
       "topProjects": []
     },
     {
-      "rank": 59,
+      "rank": 60,
       "county": "Bowie",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -2905,7 +2950,7 @@
       "topProjects": []
     },
     {
-      "rank": 60,
+      "rank": 61,
       "county": "Brewster",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -2928,7 +2973,7 @@
       "topProjects": []
     },
     {
-      "rank": 61,
+      "rank": 62,
       "county": "Briscoe",
       "primaryZone": "PANHANDLE",
       "lflProjectsCount": 0,
@@ -2951,7 +2996,7 @@
       "topProjects": []
     },
     {
-      "rank": 62,
+      "rank": 63,
       "county": "Brown",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -2974,7 +3019,7 @@
       "topProjects": []
     },
     {
-      "rank": 63,
+      "rank": 64,
       "county": "Burleson",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -2997,7 +3042,7 @@
       "topProjects": []
     },
     {
-      "rank": 64,
+      "rank": 65,
       "county": "Burnet",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3020,7 +3065,7 @@
       "topProjects": []
     },
     {
-      "rank": 65,
+      "rank": 66,
       "county": "Caldwell",
       "primaryZone": "SOUTH",
       "lflProjectsCount": 0,
@@ -3043,7 +3088,7 @@
       "topProjects": []
     },
     {
-      "rank": 66,
+      "rank": 67,
       "county": "Callahan",
       "primaryZone": "WEST",
       "lflProjectsCount": 0,
@@ -3066,7 +3111,7 @@
       "topProjects": []
     },
     {
-      "rank": 67,
+      "rank": 68,
       "county": "Camp",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3089,7 +3134,7 @@
       "topProjects": []
     },
     {
-      "rank": 68,
+      "rank": 69,
       "county": "Cass",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3112,7 +3157,7 @@
       "topProjects": []
     },
     {
-      "rank": 69,
+      "rank": 70,
       "county": "Castro",
       "primaryZone": "NON_ERCOT_SPP",
       "lflProjectsCount": 0,
@@ -3135,7 +3180,7 @@
       "topProjects": []
     },
     {
-      "rank": 70,
+      "rank": 71,
       "county": "Cherokee",
       "primaryZone": "NORTH",
       "lflProjectsCount": 0,
@@ -3151,29 +3196,6 @@
       "linkedCorridorsCount": 23,
       "linkedCorridorMva": 10120,
       "localOperationalGenMw": 713.4,
-      "estimatedHostingHeadroomMw": 0,
-      "concentrationRatio": 0,
-      "saturationRiskCorridorsCount": 0,
-      "saturationTier": "ZERO_LFL_FRONTIER",
-      "topProjects": []
-    },
-    {
-      "rank": 71,
-      "county": "Childress",
-      "primaryZone": "PANHANDLE",
-      "lflProjectsCount": 0,
-      "activeEnergizedLflMw": 0,
-      "queuedOrConstructionLflMw": 0,
-      "totalLflMw": 0,
-      "aiHyperscaleOnlyMw": 0,
-      "industrialCryptoLflMw": 0,
-      "flexibleCurtailableMw": 0,
-      "curtailableSharePct": 0,
-      "substationsGe138KvCount": 6,
-      "substations345KvPlusCount": 2,
-      "linkedCorridorsCount": 13,
-      "linkedCorridorMva": 8240,
-      "localOperationalGenMw": 811.6,
       "estimatedHostingHeadroomMw": 0,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
@@ -4278,7 +4300,7 @@
       "linkedCorridorsCount": 69,
       "linkedCorridorMva": 37720,
       "localOperationalGenMw": 2643,
-      "estimatedHostingHeadroomMw": 3901,
+      "estimatedHostingHeadroomMw": 3791,
       "concentrationRatio": 0,
       "saturationRiskCorridorsCount": 0,
       "saturationTier": "ZERO_LFL_FRONTIER",
@@ -4526,8 +4548,8 @@
       "industrialCryptoLflMw": 0,
       "flexibleCurtailableMw": 0,
       "curtailableSharePct": 0,
-      "substationsGe138KvCount": 57,
-      "substations345KvPlusCount": 4,
+      "substationsGe138KvCount": 58,
+      "substations345KvPlusCount": 5,
       "linkedCorridorsCount": 78,
       "linkedCorridorMva": 27810,
       "localOperationalGenMw": 4126.5,
@@ -5032,8 +5054,8 @@
       "industrialCryptoLflMw": 0,
       "flexibleCurtailableMw": 0,
       "curtailableSharePct": 0,
-      "substationsGe138KvCount": 5,
-      "substations345KvPlusCount": 1,
+      "substationsGe138KvCount": 6,
+      "substations345KvPlusCount": 2,
       "linkedCorridorsCount": 7,
       "linkedCorridorMva": 3800,
       "localOperationalGenMw": 1291.4,

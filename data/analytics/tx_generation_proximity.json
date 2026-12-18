@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T04:15:18.233Z",
+  "generatedAt": "2026-12-18T04:26:46.950Z",
   "summary": {
     "totalGenerationAssets": 1733,
     "totalGenerationMw": 370535.05,
-    "ehvHubsCount": 727,
+    "ehvHubsCount": 729,
     "gasInfraTargetsCount": 6,
-    "aiLflTargetsCount": 72,
-    "medianDistTo345KvKm": 11.43,
+    "aiLflTargetsCount": 74,
+    "medianDistTo345KvKm": 11.4,
     "strandedOver30KmCount": 200,
     "strandedOver30KmMw": 30535.67,
     "strandedOver50KmCount": 59,
@@ -67,8 +67,8 @@
         "mw": 6731.4
       }
     },
-    "within15KmOfAiLflCount": 320,
-    "within15KmOfAiLflMw": 74336.2
+    "within15KmOfAiLflCount": 327,
+    "within15KmOfAiLflMw": 76573.2
   },
   "top30StrandedOver30KmByMw": [
     {
@@ -179,11 +179,11 @@
         "distKm": 134.3
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 30.09
+        "demandMw": 420,
+        "distKm": 1.54
       },
       "ehvRemoteOver30Km": true
     },
@@ -614,11 +614,11 @@
         "distKm": 138.75
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 27.33
+        "demandMw": 420,
+        "distKm": 3.11
       },
       "ehvRemoteOver30Km": true
     },
@@ -1292,6 +1292,35 @@
       "ehvRemoteOver30Km": false
     },
     {
+      "id": "eia-10554-natural_gas",
+      "name": "Formosa Utility Venture Ltd",
+      "category": "natural_gas",
+      "ercotZone": "SOUTH",
+      "county": "Calhoun",
+      "capacityMw": 933.4,
+      "status": "operational",
+      "nearestEhv345Hub": {
+        "id": "osm-sub-w174401034",
+        "name": "Blessing Substation",
+        "voltageKv": 345,
+        "distKm": 40.48
+      },
+      "nearestGasInfra": {
+        "id": "corr-gas-php",
+        "name": "Permian Highway / Gulf Coast Express Intrastate Gas Spine (Waha -> Katy)",
+        "kind": "gas_trunkline",
+        "distKm": 134.3
+      },
+      "nearestAiLfl": {
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
+        "loadType": "industrial_load",
+        "demandMw": 420,
+        "distKm": 1.54
+      },
+      "ehvRemoteOver30Km": true
+    },
+    {
       "id": "eia-55327-natural_gas",
       "name": "Baytown Energy Center",
       "category": "natural_gas",
@@ -1781,35 +1810,6 @@
         "loadType": "industrial_load",
         "demandMw": 240,
         "distKm": 3.69
-      },
-      "ehvRemoteOver30Km": false
-    },
-    {
-      "id": "eia-58562-natural_gas",
-      "name": "Montana Power Station",
-      "category": "natural_gas",
-      "ercotZone": "NON_ERCOT_WECC",
-      "county": "El Paso",
-      "capacityMw": 527.2,
-      "status": "operational",
-      "nearestEhv345Hub": {
-        "id": "hifld-sub-300107",
-        "name": "Caliente",
-        "voltageKv": 345,
-        "distKm": 3.66
-      },
-      "nearestGasInfra": {
-        "id": "tx-gashub-waha",
-        "name": "Waha Natural Gas Hub & Compression Complex",
-        "kind": "gas_hub",
-        "distKm": 302.12
-      },
-      "nearestAiLfl": {
-        "id": "load-dc-meta-elpaso-wecc",
-        "name": "Meta El Paso $10B Hyperscale AI Campus (1,000 MW Planned, WECC)",
-        "loadType": "ai_datacenter",
-        "demandMw": 1000,
-        "distKm": 13.23
       },
       "ehvRemoteOver30Km": false
     }
@@ -3460,11 +3460,11 @@
         "distKm": 134.3
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 30.09
+        "demandMw": 420,
+        "distKm": 1.54
       },
       "ehvRemoteOver30Km": true
     },
@@ -8651,11 +8651,11 @@
         "distKm": 358.23
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 84.44
+        "demandMw": 1000,
+        "distKm": 71.75
       },
       "ehvRemoteOver30Km": false
     },
@@ -9086,11 +9086,11 @@
         "distKm": 398.29
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 136.14
+        "demandMw": 1000,
+        "distKm": 18
       },
       "ehvRemoteOver30Km": false
     },
@@ -9405,11 +9405,11 @@
         "distKm": 138.75
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 27.33
+        "demandMw": 420,
+        "distKm": 3.11
       },
       "ehvRemoteOver30Km": true
     },
@@ -11058,11 +11058,11 @@
         "distKm": 367.57
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 93.02
+        "demandMw": 1000,
+        "distKm": 68.36
       },
       "ehvRemoteOver30Km": false
     },
@@ -13407,11 +13407,11 @@
         "distKm": 328.38
       },
       "nearestAiLfl": {
-        "id": "load-ag-ogallala-irrigation",
-        "name": "Texas High Plains Ogallala Center-Pivot Irrigation Cluster (Hale / Lubbock Co.)",
-        "loadType": "industrial_load",
-        "demandMw": 320,
-        "distKm": 92.6
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+        "loadType": "ai_datacenter",
+        "demandMw": 1000,
+        "distKm": 85.77
       },
       "ehvRemoteOver30Km": false
     },
@@ -13552,11 +13552,11 @@
         "distKm": 401.38
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 131.65
+        "demandMw": 1000,
+        "distKm": 119.8
       },
       "ehvRemoteOver30Km": false
     },
@@ -13871,11 +13871,11 @@
         "distKm": 393.05
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 124.08
+        "demandMw": 1000,
+        "distKm": 36.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -13900,11 +13900,11 @@
         "distKm": 393.05
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 124.08
+        "demandMw": 1000,
+        "distKm": 36.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -13929,11 +13929,11 @@
         "distKm": 393.05
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 124.08
+        "demandMw": 1000,
+        "distKm": 36.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -13958,11 +13958,11 @@
         "distKm": 393.05
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 124.08
+        "demandMw": 1000,
+        "distKm": 36.81
       },
       "ehvRemoteOver30Km": false
     },
@@ -14422,11 +14422,11 @@
         "distKm": 399.82
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-armstrong-tx",
-        "name": "Google Armstrong County Panhandle AI Campus ($40B TX Commitment)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 129.35
+        "demandMw": 1000,
+        "distKm": 7.7
       },
       "ehvRemoteOver30Km": false
     },
@@ -14538,11 +14538,11 @@
         "distKm": 400.35
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-armstrong-tx",
-        "name": "Google Armstrong County Panhandle AI Campus ($40B TX Commitment)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 600,
-        "distKm": 133.91
+        "demandMw": 1000,
+        "distKm": 12.47
       },
       "ehvRemoteOver30Km": false
     },
@@ -14700,10 +14700,10 @@
       "capacityMw": 239.8,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300136",
-        "name": "North Edinburg",
+        "id": "tx-sub-lrgv-chalybe-345",
+        "name": "Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)",
         "voltageKv": 345,
-        "distKm": 19.88
+        "distKm": 19.34
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -14816,10 +14816,10 @@
       "capacityMw": 238.5,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300136",
-        "name": "North Edinburg",
+        "id": "tx-sub-lrgv-chalybe-345",
+        "name": "Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)",
         "voltageKv": 345,
-        "distKm": 16.27
+        "distKm": 15.87
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -15205,11 +15205,11 @@
         "distKm": 392.4
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 119.5
+        "demandMw": 1000,
+        "distKm": 107.76
       },
       "ehvRemoteOver30Km": false
     },
@@ -15860,10 +15860,10 @@
       "capacityMw": 224.4,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300136",
-        "name": "North Edinburg",
+        "id": "tx-sub-lrgv-chalybe-345",
+        "name": "Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)",
         "voltageKv": 345,
-        "distKm": 12.01
+        "distKm": 11.16
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -16742,11 +16742,11 @@
         "distKm": 100.79
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 63.38
+        "demandMw": 420,
+        "distKm": 54.37
       },
       "ehvRemoteOver30Km": true
     },
@@ -16829,11 +16829,11 @@
         "distKm": 320.01
       },
       "nearestAiLfl": {
-        "id": "load-ag-ogallala-irrigation",
-        "name": "Texas High Plains Ogallala Center-Pivot Irrigation Cluster (Hale / Lubbock Co.)",
-        "loadType": "industrial_load",
-        "demandMw": 320,
-        "distKm": 97.33
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+        "loadType": "ai_datacenter",
+        "demandMw": 1000,
+        "distKm": 91.31
       },
       "ehvRemoteOver30Km": false
     },
@@ -17641,11 +17641,11 @@
         "distKm": 98.7
       },
       "nearestAiLfl": {
-        "id": "load-ind-matagorda-h2-stp",
-        "name": "Matagorda Bay City Clean Hydrogen & Gulf Coast Industrial Load",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 49.29
+        "demandMw": 420,
+        "distKm": 37.44
       },
       "ehvRemoteOver30Km": false
     },
@@ -17658,10 +17658,10 @@
       "capacityMw": 201,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-309711",
-        "name": "Sarita 345 kV Substation (HIFLD #309711)",
+        "id": "tx-sub-ajo-345-ssr",
+        "name": "Ajo 345 kV Series-Compensated PoW / DFR SSO Monitoring Station (South TX)",
         "voltageKv": 345,
-        "distKm": 21.22
+        "distKm": 14.67
       },
       "nearestGasInfra": {
         "id": "corr-gas-gcx-whistler",
@@ -17931,11 +17931,11 @@
         "distKm": 390.84
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 114.89
+        "demandMw": 1000,
+        "distKm": 67.4
       },
       "ehvRemoteOver30Km": true
     },
@@ -17960,11 +17960,11 @@
         "distKm": 389.72
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 113.84
+        "demandMw": 1000,
+        "distKm": 66.95
       },
       "ehvRemoteOver30Km": true
     },
@@ -19033,11 +19033,11 @@
         "distKm": 318.14
       },
       "nearestAiLfl": {
-        "id": "load-ag-ogallala-irrigation",
-        "name": "Texas High Plains Ogallala Center-Pivot Irrigation Cluster (Hale / Lubbock Co.)",
-        "loadType": "industrial_load",
-        "demandMw": 320,
-        "distKm": 97.13
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+        "loadType": "ai_datacenter",
+        "demandMw": 1000,
+        "distKm": 93.22
       },
       "ehvRemoteOver30Km": false
     },
@@ -21237,11 +21237,11 @@
         "distKm": 133.11
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 33.63
+        "demandMw": 420,
+        "distKm": 5
       },
       "ehvRemoteOver30Km": true
     },
@@ -21266,11 +21266,11 @@
         "distKm": 133.95
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 32.22
+        "demandMw": 420,
+        "distKm": 3.53
       },
       "ehvRemoteOver30Km": true
     },
@@ -21759,11 +21759,11 @@
         "distKm": 385.82
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 110.58
+        "demandMw": 1000,
+        "distKm": 96.51
       },
       "ehvRemoteOver30Km": false
     },
@@ -23383,11 +23383,11 @@
         "distKm": 397.12
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 135.72
+        "demandMw": 1000,
+        "distKm": 16.94
       },
       "ehvRemoteOver30Km": false
     },
@@ -25210,11 +25210,11 @@
         "distKm": 88.39
       },
       "nearestAiLfl": {
-        "id": "load-ind-matagorda-h2-stp",
-        "name": "Matagorda Bay City Clean Hydrogen & Gulf Coast Industrial Load",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 52.98
+        "demandMw": 420,
+        "distKm": 48.31
       },
       "ehvRemoteOver30Km": false
     },
@@ -25239,11 +25239,11 @@
         "distKm": 88.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-matagorda-h2-stp",
-        "name": "Matagorda Bay City Clean Hydrogen & Gulf Coast Industrial Load",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 53.32
+        "demandMw": 420,
+        "distKm": 47.96
       },
       "ehvRemoteOver30Km": false
     },
@@ -26080,11 +26080,11 @@
         "distKm": 407.2
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 130.65
+        "demandMw": 1000,
+        "distKm": 80.14
       },
       "ehvRemoteOver30Km": false
     },
@@ -27704,11 +27704,11 @@
         "distKm": 407.31
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 130.76
+        "demandMw": 1000,
+        "distKm": 80.12
       },
       "ehvRemoteOver30Km": false
     },
@@ -28719,11 +28719,11 @@
         "distKm": 380.74
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 105.76
+        "demandMw": 1000,
+        "distKm": 98.66
       },
       "ehvRemoteOver30Km": false
     },
@@ -28864,11 +28864,11 @@
         "distKm": 139.13
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 26.68
+        "demandMw": 420,
+        "distKm": 3.34
       },
       "ehvRemoteOver30Km": true
     },
@@ -31938,11 +31938,11 @@
         "distKm": 318.31
       },
       "nearestAiLfl": {
-        "id": "load-ag-ogallala-irrigation",
-        "name": "Texas High Plains Ogallala Center-Pivot Irrigation Cluster (Hale / Lubbock Co.)",
-        "loadType": "industrial_load",
-        "demandMw": 320,
-        "distKm": 97.59
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
+        "loadType": "ai_datacenter",
+        "demandMw": 1000,
+        "distKm": 92.84
       },
       "ehvRemoteOver30Km": false
     },
@@ -32257,11 +32257,11 @@
         "distKm": 117.23
       },
       "nearestAiLfl": {
-        "id": "load-ind-dow-seadrift",
-        "name": "Dow Seadrift 4,700-Acre Chemical Manufacturing Complex (Calhoun Co.)",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 360,
-        "distKm": 43.5
+        "demandMw": 420,
+        "distKm": 19.42
       },
       "ehvRemoteOver30Km": true
     },
@@ -32518,11 +32518,11 @@
         "distKm": 397.61
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 121.21
+        "demandMw": 1000,
+        "distKm": 72.07
       },
       "ehvRemoteOver30Km": true
     },
@@ -34287,11 +34287,11 @@
         "distKm": 88.81
       },
       "nearestAiLfl": {
-        "id": "load-ind-matagorda-h2-stp",
-        "name": "Matagorda Bay City Clean Hydrogen & Gulf Coast Industrial Load",
+        "id": "load-ind-formosa-point-comfort",
+        "name": "Formosa Plastics Point Comfort 1,800-Acre Petrochemical & Steam CHP Complex",
         "loadType": "industrial_load",
-        "demandMw": 220,
-        "distKm": 53.32
+        "demandMw": 420,
+        "distKm": 47.96
       },
       "ehvRemoteOver30Km": false
     },
@@ -37477,11 +37477,11 @@
         "distKm": 407.26
       },
       "nearestAiLfl": {
-        "id": "load-dc-google-haskell-tx",
-        "name": "Google Haskell County Twin CREZ AI Campuses (Clear Crossing Corridor)",
+        "id": "load-dc-crusoe-lancium-childress-1gw",
+        "name": "Crusoe / Lancium 1.0 GW Childress AI Data Center Campus (Project Hyper)",
         "loadType": "ai_datacenter",
-        "demandMw": 800,
-        "distKm": 130.71
+        "demandMw": 1000,
+        "distKm": 77.18
       },
       "ehvRemoteOver30Km": true
     },
@@ -40249,10 +40249,10 @@
       "capacityMw": 10,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-310205",
-        "name": "Pomelo",
+        "id": "tx-sub-ajo-345-ssr",
+        "name": "Ajo 345 kV Series-Compensated PoW / DFR SSO Monitoring Station (South TX)",
         "voltageKv": 345,
-        "distKm": 48.99
+        "distKm": 44.2
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -40452,10 +40452,10 @@
       "capacityMw": 10,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-300136",
-        "name": "North Edinburg",
+        "id": "tx-sub-lrgv-chalybe-345",
+        "name": "Chalybe / North Edinburg 345 kV LRGV Transfer Reinforcement Station (TPIT 76082)",
         "voltageKv": 345,
-        "distKm": 18.66
+        "distKm": 18.52
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",
@@ -44773,10 +44773,10 @@
       "capacityMw": 9.5,
       "status": "operational",
       "nearestEhv345Hub": {
-        "id": "hifld-sub-310205",
-        "name": "Pomelo",
+        "id": "tx-sub-ajo-345-ssr",
+        "name": "Ajo 345 kV Series-Compensated PoW / DFR SSO Monitoring Station (South TX)",
         "voltageKv": 345,
-        "distKm": 48.91
+        "distKm": 44.28
       },
       "nearestGasInfra": {
         "id": "tx-gashub-aguadulce",

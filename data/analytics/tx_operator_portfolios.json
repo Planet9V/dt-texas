@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T04:15:17.025Z",
+  "generatedAt": "2026-12-18T04:26:45.787Z",
   "totalDistinctCanonicalOperators": 960,
   "unattributedGenericPool": {
     "assetCount": 4833,
@@ -17,11 +17,11 @@
         "generation",
         "transmission"
       ],
-      "totalEntities": 2317,
+      "totalEntities": 2318,
       "generationFacilities": 1,
       "substationAndDcTieCount": 348,
       "corridorCount": 1949,
-      "derAndLflCount": 19,
+      "derAndLflCount": 20,
       "totalGenerationMw": 317,
       "bessEnergyMwh": 16000,
       "mwByFuel": {
@@ -29,8 +29,8 @@
       },
       "corridorTotalMva": 789420,
       "corridorTotalKm": 25101.21,
-      "derAndLflTotalMw": 16455,
-      "flexibleCurtailableMw": 2720,
+      "derAndLflTotalMw": 16940,
+      "flexibleCurtailableMw": 2840,
       "countiesServedCount": 69,
       "countiesServed": [
         "Anderson",
@@ -72,6 +72,7 @@
         "AEP / Oncor",
         "Aligned Data Centers / Lambda Cloud / Oncor",
         "Apex CAES / Oncor New Bethel 138 kV Tie",
+        "Austin Energy / Oncor / Google Solar API & DRSP-Net DSM Benchmarks",
         "Bitdeer Technologies Group / Oncor",
         "Crow Holdings / Oncor",
         "Crusoe / OpenAI Stargate / Oncor",
@@ -79,8 +80,7 @@
         "Digital Realty / Oncor / GP&L",
         "Equinix Inc. / Oncor",
         "Google LLC / Lone Star / Oncor",
-        "IREN Limited / Oncor / AEP TX",
-        "Meta Platforms / Oncor"
+        "IREN Limited / Oncor / AEP TX"
       ]
     },
     {
@@ -261,23 +261,24 @@
         "ai_lfl",
         "transmission"
       ],
-      "totalEntities": 628,
+      "totalEntities": 632,
       "generationFacilities": 0,
-      "substationAndDcTieCount": 125,
+      "substationAndDcTieCount": 128,
       "corridorCount": 500,
-      "derAndLflCount": 3,
+      "derAndLflCount": 4,
       "totalGenerationMw": 0,
       "bessEnergyMwh": 0,
       "mwByFuel": {},
       "corridorTotalMva": 188100,
       "corridorTotalKm": 9792.82,
-      "derAndLflTotalMw": 518,
-      "flexibleCurtailableMw": 383,
-      "countiesServedCount": 41,
+      "derAndLflTotalMw": 938,
+      "flexibleCurtailableMw": 468,
+      "countiesServedCount": 43,
       "countiesServed": [
         "Baylor",
         "Bowie",
         "Brooks",
+        "Calhoun",
         "Callahan",
         "Cameron",
         "Childress",
@@ -294,12 +295,11 @@
         "Hidalgo",
         "Irion",
         "Jones",
+        "Kenedy",
         "Kimble",
         "Knox",
         "Matagorda",
-        "Maverick",
-        "Nolan",
-        "Nueces"
+        "Maverick"
       ],
       "zones": [
         "HOUSTON",
@@ -314,14 +314,14 @@
         "AEP Texas / CENACE",
         "AEP Texas / CPS Energy",
         "AEP Texas / ETT",
+        "AEP Texas / ETT / STEC",
+        "AEP Texas / Electric Transmission Texas (ETT)",
         "AEP Texas / Rio Grande Electric Cooperative",
         "AEP Texas Inc.",
         "Aep Texas",
         "Aep Texas Central",
         "Aep Texas Central Co.",
-        "Aep Texas Central Company",
-        "Aep Texas North Co.",
-        "Aep Texas North Company"
+        "Aep Texas Central Company"
       ]
     },
     {
@@ -1211,6 +1211,39 @@
     },
     {
       "rank": 24,
+      "canonicalOperator": "Lancium / Crusoe AI Campuses",
+      "roles": [
+        "ai_lfl"
+      ],
+      "totalEntities": 3,
+      "generationFacilities": 0,
+      "substationAndDcTieCount": 0,
+      "corridorCount": 0,
+      "derAndLflCount": 3,
+      "totalGenerationMw": 0,
+      "bessEnergyMwh": 0,
+      "mwByFuel": {},
+      "corridorTotalMva": 0,
+      "corridorTotalKm": 0,
+      "derAndLflTotalMw": 3100,
+      "flexibleCurtailableMw": 590,
+      "countiesServedCount": 2,
+      "countiesServed": [
+        "Childress",
+        "Taylor"
+      ],
+      "zones": [
+        "PANHANDLE",
+        "WEST"
+      ],
+      "rawAliases": [
+        "Crusoe Energy / Lancium / Microsoft",
+        "Crusoe Energy / Lancium Clean Campus / Unnamed Hyperscaler",
+        "Lancium / Crusoe / Oracle-OpenAI"
+      ]
+    },
+    {
+      "rank": 25,
       "canonicalOperator": "Austin Energy",
       "roles": [
         "ai_lfl",
@@ -1257,7 +1290,7 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 26,
       "canonicalOperator": "Microsoft / Chevron / Engine No. 1 / GE Vernova",
       "roles": [
         "ai_lfl"
@@ -1286,7 +1319,7 @@
       ]
     },
     {
-      "rank": 26,
+      "rank": 27,
       "canonicalOperator": "STP Nuclear Operating Co",
       "roles": [
         "generation"
@@ -1314,36 +1347,6 @@
       ],
       "rawAliases": [
         "STP Nuclear Operating Co"
-      ]
-    },
-    {
-      "rank": 27,
-      "canonicalOperator": "Lancium / Crusoe AI Campuses",
-      "roles": [
-        "ai_lfl"
-      ],
-      "totalEntities": 2,
-      "generationFacilities": 0,
-      "substationAndDcTieCount": 0,
-      "corridorCount": 0,
-      "derAndLflCount": 2,
-      "totalGenerationMw": 0,
-      "bessEnergyMwh": 0,
-      "mwByFuel": {},
-      "corridorTotalMva": 0,
-      "corridorTotalKm": 0,
-      "derAndLflTotalMw": 2100,
-      "flexibleCurtailableMw": 390,
-      "countiesServedCount": 1,
-      "countiesServed": [
-        "Taylor"
-      ],
-      "zones": [
-        "WEST"
-      ],
-      "rawAliases": [
-        "Crusoe Energy / Lancium / Microsoft",
-        "Lancium / Crusoe / Oracle-OpenAI"
       ]
     },
     {

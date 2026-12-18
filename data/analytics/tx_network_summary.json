@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T04:15:16.531Z",
+  "generatedAt": "2026-12-18T04:26:45.325Z",
   "totals": {
-    "fixedAssets": 7953,
+    "fixedAssets": 7956,
     "corridors": 5033,
-    "derAndLoads": 95,
+    "derAndLoads": 99,
     "totalGenerationMw": 372133.05,
     "totalCorridorMva": 1943430,
-    "totalAiLflMw": 49493,
+    "totalAiLflMw": 50913,
     "coveredCounties": 254
   },
   "zones": [
@@ -68,10 +68,10 @@
       "corridorCount": 1696,
       "corridorTotalMva": 704580,
       "corridorTotalKm": 24410.25,
-      "derAndLflCount": 30,
-      "derAndLflMw": 15487,
+      "derAndLflCount": 31,
+      "derAndLflMw": 15587,
       "aiDatacenterLflMw": 11610,
-      "flexibleCurtailableMw": 4177
+      "flexibleCurtailableMw": 4277
     },
     {
       "zone": "HOUSTON",
@@ -194,8 +194,8 @@
     {
       "zone": "SOUTH",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 1624,
-      "substationCount": 1189,
+      "fixedAssetsCount": 1626,
+      "substationCount": 1191,
       "dcTieCount": 3,
       "gasHubCount": 1,
       "generatorFacilitiesCount": 431,
@@ -218,8 +218,8 @@
           "mw": 11821.1
         },
         "substation": {
-          "count": 1189,
-          "mw": 4000
+          "count": 1191,
+          "mw": 5880
         },
         "dc_tie": {
           "count": 3,
@@ -257,16 +257,16 @@
       "corridorCount": 1109,
       "corridorTotalMva": 411600,
       "corridorTotalKm": 17255.34,
-      "derAndLflCount": 27,
-      "derAndLflMw": 13362,
-      "aiDatacenterLflMw": 11838,
-      "flexibleCurtailableMw": 2599
+      "derAndLflCount": 29,
+      "derAndLflMw": 14267,
+      "aiDatacenterLflMw": 12258,
+      "flexibleCurtailableMw": 2804
     },
     {
       "zone": "PANHANDLE",
       "gridType": "ERCOT",
-      "fixedAssetsCount": 174,
-      "substationCount": 110,
+      "fixedAssetsCount": 175,
+      "substationCount": 111,
       "dcTieCount": 0,
       "gasHubCount": 0,
       "generatorFacilitiesCount": 64,
@@ -285,8 +285,8 @@
           "mw": 6158
         },
         "substation": {
-          "count": 110,
-          "mw": 0
+          "count": 111,
+          "mw": 1000
         },
         "bess": {
           "count": 5,
@@ -304,10 +304,10 @@
       "corridorCount": 68,
       "corridorTotalMva": 32510,
       "corridorTotalKm": 2793.15,
-      "derAndLflCount": 3,
-      "derAndLflMw": 1325,
-      "aiDatacenterLflMw": 1325,
-      "flexibleCurtailableMw": 330
+      "derAndLflCount": 4,
+      "derAndLflMw": 2325,
+      "aiDatacenterLflMw": 2325,
+      "flexibleCurtailableMw": 530
     },
     {
       "zone": "NON_ERCOT_SPP",
@@ -1354,6 +1354,25 @@
     },
     {
       "rank": 49,
+      "id": "hifld-sub-307121",
+      "name": "Tesla",
+      "category": "substation",
+      "ercotZone": "PANHANDLE",
+      "county": "Childress",
+      "voltageKv": 345,
+      "lat": 34.37378,
+      "lon": -100.08701,
+      "connectedCorridorCount": 7,
+      "connectedCorridorMva": 6560,
+      "maxConnectedKv": 345,
+      "directLinkedDerLflCount": 0,
+      "directLinkedDerLflMw": 0,
+      "nearbyAiLflCount15Km": 1,
+      "nearbyAiLflMw15Km": 1000,
+      "compositeExposureScore": 8060
+    },
+    {
+      "rank": 50,
       "id": "hifld-sub-304994",
       "name": "Cason 345 kV Substation (HIFLD #304994)",
       "category": "substation",
@@ -1362,25 +1381,6 @@
       "voltageKv": 345,
       "lat": 33.05506,
       "lon": -94.83754,
-      "connectedCorridorCount": 9,
-      "connectedCorridorMva": 8040,
-      "maxConnectedKv": 345,
-      "directLinkedDerLflCount": 0,
-      "directLinkedDerLflMw": 0,
-      "nearbyAiLflCount15Km": 0,
-      "nearbyAiLflMw15Km": 0,
-      "compositeExposureScore": 8040
-    },
-    {
-      "rank": 50,
-      "id": "hifld-sub-305879",
-      "name": "Lytton Springs",
-      "category": "substation",
-      "ercotZone": "SOUTH",
-      "county": "Caldwell",
-      "voltageKv": 345,
-      "lat": 30.00538,
-      "lon": -97.67422,
       "connectedCorridorCount": 9,
       "connectedCorridorMva": 8040,
       "maxConnectedKv": 345,
