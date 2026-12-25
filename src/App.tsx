@@ -6,6 +6,7 @@ import { FacilityImageryView } from './components/FacilityImageryView.tsx';
 import {
   OperationsCenter,
   ResilienceLab,
+  type CrossSectorTelemetryData,
   type LiveErcotData,
 } from './components/OperationsAndResilience.tsx';
 import type {
@@ -47,19 +48,23 @@ export default function App() {
   const [snapshot, setSnapshot] = useState<DashboardSnapshot | null>(null);
   const [corpus, setCorpus] = useState<CorpusPayload | null>(null);
   const [liveData, setLiveData] = useState<LiveErcotData | null>(null);
+  const [crossSectorLive, setCrossSectorLive] = useState<CrossSectorTelemetryData | null>(null);
+  const [monitorSubstationId, setMonitorSubstationId] = useState<string | null>(null);
 
   const loadAll = useCallback(async (ecoOverride?: boolean) => {
     setSyncing(true);
     try {
       const eco = ecoOverride !== undefined ? ecoOverride : !liveApisOn;
-      const [snapRes, corpRes, liveRes] = await Promise.all([
+      const [snapRes, corpRes, liveRes, crossRes] = await Promise.all([
         fetch('/api/snapshot').then((r) => r.json()),
         fetch('/api/corpus').then((r) => r.json()),
         fetch(`/api/live/ercot?eco=${eco ? '1' : '0'}`).then((r) => r.json()),
+        fetch(`/api/live/cross-sector?eco=${eco ? '1' : '0'}`).then((r) => r.json()),
       ]);
       setSnapshot(snapRes);
       setCorpus(corpRes);
       setLiveData(liveRes);
+      setCrossSectorLive(crossRes);
       setLastSyncLabel(new Date().toLocaleTimeString());
     } catch (err) {
       console.error('Failed to sync dt-texas API:', err);
@@ -107,8 +112,14 @@ export default function App() {
               <DigitalTwinMap
                 fixedAssets={corpus.fixedAssets}
                 corridors={corpus.corridors}
+                distributionZones={corpus.distributionZones}
+                orgEntities={corpus.orgEntities}
                 derAndLoads={corpus.derAndLoads}
                 constraints={corpus.infraConstraints}
+                onMonitorSubstation={(substationId) => {
+                  setMonitorSubstationId(substationId);
+                  setActiveTab('operations');
+                }}
               />
             )}
             {activeTab === 'imagery' && (
@@ -117,12 +128,21 @@ export default function App() {
             {activeTab === 'operations' && (
               <OperationsCenter
                 liveData={liveData}
+                crossSectorLive={crossSectorLive}
                 telemetryStreams={corpus.telemetryStreams}
                 distributionZones={corpus.distributionZones}
+                initialSubstationId={monitorSubstationId}
+                onConsumeInitialSubstation={() => setMonitorSubstationId(null)}
+                onRefreshTelemetry={() => loadAll()}
+                syncing={syncing}
               />
             )}
             {activeTab === 'resilience' && (
-              <ResilienceLab outageEvents={corpus.outageEvents} />
+              <ResilienceLab
+                outageEvents={corpus.outageEvents}
+                infraConstraints={corpus.infraConstraints}
+                fixedAssets={corpus.fixedAssets}
+              />
             )}
           </>
         )}

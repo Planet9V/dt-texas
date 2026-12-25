@@ -1,0 +1,8 @@
+{
+  "name": "Texas Energy Digital Twin",
+  "description": "ERCOT grid intelligence dashboard and geospatial digital twin covering Texas generation, transmission, distribution, DER, smart meters, and large flexible loads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

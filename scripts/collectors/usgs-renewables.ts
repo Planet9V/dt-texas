@@ -32,9 +32,9 @@ function slugify(text: string): string {
     .slice(0, 42);
 }
 
-export async function collectUsgsTexasWind(limitProjects = 25) {
+export async function collectUsgsTexasWind(limitProjects = 70) {
   const url =
-    'https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&p_cap=gte.150&select=p_name,t_county,p_cap,p_tnum,t_hh,t_rd,ylat,xlong&limit=2500';
+    'https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.TX&p_cap=gte.100&select=p_name,t_county,p_cap,p_tnum,t_hh,t_rd,ylat,xlong&limit=8000';
   console.log(`[usgs-collector] Fetching live Texas wind projects from ${url}...`);
   const resp = await fetch(url, { headers: { Accept: 'application/json' } });
   if (!resp.ok) throw new Error(`USGS USWTDB HTTP ${resp.status}`);

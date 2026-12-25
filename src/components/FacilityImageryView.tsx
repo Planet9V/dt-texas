@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Crosshair,
   Download,
@@ -26,13 +28,18 @@ export type VisualClassCategory =
   | 'solar_trackers'
   | 'bess_enclosures'
   | 'ai_chillers'
-  | 'hvdc_converters';
+  | 'hvdc_converters'
+  | 'lng_petrochem'
+  | 'fabs_h2_dac'
+  | 'water_ports_fiber';
 
 interface VisualCategoryMeta {
   id: VisualClassCategory;
   label: string;
   matchTokens: string[];
 }
+
+const PAGE_SIZE = 36;
 
 const VISUAL_CATEGORIES: VisualCategoryMeta[] = [
   { id: 'ALL', label: 'All Visual Classes', matchTokens: [] },
@@ -77,6 +84,74 @@ const VISUAL_CATEGORIES: VisualCategoryMeta[] = [
     label: 'HVDC Converters',
     matchTokens: ['hvdc', 'vft', 'dc_tie', 'converter'],
   },
+  {
+    id: 'lng_petrochem',
+    label: 'LNG & Petrochem CHP',
+    matchTokens: [
+      'lng',
+      'liquefaction',
+      'petrochem',
+      'refinery',
+      'chp',
+      'cogen',
+      'cracker',
+      'freeport',
+      'cheniere',
+      'port arthur',
+      'ship channel',
+      'baytown',
+      'beaumont',
+      'waha',
+      'katy',
+    ],
+  },
+  {
+    id: 'fabs_h2_dac',
+    label: 'CHIPS Fabs & Clean H2/DAC',
+    matchTokens: [
+      'fab',
+      'semiconductor',
+      'samsung',
+      'texas instruments',
+      'wafer',
+      'cleanroom',
+      'hydrogen',
+      'h2',
+      'electrolyzer',
+      'dac',
+      'stratos',
+      'ccs',
+      'taylor',
+      'sherman',
+      'spacex',
+      'starbase',
+    ],
+  },
+  {
+    id: 'water_ports_fiber',
+    label: 'Water, Ports & Fiber',
+    matchTokens: [
+      'aqueduct',
+      'desal',
+      'pump_station',
+      'trwd',
+      'lcra',
+      'twdb',
+      'port ',
+      'harbor',
+      'maritime',
+      'berth',
+      'terminal',
+      'fiber',
+      'ixp',
+      'opgw',
+      'telecom',
+      'defense',
+      'fort ',
+      'nas ',
+      'pantex',
+    ],
+  },
 ];
 
 function matchesVisualCategory(features: string[], category: VisualClassCategory, assetName: string): boolean {
@@ -92,9 +167,11 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
   const [categoryFilter, setCategoryFilter] = useState<VisualClassCategory>('ALL');
   const [tagFilter, setTagFilter] = useState('ALL');
   const [cachedOnly, setCachedOnly] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [cachedAssetIds, setCachedAssetIds] = useState<Set<string>>(new Set());
   const [failedAssets, setFailedAssets] = useState<Set<string>>(new Set());
   const [loadingCache, setLoadingCache] = useState(false);
+  const gridTopRef = useRef<HTMLDivElement | null>(null);
 
   const fetchCacheManifest = useCallback(() => {
     setLoadingCache(true);
@@ -131,6 +208,9 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
       bess_enclosures: 0,
       ai_chillers: 0,
       hvdc_converters: 0,
+      lng_petrochem: 0,
+      fabs_h2_dac: 0,
+      water_ports_fiber: 0,
     };
     for (const v of imageryViews) {
       for (const cat of VISUAL_CATEGORIES) {
@@ -166,6 +246,37 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
       return true;
     });
   }, [imageryViews, query, categoryFilter, tagFilter, cachedOnly, isAssetCached]);
+
+  // Reset pagination to Page 1 whenever any filter changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [query, categoryFilter, tagFilter, cachedOnly]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const pageStartIdx = (safePage - 1) * PAGE_SIZE;
+  const pageEndIdx = Math.min(filtered.length, pageStartIdx + PAGE_SIZE);
+  const paginatedItems = useMemo(
+    () => filtered.slice(pageStartIdx, pageEndIdx),
+    [filtered, pageStartIdx, pageEndIdx]
+  );
+
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const clamped = Math.max(1, Math.min(totalPages, nextPage));
+      setCurrentPage(clamped);
+      gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [totalPages]
+  );
+
+  const pageNumbers = useMemo(() => {
+    const pages: number[] = [];
+    const start = Math.max(1, safePage - 2);
+    const end = Math.min(totalPages, safePage + 2);
+    for (let i = start; i <= end; i++) pages.push(i);
+    return pages;
+  }, [safePage, totalPages]);
 
   return (
     <div className="space-y-4">
@@ -209,7 +320,9 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
             Visual Infrastructure Feature Classifier
           </div>
           <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
-            Showing {filtered.length} of {imageryViews.length} classified facilities
+            {filtered.length === 0
+              ? `0 of ${imageryViews.length.toLocaleString()} facilities`
+              : `Showing ${pageStartIdx + 1}–${pageEndIdx} of ${filtered.length.toLocaleString()} matched (${imageryViews.length.toLocaleString()} total)`}
           </span>
         </div>
 
@@ -227,7 +340,7 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className="font-mono text-[10px] opacity-80">({categoryCounts[cat.id]})</span>
+                <span className="font-mono text-[10px] opacity-80 tabular-nums">({categoryCounts[cat.id]})</span>
               </button>
             );
           })}
@@ -240,7 +353,7 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter facilities by name, asset ID, or visual feature tag (e.g. 345kv_switchyard, bess_containers)..."
+              placeholder="Filter facilities by name, asset ID, or visual feature tag (e.g. lng, fab, aqueduct, 345kv_switchyard)..."
               className="w-full pl-9 pr-3 py-2 rounded-lg bg-zinc-950 border border-white/10 text-xs text-white"
             />
           </div>
@@ -270,6 +383,70 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
         </div>
       </div>
 
+      <div ref={gridTopRef} />
+
+      {filtered.length > PAGE_SIZE && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-xs font-mono"
+          data-testid="imagery-pagination-top"
+        >
+          <span className="text-zinc-400 tabular-nums">
+            Page <strong className="text-white">{safePage}</strong> of{' '}
+            <strong className="text-white">{totalPages}</strong> · {PAGE_SIZE} sites/page
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => goToPage(safePage - 1)}
+              disabled={safePage <= 1}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 hover:border-orange-500/40 disabled:opacity-40"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" /> Prev
+            </button>
+            {pageNumbers[0] > 1 && (
+              <button
+                type="button"
+                onClick={() => goToPage(1)}
+                className="px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 hover:border-orange-500/40 tabular-nums"
+              >
+                1
+              </button>
+            )}
+            {pageNumbers.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => goToPage(p)}
+                className={`px-2.5 py-1 rounded-md tabular-nums ${
+                  p === safePage
+                    ? 'bg-[#ff6b00] text-white font-bold'
+                    : 'bg-zinc-900 border border-white/10 text-zinc-300 hover:border-orange-500/40'
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+            {pageNumbers[pageNumbers.length - 1] < totalPages && (
+              <button
+                type="button"
+                onClick={() => goToPage(totalPages)}
+                className="px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 hover:border-orange-500/40 tabular-nums"
+              >
+                {totalPages}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => goToPage(safePage + 1)}
+              disabled={safePage >= totalPages}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 hover:border-orange-500/40 disabled:opacity-40"
+            >
+              Next <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {filtered.length === 0 ? (
         <div className="tx-card p-10 text-center space-y-2">
           <p className="text-sm text-zinc-300 font-semibold">No facilities match the current visual classification filter.</p>
@@ -288,7 +465,7 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-          {filtered.map((v) => {
+          {paginatedItems.map((v) => {
             const hasCached = isAssetCached(v);
             return (
               <div key={v.id} className="tx-card overflow-hidden flex flex-col justify-between">
@@ -402,6 +579,38 @@ export const FacilityImageryView: React.FC<FacilityImageryViewProps> = ({ imager
               </div>
             );
           })}
+        </div>
+      )}
+
+      {filtered.length > PAGE_SIZE && (
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-xs font-mono"
+          data-testid="imagery-pagination-bottom"
+        >
+          <span className="text-zinc-400 tabular-nums">
+            Showing {pageStartIdx + 1}–{pageEndIdx} of {filtered.length.toLocaleString()} sites
+          </span>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => goToPage(safePage - 1)}
+              disabled={safePage <= 1}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 hover:border-orange-500/40 disabled:opacity-40"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" /> Prev
+            </button>
+            <span className="px-2 text-zinc-400 tabular-nums">
+              {safePage} / {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => goToPage(safePage + 1)}
+              disabled={safePage >= totalPages}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 hover:border-orange-500/40 disabled:opacity-40"
+            >
+              Next <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       )}
     </div>

@@ -6,6 +6,7 @@
   "description": "Texas Energy Digital Twin — full electricity generation, transmission, distribution, DER, smart meter & data center geospatial corpus and intelligence dashboard",
   "scripts": {
     "dev": "tsx server/index.ts",
+    "start": "NODE_ENV=production tsx server/index.ts",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
@@ -17,12 +18,16 @@
     "collect:osm": "tsx scripts/collectors/osm-texas.ts",
     "collect:hifld": "tsx scripts/collectors/hifld-grid.ts",
     "collect:google": "tsx scripts/collectors/google-geospatial.ts",
+    "collect:waves18-22": "tsx scripts/collect-waves-18-to-22.ts",
+    "collect:waves23-25": "tsx scripts/collect-waves-23-to-25.ts",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f dt-texas-web",
     "docker:rebuild": "docker compose build --no-cache && docker compose up -d"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@types/ws": "^8.18.2",
     "@vis.gl/react-google-maps": "^1.5.2",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
@@ -30,7 +35,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^2.15.1",
-    "tsx": "^4.19.3"
+    "tsx": "^4.19.3",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.9",

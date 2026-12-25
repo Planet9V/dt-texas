@@ -119,6 +119,72 @@ export interface WaveIngestPayload {
     sourceId: string;
     branchId: string;
   }[];
+  distributionZones?: {
+    id: string;
+    name: string;
+    utilityType: 'TDSP' | 'MUNI' | 'COOP';
+    ercotZone: string;
+    customersCount: number;
+    smartMetersCount: number;
+    peakLoadMw: number;
+    registeredDerMw: number;
+    serviceAreaSqKm: number;
+    headquartersCity: string;
+    lat: number;
+    lon: number;
+    sourceId: string;
+    branchId: string;
+    notes?: string;
+  }[];
+  telemetryStreams?: {
+    id: string;
+    name: string;
+    provider: string;
+    endpointUrl: string;
+    cadence: string;
+    authMode: 'public_open' | 'free_api_key' | 'portal_download' | 'restricted_ceii';
+    tier: 'live_open_api' | 'public_portal_gis' | 'regulatory_filing' | 'proprietary_ceii';
+    metricsCovered: string[];
+    status: 'connected' | 'ready_needs_key' | 'scheduled_batch' | 'proprietary_gap';
+    sourceId: string;
+    branchId: string;
+  }[];
+  outageEvents?: {
+    id: string;
+    name: string;
+    eventDate: string;
+    durationHours: number;
+    eventType:
+      | 'freeze_gas_cascade'
+      | 'summer_heat_dome'
+      | 'hurricane_wind'
+      | 'transmission_congestion'
+      | 'eea_alert'
+      | 'wildfire_grid_loss'
+      | 'industrial_cascade';
+    peakOutageMw: number;
+    customersImpacted: number;
+    ercotZones: string[];
+    lessonsAndSimulationParams: string;
+    sourceId: string;
+    branchId: string;
+  }[];
+  imageryViews?: {
+    id: string;
+    assetId: string;
+    assetName: string;
+    viewType: 'google_3d_tiles' | 'satellite_topdown' | 'street_view' | 'earth_engine_change' | 'solar_api_dsm';
+    lat: number;
+    lon: number;
+    headingDeg?: number;
+    tiltDeg?: number;
+    rangeM?: number;
+    detectedFeatures: string[];
+    classificationConfidence?: number;
+    verificationStatus?: 'verified_coords' | 'imagery_cached' | 'needs_google_key';
+    sourceId: string;
+    branchId: string;
+  }[];
 }
 
 export function ingestWavePackage(payload: WaveIngestPayload) {
@@ -337,6 +403,124 @@ export function ingestWavePackage(payload: WaveIngestPayload) {
         o.website,
         o.sourceId,
         o.branchId,
+        payload.waveNumber
+      );
+      entitiesAdded += 1;
+    }
+  }
+
+  // 8. Distribution Zones
+  if (payload.distributionZones?.length) {
+    const stmt = db.prepare(`
+      INSERT OR REPLACE INTO distribution_zones
+        (id, name, utility_type, ercot_zone, customers_count, smart_meters_count, peak_load_mw, registered_der_mw, service_area_sq_km, headquarters_city, lat, lon, source_id, branch_id, wave, notes)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const d of payload.distributionZones) {
+      if (!isWithinTexas(d.lat, d.lon)) continue;
+      stmt.run(
+        d.id,
+        d.name,
+        d.utilityType,
+        d.ercotZone,
+        d.customersCount,
+        d.smartMetersCount,
+        d.peakLoadMw,
+        d.registeredDerMw,
+        d.serviceAreaSqKm,
+        d.headquartersCity,
+        d.lat,
+        d.lon,
+        d.sourceId,
+        d.branchId,
+        payload.waveNumber,
+        d.notes || ''
+      );
+      entitiesAdded += 1;
+    }
+  }
+
+  // 9. Telemetry Streams
+  if (payload.telemetryStreams?.length) {
+    const stmt = db.prepare(`
+      INSERT OR REPLACE INTO telemetry_streams
+        (id, name, provider, endpoint_url, cadence, auth_mode, tier, metrics_covered, status, source_id, branch_id, wave)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const t of payload.telemetryStreams) {
+      stmt.run(
+        t.id,
+        t.name,
+        t.provider,
+        t.endpointUrl,
+        t.cadence,
+        t.authMode,
+        t.tier,
+        JSON.stringify(t.metricsCovered || []),
+        t.status,
+        t.sourceId,
+        t.branchId,
+        payload.waveNumber
+      );
+      entitiesAdded += 1;
+    }
+  }
+
+  // 10. Outage & Stress Events
+  if (payload.outageEvents?.length) {
+    const stmt = db.prepare(`
+      INSERT OR REPLACE INTO outage_and_stress_events
+        (id, name, event_date, duration_hours, event_type, peak_outage_mw, customers_impacted, ercot_zones, lessons_and_simulation_params, source_id, branch_id, wave)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const e of payload.outageEvents) {
+      stmt.run(
+        e.id,
+        e.name,
+        e.eventDate,
+        e.durationHours,
+        e.eventType,
+        e.peakOutageMw,
+        e.customersImpacted,
+        JSON.stringify(e.ercotZones || []),
+        e.lessonsAndSimulationParams,
+        e.sourceId,
+        e.branchId,
+        payload.waveNumber
+      );
+      entitiesAdded += 1;
+    }
+  }
+
+  // 11. Explicit Imagery & Views
+  if (payload.imageryViews?.length) {
+    const stmt = db.prepare(`
+      INSERT OR REPLACE INTO imagery_and_views
+        (id, asset_id, asset_name, view_type, lat, lon, heading_deg, tilt_deg, range_m, google_maps_url, google_earth_url, street_view_url, detected_features, classification_confidence, verification_status, source_id, branch_id, wave)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const v of payload.imageryViews) {
+      if (!isWithinTexas(v.lat, v.lon)) continue;
+      const rangeM = v.rangeM ?? 950;
+      const links = buildGoogleLinks(v.lat, v.lon, rangeM);
+      stmt.run(
+        v.id,
+        v.assetId,
+        v.assetName,
+        v.viewType,
+        v.lat,
+        v.lon,
+        v.headingDeg ?? 15,
+        v.tiltDeg ?? 45,
+        rangeM,
+        links.googleMapsUrl,
+        links.googleEarthUrl,
+        links.streetViewUrl,
+        JSON.stringify(v.detectedFeatures || []),
+        v.classificationConfidence ?? 0.92,
+        v.verificationStatus ?? 'verified_coords',
+        v.sourceId,
+        v.branchId,
         payload.waveNumber
       );
       entitiesAdded += 1;

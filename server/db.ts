@@ -431,7 +431,7 @@ export function getDashboardSnapshot(db: DatabaseSync): DashboardSnapshot {
     };
   });
 
-  // Wave progression (Waves 1..12)
+  // Wave progression (Waves 1..22+)
   const waveNumbers = Array.from(new Set(branches.map((b) => Number(b.wave)))).sort((a, b) => a - b);
   const waveLabels: Record<number, string> = {
     1: 'W1: Grid & OSINT Foundation',
@@ -446,6 +446,16 @@ export function getDashboardSnapshot(db: DatabaseSync): DashboardSnapshot {
     10: 'W10: Outages & Resilience Replay',
     11: 'W11: Tech Stack & Sim Bridges',
     12: 'W12: Gap Audit & Ground-Truth',
+    13: 'W13: Equipment Value Chain & EPCs',
+    14: 'W14: Jobs OSINT, IEC 61850 & Co-ops',
+    15: 'W15: Bulk EHV Corridors & 3D Pack',
+    16: 'W16: Full EIA-860, 141 Co-ops & G&Ts',
+    17: 'W17: Complete HIFLD Lines & Substations',
+    18: 'W18: LNG, Gas Midstream & Petrochem',
+    19: 'W19: Fabs, EV Mfg, H2, DAC & AI DCs',
+    20: 'W20: Water Nexus, Ports, Rail & Aviation',
+    21: 'W21: Telecom Fiber, Defense, REPs & BESS',
+    22: 'W22: Multi-Sector Telemetry & Replay',
   };
   const waveProgression = waveNumbers.map((w) => {
     const wBranches = branches.filter((b) => Number(b.wave) === w);

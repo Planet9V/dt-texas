@@ -121,6 +121,32 @@ export const TEXAS_CAMERA_PRESETS: TexasCameraPreset[] = [
     assetId: 'tx-solar-samson',
   },
   {
+    id: 'ercot-taylor-occ',
+    label: 'ERCOT Taylor Primary OCC',
+    shortLabel: 'ERCOT OCC',
+    subtitle: 'Primary Texas Grid Control · Williamson Co.',
+    lat: 30.5624,
+    lng: -97.4342,
+    altitude: 190,
+    range: 1200,
+    tilt: 60,
+    heading: 20,
+    assetId: 'tx-shared-ercot-taylor-occ',
+  },
+  {
+    id: 'brazos-gt',
+    label: 'Brazos Electric G&T Hub',
+    shortLabel: 'Brazos G&T',
+    subtitle: '16-Co-op G&T Dispatch · Waco / McLennan Co.',
+    lat: 31.5034,
+    lng: -97.1942,
+    altitude: 160,
+    range: 1300,
+    tilt: 60,
+    heading: 30,
+    assetId: 'tx-gt-brazos-hq',
+  },
+  {
     id: 'tx-overview',
     label: 'Texas ERCOT Overview',
     shortLabel: 'TX Overview',
@@ -305,6 +331,7 @@ const TexasEarth3DScene: React.FC<InnerMap3DSceneProps> = ({
       tilt: preset.tilt,
       heading: preset.heading,
       mode: 'SATELLITE',
+      internalUsageAttributionIds: ['gmp_mcp_codeassist_v1_aistudio'],
     });
 
     map3d.style.display = 'block';

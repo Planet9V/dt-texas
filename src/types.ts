@@ -22,7 +22,13 @@ export type AssetCategory =
   | 'data_center'
   | 'gas_hub'
   | 'der_vpp'
-  | 'cooling_reservoir';
+  | 'cooling_reservoir'
+  | 'lng_terminal'
+  | 'refinery_petrochem'
+  | 'semiconductor_fab'
+  | 'water_infra'
+  | 'port_logistics'
+  | 'telecom_defense';
 
 export type ErcotZone =
   | 'NORTH'
@@ -95,7 +101,15 @@ export interface FixedAsset {
 export interface TransmissionCorridor {
   id: string;
   name: string;
-  corridorType: 'transmission_345kv' | 'transmission_138kv' | 'crez_345kv' | 'dc_tie' | 'gas_trunkline';
+  corridorType:
+    | 'transmission_345kv'
+    | 'transmission_138kv'
+    | 'crez_345kv'
+    | 'dc_tie'
+    | 'gas_trunkline'
+    | 'water_aqueduct'
+    | 'fiber_opgw'
+    | 'hydrogen_co2_pipeline';
   voltageKv: number | null;
   ratingMva: number | null;
   lengthKm: number | null;
@@ -135,7 +149,20 @@ export interface DistributionZone {
 export interface DerAndLoad {
   id: string;
   name: string;
-  loadType: 'hyperscale_dc' | 'ai_datacenter' | 'crypto_lfl' | 'ader_vpp' | 'rooftop_solar_cluster' | 'microgrid' | 'ev_hub';
+  loadType:
+    | 'hyperscale_dc'
+    | 'ai_datacenter'
+    | 'crypto_lfl'
+    | 'ader_vpp'
+    | 'rooftop_solar_cluster'
+    | 'microgrid'
+    | 'ev_hub'
+    | 'semiconductor_fab'
+    | 'ev_battery_mfg'
+    | 'green_h2_dac'
+    | 'water_pumping_desal'
+    | 'port_rail_aviation'
+    | 'carrier_hotel_defense';
   operator: string;
   county: string;
   ercotZone: ErcotZone;
@@ -169,7 +196,18 @@ export interface TelemetryStream {
 export interface InfraConstraint {
   id: string;
   name: string;
-  constraintType: 'gtc_transmission' | 'gas_electric_coupling' | 'thermal_cooling_water' | 'weatherization' | 'inertia_stability' | 'interconnection_queue';
+  constraintType:
+    | 'gtc_transmission'
+    | 'gas_electric_coupling'
+    | 'thermal_cooling_water'
+    | 'weatherization'
+    | 'inertia_stability'
+    | 'interconnection_queue'
+    | 'lng_export_coupling'
+    | 'semiconductor_pq_ride'
+    | 'water_pumping_nexus'
+    | 'telecom_scada_fiber'
+    | 'market_4cp_settlement';
   ercotZone: ErcotZone;
   limitMw: number | null;
   severity: 'critical' | 'high' | 'medium';
@@ -185,7 +223,14 @@ export interface OutageStressEvent {
   name: string;
   eventDate: string;
   durationHours: number;
-  eventType: 'freeze_gas_cascade' | 'summer_heat_dome' | 'hurricane_wind' | 'transmission_congestion' | 'eea_alert';
+  eventType:
+    | 'freeze_gas_cascade'
+    | 'summer_heat_dome'
+    | 'hurricane_wind'
+    | 'transmission_congestion'
+    | 'eea_alert'
+    | 'industrial_cascade'
+    | 'wildfire_grid_loss';
   peakOutageMw: number;
   customersImpacted: number;
   ercotZones: ErcotZone[];
@@ -198,7 +243,20 @@ export interface OutageStressEvent {
 export interface OrgOsintEntity {
   id: string;
   name: string;
-  roleType: 'ISO' | 'Regulator' | 'TDSP' | 'Genco' | 'Muni_Coop' | 'Hyperscaler' | 'VPP_DER' | 'Vendor';
+  roleType:
+    | 'ISO'
+    | 'Regulator'
+    | 'TDSP'
+    | 'Genco'
+    | 'Muni_Coop'
+    | 'Hyperscaler'
+    | 'VPP_DER'
+    | 'Vendor'
+    | 'Midstream_Petrochem'
+    | 'Industrial_Mfg'
+    | 'Water_Port_Rail'
+    | 'Telecom_Defense'
+    | 'Retail_REP';
   parentOrg: string | null;
   headquarters: string;
   keyExecutivesOrDivision: string;
@@ -325,3 +383,76 @@ export interface DashboardSnapshot {
   }[];
   waveRuns: WaveRunLog[];
 }
+
+export interface TelemetryThresholds {
+  freqWarnMhz: number;
+  freqCritMhz: number;
+  voltWarnPct: number;
+  voltCritPct: number;
+}
+
+export interface SubstationTelemetrySample {
+  timestamp: string;
+  timeLabel: string;
+  frequencyHz: number;
+  freqDeviationMhz: number;
+  rocofHzPerSec: number;
+  voltageKv: number;
+  voltagePu: number;
+  voltageDeviationPct: number;
+  activePowerMw: number;
+  reactivePowerMvar: number;
+  phaseAngleDeg: number;
+  busLoadPct: number;
+  transformerTempC: number;
+}
+
+export interface SubstationTelemetryState {
+  substationId: string;
+  name: string;
+  ercotZone: string;
+  county: string;
+  operator: string;
+  category: string;
+  lat: number;
+  lon: number;
+  nominalKv: number;
+  status: 'normal' | 'warning' | 'critical';
+  freqStatus: 'normal' | 'warning' | 'critical';
+  voltStatus: 'normal' | 'warning' | 'critical';
+  activeAlertCount: number;
+  latest: SubstationTelemetrySample;
+  history: SubstationTelemetrySample[];
+  activeDrill: string | null;
+}
+
+export interface SubstationAlert {
+  id: string;
+  substationId: string;
+  substationName: string;
+  ercotZone: string;
+  nominalKv: number;
+  metric: 'frequency' | 'voltage';
+  direction: 'high' | 'low';
+  severity: 'warning' | 'critical';
+  measuredValue: number;
+  unit: string;
+  deviationValue: number;
+  deviationLabel: string;
+  thresholdLabel: string;
+  message: string;
+  status: 'active' | 'acknowledged' | 'cleared';
+  triggeredAt: string;
+  updatedAt: string;
+  acknowledgedAt: string | null;
+}
+
+export interface SubstationTelemetryPayload {
+  serverTime: string;
+  systemFrequencyHz: number;
+  connectedClients: number;
+  thresholds: TelemetryThresholds;
+  substations: SubstationTelemetryState[];
+  alerts: SubstationAlert[];
+}
+

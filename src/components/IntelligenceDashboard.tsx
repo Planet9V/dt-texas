@@ -27,13 +27,15 @@ import type {
   ProvenanceSource,
   ResearchBranch,
 } from '../types.ts';
+import { MarkdownRenderer } from './MarkdownRenderer.tsx';
 
 interface IntelligenceDashboardProps {
   snapshot: DashboardSnapshot;
   branches: ResearchBranch[];
   provenanceSources: ProvenanceSource[];
   canonicalRowsByTable: Record<CanonicalTableName, Record<string, unknown>[]>;
-  onJumpToTab: (tab: 'technology' | 'collector' | 'architecture') => void;
+  onJumpToTab: (tab: 'technology' | 'collector' | 'architecture' | 'dossiers' | 'swarm') => void;
+  onOpenDossier?: (branchId: string) => void;
 }
 
 type DomainMetric = 'words' | 'entities' | 'citations';
@@ -45,6 +47,7 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
   provenanceSources,
   canonicalRowsByTable,
   onJumpToTab,
+  onOpenDossier,
 }) => {
   const [domainMetric, setDomainMetric] = useState<DomainMetric>('words');
   const [searchQuery, setSearchQuery] = useState('');
@@ -286,7 +289,7 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
             {kpis.researchDomainsCount}
           </div>
           <div className="text-[11px] text-zinc-500 mt-1 font-mono">
-            12 core · 2h automated
+            12 core + 4 cross-sector
           </div>
         </div>
       </div>
@@ -426,7 +429,7 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
               Collection Wave Progression (Foundation → Expansion → Grounded)
             </h3>
             <p className="text-[11px] text-zinc-500">
-              Compares words collected, canonical entities emitted, and verified citations across automated 2-hour waves (Waves 1–12).
+              Compares words collected, canonical entities emitted, and verified citations across automated 2-hour waves (Waves 1–{waveProgression.length}).
             </p>
           </div>
           <div className="h-[230px] w-full">
@@ -510,32 +513,49 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
           {/* Priority Gap Alert Box */}
           <div className="mt-4 pt-3 border-t border-white/10">
             <div className="flex items-center justify-between text-[11px] mb-2">
-              <span className="text-amber-400 font-semibold flex items-center gap-1">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                Next 2-Hour Automated Wave Gaps
-              </span>
+              {snapshot.nextRecommendedGaps.length > 0 ? (
+                <span className="text-amber-400 font-semibold flex items-center gap-1">
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                  Next Automated Wave Gaps ({snapshot.nextRecommendedGaps.length})
+                </span>
+              ) : (
+                <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  All {waveProgression.length} Scheduled Waves Complete
+                </span>
+              )}
               <button
                 type="button"
-                onClick={() => onJumpToTab('collector')}
+                onClick={() => onJumpToTab(snapshot.nextRecommendedGaps.length > 0 ? 'collector' : 'swarm')}
                 className="text-orange-400 hover:underline"
               >
-                Manage Queue →
+                {snapshot.nextRecommendedGaps.length > 0 ? 'Manage Queue →' : 'Commission AI Dossier →'}
               </button>
             </div>
-            <div className="space-y-1">
-              {snapshot.nextRecommendedGaps.slice(0, 3).map((g) => (
-                <div
-                  key={g.branchId}
-                  className="text-[11px] text-zinc-300 flex items-center justify-between gap-2 bg-zinc-900/70 px-2.5 py-1.5 rounded border border-white/5"
-                >
-                  <span className="truncate">
-                    <strong className="text-orange-400 font-mono mr-1.5">{g.code}</strong>
-                    {g.title}
-                  </span>
-                  <span className="text-[10px] font-mono text-zinc-500 shrink-0">W{g.wave}</span>
-                </div>
-              ))}
-            </div>
+            {snapshot.nextRecommendedGaps.length > 0 ? (
+              <div className="space-y-1">
+                {snapshot.nextRecommendedGaps.slice(0, 3).map((g) => (
+                  <div
+                    key={g.branchId}
+                    className="text-[11px] text-zinc-300 flex items-center justify-between gap-2 bg-zinc-900/70 px-2.5 py-1.5 rounded border border-white/5"
+                  >
+                    <span className="truncate">
+                      <strong className="text-orange-400 font-mono mr-1.5">{g.code}</strong>
+                      {g.title}
+                    </span>
+                    <span className="text-[10px] font-mono text-zinc-500 shrink-0">W{g.wave}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/25 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
+                <span>
+                  {kpis.completedBranches}/{kpis.totalBranches} research branches grounded · 0 pending wave gaps ·{' '}
+                  {kpis.brokenFks} broken FKs
+                </span>
+                <span className="font-mono text-[10px] text-emerald-400 shrink-0">100%</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -549,7 +569,7 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
               Interactive Corpus Drill-Down Inspector
             </h3>
             <p className="text-[11px] text-zinc-500">
-              Filter across all {kpis.researchDomainsCount} domains, {kpis.tableCount} relational tables, 12 waves, and verified web citations.
+              Filter across all {kpis.researchDomainsCount} domains, {kpis.tableCount} relational tables, {waveProgression.length} waves, and verified web citations.
             </p>
           </div>
           {(selectedDomain !== 'ALL' || selectedTable !== 'ALL' || selectedWave !== 'ALL' || searchQuery) && (
@@ -711,20 +731,29 @@ export const IntelligenceDashboard: React.FC<IntelligenceDashboardProps> = ({
                       </div>
                       <h4 className="text-sm font-bold text-white mt-0.5">{activeBranch.title}</h4>
                     </div>
-                    <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono ${
-                        activeBranch.status === 'completed'
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-3 h-3" />
-                      {activeBranch.grounding}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono ${
+                          activeBranch.status === 'completed'
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                        }`}
+                      >
+                        <CheckCircle2 className="w-3 h-3" />
+                        {activeBranch.grounding}
+                      </span>
+                      {onOpenDossier && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenDossier(activeBranch.id)}
+                          className="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/40 text-[10px] font-mono text-orange-300 hover:bg-orange-500/25"
+                        >
+                          Open Full Dossier →
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-zinc-300">
-                    {activeDossier || activeBranch.summary}
-                  </pre>
+                  <MarkdownRenderer content={activeDossier || activeBranch.summary} />
                 </div>
               ) : (
                 <div className="text-xs text-zinc-500">Select a branch to inspect its engineering dossier.</div>

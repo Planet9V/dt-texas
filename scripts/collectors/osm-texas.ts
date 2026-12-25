@@ -21,7 +21,7 @@ function inferZone(lat: number, lon: number): string {
   return 'NORTH';
 }
 
-export async function collectOsmTexasSubstations(limit = 30) {
+export async function collectOsmTexasSubstations(limit = 60, branchId = 'b9_1', wave = 9) {
   const query = `
     [out:json][timeout:30];
     (
@@ -30,14 +30,36 @@ export async function collectOsmTexasSubstations(limit = 30) {
     );
     out center ${limit * 2};
   `;
-  console.log('[osm-collector] Querying OpenStreetMap Overpass for Texas 345 kV substations...');
-  const resp = await fetch('https://overpass-api.de/api/interpreter', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `data=${encodeURIComponent(query)}`,
-  });
-  if (!resp.ok) throw new Error(`OSM Overpass HTTP ${resp.status}`);
-  const payload = (await resp.json()) as { elements?: OsmElement[] };
+  const endpoints = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter',
+  ];
+  let payload: { elements?: OsmElement[] } | null = null;
+  let lastErr = '';
+  for (const endpoint of endpoints) {
+    console.log(`[osm-collector] Querying ${endpoint} for Texas 345 kV substations...`);
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          Accept: 'application/json',
+          'User-Agent': 'dt-texas-energy-twin/0.1 (https://github.com/Planet9V/dt-texas)',
+        },
+        body: `data=${encodeURIComponent(query)}`,
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!resp.ok) {
+        lastErr = `OSM Overpass HTTP ${resp.status} from ${endpoint}`;
+        continue;
+      }
+      payload = (await resp.json()) as { elements?: OsmElement[] };
+      break;
+    } catch (err) {
+      lastErr = String(err);
+    }
+  }
+  if (!payload) throw new Error(lastErr || 'OSM Overpass unavailable');
   const elements = (payload.elements || [])
     .filter((e) => e.tags?.name && (e.center || (e.lat && e.lon)))
     .slice(0, limit);
@@ -65,6 +87,8 @@ export async function collectOsmTexasSubstations(limit = 30) {
     const links = buildGoogleLinks(lat, lon, 750);
     const tags = JSON.stringify(['345kv_switchyard', 'osm_verified', 'substation_yard']);
 
+    const assignedBranch = zone === 'NORTH' || zone === 'HOUSTON' ? 'b9_1' : 'b9_2';
+
     const info = upsertAsset.run(
       id,
       name,
@@ -83,8 +107,8 @@ export async function collectOsmTexasSubstations(limit = 30) {
       links.googleEarthUrl,
       links.streetViewUrl,
       'src-osm-power',
-      'b1_3',
-      1,
+      assignedBranch,
+      wave,
       `Live-ingested from OpenStreetMap Overpass (OSM ID ${el.id}, voltage=${el.tags?.voltage || '345000'}).`
     );
     if (info.changes > 0) {
@@ -106,8 +130,8 @@ export async function collectOsmTexasSubstations(limit = 30) {
         0.91,
         'verified_coords',
         'src-google-maps',
-        'b1_3',
-        1
+        assignedBranch,
+        wave
       );
     }
   }
