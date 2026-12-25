@@ -36,6 +36,8 @@ import type {
   TelemetryStream,
 } from '../types.ts';
 import { SubstationTelemetryMonitor } from './SubstationTelemetryMonitor.tsx';
+import { OutageRadarAndNewsPanel } from './OutageRadarAndNewsPanel.tsx';
+import { ControlCentersOpsView } from './ControlCentersOpsView.tsx';
 
 export interface CrossSectorTelemetryData {
   mode: 'live' | 'eco_baseline';
@@ -87,11 +89,24 @@ export interface LiveErcotData {
   systemDemandMw: number;
   availableCapacityMw: number;
   operatingReservesMw: number;
+  eeaLevel?: number;
+  gridConditionTitle?: string;
+  gridConditionState?: string;
+  gridConditionNote?: string;
   frequencyHz: number;
   fuelMix: { fuel: string; mw: number; pct: number; color: string }[];
   hubPrices: { hub: string; spp: number; zone: string }[];
+  loadZonePrices?: { zone: string; spp: number }[];
+  priceInterval?: string;
   weatherAlerts: { event: string; area: string; severity: string }[];
   loadProfile24h?: ErcotLoadPoint[];
+  provenance?: {
+    fuelMix: 'live' | 'fallback';
+    supplyDemand: 'live' | 'fallback';
+    prc: 'live' | 'fallback';
+    prices: 'live' | 'fallback';
+    weather: 'live' | 'fallback';
+  };
 }
 
 export const OperationsCenter: React.FC<{
@@ -99,6 +114,7 @@ export const OperationsCenter: React.FC<{
   crossSectorLive?: CrossSectorTelemetryData | null;
   telemetryStreams: TelemetryStream[];
   distributionZones: DistributionZone[];
+  ecoMode?: boolean;
   initialSubstationId?: string | null;
   onConsumeInitialSubstation?: () => void;
   onRefreshTelemetry?: () => void;
@@ -108,12 +124,13 @@ export const OperationsCenter: React.FC<{
   crossSectorLive,
   telemetryStreams,
   distributionZones,
+  ecoMode = false,
   initialSubstationId,
   onConsumeInitialSubstation,
   onRefreshTelemetry,
   syncing,
 }) => {
-  const [opsView, setOpsView] = useState<'substation-telemetry' | 'ercot-system'>('ercot-system');
+  const [opsView, setOpsView] = useState<'outages-radar' | 'ercot-system' | 'substation-telemetry' | 'control-centers'>('outages-radar');
   const [unit, setUnit] = useState<'GW' | 'MW'>('GW');
   const [showNetLoad, setShowNetLoad] = useState<boolean>(true);
   const [showCapacity, setShowCapacity] = useState<boolean>(true);
@@ -212,49 +229,81 @@ export const OperationsCenter: React.FC<{
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div>
           <h2 className="text-base font-bold text-white" style={{ fontFamily: 'var(--font-display)' }}>
-            ERCOT Operations Center &amp; Real-Time Substation Telemetry
+            Texas Grid Operations Control Center
           </h2>
           <p className="text-xs text-zinc-400 mt-0.5">
-            Live synchrophasor bus monitoring with frequency deviation &amp; voltage alerts alongside 24-hour ERCOT system demand.
+            Live county power outages &amp; NOAA weather radar, 5-endpoint ERCOT telemetry, control centers &amp; QSE ops, and ERCOT-coupled substation monitoring.
           </p>
         </div>
         <div
           role="tablist"
           aria-label="Operations center views"
-          className="inline-flex items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
+          className="inline-flex flex-wrap items-center p-0.5 rounded-lg bg-zinc-950 border border-white/10 text-xs"
         >
           <button
             type="button"
             role="tab"
-            aria-selected={opsView === 'substation-telemetry'}
-            onClick={() => setOpsView('substation-telemetry')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors ${
-              opsView === 'substation-telemetry'
+            aria-selected={opsView === 'outages-radar'}
+            onClick={() => setOpsView('outages-radar')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              opsView === 'outages-radar'
                 ? 'bg-[#ff6b00] text-white'
                 : 'text-zinc-400 hover:text-zinc-100'
             }`}
           >
-            <Radio className="w-3.5 h-3.5" />
-            Substation Telemetry &amp; Alerts
+            <CloudLightning className="w-3.5 h-3.5" />
+            Outages, Radar &amp; News
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={opsView === 'ercot-system'}
             onClick={() => setOpsView('ercot-system')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
               opsView === 'ercot-system'
                 ? 'bg-[#ff6b00] text-white'
                 : 'text-zinc-400 hover:text-zinc-100'
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
-            ERCOT Load, Gas &amp; Water Feeds
+            ERCOT Load, Prices &amp; Water
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={opsView === 'control-centers'}
+            onClick={() => setOpsView('control-centers')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              opsView === 'control-centers'
+                ? 'bg-[#ff6b00] text-white'
+                : 'text-zinc-400 hover:text-zinc-100'
+            }`}
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            Control Centers &amp; QSE Ops
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={opsView === 'substation-telemetry'}
+            onClick={() => setOpsView('substation-telemetry')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              opsView === 'substation-telemetry'
+                ? 'bg-[#ff6b00] text-white'
+                : 'text-zinc-400 hover:text-zinc-100'
+            }`}
+          >
+            <Radio className="w-3.5 h-3.5" />
+            Substation Telemetry
           </button>
         </div>
       </div>
 
-      {opsView === 'substation-telemetry' ? (
+      {opsView === 'outages-radar' ? (
+        <OutageRadarAndNewsPanel ecoMode={ecoMode} />
+      ) : opsView === 'control-centers' ? (
+        <ControlCentersOpsView />
+      ) : opsView === 'substation-telemetry' ? (
         <SubstationTelemetryMonitor
           initialSubstationId={initialSubstationId}
           onConsumeInitialSubstation={onConsumeInitialSubstation}
@@ -267,21 +316,38 @@ export const OperationsCenter: React.FC<{
           <div className="text-2xl font-bold text-white mt-1 tabular-nums">
             {liveData ? `${(liveData.systemDemandMw / 1000).toFixed(2)} GW` : '--'}
           </div>
-          <div className="text-[11px] font-mono text-zinc-500 mt-1">{liveData?.source || 'syncing'}</div>
+          <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
+            <span className={liveData?.provenance?.supplyDemand === 'live' ? 'text-emerald-400' : 'text-amber-400'}>
+              {liveData?.provenance?.supplyDemand === 'live' ? 'Live ERCOT API' : 'Baseline Fallback'}
+            </span>
+            <span className="text-zinc-600">·</span>
+            <span className="text-zinc-500">5-min</span>
+          </div>
         </div>
         <div className="tx-card p-4">
-          <div className="text-[11px] text-zinc-400">Operating Reserves</div>
+          <div className="text-[11px] text-zinc-400">Physical Responsive Capability (PRC)</div>
           <div className="text-2xl font-bold text-emerald-400 mt-1 tabular-nums">
             {liveData ? `${liveData.operatingReservesMw.toLocaleString()} MW` : '--'}
           </div>
-          <div className="text-[11px] font-mono text-zinc-500 mt-1">EEA1 Threshold: 2,500 MW</div>
+          <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
+            <span className={liveData?.provenance?.prc === 'live' ? 'text-emerald-400' : 'text-amber-400'}>
+              EEA {liveData?.eeaLevel ?? 0} · {liveData?.gridConditionTitle || 'Normal'}
+            </span>
+          </div>
         </div>
         <div className="tx-card p-4">
-          <div className="text-[11px] text-zinc-400">Grid Frequency</div>
+          <div className="text-[11px] text-zinc-400">Live 15-Min Hub Avg SPP</div>
           <div className="text-2xl font-bold text-sky-400 mt-1 tabular-nums">
-            {liveData ? `${liveData.frequencyHz.toFixed(3)} Hz` : '--'}
+            {liveData && liveData.hubPrices.length > 0
+              ? `$${(liveData.hubPrices.reduce((s, h) => s + h.spp, 0) / liveData.hubPrices.length).toFixed(2)}`
+              : '--'}
+            <span className="text-xs font-normal text-zinc-400"> /MWh</span>
           </div>
-          <div className="text-[11px] font-mono text-zinc-500 mt-1">Nominal 60.000 Hz</div>
+          <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
+            <span className={liveData?.provenance?.prices === 'live' ? 'text-emerald-400' : 'text-amber-400'}>
+              {liveData?.provenance?.prices === 'live' ? `Live · Int ${liveData.priceInterval || '15m'}` : 'Baseline SPP'}
+            </span>
+          </div>
         </div>
         <div className="tx-card p-4">
           <div className="text-[11px] text-zinc-400">Smart Meter Texas AMI</div>

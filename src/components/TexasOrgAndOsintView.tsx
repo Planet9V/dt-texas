@@ -19,6 +19,7 @@ import {
   type TexasOrgNode,
 } from '../data/texasOrgOsintCatalog.ts';
 import type { OrgOsintEntity, ResearchBranch } from '../types.ts';
+import { ControlCentersOpsView } from './ControlCentersOpsView.tsx';
 
 interface TexasOrgAndOsintViewProps {
   orgEntities: OrgOsintEntity[];
@@ -26,7 +27,7 @@ interface TexasOrgAndOsintViewProps {
   onOpenDossier: (branchId: string) => void;
 }
 
-type OrgSubMode = 'hierarchy' | 'signals' | 'cutsets';
+type OrgSubMode = 'hierarchy' | 'control-centers' | 'signals' | 'cutsets';
 
 function downloadFile(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -330,13 +331,23 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
           </button>
           <button
             type="button"
+            onClick={() => setSubMode('control-centers')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+              subMode === 'control-centers' ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <Building2 className="w-3.5 h-3.5" />
+            Control Centers, EMS &amp; QSE Ops (18)
+          </button>
+          <button
+            type="button"
             onClick={() => setSubMode('signals')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
               subMode === 'signals' ? 'tx-pill-active' : 'tx-pill-idle'
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
-            OSINT Tech & Skills Matrix ({TEXAS_OSINT_SIGNALS.length})
+            OSINT Tech &amp; Skills Matrix ({TEXAS_OSINT_SIGNALS.length})
           </button>
           <button
             type="button"
@@ -350,6 +361,9 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* SUB-MODE 1B: CONTROL CENTERS, EMS/ADMS & QSE OPERATIONS */}
+      {subMode === 'control-centers' && <ControlCentersOpsView />}
 
       {/* SUB-MODE 1: HIERARCHICAL ORG CHART & UNIT INSPECTOR */}
       {subMode === 'hierarchy' && (

@@ -392,6 +392,28 @@ export const SubstationTelemetryMonitor: React.FC<SubstationTelemetryMonitorProp
 
   return (
     <div className="space-y-4">
+      {/* Live ERCOT Coupling & NERC CIP Provenance Disclosure */}
+      {payload.ercotCoupling && (
+        <div className="tx-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-zinc-300">
+            <span className={payload.ercotCoupling.live ? 'text-emerald-400 font-medium' : 'text-amber-400 font-medium'}>
+              {payload.ercotCoupling.live ? 'Live ERCOT Baseline Coupled' : 'Baseline ERCOT Mode'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono tabular-nums text-zinc-200">
+              ERCOT Demand {(payload.ercotCoupling.demandMw / 1000).toFixed(2)} GW
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono tabular-nums text-emerald-400">
+              PRC {payload.ercotCoupling.prcMw.toLocaleString()} MW (EEA {payload.ercotCoupling.eeaLevel})
+            </span>
+          </div>
+          <div className="text-[11px] text-zinc-400">
+            {payload.ercotCoupling.telemetryMode}
+          </div>
+        </div>
+      )}
+
       {/* Top Precision Telemetry Ribbon */}
       <div className="tx-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">

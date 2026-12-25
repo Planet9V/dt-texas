@@ -131,6 +131,7 @@ export default function App() {
                 crossSectorLive={crossSectorLive}
                 telemetryStreams={corpus.telemetryStreams}
                 distributionZones={corpus.distributionZones}
+                ecoMode={!liveApisOn}
                 initialSubstationId={monitorSubstationId}
                 onConsumeInitialSubstation={() => setMonitorSubstationId(null)}
                 onRefreshTelemetry={() => loadAll()}

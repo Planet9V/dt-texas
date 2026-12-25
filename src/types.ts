@@ -454,5 +454,14 @@ export interface SubstationTelemetryPayload {
   thresholds: TelemetryThresholds;
   substations: SubstationTelemetryState[];
   alerts: SubstationAlert[];
+  ercotCoupling?: {
+    live: boolean;
+    demandMw: number;
+    prcMw: number;
+    eeaLevel: number;
+    gridState: string;
+    telemetryMode: string;
+    updatedAt: string;
+  };
 }
 

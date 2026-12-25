@@ -20,6 +20,12 @@ import { exportDatabaseBackup } from '../scripts/backup-db.ts';
 import { exportGeospatialArtifacts } from '../scripts/export-kml.ts';
 import { restoreFromBackup } from '../scripts/restore-backup.ts';
 import { ingestWavePackage, type WaveIngestPayload } from '../scripts/run-wave.ts';
+import {
+  computeDataIntegrityAudit,
+  fetchLiveErcotSuite,
+  fetchLiveOutagesAndRadar,
+  fetchLiveTexasGridNews,
+} from './live-feeds.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 
@@ -464,191 +470,52 @@ Produce the complete structured Markdown engineering dossier now.`;
     }
   });
 
-  // 7. Live ERCOT + NOAA Texas Telemetry Proxy (with graceful fallback for Eco Mode / offline)
+  // 7. Live ERCOT 5-Endpoint Official Suite + NOAA Texas Alerts Proxy (with ERCOT-coupled substation context)
   app.get('/api/live/ercot', async (req, res) => {
     const ecoMode = req.query.eco === '1';
-
-    const buildCalibrated24hProfile = (anchorDemandMw: number, anchorCapacityMw: number) => {
-      // Realistic ERCOT diurnal load shape multipliers indexed by CST hour (0..23)
-      const diurnalShape = [
-        0.82, 0.79, 0.77, 0.76, 0.77, 0.80, 0.86, 0.92,
-        0.95, 0.97, 0.99, 1.02, 1.05, 1.09, 1.13, 1.16,
-        1.18, 1.17, 1.13, 1.08, 1.03, 0.98, 0.92, 0.86,
-      ];
-      // Solar + Wind normalized diurnal contribution (Texas: strong night wind + midday solar)
-      const solarShape = [
-        0, 0, 0, 0, 0, 0, 0.02, 0.12,
-        0.34, 0.58, 0.78, 0.92, 0.98, 1.0, 0.96, 0.86,
-        0.68, 0.42, 0.14, 0.02, 0, 0, 0, 0,
-      ];
-      const windShape = [
-        0.92, 0.95, 0.96, 0.94, 0.90, 0.86, 0.80, 0.72,
-        0.64, 0.56, 0.50, 0.48, 0.47, 0.49, 0.52, 0.56,
-        0.62, 0.70, 0.78, 0.84, 0.88, 0.91, 0.93, 0.93,
-      ];
-
-      const now = new Date();
-      now.setMinutes(0, 0, 0);
-      const cstHourNow = (now.getUTCHours() + 18) % 24; // UTC-6 CST reference
-      const currentMultiplier = diurnalShape[cstHourNow] || 1.0;
-
-      const points = [];
-      for (let offset = -12; offset <= 12; offset++) {
-        const dt = new Date(now.getTime() + offset * 3600_000);
-        const h = (cstHourNow + offset + 24) % 24;
-        const ratio = diurnalShape[h] / currentMultiplier;
-        // Subtle deterministic micro-variation so historical actuals feel organic
-        const waveJitter = offset <= 0 ? Math.sin(offset * 1.3) * 280 : 0;
-        const loadMw = Math.round(anchorDemandMw * ratio + waveJitter);
-        const renewableMw = Math.round(solarShape[h] * 14500 + windShape[h] * 16800);
-        const netLoadMw = Math.max(18000, loadMw - renewableMw);
-        const capMw = Math.round(anchorCapacityMw + (solarShape[h] - solarShape[cstHourNow]) * 6500);
-        const uncertaintyPct = offset > 0 ? 0.012 + (offset / 12) * 0.032 : 0;
-
-        const hourLabel = `${String(h).padStart(2, '0')}:00`;
-        points.push({
-          hourLabel,
-          offsetHours: offset,
-          timestamp: dt.toISOString(),
-          historicalMw: offset <= 0 ? loadMw : null,
-          forecastMw: offset >= 0 ? loadMw : null,
-          forecastLowMw: offset >= 0 ? Math.round(loadMw * (1 - uncertaintyPct)) : null,
-          forecastHighMw: offset >= 0 ? Math.round(loadMw * (1 + uncertaintyPct)) : null,
-          netLoadMw,
-          renewableMw,
-          availableCapacityMw: capMw,
-          isNow: offset === 0,
-        });
-      }
-      return points;
-    };
-
-    const fallback = {
-      source: ecoMode ? 'eco_mode_cached' : 'fallback_calibrated_ercot',
-      fetchedAt: new Date().toISOString(),
-      systemDemandMw: 54820,
-      availableCapacityMw: 78450,
-      operatingReservesMw: 7840,
-      frequencyHz: 60.002,
-      fuelMix: [
-        { fuel: 'Natural Gas', mw: 22450, pct: 41.0, color: '#ff6b00' },
-        { fuel: 'Wind', mw: 14820, pct: 27.0, color: '#38bdf8' },
-        { fuel: 'Solar', mw: 7940, pct: 14.5, color: '#facc15' },
-        { fuel: 'Nuclear', mw: 4960, pct: 9.0, color: '#a855f7' },
-        { fuel: 'Coal & Lignite', mw: 3180, pct: 5.8, color: '#71717a' },
-        { fuel: 'BESS Storage', mw: 1470, pct: 2.7, color: '#22c55e' },
-      ],
-      hubPrices: [
-        { hub: 'HB_NORTH', spp: 28.45, zone: 'NORTH' },
-        { hub: 'HB_HOUSTON', spp: 31.20, zone: 'HOUSTON' },
-        { hub: 'HB_WEST', spp: 14.80, zone: 'WEST' },
-        { hub: 'HB_SOUTH', spp: 29.65, zone: 'SOUTH' },
-      ],
-      weatherAlerts: [] as { event: string; area: string; severity: string }[],
-      loadProfile24h: buildCalibrated24hProfile(54820, 78450),
-      googleMapsConfigured: Boolean(process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY),
-    };
-
-    if (ecoMode) return res.json(fallback);
-
     try {
-      const [ercotResp, supplyResp, noaaResp] = await Promise.allSettled([
-        fetch('https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json', {
-          signal: AbortSignal.timeout(4500),
-        }),
-        fetch('https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json', {
-          signal: AbortSignal.timeout(4500),
-        }),
-        fetch('https://api.weather.gov/alerts/active?area=TX&limit=6', {
-          headers: { 'User-Agent': 'dt-texas-energy-twin (github.com/Planet9V/dt-texas)' },
-          signal: AbortSignal.timeout(4500),
-        }),
-      ]);
+      const payload = await fetchLiveErcotSuite(ecoMode);
+      telemetryEngine.applyLiveErcotContext({
+        live: payload.source === 'ercot_live_api',
+        demandMw: payload.systemDemandMw,
+        prcMw: payload.operatingReservesMw,
+        eeaLevel: payload.eeaLevel,
+        gridState: payload.gridConditionState,
+      });
+      res.json(payload);
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
 
-      if (noaaResp.status === 'fulfilled' && noaaResp.value.ok) {
-        const noaaJson = (await noaaResp.value.json()) as {
-          features?: { properties?: { event?: string; areaDesc?: string; severity?: string } }[];
-        };
-        fallback.weatherAlerts = (noaaJson.features || []).slice(0, 6).map((f) => ({
-          event: f.properties?.event || 'Weather Alert',
-          area: f.properties?.areaDesc || 'Texas',
-          severity: f.properties?.severity || 'Moderate',
-        }));
-      }
+  // 7a-2. Live County Outages (DOE ORNL ODIN) + NWS TX Active Alerts + Live Doppler Weather Radar Frames
+  app.get('/api/live/outages-radar', async (req, res) => {
+    const ecoMode = req.query.eco === '1';
+    try {
+      const payload = await fetchLiveOutagesAndRadar(ecoMode);
+      res.json(payload);
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
 
-      if (ercotResp.status === 'fulfilled' && ercotResp.value.ok) {
-        const raw = (await ercotResp.value.json()) as Record<string, unknown>;
-        if (raw && typeof raw === 'object') {
-          fallback.source = 'ercot_live_api';
-        }
-      }
+  // 7a-3. Live Texas Energy & Grid News Aggregator (5 Verified Allowlisted RSS Feeds)
+  app.get('/api/live/news', async (req, res) => {
+    const ecoMode = req.query.eco === '1';
+    try {
+      const payload = await fetchLiveTexasGridNews(ecoMode);
+      res.json(payload);
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
 
-      if (supplyResp.status === 'fulfilled' && supplyResp.value.ok) {
-        const supplyRaw = (await supplyResp.value.json()) as {
-          data?: {
-            timestamp?: string;
-            demand?: number;
-            forecast?: number;
-            capacity?: number;
-          }[];
-        };
-        if (Array.isArray(supplyRaw?.data) && supplyRaw.data.length >= 12) {
-          // Sample hourly points (every 12th 5-min record or up to 25 evenly spaced points)
-          const rows = supplyRaw.data;
-          const step = Math.max(1, Math.floor(rows.length / 24));
-          const sampled = rows.filter((_, i) => i % step === 0).slice(0, 25);
-          let lastActualIdx = -1;
-          sampled.forEach((r, idx) => {
-            if (typeof r.demand === 'number' && r.demand > 0) lastActualIdx = idx;
-          });
-          if (lastActualIdx >= 0) {
-            const latestRow = sampled[lastActualIdx];
-            if (typeof latestRow.demand === 'number' && latestRow.demand > 10000) {
-              fallback.systemDemandMw = Math.round(latestRow.demand);
-            }
-            if (typeof latestRow.capacity === 'number' && latestRow.capacity > 10000) {
-              fallback.availableCapacityMw = Math.round(latestRow.capacity);
-            }
-            fallback.source = 'ercot_live_api';
-            fallback.loadProfile24h = sampled.map((r, idx) => {
-              const dt = r.timestamp ? new Date(r.timestamp) : new Date();
-              const hh = String(dt.getHours()).padStart(2, '0');
-              const isPast = idx <= lastActualIdx;
-              const isFuture = idx >= lastActualIdx;
-              const histVal = isPast && typeof r.demand === 'number' ? Math.round(r.demand) : null;
-              const foreVal =
-                isFuture && typeof r.forecast === 'number'
-                  ? Math.round(r.forecast)
-                  : idx === lastActualIdx
-                    ? histVal
-                    : null;
-              const baseVal = histVal ?? foreVal ?? fallback.systemDemandMw;
-              const offsetHours = idx - lastActualIdx;
-              const uncertaintyPct = offsetHours > 0 ? 0.012 + (offsetHours / 12) * 0.032 : 0;
-              const estRenew = Math.round(baseVal * 0.36);
-              return {
-                hourLabel: `${hh}:00`,
-                offsetHours,
-                timestamp: dt.toISOString(),
-                historicalMw: histVal,
-                forecastMw: foreVal,
-                forecastLowMw: foreVal ? Math.round(foreVal * (1 - uncertaintyPct)) : null,
-                forecastHighMw: foreVal ? Math.round(foreVal * (1 + uncertaintyPct)) : null,
-                netLoadMw: Math.max(15000, baseVal - estRenew),
-                renewableMw: estRenew,
-                availableCapacityMw:
-                  typeof r.capacity === 'number' && r.capacity > 0
-                    ? Math.round(r.capacity)
-                    : fallback.availableCapacityMw,
-                isNow: idx === lastActualIdx,
-              };
-            });
-          }
-        }
-      }
-      res.json(fallback);
-    } catch {
-      res.json(fallback);
+  // 7a-4. Real-Time SQLite Data Integrity Audit & Provenance Scorecard
+  app.get('/api/integrity/audit', (_req, res) => {
+    try {
+      res.json(computeDataIntegrityAudit(db));
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
     }
   });
 

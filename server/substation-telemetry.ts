@@ -99,10 +99,39 @@ export class SubstationTelemetryEngine {
 
   private systemFreqHz = 60.0;
   private tickCount = 0;
+  private ercotCoupling = {
+    live: false,
+    demandMw: 54820,
+    prcMw: 9420,
+    eeaLevel: 0,
+    gridState: 'normal',
+    telemetryMode: 'ERCOT-Coupled Bus Model (Private SCADA/PMU NERC CIP Restricted)',
+    updatedAt: new Date().toISOString(),
+  };
 
   constructor(db: DatabaseSync) {
     this.db = db;
     this.seedInitialWatchlist();
+  }
+
+  public applyLiveErcotContext(ctx: {
+    live: boolean;
+    demandMw: number;
+    prcMw: number;
+    eeaLevel: number;
+    gridState: string;
+  }): void {
+    this.ercotCoupling = {
+      live: ctx.live,
+      demandMw: ctx.demandMw,
+      prcMw: ctx.prcMw,
+      eeaLevel: ctx.eeaLevel,
+      gridState: ctx.gridState,
+      telemetryMode: ctx.live
+        ? 'Live ERCOT PRC/Demand Coupled Bus Model (Private Bus PMU NERC CIP Restricted)'
+        : 'Baseline ERCOT Bus Model (Eco / Offline Standby)',
+      updatedAt: new Date().toISOString(),
+    };
   }
 
   private querySubstationRow(substationId: string): DbSubstationRow | undefined {
@@ -506,6 +535,7 @@ export class SubstationTelemetryEngine {
       thresholds: { ...this.thresholds },
       substations,
       alerts: activeAlerts,
+      ercotCoupling: { ...this.ercotCoupling },
     };
   }
 

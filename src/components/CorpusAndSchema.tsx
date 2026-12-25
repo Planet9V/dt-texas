@@ -9,6 +9,7 @@ import { CustomSwarmAiView } from './CustomSwarmAiView.tsx';
 import { OpenSourceProvenanceView } from './OpenSourceProvenanceView.tsx';
 import { ArchitectureAndSchemaView } from './ArchitectureAndSchemaView.tsx';
 import { CorpusCompletenessAndDependenciesView } from './CorpusCompletenessAndDependenciesView.tsx';
+import { DataIntegrityAuditView } from './DataIntegrityAuditView.tsx';
 import type {
   DashboardSnapshot,
   DerAndLoad,
@@ -27,6 +28,7 @@ import type {
 
 export type CorpusSubTab =
   | 'intelligence'
+  | 'integrity'
   | 'coops'
   | 'completeness'
   | 'technology'
@@ -77,6 +79,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
 
   const tabs: { id: CorpusSubTab; label: string }[] = [
     { id: 'intelligence', label: 'Intelligence Dashboard' },
+    { id: 'integrity', label: 'Data Integrity Audit' },
     { id: 'coops', label: 'TX Co-ops, DERMS & Law' },
     { id: 'completeness', label: 'Completeness & Dependencies' },
     { id: 'technology', label: 'Tech Stack & Matrix' },
@@ -141,7 +144,10 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
         />
       )}
 
-      {/* 1a. Texas Electric Cooperatives, DERMS, RFPs & Law */}
+      {/* 1a. Live Database Integrity Audit & Provenance Scorecard */}
+      {subTab === 'integrity' && <DataIntegrityAuditView />}
+
+      {/* 1b. Texas Electric Cooperatives, DERMS, RFPs & Law */}
       {subTab === 'coops' && (
         <TexasCooperativesView
           branches={corpus.branches}

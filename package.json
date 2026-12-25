@@ -20,6 +20,7 @@
     "collect:google": "tsx scripts/collectors/google-geospatial.ts",
     "collect:waves18-22": "tsx scripts/collect-waves-18-to-22.ts",
     "collect:waves23-25": "tsx scripts/collect-waves-23-to-25.ts",
+    "repair:integrity": "tsx scripts/repair-integrity-and-topology.ts",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
     "docker:logs": "docker compose logs -f dt-texas-web",

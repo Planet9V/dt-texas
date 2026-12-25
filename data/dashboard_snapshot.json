@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-25T05:02:02.200Z",
+  "generatedAt": "2026-12-25T05:57:01.791Z",
   "kpis": {
     "totalWords": 18988,
     "completedBranches": 95,
     "totalBranches": 95,
-    "canonicalEntities": 9100,
+    "canonicalEntities": 8935,
     "tableCount": 10,
-    "liveWebCitations": 93,
-    "uniqueUrls": 83,
-    "liveOpenDataConnected": 17,
-    "liveOpenDataTotal": 31,
+    "liveWebCitations": 97,
+    "uniqueUrls": 87,
+    "liveOpenDataConnected": 22,
+    "liveOpenDataTotal": 36,
     "openSourceTotalityPct": 81,
     "proprietaryBoundaryPct": 19,
     "researchDomainsCount": 19,
     "brokenFks": 0,
-    "substationsCount": 2857,
-    "generationCount": 1433,
+    "substationsCount": 2842,
+    "generationCount": 1256,
     "dataCentersCount": 29,
     "corridorsCount": 3441,
     "cascadeArcsCount": 28
@@ -28,7 +28,7 @@
       "shortName": "ERCOT & OSINT",
       "words": 2222,
       "entities": 59,
-      "citations": 7,
+      "citations": 8,
       "completedBranches": 7,
       "targetBranches": 7,
       "targetEntities": 30,
@@ -41,7 +41,7 @@
       "name": "Thermal & Nuclear Generation",
       "shortName": "Thermal & Nuclear",
       "words": 1572,
-      "entities": 951,
+      "entities": 802,
       "citations": 6,
       "completedBranches": 6,
       "targetBranches": 6,
@@ -55,7 +55,7 @@
       "name": "Wind, Solar & Grid-Scale BESS",
       "shortName": "Wind/Solar/BESS",
       "words": 677,
-      "entities": 519,
+      "entities": 518,
       "citations": 4,
       "completedBranches": 4,
       "targetBranches": 4,
@@ -69,7 +69,7 @@
       "name": "Transmission Lines & Substations",
       "shortName": "Transmission & Subs",
       "words": 2050,
-      "entities": 4168,
+      "entities": 4155,
       "citations": 8,
       "completedBranches": 11,
       "targetBranches": 11,
@@ -153,8 +153,8 @@
       "name": "Live Telemetry & Grid Operations",
       "shortName": "Live Telemetry",
       "words": 401,
-      "entities": 19,
-      "citations": 5,
+      "entities": 21,
+      "citations": 7,
       "completedBranches": 3,
       "targetBranches": 3,
       "targetEntities": 25,
@@ -168,7 +168,7 @@
       "shortName": "Outages & GTCs",
       "words": 992,
       "entities": 15,
-      "citations": 6,
+      "citations": 7,
       "completedBranches": 5,
       "targetBranches": 5,
       "targetEntities": 25,
@@ -279,7 +279,7 @@
       "name": "Texas Co-op Law, Meetings & Full Federal Grid Asset Census",
       "shortName": "Co-op Law & Assets",
       "words": 489,
-      "entities": 2289,
+      "entities": 2269,
       "citations": 8,
       "completedBranches": 5,
       "targetBranches": 5,
@@ -292,7 +292,7 @@
     {
       "table": "fixed_assets",
       "label": "fixed_assets",
-      "count": 4329
+      "count": 4137
     },
     {
       "table": "transmission_corridors",
@@ -307,7 +307,7 @@
     {
       "table": "org_and_osint_entities",
       "label": "org_and_osint_entities",
-      "count": 215
+      "count": 233
     },
     {
       "table": "distribution_zones",
@@ -317,7 +317,7 @@
     {
       "table": "provenance_sources",
       "label": "provenance_sources",
-      "count": 93
+      "count": 97
     },
     {
       "table": "der_and_loads",
@@ -327,7 +327,7 @@
     {
       "table": "telemetry_streams",
       "label": "telemetry_streams",
-      "count": 31
+      "count": 36
     },
     {
       "table": "infra_constraints",
@@ -354,7 +354,7 @@
       "wave": 2,
       "label": "W2: Thermal & Nuclear Fleet",
       "words": 682,
-      "entities": 501,
+      "entities": 502,
       "citations": 8,
       "completedBranches": 4,
       "totalBranches": 4
@@ -480,7 +480,7 @@
       "wave": 16,
       "label": "W16: Full EIA-860, 141 Co-ops & G&Ts",
       "words": 1224,
-      "entities": 1050,
+      "entities": 901,
       "citations": 4,
       "completedBranches": 4,
       "totalBranches": 4
@@ -489,7 +489,7 @@
       "wave": 17,
       "label": "W17: Complete HIFLD Lines & Substations",
       "words": 449,
-      "entities": 4123,
+      "entities": 4110,
       "citations": 1,
       "completedBranches": 4,
       "totalBranches": 4
@@ -561,8 +561,8 @@
       "wave": 25,
       "label": "Wave 25",
       "words": 489,
-      "entities": 2289,
-      "citations": 8,
+      "entities": 2269,
+      "citations": 12,
       "completedBranches": 5,
       "totalBranches": 5
     }
@@ -571,21 +571,21 @@
     {
       "tier": "live_open_api",
       "label": "Live Open API Connected (ERCOT / EIA / NOAA)",
-      "pct": 14,
-      "count": 16,
+      "pct": 17,
+      "count": 20,
       "color": "#ff6b00"
     },
     {
       "tier": "public_portal_gis",
       "label": "Public Open Portal / GIS (HIFLD / USGS / OSM / PUCT)",
-      "pct": 32,
+      "pct": 30,
       "count": 36,
       "color": "#9ca3af"
     },
     {
       "tier": "regulatory_filing",
       "label": "Public Annual / Regulatory Filings (ERCOT Queue / FERC / SEC)",
-      "pct": 35,
+      "pct": 34,
       "count": 40,
       "color": "#71717a"
     },
@@ -593,7 +593,7 @@
       "tier": "proprietary_ceii",
       "label": "CEII / Internal Proprietary Boundary (Gap)",
       "pct": 19,
-      "count": 22,
+      "count": 23,
       "color": "#52525b"
     }
   ],
