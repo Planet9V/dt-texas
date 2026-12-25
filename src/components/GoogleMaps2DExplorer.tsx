@@ -36,6 +36,11 @@ import {
   getGtFamilyMeta,
   resolveCoopGtFamilyId,
 } from '../data/texasCoopHierarchy.ts';
+import {
+  COOP_GTM_INTEL_BY_ID,
+  ICP_TIER_COLORS,
+  type IcpTier,
+} from '../data/texasCoopGtmIntelligence.ts';
 
 export type MapBasemapType = 'hybrid' | 'satellite' | 'roadmap' | 'terrain';
 export type VoltageFilter = 'ALL' | 'EHV' | 'REGIONAL' | 'FEEDER' | 'GAS' | 'CROSS_SECTOR';
@@ -76,6 +81,8 @@ export interface MapLayerFlags {
   showCoopTerritories: boolean;
   showGtSupplyLinks: boolean;
   gtFamilyFilter: string;
+  coopColorMode: 'gt' | 'icp';
+  icpTierFilter: 'ALL' | IcpTier;
   showGtShared: boolean;
   showDataCenters: boolean;
   showCrossSector: boolean;
@@ -117,6 +124,8 @@ export interface UnifiedMapPoint {
   priority: number;
   capacityLabel: string;
   gtFamilyId?: string;
+  icpTier?: IcpTier;
+  icpScore?: number;
   rawAsset?: FixedAsset;
   rawLoad?: DerAndLoad;
   rawDistZone?: DistributionZone;
@@ -526,7 +535,15 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
       if (layers.zoneFilter !== 'ALL' && coop.ercotZone !== layers.zoneFilter && !coop.ercotZone.includes(layers.zoneFilter)) {
         continue;
       }
+      const intel = COOP_GTM_INTEL_BY_ID[coop.id];
+      if (layers.icpTierFilter !== 'ALL' && intel?.icpTier !== layers.icpTierFilter) {
+        continue;
+      }
       const meta = getGtFamilyMeta(famId);
+      const circleColor =
+        layers.coopColorMode === 'icp'
+          ? ICP_TIER_COLORS[intel?.icpTier || 'Tier 3 Nurture']
+          : meta.color;
       const isSelected = selectedCoop?.id === coop.id;
       const isGtMemberOfSelected =
         selectedCoop?.coopType === 'G&T' && famId === selectedCoop.id;
@@ -535,12 +552,20 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
         map,
         center: { lat: coop.lat, lng: coop.lon },
         radius: computeCoopFootprintRadiusMeters(coop),
-        fillColor: meta.color,
-        fillOpacity: isSelected ? 0.28 : isGtMemberOfSelected ? 0.20 : coop.coopType === 'G&T' ? 0.08 : 0.10,
-        strokeColor: isSelected ? '#ffffff' : meta.color,
-        strokeOpacity: isSelected ? 0.95 : isGtMemberOfSelected ? 0.85 : 0.48,
-        strokeWeight: isSelected ? 2.5 : isGtMemberOfSelected ? 1.8 : 1.0,
-        zIndex: isSelected ? 24 : coop.coopType === 'G&T' ? 9 : 12,
+        fillColor: circleColor,
+        fillOpacity: isSelected
+          ? 0.30
+          : isGtMemberOfSelected
+            ? 0.22
+            : layers.coopColorMode === 'icp' && intel?.icpTier === 'Tier 1 Direct'
+              ? 0.16
+              : coop.coopType === 'G&T'
+                ? 0.08
+                : 0.10,
+        strokeColor: isSelected ? '#ffffff' : circleColor,
+        strokeOpacity: isSelected ? 0.95 : isGtMemberOfSelected ? 0.85 : layers.coopColorMode === 'icp' ? 0.65 : 0.48,
+        strokeWeight: isSelected ? 2.5 : isGtMemberOfSelected ? 1.8 : layers.coopColorMode === 'icp' && intel?.icpTier === 'Tier 1 Direct' ? 1.5 : 1.0,
+        zIndex: isSelected ? 24 : intel?.icpTier === 'Tier 1 Direct' ? 15 : coop.coopType === 'G&T' ? 9 : 12,
         clickable: true,
       });
 
@@ -553,7 +578,11 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
 
     // Highlight selected cooperative's branch/district office nodes on the map
     if (selectedCoop && selectedCoop.branchOffices.length > 0) {
-      const famColor = getGtFamilyMeta(resolveCoopGtFamilyId(selectedCoop)).color;
+      const selectedIntel = COOP_GTM_INTEL_BY_ID[selectedCoop.id];
+      const famColor =
+        layers.coopColorMode === 'icp'
+          ? ICP_TIER_COLORS[selectedIntel?.icpTier || 'Tier 3 Nurture']
+          : getGtFamilyMeta(resolveCoopGtFamilyId(selectedCoop)).color;
       for (const b of selectedCoop.branchOffices) {
         const branchDot = new google.maps.Circle({
           map,
@@ -577,7 +606,7 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
         c.setMap(null);
       }
     };
-  }, [map, layers.showCoopTerritories, layers.gtFamilyFilter, layers.zoneFilter, selectedCoop]);
+  }, [map, layers.showCoopTerritories, layers.gtFamilyFilter, layers.zoneFilter, layers.coopColorMode, layers.icpTierFilter, selectedCoop]);
 
   // 3e. Render G&T-to-Member Wholesale Supply & Shared-Resource Network Polylines across Texas
   useEffect(() => {
@@ -739,6 +768,11 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
                 <div>
                   <strong>Upstream G&amp;T:</strong> {activePoint.rawCoop.upstreamGt}
                 </div>
+                {activePoint.icpTier && (
+                  <div>
+                    <strong>Defenderware ICP:</strong> {activePoint.icpTier} ({activePoint.icpScore}/100)
+                  </div>
+                )}
               </div>
             )}
             <div className="text-[10px] font-mono text-zinc-600">
@@ -1042,8 +1076,10 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
     for (const coop of TEXAS_COOP_DIRECTORY) {
       const famId = resolveCoopGtFamilyId(coop);
       const meta = getGtFamilyMeta(famId);
+      const intel = COOP_GTM_INTEL_BY_ID[coop.id];
       const isGt = coop.coopType === 'G&T';
       const isStatewide = coop.coopType === 'Statewide Association';
+      const icpColor = ICP_TIER_COLORS[intel?.icpTier || 'Tier 3 Nurture'];
       out.push({
         id: coop.id,
         kind: 'coop_profile',
@@ -1053,20 +1089,33 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
         ercotZone: coop.ercotZone,
         lat: coop.lat,
         lng: coop.lon,
-        color: isStatewide ? '#ffffff' : meta.color,
-        badge: isStatewide ? 'TEC' : isGt ? 'G&T' : 'COOP',
+        color: layers.coopColorMode === 'icp' ? icpColor : isStatewide ? '#ffffff' : meta.color,
+        badge:
+          layers.coopColorMode === 'icp' && intel
+            ? intel.icpTier === 'Tier 1 Direct'
+              ? `T1·${intel.score.total}`
+              : intel.icpTier === 'Tier 2 G&T / Channel'
+                ? `T2·${intel.score.total}`
+                : `T3·${intel.score.total}`
+            : isStatewide
+              ? 'TEC'
+              : isGt
+                ? 'G&T'
+                : 'COOP',
         priority: isStatewide ? 965 : isGt ? 955 : Math.min(840, 735 + Math.round(coop.metersTotal / 5000)),
         capacityLabel:
           coop.metersTotal > 0
             ? `${coop.metersTotal.toLocaleString()} meters`
             : `${coop.peakLoadMw.toLocaleString()} MW G&T`,
         gtFamilyId: famId,
+        icpTier: intel?.icpTier,
+        icpScore: intel?.score.total,
         rawCoop: coop,
       });
     }
 
     return out;
-  }, [fixedAssets, distributionZones, derAndLoads]);
+  }, [fixedAssets, distributionZones, derAndLoads, layers.coopColorMode]);
 
   const filteredPoints = useMemo(() => {
     return allPoints.filter((p) => {
@@ -1077,6 +1126,9 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
           p.gtFamilyId !== layers.gtFamilyFilter &&
           p.id !== layers.gtFamilyFilter
         ) {
+          return false;
+        }
+        if (layers.icpTierFilter !== 'ALL' && p.icpTier !== layers.icpTierFilter) {
           return false;
         }
         if (layers.zoneFilter !== 'ALL' && p.ercotZone !== layers.zoneFilter && !p.ercotZone.includes(layers.zoneFilter)) {

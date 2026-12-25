@@ -56,12 +56,14 @@ interface CorpusAndSchemaProps {
     provenanceSources: ProvenanceSource[];
   };
   onRefresh: () => Promise<void> | void;
+  onOpenCoopBattlecard?: (coopId: string) => void;
 }
 
 export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
   snapshot,
   corpus,
   onRefresh,
+  onOpenCoopBattlecard,
 }) => {
   const [subTab, setSubTab] = useState<CorpusSubTab>('intelligence');
   const [selectedDossierId, setSelectedDossierId] = useState<string | null>(null);
@@ -86,7 +88,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
     { id: 'org-osint', label: 'Org Chart & OSINT' },
     { id: 'collector', label: 'Swarm Collector & Plan' },
     { id: 'dossiers', label: `Markdown Corpus (${corpus.branches.length})` },
-    { id: 'swarm', label: 'Custom Swarm AI' },
+    { id: 'swarm', label: 'Defenderware GTM Agents & Repo' },
     { id: 'provenance', label: `Open-Source Provenance (${snapshot.kpis.liveWebCitations})` },
     { id: 'architecture', label: 'Architecture & Schema' },
   ];
@@ -153,6 +155,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
           branches={corpus.branches}
           fixedAssets={corpus.fixedAssets}
           onOpenDossier={handleOpenDossier}
+          onOpenCoopBattlecard={onOpenCoopBattlecard}
         />
       )}
 
@@ -186,6 +189,7 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
           fixedAssets={corpus.fixedAssets}
           corridors={corpus.corridors}
           onOpenDossier={handleOpenDossier}
+          onOpenCoopBattlecard={onOpenCoopBattlecard}
         />
       )}
 

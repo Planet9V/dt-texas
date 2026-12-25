@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Activity,
+  Bot,
   Box,
   Database,
   Globe2,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import type { DashboardSnapshot } from '../types.ts';
 
-export type WorkspaceTab = 'twin' | 'imagery' | 'operations' | 'resilience' | 'corpus';
+export type WorkspaceTab = 'twin' | 'imagery' | 'operations' | 'resilience' | 'corpus' | 'agents';
 
 interface TopNavProps {
   activeTab: WorkspaceTab;
@@ -29,6 +30,7 @@ const NAV_ITEMS: { id: WorkspaceTab; label: string; icon: React.FC<{ className?:
   { id: 'operations', label: 'Operations', icon: Activity },
   { id: 'resilience', label: 'Resilience Lab', icon: ShieldAlert },
   { id: 'corpus', label: 'Corpus & Schema', icon: Database },
+  { id: 'agents', label: 'Defenderware GTM', icon: Bot },
 ];
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -82,9 +84,13 @@ export const TopNav: React.FC<TopNavProps> = ({
         </nav>
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          <span className="px-2.5 py-1 rounded-full bg-zinc-900 border border-white/10 text-[11px] font-mono text-zinc-300">
-            Planet9V/dt-texas · 2h Cron
-          </span>
+          <button
+            type="button"
+            onClick={() => onSelectTab('agents')}
+            className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-orange-500/50 text-[11px] font-mono text-zinc-200 hover:text-orange-300 transition-colors"
+          >
+            Planet9V/dt-texas · Live Sync
+          </button>
         </div>
       </div>
 

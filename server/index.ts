@@ -13,7 +13,6 @@ import {
   ROOT_DIR,
   writeDashboardSnapshot,
 } from './db.ts';
-import { GoogleGenAI } from '@google/genai';
 import { seedDatabase } from './seed.ts';
 import { SubstationTelemetryEngine } from './substation-telemetry.ts';
 import { exportDatabaseBackup } from '../scripts/backup-db.ts';
@@ -26,6 +25,35 @@ import {
   fetchLiveOutagesAndRadar,
   fetchLiveTexasGridNews,
 } from './live-feeds.ts';
+import {
+  bootstrapGithubIndexFromLocal,
+  getGithubRepoFile,
+  getGithubSyncStatus,
+  listGithubRepoFiles,
+  searchGithubCorpus,
+  syncGithubRepo,
+} from './github-sync.ts';
+import {
+  DEFENDERWARE_AGENTS,
+  runDefenderwareAgent,
+  type DefenderwareAgentId,
+} from './defenderware-agents.ts';
+import {
+  addGtmActivity,
+  deleteGtmActivity,
+  deleteGtmContact,
+  deleteOrResetPlaybook,
+  ensureGtmSchema,
+  exportGtmBackupPayload,
+  importGtmBackupPayload,
+  listDefenderwarePlaybooks,
+  listGtmAccounts,
+  listGtmActivities,
+  listGtmContacts,
+  upsertDefenderwarePlaybook,
+  upsertGtmAccount,
+  upsertGtmContact,
+} from './gtm-store.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 
@@ -43,6 +71,21 @@ async function startServer() {
 
   const app = express();
   app.use(express.json({ limit: '5mb' }));
+
+  // Bootstrap Planet9V/dt-texas FTS5 index & GTM CRM/Playbooks SQLite tables immediately
+  ensureGtmSchema(db);
+  bootstrapGithubIndexFromLocal(db);
+  syncGithubRepo(db)
+    .then((res) => {
+      if (res.ok) {
+        console.log(
+          `[dt-texas] Synced Planet9V/dt-texas (${res.status.latestCommitSha.slice(0, 7)}): ${res.status.fileCount} files, ${res.status.chunkCount} chunks (${res.updatedFiles} updated, ${res.skippedFiles} cached)`
+        );
+      } else {
+        console.warn('[dt-texas] Startup GitHub sync fallback:', res.error);
+      }
+    })
+    .catch((err) => console.warn('[dt-texas] Startup GitHub sync error:', err));
 
   const telemetryEngine = new SubstationTelemetryEngine(db);
 
@@ -315,20 +358,176 @@ async function startServer() {
     }
   });
 
-  // 6c. Custom Swarm AI — Server-side Gemini Interactions API dossier synthesizer persisted into SQLite
+  // 6c. Planet9V/dt-texas GitHub Repository Live Sync, FTS5 Search & File Explorer APIs
+  app.get('/api/github/status', (_req, res) => {
+    try {
+      res.json({
+        status: getGithubSyncStatus(db),
+        agents: Object.entries(DEFENDERWARE_AGENTS).map(([id, cfg]) => ({
+          id,
+          label: cfg.label,
+          focus: cfg.focus,
+        })),
+      });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/github/sync', async (req, res) => {
+    try {
+      const force = Boolean(req.body?.force);
+      const result = await syncGithubRepo(db, { force });
+      return res.status(result.ok ? 200 : 502).json(result);
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.get('/api/github/files', (req, res) => {
+    try {
+      const category = typeof req.query.category === 'string' ? req.query.category : 'ALL';
+      const query = typeof req.query.q === 'string' ? req.query.q : '';
+      const limit = Number(req.query.limit || 120);
+      const files = listGithubRepoFiles(db, { category, query, limit });
+      const hits = query.trim().length >= 2 ? searchGithubCorpus(db, query, { category, limit: 15 }) : [];
+      res.json({ files, hits, status: getGithubSyncStatus(db) });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.get('/api/github/file', (req, res) => {
+    try {
+      const filePath = typeof req.query.path === 'string' ? req.query.path : '';
+      if (!filePath) return res.status(400).json({ error: 'path query parameter is required' });
+      const file = getGithubRepoFile(db, filePath);
+      if (!file) return res.status(404).json({ error: 'File not found in synced Planet9V/dt-texas index' });
+      return res.json(file);
+    } catch (err) {
+      return res.status(500).json({ error: String(err) });
+    }
+  });
+
+  // 6d. Defenderware GTM Multi-Agent Endpoint (Tool-Calling over Planet9V/dt-texas FTS5 + SQLite + Live Feeds)
+  app.post('/api/agents/defenderware', async (req, res) => {
+    try {
+      const { agentId, prompt, history, focusRepoPath, persistDossier, domainId } = req.body || {};
+      const cleanPrompt = String(prompt || '').trim();
+      if (!cleanPrompt || cleanPrompt.length < 4) {
+        return res.status(400).json({ error: 'Please enter a Defenderware GTM or Texas grid question.' });
+      }
+      const resolvedAgentId: DefenderwareAgentId =
+        agentId && agentId in DEFENDERWARE_AGENTS ? (agentId as DefenderwareAgentId) : 'gtm-account-dossier';
+
+      const cleanHistory = Array.isArray(history)
+        ? history
+            .filter(
+              (m): m is { role: 'user' | 'assistant'; text: string } =>
+                m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string'
+            )
+            .slice(-6)
+        : undefined;
+
+      const agentRes = await runDefenderwareAgent(db, {
+        agentId: resolvedAgentId,
+        prompt: cleanPrompt,
+        history: cleanHistory,
+        focusRepoPath: typeof focusRepoPath === 'string' ? focusRepoPath : undefined,
+      });
+
+      let persistedBranch: Record<string, unknown> | null = null;
+      if (persistDossier) {
+        const domainRow = (
+          domainId
+            ? db.prepare('SELECT id, code, name, primary_table FROM research_domains WHERE id = ?').get(String(domainId))
+            : db.prepare('SELECT id, code, name, primary_table FROM research_domains ORDER BY code ASC LIMIT 1').get()
+        ) as { id: string; code: string; name: string; primary_table: string } | undefined;
+
+        if (domainRow) {
+          const existingCustomCount = (
+            db.prepare("SELECT COUNT(*) as c FROM research_branches WHERE id LIKE 'ai_%'").get() as { c: number }
+          ).c;
+          const code = `GTM-${String(existingCustomCount + 1).padStart(2, '0')}`;
+          const branchId = `ai_${Date.now()}`;
+          const words = agentRes.answer.split(/\s+/).filter(Boolean).length;
+          const firstHeadingMatch = agentRes.answer.match(/^#\s+(.+)$/m);
+          const title = firstHeadingMatch
+            ? firstHeadingMatch[1].trim().slice(0, 140)
+            : cleanPrompt.slice(0, 140);
+          const summaryParagraph =
+            agentRes.answer
+              .split(/\n{2,}/)
+              .find((p) => !p.startsWith('#') && !p.startsWith('|') && !p.startsWith('-') && p.trim().length > 35)
+              ?.replace(/[*_`]/g, '')
+              .trim()
+              .slice(0, 260) || `Defenderware GTM synthesis grounded in Planet9V/dt-texas for ${cleanPrompt}`;
+
+          const customDir = path.join(CORPUS_DIR, 'waves', 'custom');
+          fs.mkdirSync(customDir, { recursive: true });
+          const relPath = `corpus/waves/custom/${branchId}.md`;
+          fs.writeFileSync(path.join(ROOT_DIR, relPath), agentRes.answer + '\n', 'utf8');
+
+          const now = new Date().toISOString();
+          db.prepare(`
+            INSERT INTO research_branches
+              (id, code, title, domain_id, target_table, wave, status, grounding, summary, markdown_path, word_count, entity_count, citation_count, updated_at)
+            VALUES (?, ?, ?, ?, ?, 26, 'completed', 'grounded_live', ?, ?, ?, ?, ?, ?)
+          `).run(
+            branchId,
+            code,
+            title,
+            domainRow.id,
+            domainRow.primary_table,
+            summaryParagraph,
+            relPath,
+            words,
+            agentRes.toolTrace.reduce((s, t) => s + t.hitCount, 0),
+            Math.max(1, agentRes.citedRepoFiles.length),
+            now
+          );
+          writeDashboardSnapshot(db);
+          persistedBranch = {
+            id: branchId,
+            code,
+            title,
+            domainId: domainRow.id,
+            domainName: domainRow.name,
+            targetTable: domainRow.primary_table,
+            wave: 26,
+            status: 'completed',
+            grounding: 'grounded_live',
+            summary: summaryParagraph,
+            markdownPath: relPath,
+            wordCount: words,
+            citationCount: Math.max(1, agentRes.citedRepoFiles.length),
+            updatedAt: now,
+          };
+        }
+      }
+
+      return res.json({
+        ok: true,
+        ...agentRes,
+        persistedBranch,
+      });
+    } catch (err) {
+      console.error('[dt-texas] /api/agents/defenderware error:', err);
+      const status = (err as { status?: number })?.status;
+      return res.status(status && status >= 400 && status < 600 ? status : 500).json({
+        ok: false,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  });
+
+  // 6e. Custom Swarm AI — Now backed by the live Planet9V/dt-texas + SQLite Tool-Calling Agent Engine
   app.post('/api/swarm/synthesize', async (req, res) => {
     try {
-      const { domainId, topic } = req.body || {};
+      const { domainId, topic, agentId } = req.body || {};
       const cleanTopic = String(topic || '').trim();
       if (!cleanTopic || cleanTopic.length < 8) {
         return res.status(400).json({ error: 'Please provide a Texas energy research topic (at least 8 characters).' });
-      }
-
-      const apiKey = process.env.GEMINI_API_KEY;
-      if (!apiKey) {
-        return res.status(503).json({
-          error: 'GEMINI_API_KEY is not configured on the server environment.',
-        });
       }
 
       const domainRow = (
@@ -350,56 +549,23 @@ async function startServer() {
         )
         .all(domainRow.id) as { title: string; publisher: string; url: string; tier: string }[];
 
-      const sourceListText =
-        relevantSources.length > 0
-          ? relevantSources.map((s) => `- ${s.title} (${s.publisher}, ${s.tier}): ${s.url}`).join('\n')
-          : '- ERCOT Grid & Market Conditions: https://www.ercot.com\n- EIA Form 860/930 Texas Electricity: https://www.eia.gov/electricity/';
-
       const existingCustomCount = (
         db.prepare("SELECT COUNT(*) as c FROM research_branches WHERE id LIKE 'ai_%'").get() as { c: number }
       ).c;
       const code = `AI-${String(existingCustomCount + 1).padStart(2, '0')}`;
       const branchId = `ai_${Date.now()}`;
 
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      const resolvedAgent: DefenderwareAgentId =
+        agentId && agentId in DEFENDERWARE_AGENTS
+          ? (agentId as DefenderwareAgentId)
+          : 'texas-ecosystem-analyst';
+
+      const agentRes = await runDefenderwareAgent(db, {
+        agentId: resolvedAgent,
+        prompt: `Author a structured engineering & GTM dossier titled "# ${code}: ..." for Research Domain ${domainRow.code} (${domainRow.name}, primary table ${domainRow.primary_table}).\nTopic: ${cleanTopic}`,
       });
 
-      const systemInstruction = `You are a senior Texas Power Systems & ERCOT Grid Intelligence Architect authoring a concise, publication-grade engineering Markdown dossier for the Texas Energy Digital Twin SQLite corpus.
-Rules:
-- Ground every claim in verifiable Texas power-grid engineering (ERCOT, PUCT, RRC, NERC TRE, MISO/SPP/WECC non-ERCOT interconnections, 345 kV / 765 kV STEP transmission, TDSP distribution, BESS, LFL/hyperscale data centers, gas-electric coupling, or ADER VPPs).
-- Explicitly mark non-public CEII / proprietary utility telemetry boundaries as [NON-PUBLIC BOUNDARY] rather than fabricating private data.
-- Format cleanly in Markdown with H1 title (# ${code}: ...), Executive Engineering Summary, 4 numbered technical sections (Grid Topology & Physics, Operational Telemetry & Standards, Constraints / Failure Modes & Resilience Mitigations, Digital Twin Canonical Mapping), a compact Markdown table of key engineering parameters, and a References section citing real public Texas/federal agencies.
-- Target 450–700 words. Do not wrap the response in triple backticks.`;
-
-      const userPrompt = `Research Domain: ${domainRow.code} — ${domainRow.name} (Primary Canonical Table: ${domainRow.primary_table})
-Research Question / Topic: ${cleanTopic}
-
-Canonical Texas Provenance Context for this Domain:
-${sourceListText}
-
-Produce the complete structured Markdown engineering dossier now.`;
-
-      const interaction = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: userPrompt,
-        system_instruction: systemInstruction,
-        store: false,
-      });
-
-      const outputText =
-        (interaction as { output_text?: string; outputs?: { text?: string }[] }).output_text ||
-        ((interaction as { outputs?: { text?: string }[] }).outputs || [])
-          .map((o) => o.text || '')
-          .join('\n')
-          .trim();
-
-      if (!outputText || outputText.trim().length < 40) {
-        return res.status(502).json({ error: 'Gemini synthesis returned an empty response. Please retry.' });
-      }
-
-      const markdown = outputText.trim();
+      const markdown = agentRes.answer.trim();
       const words = markdown.split(/\s+/).filter(Boolean).length;
       const firstHeadingMatch = markdown.match(/^#\s+(.+)$/m);
       const title = firstHeadingMatch
@@ -423,7 +589,7 @@ Produce the complete structured Markdown engineering dossier now.`;
       db.prepare(`
         INSERT INTO research_branches
           (id, code, title, domain_id, target_table, wave, status, grounding, summary, markdown_path, word_count, entity_count, citation_count, updated_at)
-        VALUES (?, ?, ?, ?, ?, 23, 'completed', 'grounded_live', ?, ?, ?, 0, ?, ?)
+        VALUES (?, ?, ?, ?, ?, 26, 'completed', 'grounded_live', ?, ?, ?, ?, ?, ?)
       `).run(
         branchId,
         code,
@@ -433,7 +599,8 @@ Produce the complete structured Markdown engineering dossier now.`;
         summaryParagraph,
         relPath,
         words,
-        relevantSources.length || 2,
+        agentRes.toolTrace.reduce((s, t) => s + t.hitCount, 0),
+        Math.max(relevantSources.length, agentRes.citedRepoFiles.length) || 2,
         now
       );
 
@@ -447,18 +614,20 @@ Produce the complete structured Markdown engineering dossier now.`;
           domainId: domainRow.id,
           domainName: domainRow.name,
           targetTable: domainRow.primary_table,
-          wave: 23,
+          wave: 26,
           status: 'completed',
           grounding: 'grounded_live',
           summary: summaryParagraph,
           markdownPath: relPath,
           wordCount: words,
-          entityCount: 0,
-          citationCount: relevantSources.length || 2,
+          entityCount: agentRes.toolTrace.reduce((s, t) => s + t.hitCount, 0),
+          citationCount: Math.max(relevantSources.length, agentRes.citedRepoFiles.length) || 2,
           updatedAt: now,
         },
         markdown,
         citations: relevantSources,
+        toolTrace: agentRes.toolTrace,
+        citedRepoFiles: agentRes.citedRepoFiles,
         snapshot: snap,
       });
     } catch (err) {
@@ -778,6 +947,118 @@ Produce the complete structured Markdown engineering dossier now.`;
       return res.json(payload);
     } catch {
       return res.json(fallback);
+    }
+  });
+
+  // 7B. Defenderware Texas Co-op GTM CRM, Buying-Committee Contacts, Dated Activities, Editable Playbooks & Backup Export
+  app.get('/api/gtm/state', (_req, res) => {
+    try {
+      res.json({
+        accounts: listGtmAccounts(db),
+        contacts: listGtmContacts(db),
+        activities: listGtmActivities(db),
+        playbooks: listDefenderwarePlaybooks(db),
+      });
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.put('/api/gtm/accounts/:coopId', (req, res) => {
+    try {
+      const coopId = String(req.params.coopId || '');
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const record = upsertGtmAccount(db, coopId, body);
+      res.json({ ok: true, account: record });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/gtm/contacts', (req, res) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const contact = upsertGtmContact(db, body);
+      res.json({ ok: true, contact });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.delete('/api/gtm/contacts/:id', (req, res) => {
+    try {
+      const deleted = deleteGtmContact(db, String(req.params.id || ''));
+      res.json({ ok: deleted });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/gtm/activities', (req, res) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const activity = addGtmActivity(db, body);
+      res.json({ ok: true, activity });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.delete('/api/gtm/activities/:id', (req, res) => {
+    try {
+      const deleted = deleteGtmActivity(db, String(req.params.id || ''));
+      res.json({ ok: deleted });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/gtm/playbooks', (req, res) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const playbook = upsertDefenderwarePlaybook(db, body);
+      res.json({ ok: true, playbook });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.delete('/api/gtm/playbooks/:id', (req, res) => {
+    try {
+      const result = deleteOrResetPlaybook(db, String(req.params.id || ''));
+      res.json({ ok: result.action !== 'not_found', action: result.action });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.get('/api/gtm/export', (_req, res) => {
+    try {
+      const payload = exportGtmBackupPayload(db);
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename="defenderware-tx-gtm-backup.json"');
+      res.send(JSON.stringify(payload, null, 2));
+    } catch (err) {
+      res.status(500).json({ error: String(err) });
+    }
+  });
+
+  app.post('/api/gtm/import', (req, res) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+      const summary = importGtmBackupPayload(db, body);
+      res.json({
+        ok: true,
+        ...summary,
+        state: {
+          accounts: listGtmAccounts(db),
+          contacts: listGtmContacts(db),
+          activities: listGtmActivities(db),
+          playbooks: listDefenderwarePlaybooks(db),
+        },
+      });
+    } catch (err) {
+      res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
     }
   });
 

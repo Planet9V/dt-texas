@@ -10,6 +10,7 @@ import {
   MapPin,
   Scale,
   Search,
+  Target,
   Users,
   Zap,
 } from 'lucide-react';
@@ -25,12 +26,14 @@ import {
   type DermsStatus,
   type TexasCoopProfile,
 } from '../data/texasCoopDirectory.ts';
+import { COOP_GTM_INTEL_BY_ID } from '../data/texasCoopGtmIntelligence.ts';
 import type { FixedAsset, ResearchBranch } from '../types.ts';
 
 interface TexasCooperativesViewProps {
   branches: ResearchBranch[];
   fixedAssets: FixedAsset[];
   onOpenDossier: (branchId: string) => void;
+  onOpenCoopBattlecard?: (coopId: string) => void;
 }
 
 type CoopSubView = 'directory' | 'derms' | 'rfps' | 'law-meetings';
@@ -78,6 +81,7 @@ export const TexasCooperativesView: React.FC<TexasCooperativesViewProps> = ({
   branches,
   fixedAssets,
   onOpenDossier,
+  onOpenCoopBattlecard,
 }) => {
   const [subView, setSubView] = useState<CoopSubView>('directory');
   const [query, setQuery] = useState('');
@@ -572,7 +576,17 @@ export const TexasCooperativesView: React.FC<TexasCooperativesViewProps> = ({
                   </span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {onOpenCoopBattlecard && COOP_GTM_INTEL_BY_ID[selectedCoop.id] && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCoopBattlecard(selectedCoop.id)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#ff6b00] hover:bg-[#ff7f24] text-[11px] font-semibold text-white transition-colors"
+                  >
+                    <Target className="w-3.5 h-3.5" />
+                    Open GTM Battlecard ({COOP_GTM_INTEL_BY_ID[selectedCoop.id].score.total}/100)
+                  </button>
+                )}
                 <a
                   href={googleMapsPinUrl(selectedCoop.lat, selectedCoop.lon)}
                   target="_blank"

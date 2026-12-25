@@ -7,6 +7,7 @@ import {
   getDb,
   writeDashboardSnapshot,
 } from '../server/db.ts';
+import { ensureGtmSchema } from '../server/gtm-store.ts';
 import { exportGeospatialArtifacts } from './export-kml.ts';
 
 export const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
@@ -22,6 +23,12 @@ interface BackupPayload {
     research_domains?: Record<string, unknown>[];
     research_branches?: Record<string, unknown>[];
     wave_runs?: Record<string, unknown>[];
+  };
+  gtmCrmAndPlaybooks?: {
+    gtm_accounts?: Record<string, unknown>[];
+    gtm_contacts?: Record<string, unknown>[];
+    gtm_activities?: Record<string, unknown>[];
+    defenderware_playbooks?: Record<string, unknown>[];
   };
 }
 
@@ -64,7 +71,10 @@ export function restoreFromBackup(backupPath?: string): {
 
   const raw = JSON.parse(fs.readFileSync(target, 'utf8')) as BackupPayload;
   const db = getDb();
+  ensureGtmSchema(db);
   let rowsInserted = 0;
+
+  const GTM_TABLES = ['gtm_accounts', 'gtm_contacts', 'gtm_activities', 'defenderware_playbooks'] as const;
 
   db.exec('PRAGMA foreign_keys = OFF;');
   db.exec('BEGIN IMMEDIATE;');
@@ -94,6 +104,29 @@ export function restoreFromBackup(backupPath?: string): {
         });
         stmt.run(...values);
         rowsInserted += 1;
+      }
+    }
+
+    if (raw.gtmCrmAndPlaybooks) {
+      for (const gtmTable of GTM_TABLES) {
+        const rows = raw.gtmCrmAndPlaybooks[gtmTable];
+        if (!Array.isArray(rows)) continue;
+        db.exec(`DELETE FROM ${gtmTable};`);
+        if (rows.length === 0) continue;
+        const cols = Object.keys(rows[0]);
+        const placeholders = cols.map(() => '?').join(', ');
+        const stmt = db.prepare(
+          `INSERT OR REPLACE INTO ${gtmTable} (${cols.join(', ')}) VALUES (${placeholders})`
+        );
+        for (const row of rows) {
+          const values = cols.map((c) => {
+            const v = row[c];
+            if (v === undefined) return null;
+            return v as string | number | null;
+          });
+          stmt.run(...values);
+          rowsInserted += 1;
+        }
       }
     }
 

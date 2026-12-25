@@ -55,6 +55,11 @@ import {
   matchCoopInfrastructure,
   resolveCoopGtFamilyId,
 } from '../data/texasCoopHierarchy.ts';
+import {
+  COOP_GTM_INTEL_BY_ID,
+  ICP_TIER_COLORS,
+  type IcpTier,
+} from '../data/texasCoopGtmIntelligence.ts';
 
 interface DigitalTwinMapProps {
   fixedAssets: FixedAsset[];
@@ -64,6 +69,7 @@ interface DigitalTwinMapProps {
   derAndLoads: DerAndLoad[];
   constraints: InfraConstraint[];
   onMonitorSubstation?: (substationId: string) => void;
+  onOpenCoopBattlecard?: (coopId: string) => void;
 }
 
 // Project Texas WGS84 (lat 25.7..36.6, lon -106.7..-93.4) cleanly to SVG viewport 960x760
@@ -140,6 +146,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   derAndLoads,
   constraints,
   onMonitorSubstation,
+  onOpenCoopBattlecard,
 }) => {
   const [mapMode, setMapMode] = useState<'google-maps' | '3d-tiles' | 'vector'>('google-maps');
   const [showCorridors, setShowCorridors] = useState(true);
@@ -149,6 +156,8 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   const [showCoopTerritories, setShowCoopTerritories] = useState(true);
   const [showGtSupplyLinks, setShowGtSupplyLinks] = useState(true);
   const [gtFamilyFilter, setGtFamilyFilter] = useState<string>('ALL');
+  const [coopColorMode, setCoopColorMode] = useState<'gt' | 'icp'>('gt');
+  const [icpTierFilter, setIcpTierFilter] = useState<'ALL' | IcpTier>('ALL');
   const [showGtShared, setShowGtShared] = useState(true);
   const [showCrossSector, setShowCrossSector] = useState(true);
   const [showDataCenters, setShowDataCenters] = useState(true);
@@ -187,12 +196,16 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
       if (gtFamilyFilter !== 'ALL' && famId !== gtFamilyFilter && coop.id !== gtFamilyFilter) {
         return false;
       }
+      if (icpTierFilter !== 'ALL') {
+        const intel = COOP_GTM_INTEL_BY_ID[coop.id];
+        if (intel?.icpTier !== icpTierFilter) return false;
+      }
       if (zoneFilter !== 'ALL' && coop.ercotZone !== zoneFilter && !coop.ercotZone.includes(zoneFilter)) {
         return false;
       }
       return true;
     });
-  }, [gtFamilyFilter, zoneFilter]);
+  }, [gtFamilyFilter, icpTierFilter, zoneFilter]);
 
   const visibleGtLinksForMap = useMemo(() => {
     if (!showGtSupplyLinks) return [];
@@ -562,6 +575,11 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
               const [cx, cy] = project(coop.lat, coop.lon);
               const famId = resolveCoopGtFamilyId(coop);
               const meta = getGtFamilyMeta(famId);
+              const intel = COOP_GTM_INTEL_BY_ID[coop.id];
+              const fillStrokeColor =
+                coopColorMode === 'icp'
+                  ? ICP_TIER_COLORS[intel?.icpTier || 'Tier 3 Nurture']
+                  : meta.color;
               const isSelected = selectedCoop?.id === coop.id;
               const isMemberOfSelectedGt = selectedCoop?.coopType === 'G&T' && famId === selectedCoop.id;
               const pxRadius = Math.max(
@@ -574,15 +592,25 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                   cx={cx}
                   cy={cy}
                   r={pxRadius}
-                  fill={meta.color}
-                  fillOpacity={isSelected ? 0.30 : isMemberOfSelectedGt ? 0.22 : coop.coopType === 'G&T' ? 0.08 : 0.11}
-                  stroke={isSelected ? '#ffffff' : meta.color}
-                  strokeOpacity={isSelected ? 0.95 : isMemberOfSelectedGt ? 0.85 : 0.42}
-                  strokeWidth={isSelected ? 2 : 0.9}
+                  fill={fillStrokeColor}
+                  fillOpacity={
+                    isSelected
+                      ? 0.30
+                      : isMemberOfSelectedGt
+                        ? 0.22
+                        : coopColorMode === 'icp' && intel?.icpTier === 'Tier 1 Direct'
+                          ? 0.18
+                          : coop.coopType === 'G&T'
+                            ? 0.08
+                            : 0.11
+                  }
+                  stroke={isSelected ? '#ffffff' : fillStrokeColor}
+                  strokeOpacity={isSelected ? 0.95 : isMemberOfSelectedGt ? 0.85 : coopColorMode === 'icp' ? 0.65 : 0.42}
+                  strokeWidth={isSelected ? 2 : coopColorMode === 'icp' && intel?.icpTier === 'Tier 1 Direct' ? 1.4 : 0.9}
                   onClick={() => selectCoopExclusive(coop)}
                   style={{ cursor: 'pointer' }}
                 >
-                  <title>{`${coop.name} (${meta.shortLabel}) — ${coop.metersTotal.toLocaleString()} meters`}</title>
+                  <title>{`${coop.name} (${meta.shortLabel}${intel ? ` · ${intel.icpTier} ${intel.score.total}/100` : ''}) — ${coop.metersTotal.toLocaleString()} meters`}</title>
                 </circle>
               );
             })}
@@ -762,6 +790,11 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             const [cx, cy] = project(coop.lat, coop.lon);
             const famId = resolveCoopGtFamilyId(coop);
             const meta = getGtFamilyMeta(famId);
+            const intel = COOP_GTM_INTEL_BY_ID[coop.id];
+            const dotColor =
+              coopColorMode === 'icp'
+                ? ICP_TIER_COLORS[intel?.icpTier || 'Tier 3 Nurture']
+                : meta.color;
             const isGt = coop.coopType === 'G&T';
             const isSelected = selectedCoop?.id === coop.id;
             return (
@@ -770,7 +803,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                 onClick={() => selectCoopExclusive(coop)}
                 style={{ cursor: 'pointer' }}
               >
-                <title>{`${coop.name} — ${coop.hqCity} (${coop.ceoGm})`}</title>
+                <title>{`${coop.name} — ${coop.hqCity} (${coop.ceoGm})${intel ? ` · ${intel.icpTier} (${intel.score.total}/100)` : ''}`}</title>
                 {isSelected && (
                   <circle cx={cx} cy={cy} r={isGt ? 11 : 8} fill="none" stroke="#ffffff" strokeWidth="1.8" />
                 )}
@@ -780,7 +813,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                     y={cy - 5.5}
                     width={11}
                     height={11}
-                    fill={meta.color}
+                    fill={dotColor}
                     stroke="#09090b"
                     strokeWidth="1.4"
                     transform={`rotate(45 ${cx} ${cy})`}
@@ -790,7 +823,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                     cx={cx}
                     cy={cy}
                     r={isSelected ? 5 : 3.4}
-                    fill={meta.color}
+                    fill={dotColor}
                     stroke="#09090b"
                     strokeWidth="1"
                   />
@@ -823,6 +856,23 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
 
       {/* Legend Overlay */}
       <div className="absolute bottom-3 left-3 bg-[#09090b]/90 border border-white/10 rounded-lg px-3 py-2 flex flex-wrap gap-3 text-[10px] font-mono text-zinc-300">
+        {coopColorMode === 'icp' ? (
+          <>
+            <span className="flex items-center gap-1 text-emerald-300">
+              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ICP_TIER_COLORS['Tier 1 Direct'] }} />
+              Tier 1 Direct
+            </span>
+            <span className="flex items-center gap-1 text-sky-300">
+              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ICP_TIER_COLORS['Tier 2 G&T / Channel'] }} />
+              Tier 2 G&amp;T / Channel
+            </span>
+            <span className="flex items-center gap-1 text-slate-300">
+              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ICP_TIER_COLORS['Tier 3 Nurture'] }} />
+              Tier 3 Nurture
+            </span>
+            <span className="text-zinc-600">|</span>
+          </>
+        ) : null}
         <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#c084fc]" />Nuclear</span>
         <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#ff6b00]" />Gas/Sub</span>
         <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e]" />LNG</span>
@@ -1050,6 +1100,57 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             ))}
           </select>
 
+          {/* Defenderware ICP Color Mode Toggle + Tier Filter */}
+          <div
+            role="group"
+            aria-label="Cooperative territory color mode"
+            className="inline-flex items-center p-0.5 rounded-md bg-zinc-900 border border-white/10 text-[11px]"
+          >
+            <button
+              type="button"
+              onClick={() => setCoopColorMode('gt')}
+              className={`px-2 py-0.5 rounded transition-colors ${
+                coopColorMode === 'gt'
+                  ? 'bg-zinc-700 text-white font-semibold'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Color: G&amp;T Family
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowCoopTerritories(true);
+                setCoopColorMode('icp');
+              }}
+              className={`px-2 py-0.5 rounded transition-colors ${
+                coopColorMode === 'icp'
+                  ? 'bg-emerald-600/80 text-white font-semibold'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              Color: ICP Tier
+            </button>
+          </div>
+
+          <select
+            value={icpTierFilter}
+            onChange={(e) => {
+              const val = e.target.value as 'ALL' | IcpTier;
+              setIcpTierFilter(val);
+              if (val !== 'ALL') {
+                setShowCoopTerritories(true);
+              }
+            }}
+            aria-label="Filter by Defenderware ICP Tier"
+            className="px-2 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 text-xs"
+          >
+            <option value="ALL">All ICP Tiers</option>
+            <option value="Tier 1 Direct">Tier 1 Direct (Emerald)</option>
+            <option value="Tier 2 G&T / Channel">Tier 2 G&amp;T / Channel (Sky)</option>
+            <option value="Tier 3 Nurture">Tier 3 Nurture (Slate)</option>
+          </select>
+
           <select
             value={selectedCoop?.id || ''}
             onChange={(e) => {
@@ -1105,6 +1206,8 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                 showCoopTerritories,
                 showGtSupplyLinks,
                 gtFamilyFilter,
+                coopColorMode,
+                icpTierFilter,
                 showGtShared,
                 showCrossSector,
                 showDataCenters,
@@ -1211,6 +1314,15 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                   <div className="text-xs text-zinc-400 mt-0.5">
                     HQ: {selectedCoop.hqCity}, TX ({selectedCoop.hqCounty} Co.) · {selectedCoop.territoryProfile}
                   </div>
+                  {onOpenCoopBattlecard && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenCoopBattlecard(selectedCoop.id)}
+                      className="mt-2 w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors"
+                    >
+                      Open Defenderware GTM Battlecard
+                    </button>
+                  )}
                 </div>
 
                 {/* Official Website + Earth 3D + Street View */}

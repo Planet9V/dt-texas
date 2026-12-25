@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "exportedAt": "2026-12-25T05:57:02.249Z",
-    "filename": "texas_grid_backup_20261225_055702.json",
-    "schemaVersion": 1,
+    "exportedAt": "2026-12-25T21:57:32.576Z",
+    "filename": "texas_grid_backup_20261225_215732.json",
+    "schemaVersion": 2,
     "canonicalTableCount": 10,
     "totalCanonicalRows": 8935,
     "brokenFks": 0,
@@ -37,6 +37,12 @@
       "infra_constraints": 28,
       "telemetry_streams": 36,
       "outage_and_stress_events": 17
+    },
+    "gtmCounts": {
+      "gtm_accounts": 0,
+      "gtm_contacts": 0,
+      "gtm_activities": 0,
+      "defenderware_playbooks": 7
     }
   },
   "tables": {
@@ -185718,6 +185724,90 @@
         "citations_added": 4,
         "broken_fks": 0,
         "summary": "Wave 22 (Phase 22): Cross-industry telemetry streams (EIA gas, TWDB water, USGS streamgages, PHMSA, RTC+B, PMU, SEMI F47 PQ), coupled cascading replay events, and 22-wave completeness certification."
+      }
+    ]
+  },
+  "gtmCrmAndPlaybooks": {
+    "gtm_accounts": [],
+    "gtm_contacts": [],
+    "gtm_activities": [],
+    "defenderware_playbooks": [
+      {
+        "id": "pb-board-roi",
+        "slug": "board-ready-roi-business-case",
+        "title": "Board-Ready ROI & Business Case Framework for Co-op GMs",
+        "category": "Board ROI & Pricing",
+        "pillar_id": null,
+        "summary": "Quantified cost-avoidance model built for co-op General Managers presenting to member-elected boards during Q3–Q4 budget approvals.",
+        "content_md": "# Board-Ready ROI & Business Case Framework\n\n## How Co-op Boards Evaluate Spend\nMember-elected cooperative boards are **not** motivated by venture-style security buzzwords. They approve capital and O&M budgets around four fiduciary pillars:\n1. **Member Reliability & Outage Avoidance:** Preventing cyber-induced OMS/SCADA downtime during ERCOT summer peak or winter freeze events (average utility cyber disruption exceeds **$1.8M–$4.5M** in restoration, forensics, and lost billing cycles).\n2. **Capital Credits & Rate Protection:** At **$0.65–$1.85 per meter per year** for a mid-size Texas co-op (or **$0.45–$1.10/meter** under a G&T shared deal), Defenderware represents less than **0.08% of typical annual co-op revenue**.\n3. **4CP Peak-Shaving & Grid-Edge Integrity:** Protecting a single 25 MW co-op DERMS/4CP program safeguards **$1.6M–$2.1M/year** in recurring ERCOT TCOS transmission savings.\n4. **Cyber-Insurance & Federal Grant Compliance:** Satisfying insurer mandates (24/7 MDR + OT segmentation + MFA remote access) typically avoids **20–35% renewal surcharges** or coverage exclusions, while aligning cleanly with **DOE RMUC / NRECA RC3** funding.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-derms-ami-gridedge",
+        "slug": "derms-ami-gridedge-security",
+        "title": "Pillar 3 — DERMS, AMI & Grid-Edge Security and Telemetry",
+        "category": "Pillar Playbook",
+        "pillar_id": "derms-ami-gridedge",
+        "summary": "Securing smart meter head-ends (Landis+Gyr, Itron, Sensus, Tantalus), 4CP VPP/DERMS loops, and co-op rural broadband fiber convergence.",
+        "content_md": "# Pillar 3: DERMS, AMI & Grid-Edge Security and Telemetry Integrity\n\n## Target Texas Co-op Pain\n- Every **1 MW shaved during ERCOT's four summer 4CP intervals saves $65K–$85K annually** in TCOS charges—driving Texas co-ops into aggressive DERMS, smart thermostat, rooftop solar, and BESS VPP rollouts.\n- Simultaneously, co-ops are monetizing substation fiber rings for **rural broadband FTTH affiliates** (GVEC, United, Central Texas, Bandera, Peoples, Wood County, Farmers). Shared fiber rings introduce catastrophic IT/broadband-to-OT crossover risk if improperly segmented.\n\n## Defenderware Capabilities\n- **AMI Head-End & Remote-Disconnect Guardrails:** Monitors mass disconnect/reconnect command anomalies across Landis+Gyr Gridstream, Itron Riva, Sensus FlexNet, and Tantalus TUNet before rogue scripts can black out thousands of members.\n- **DERMS & BESS Inverter Telemetry Integrity:** Validates IEEE 2030.5 / OpenADR / DNP3 control signals so compromised third-party DER aggregators cannot spoof 4CP load shed or destabilize feeders.\n- **Broadband-to-Substation Segmentation Assurance:** Continuous verification that FTTH subscriber traffic remains strictly air-gapped or DMZ-isolated from substation SCADA transport.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-managed-soc-mdr",
+        "slug": "managed-soc-mdr-lean-teams",
+        "title": "Pillar 2 — 24/7 Managed SOC & MDR for Lean Co-op Teams",
+        "category": "Pillar Playbook",
+        "pillar_id": "managed-soc-mdr",
+        "summary": "How Defenderware closes the 24/7 staffing gap for rural Texas co-ops operating with 2–6 IT/OT personnel.",
+        "content_md": "# Pillar 2: 24/7 Managed OT-Aware SOC & MDR for Lean Co-op Teams\n\n## Target Texas Co-op Pain\n- Over 70% of Texas distribution cooperatives have **fewer than 6 total IT/OT staff**, yet face the exact same ransomware, credential-theft, and nation-state reconnaissance campaigns targeting investor-owned utilities.\n- Generic IT MSSPs do not understand **NISC iVUE, SEDC/Meridian, Survalent ADMS, or substation DNP3 traffic**—creating alert fatigue and dangerous blind spots during storm restoration.\n\n## Defenderware Capabilities\n- **Unified IT + OT Telemetry Correlation:** Monitors Active Directory/M365, NISC/SEDC billing interfaces, SCADA DMZs, and AMI/fiber backhaul inside one 24/7 utility-trained SOC.\n- **Co-Managed Escalation & Containment:** Plays directly into the co-op's existing on-call rotation with pre-approved playbooks that isolate compromised IT endpoints without severing OMS outage dispatch or SCADA visibility.\n- **G&T Shared-SOC Licensing:** Enables a G&T (STEC, Rayburn, Golden Spread, ETEC) to sponsor a pooled SOC tier across 8–20 distribution members at 35–45% lower per-meter cost.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-nerc-cip-rc3",
+        "slug": "nerc-cip-rc3-compliance-suite",
+        "title": "Pillar 4 — NERC CIP, NRECA RC3 & Grant Compliance Suite",
+        "category": "Pillar Playbook",
+        "pillar_id": "nerc-cip-rc3",
+        "summary": "Turning DOE RMUC funds, NRECA RC3 self-assessments, and cyber-insurance renewals into fast, low-friction Defenderware procurement triggers.",
+        "content_md": "# Pillar 4: NERC CIP, NRECA RC3 & Compliance Readiness Suite\n\n## Target Texas Co-op Pain\n- Even distribution co-ops without Medium-Impact BES assets face escalating **cyber-insurance underwriting questionnaires** (MFA, offline backups, OT segmentation, 24/7 MDR) and **NRECA RC3 / Project Guardian** maturity benchmarks.\n- G&Ts and transmission-owning co-ops (PEC, CoServ, STEC, Rayburn, GSEC, ETEC, LCRA wholesale partners) face strict **NERC CIP** audit cycles and PUCT weatherization/resilience reporting.\n\n## Defenderware Capabilities\n- **Automated Evidence Vault:** Maps live OT asset inventories, patch exceptions, remote-access logs, and vulnerability scans directly to **NERC CIP Low/Medium controls** and **NRECA RC3 Cyber Goals**.\n- **DOE RMUC & USDA Grant Alignment:** Produces board- and grant-ready technical scopes and post-deployment audit artifacts eligible for DOE RMUC technical assistance and RUS cyber-modernization financing.\n- **Cyber-Insurance Underwriting Pack:** Generates one-click proof of 24/7 MDR, OT network segmentation, and privileged access control to hold or reduce annual cyber policy premiums.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-objection-handling",
+        "slug": "texas-coop-objection-handlers",
+        "title": "Texas Co-op Objection Handling & Competitive Counter-Matrix",
+        "category": "Objection Handling",
+        "pillar_id": null,
+        "summary": "Field-tested responses to the 6 most common objections from Texas co-op GMs, IT managers, and board directors.",
+        "content_md": "# Texas Electric Cooperative Objection Handling Playbook\n\n## 1. \"We only have a 2- or 3-person IT team — we can't manage another platform.\"\n- **Counter:** That is exactly why Defenderware pairs passive OT sensors with **24/7 Utility-Aware Managed MDR**. Your team does not stare at dashboards; our OT analysts triage alerts, filter out NISC/Survalent maintenance noise, and only escalate validated incidents with step-by-step containment actions.\n\n## 2. \"NISC / SEDC or our local IT MSP already covers our security.\"\n- **Counter:** NISC and local MSPs do an excellent job securing corporate billing, email, and Windows endpoints—they do **not** inspect DNP3/IEC 61850 substation traffic, monitor SEL relays/reclosers, or validate AMI/DERMS control commands. Defenderware plugs straight alongside NISC/MSP with zero rip-and-replace.\n\n## 3. \"We're a small rural co-op — nobody is targeting us.\"\n- **Counter:** Threat actors specifically target rural utilities because they expect smaller teams, flat VPNs, and high willingness to pay during extreme Texas heat or winter storms. Furthermore, DOE's $250M RMUC program and NRECA's RC3 / TICCC-TAC initiatives exist precisely because rural co-ops are now frontline targets—and cyber insurers are tightening renewals regardless of meter count.\n\n## 4. \"Our member-elected board won't approve anything that pushes up member rates.\"\n- **Counter:** Frame Defenderware as **rate-stability protection**: (a) avoids multi-million-dollar ransomware/outage recovery costs that hit member capital credits, (b) protects 4CP DERMS peak-shaving savings ($65K–$85K/MW/yr), (c) strengthens cyber-insurance renewal terms, and (d) leverages **DOE RMUC / USDA RUS** grant offsets.\n\n## 5. \"We can't put agents on legacy substation RTUs or risk tripping a relay.\"\n- **Counter:** Defenderware is **100% agentless and passive** inside substation and SCADA networks—connecting strictly via read-only SPAN/TAP ports so protective relays, RTUs, and SCADA polling loops are never touched or latency-impacted.\n\n## 6. \"We already wait for our G&T or TEC before adopting new vendors.\"\n- **Counter:** Invite their G&T IT/OT lead to join a joint briefing—we offer **G&T pooled licensing and shared-SOC architectures** that let neighboring member co-ops share cost while keeping each co-op's telemetry cleanly segregated.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-ot-advisory-shared-gt",
+        "slug": "ot-advisory-gt-multiplier",
+        "title": "Pillar 5 — OT Advisory & G&T Shared-Service Multiplier",
+        "category": "Pillar Playbook",
+        "pillar_id": "ot-advisory-shared-gt",
+        "summary": "How Defenderware combines advisory engineering with software to close 8-to-20 co-op G&T master deals and partner with Texas engineering consultants.",
+        "content_md": "# Pillar 5: OT Security Software + Advisory & G&T Shared-Service Practice\n\n## The Texas G&T Force Multiplier\n- Selling 1-by-1 to 75+ distribution co-ops is slow; winning **one G&T wholesale cooperative or TEC statewide endorsement** unlocks a pre-trusted network of **8 to 20 member co-ops**.\n- Target G&T hubs: **STEC (9 members)**, **Golden Spread (16 members)**, **Rayburn (4 high-growth DFW members)**, **ETEC/NTEC/Tex-La (10 East TX members)**, **LCRA wholesale co-ops (PEC, Bluebonnet, GVEC, Central Texas, Bandera, Kerrville)**, and the **16 former Brazos members** now building independent wholesale/QSE capabilities.\n\n## Advisory Entry Offerings (Land-and-Expand)\n- **30-Day Co-op OT & Substation Readiness Assessment ($25K–$45K):** Fixed-fee passive assessment + NRECA RC3 gap scorecard + Board Executive Brief that naturally transitions into annual Defenderware platform + MDR subscription.\n- **Wildfire / Storm / Ransomware Tabletop Exercise:** Jointly run with the co-op's Operations, IT, and General Manager ahead of hurricane/summer peak season.\n- **Consultant Co-Sell Kits:** Ready-to-insert OT cybersecurity RFP specifications for **GDS Associates, Schneider Engineering, C.H. Guernsey, PSE, and Toth**.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
+      },
+      {
+        "id": "pb-ot-scada-substation",
+        "slug": "ot-scada-substation-platform",
+        "title": "Pillar 1 — OT, SCADA & Substation Cybersecurity Platform",
+        "category": "Pillar Playbook",
+        "pillar_id": "ot-scada-substation",
+        "summary": "Core technical value proposition for protecting Survalent, OSI Monarch, GE, and SEL/Cooper substation OT environments without disrupting live relays.",
+        "content_md": "# Pillar 1: Defenderware OT, SCADA & Substation Cybersecurity Platform\n\n## Target Texas Co-op Pain\n- Distribution and G&T cooperatives operate **10 to 120+ unmanned rural substations** connected over fiber, licensed microwave, and cellular links with minimal physical security and legacy serial/IP DNP3 RTUs.\n- Vendor remote maintenance (relay technicians, recloser contractors, SCADA integrators) often relies on shared VPNs or jump hosts without session recording or per-substation approval.\n\n## Defenderware Capabilities\n- **Zero-Touch Passive OT Discovery:** Maps SEL relays, Cooper/Eaton reclosers, capacitor banks, RTUs, and Survalent/OSI SCADA servers via passive SPAN/TAP inspection—zero active scanning that could trip protective relays.\n- **Protocol-Aware Anomaly Detection:** Deep packet inspection for **DNP3, Modbus TCP, IEC 61850, and ICCP (TASE.2)** flagging unauthorized breaker open/close commands, firmware flashes, or rogue engineering laptops.\n- **Zero-Trust Substation Remote Access:** Replaces flat vendor VPNs with time-bound, MFA-enforced, session-recorded access approved by the co-op's SCADA lead.\n\n## Best Texas Entry Wedges\n- High-growth exurban co-ops rapidly commissioning new 138/69 kV substations (Pedernales, CoServ, Bluebonnet, GVEC, United, Tri-County, Magic Valley).\n- Post-Brazos cooperatives standing up independent ERCOT SCADA/QSE telemetry and bilateral control room links.",
+        "is_custom": 0,
+        "updated_at": "2026-12-25T21:39:59.867Z"
       }
     ]
   }

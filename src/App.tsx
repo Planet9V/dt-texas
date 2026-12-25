@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { TopNav, type WorkspaceTab } from './components/TopNav.tsx';
 import { CorpusAndSchema } from './components/CorpusAndSchema.tsx';
+import { DefenderwareGtmWorkspace } from './components/DefenderwareGtmWorkspace.tsx';
 import { DigitalTwinMap } from './components/DigitalTwinMap.tsx';
 import { FacilityImageryView } from './components/FacilityImageryView.tsx';
 import {
@@ -50,6 +51,12 @@ export default function App() {
   const [liveData, setLiveData] = useState<LiveErcotData | null>(null);
   const [crossSectorLive, setCrossSectorLive] = useState<CrossSectorTelemetryData | null>(null);
   const [monitorSubstationId, setMonitorSubstationId] = useState<string | null>(null);
+  const [battlecardCoopId, setBattlecardCoopId] = useState<string | null>(null);
+
+  const openCoopBattlecard = useCallback((coopId: string) => {
+    setBattlecardCoopId(coopId);
+    setActiveTab('agents');
+  }, []);
 
   const loadAll = useCallback(async (ecoOverride?: boolean) => {
     setSyncing(true);
@@ -106,6 +113,7 @@ export default function App() {
                 snapshot={snapshot}
                 corpus={corpus}
                 onRefresh={() => loadAll()}
+                onOpenCoopBattlecard={openCoopBattlecard}
               />
             )}
             {activeTab === 'twin' && (
@@ -120,6 +128,7 @@ export default function App() {
                   setMonitorSubstationId(substationId);
                   setActiveTab('operations');
                 }}
+                onOpenCoopBattlecard={openCoopBattlecard}
               />
             )}
             {activeTab === 'imagery' && (
@@ -143,6 +152,16 @@ export default function App() {
                 outageEvents={corpus.outageEvents}
                 infraConstraints={corpus.infraConstraints}
                 fixedAssets={corpus.fixedAssets}
+              />
+            )}
+            {activeTab === 'agents' && (
+              <DefenderwareGtmWorkspace
+                domains={corpus.domains}
+                branches={corpus.branches}
+                onRefresh={() => loadAll()}
+                onOpenDossier={() => setActiveTab('corpus')}
+                initialCoopId={battlecardCoopId}
+                onConsumeInitialCoop={() => setBattlecardCoopId(null)}
               />
             )}
           </>

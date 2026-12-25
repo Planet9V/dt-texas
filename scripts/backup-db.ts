@@ -7,6 +7,7 @@ import {
   getDashboardSnapshot,
   getDb,
 } from '../server/db.ts';
+import { ensureGtmSchema } from '../server/gtm-store.ts';
 import type { CanonicalTableName } from '../src/types.ts';
 
 export const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
@@ -37,6 +38,7 @@ function formatUtcTimestamp(date: Date): string {
 export function exportDatabaseBackup(retainCount = DEFAULT_RETENTION) {
   fs.mkdirSync(BACKUPS_DIR, { recursive: true });
   const db = getDb();
+  ensureGtmSchema(db);
   db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
 
   const brokenFks = checkForeignKeyIntegrity(db);
@@ -66,22 +68,39 @@ export function exportDatabaseBackup(retainCount = DEFAULT_RETENTION) {
     .prepare('SELECT * FROM wave_runs ORDER BY completed_at ASC, id ASC')
     .all() as Record<string, unknown>[];
 
+  const gtmAccounts = db.prepare('SELECT * FROM gtm_accounts ORDER BY updated_at DESC').all() as Record<string, unknown>[];
+  const gtmContacts = db.prepare('SELECT * FROM gtm_contacts ORDER BY updated_at DESC').all() as Record<string, unknown>[];
+  const gtmActivities = db.prepare('SELECT * FROM gtm_activities ORDER BY activity_date DESC, created_at DESC').all() as Record<string, unknown>[];
+  const defenderwarePlaybooks = db.prepare('SELECT * FROM defenderware_playbooks ORDER BY id ASC').all() as Record<string, unknown>[];
+
   const payload = {
     metadata: {
       exportedAt: now.toISOString(),
       filename,
-      schemaVersion: 1,
+      schemaVersion: 2,
       canonicalTableCount: CANONICAL_TABLE_ORDER.length,
       totalCanonicalRows,
       brokenFks,
       kpis: snap.kpis,
       tableCounts,
+      gtmCounts: {
+        gtm_accounts: gtmAccounts.length,
+        gtm_contacts: gtmContacts.length,
+        gtm_activities: gtmActivities.length,
+        defenderware_playbooks: defenderwarePlaybooks.length,
+      },
     },
     tables,
     researchPlanAndLogs: {
       research_domains: researchDomains,
       research_branches: researchBranches,
       wave_runs: waveRuns,
+    },
+    gtmCrmAndPlaybooks: {
+      gtm_accounts: gtmAccounts,
+      gtm_contacts: gtmContacts,
+      gtm_activities: gtmActivities,
+      defenderware_playbooks: defenderwarePlaybooks,
     },
   };
 

@@ -50,6 +50,7 @@ interface TexasOrgAndOsintViewProps {
   fixedAssets?: FixedAsset[];
   corridors?: TransmissionCorridor[];
   onOpenDossier: (branchId: string) => void;
+  onOpenCoopBattlecard?: (coopId: string) => void;
 }
 
 type OrgSubMode = 'hierarchy' | 'control-centers' | 'signals' | 'cutsets';
@@ -58,7 +59,8 @@ type OrgCategoryFilter = 'ALL' | 'COOPS_ALL' | 'GT_ONLY' | 'REGULATORY_ISO' | 'T
 interface LiveNewsItem {
   id: string;
   title: string;
-  link: string;
+  url?: string;
+  link?: string;
   source: string;
   publishedAt: string;
   summary?: string;
@@ -136,6 +138,7 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
   fixedAssets = [],
   corridors = [],
   onOpenDossier,
+  onOpenCoopBattlecard,
 }) => {
   const [subMode, setSubMode] = useState<OrgSubMode>('hierarchy');
   const [selectedNodeId, setSelectedNodeId] = useState<string>('coop-tec-statewide');
@@ -834,6 +837,20 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
             {/* CO-OP RICH TELEMETRY, PEOPLE, COMMUNITIES, SUBSTATIONS, LINES, ISSUES, RFPS & NEWS */}
             {selectedCoop && (
               <>
+                {onOpenCoopBattlecard && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+                    <span className="text-xs text-zinc-400">
+                      Defenderware GTM Target · Jump directly to ICP breakdown, CRM notes &amp; outreach drafter
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenCoopBattlecard(selectedCoop.id)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                    >
+                      Open GTM Battlecard
+                    </button>
+                  </div>
+                )}
                 {/* 6-Metric Cooperative Scale Row */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pb-4 border-b border-white/10">
                   <div>
@@ -1272,10 +1289,12 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
                   Live Texas Grid &amp; Cooperative News ({relevantNews.length})
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  {relevantNews.slice(0, 4).map((story) => (
+                  {relevantNews.slice(0, 4).map((story) => {
+                    const href = story.url || story.link;
+                    return (
                     <a
                       key={story.id}
-                      href={isSafeHttpsUrl(story.link) ? story.link : '#'}
+                      href={isSafeHttpsUrl(href) ? href : '#'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2.5 rounded-lg bg-zinc-950 border border-white/10 hover:border-orange-500/50 transition-colors block space-y-1"
@@ -1290,7 +1309,8 @@ export const TexasOrgAndOsintView: React.FC<TexasOrgAndOsintViewProps> = ({
                         </span>
                       </div>
                     </a>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
