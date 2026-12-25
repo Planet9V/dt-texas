@@ -26,6 +26,16 @@ import {
   buildCorridorThermalProfile,
   getThermalHeatColor,
 } from './CorridorThermalHeatmaps.tsx';
+import {
+  TEXAS_COOP_DIRECTORY,
+  type TexasCoopProfile,
+} from '../data/texasCoopDirectory.ts';
+import {
+  TEXAS_COOP_GT_LINKS,
+  computeCoopFootprintRadiusMeters,
+  getGtFamilyMeta,
+  resolveCoopGtFamilyId,
+} from '../data/texasCoopHierarchy.ts';
 
 export type MapBasemapType = 'hybrid' | 'satellite' | 'roadmap' | 'terrain';
 export type VoltageFilter = 'ALL' | 'EHV' | 'REGIONAL' | 'FEEDER' | 'GAS' | 'CROSS_SECTOR';
@@ -63,6 +73,9 @@ export interface MapLayerFlags {
   showPlants: boolean;
   showSubstations: boolean;
   showCoopsMunis: boolean;
+  showCoopTerritories: boolean;
+  showGtSupplyLinks: boolean;
+  gtFamilyFilter: string;
   showGtShared: boolean;
   showDataCenters: boolean;
   showCrossSector: boolean;
@@ -82,15 +95,17 @@ interface GoogleMaps2DExplorerProps {
   selectedAsset: FixedAsset | null;
   selectedLoad: DerAndLoad | null;
   selectedDistZone: DistributionZone | null;
+  selectedCoop?: TexasCoopProfile | null;
   onSelectAsset: (asset: FixedAsset | null) => void;
   onSelectLoad: (load: DerAndLoad | null) => void;
   onSelectDistZone: (zone: DistributionZone | null) => void;
+  onSelectCoop?: (coop: TexasCoopProfile | null) => void;
   onSelectCorridorId?: (corridorId: string | null) => void;
 }
 
 export interface UnifiedMapPoint {
   id: string;
-  kind: 'plant' | 'substation' | 'gt_shared' | 'coop_muni' | 'datacenter' | 'cross_sector';
+  kind: 'plant' | 'substation' | 'gt_shared' | 'coop_muni' | 'coop_profile' | 'datacenter' | 'cross_sector';
   name: string;
   subtitle: string;
   operator: string;
@@ -101,9 +116,11 @@ export interface UnifiedMapPoint {
   badge: string;
   priority: number;
   capacityLabel: string;
+  gtFamilyId?: string;
   rawAsset?: FixedAsset;
   rawLoad?: DerAndLoad;
   rawDistZone?: DistributionZone;
+  rawCoop?: TexasCoopProfile;
 }
 
 export const CAT_STYLE: Record<string, { color: string; badge: string }> = {
@@ -203,12 +220,14 @@ interface InnerMapSceneProps {
   layers: MapLayerFlags;
   dependencyArcs: DependencyArc[];
   focusedCorridor: TransmissionCorridor | null;
+  selectedCoop: TexasCoopProfile | null;
   corridorById: globalThis.Map<string, TransmissionCorridor>;
   mapType: MapBasemapType;
   flyToTarget: { lat: number; lng: number; zoom: number; nonce: number } | null;
   activePoint: UnifiedMapPoint | null;
   selectedCorridor: SelectedMapCorridor | null;
   onPickPoint: (pt: UnifiedMapPoint | null) => void;
+  onPickCoop: (coop: TexasCoopProfile | null) => void;
   onPickCorridor: (cor: SelectedMapCorridor | null) => void;
   onCorridorCountLoaded: (n: number) => void;
 }
@@ -218,12 +237,14 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
   layers,
   dependencyArcs,
   focusedCorridor,
+  selectedCoop,
   corridorById,
   mapType,
   flyToTarget,
   activePoint,
   selectedCorridor,
   onPickPoint,
+  onPickCoop,
   onPickCorridor,
   onCorridorCountLoaded,
 }) => {
@@ -242,8 +263,10 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
   } | null>(null);
 
   const onPickPointRef = useRef(onPickPoint);
+  const onPickCoopRef = useRef(onPickCoop);
   const onPickCorridorRef = useRef(onPickCorridor);
   onPickPointRef.current = onPickPoint;
+  onPickCoopRef.current = onPickCoop;
   onPickCorridorRef.current = onPickCorridor;
 
   // Keep lookup map synced for instant clicks from Data layer
@@ -489,6 +512,105 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
     };
   }, [map, focusedCorridor]);
 
+  // 3d. Render Geographic Service-Area Territory Spread Circles for all 102 Texas Electric Cooperatives
+  useEffect(() => {
+    if (!map || !layers.showCoopTerritories) return;
+
+    const overlays: google.maps.Circle[] = [];
+    for (const coop of TEXAS_COOP_DIRECTORY) {
+      if (coop.coopType === 'Statewide Association') continue;
+      const famId = resolveCoopGtFamilyId(coop);
+      if (layers.gtFamilyFilter !== 'ALL' && famId !== layers.gtFamilyFilter && coop.id !== layers.gtFamilyFilter) {
+        continue;
+      }
+      if (layers.zoneFilter !== 'ALL' && coop.ercotZone !== layers.zoneFilter && !coop.ercotZone.includes(layers.zoneFilter)) {
+        continue;
+      }
+      const meta = getGtFamilyMeta(famId);
+      const isSelected = selectedCoop?.id === coop.id;
+      const isGtMemberOfSelected =
+        selectedCoop?.coopType === 'G&T' && famId === selectedCoop.id;
+
+      const circle = new google.maps.Circle({
+        map,
+        center: { lat: coop.lat, lng: coop.lon },
+        radius: computeCoopFootprintRadiusMeters(coop),
+        fillColor: meta.color,
+        fillOpacity: isSelected ? 0.28 : isGtMemberOfSelected ? 0.20 : coop.coopType === 'G&T' ? 0.08 : 0.10,
+        strokeColor: isSelected ? '#ffffff' : meta.color,
+        strokeOpacity: isSelected ? 0.95 : isGtMemberOfSelected ? 0.85 : 0.48,
+        strokeWeight: isSelected ? 2.5 : isGtMemberOfSelected ? 1.8 : 1.0,
+        zIndex: isSelected ? 24 : coop.coopType === 'G&T' ? 9 : 12,
+        clickable: true,
+      });
+
+      circle.addListener('click', () => {
+        onPickCorridorRef.current(null);
+        onPickCoopRef.current(coop);
+      });
+      overlays.push(circle);
+    }
+
+    // Highlight selected cooperative's branch/district office nodes on the map
+    if (selectedCoop && selectedCoop.branchOffices.length > 0) {
+      const famColor = getGtFamilyMeta(resolveCoopGtFamilyId(selectedCoop)).color;
+      for (const b of selectedCoop.branchOffices) {
+        const branchDot = new google.maps.Circle({
+          map,
+          center: { lat: b.lat, lng: b.lon },
+          radius: 4200,
+          fillColor: '#ffffff',
+          fillOpacity: 0.9,
+          strokeColor: famColor,
+          strokeOpacity: 1,
+          strokeWeight: 2,
+          zIndex: 35,
+          clickable: false,
+        });
+        overlays.push(branchDot);
+      }
+    }
+
+    return () => {
+      for (const c of overlays) {
+        google.maps.event.clearInstanceListeners(c);
+        c.setMap(null);
+      }
+    };
+  }, [map, layers.showCoopTerritories, layers.gtFamilyFilter, layers.zoneFilter, selectedCoop]);
+
+  // 3e. Render G&T-to-Member Wholesale Supply & Shared-Resource Network Polylines across Texas
+  useEffect(() => {
+    if (!map || !layers.showGtSupplyLinks) return;
+
+    const lines: google.maps.Polyline[] = [];
+    for (const link of TEXAS_COOP_GT_LINKS) {
+      if (layers.gtFamilyFilter !== 'ALL' && link.gtId !== layers.gtFamilyFilter) continue;
+      const isFocused =
+        selectedCoop != null &&
+        (selectedCoop.id === link.gtId || selectedCoop.id === link.memberId);
+
+      const poly = new google.maps.Polyline({
+        map,
+        geodesic: true,
+        path: [
+          { lat: link.fromLat, lng: link.fromLon },
+          { lat: link.toLat, lng: link.toLon },
+        ],
+        strokeColor: isFocused ? '#ffffff' : link.color,
+        strokeOpacity: isFocused ? 0.95 : selectedCoop ? 0.24 : 0.56,
+        strokeWeight: isFocused ? 2.6 : 1.35,
+        zIndex: isFocused ? 40 : 18,
+        clickable: false,
+      });
+      lines.push(poly);
+    }
+
+    return () => {
+      for (const p of lines) p.setMap(null);
+    };
+  }, [map, layers.showGtSupplyLinks, layers.gtFamilyFilter, selectedCoop]);
+
   // 4. Sync basemap type & smooth fly-to camera
   useEffect(() => {
     if (!map) return;
@@ -601,14 +723,43 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
             </div>
             <div className="font-bold text-sm leading-tight text-zinc-950">{activePoint.name}</div>
             <div className="text-[11px] text-zinc-700 leading-snug">{activePoint.operator}</div>
+            {activePoint.rawCoop && (
+              <div className="text-[10px] text-zinc-700 space-y-0.5 pt-0.5 border-t border-zinc-200">
+                <div>
+                  <strong>CEO/GM:</strong> {activePoint.rawCoop.ceoGm}
+                </div>
+                <div>
+                  <strong>Scale:</strong>{' '}
+                  {activePoint.rawCoop.householdsServed > 0
+                    ? `${activePoint.rawCoop.householdsServed.toLocaleString()} households · `
+                    : ''}
+                  {activePoint.rawCoop.distributionLineMiles.toLocaleString()} mi lines ·{' '}
+                  {activePoint.rawCoop.substationsOwned} subs
+                </div>
+                <div>
+                  <strong>Upstream G&amp;T:</strong> {activePoint.rawCoop.upstreamGt}
+                </div>
+              </div>
+            )}
             <div className="text-[10px] font-mono text-zinc-600">
               {activePoint.lat.toFixed(5)}°N, {activePoint.lng.toFixed(5)}°W
             </div>
-            <div className="flex items-center gap-2 pt-1 border-t border-zinc-200">
+            <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-200">
+              {activePoint.rawCoop?.website && (
+                <a
+                  href={activePoint.rawCoop.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-emerald-600 text-white text-[11px] font-semibold"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  Website
+                </a>
+              )}
               <a
                 href={`https://earth.google.com/web/@${activePoint.lat},${activePoint.lng},220a,1100d,35y,0h,45t,0r`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#ff6b00] text-white text-[11px] font-semibold"
               >
                 <Compass className="w-3 h-3" />
@@ -617,7 +768,7 @@ const TexasGoogleMapScene: React.FC<InnerMapSceneProps> = ({
               <a
                 href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${activePoint.lat},${activePoint.lng}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 px-2 py-1 rounded bg-zinc-900 text-white text-[11px] font-semibold"
               >
                 <Eye className="w-3 h-3" />
@@ -718,9 +869,11 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
   selectedAsset,
   selectedLoad,
   selectedDistZone,
+  selectedCoop = null,
   onSelectAsset,
   onSelectLoad,
   onSelectDistZone,
+  onSelectCoop,
   onSelectCorridorId,
 }) => {
   const [mapType, setMapType] = useState<MapBasemapType>('hybrid');
@@ -763,6 +916,24 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
     });
     setFlyToTarget({ lat: midLat, lng: midLon, zoom: 8, nonce: Date.now() });
   }, [focusedCorridor]);
+
+  // Smoothly pan & zoom when user picks a Cooperative / G&T from the quick-jump bar or inspector
+  const lastCoopFlyIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!selectedCoop) {
+      lastCoopFlyIdRef.current = null;
+      return;
+    }
+    if (lastCoopFlyIdRef.current !== selectedCoop.id) {
+      lastCoopFlyIdRef.current = selectedCoop.id;
+      setFlyToTarget({
+        lat: selectedCoop.lat,
+        lng: selectedCoop.lon,
+        zoom: selectedCoop.coopType === 'G&T' ? 7 : 9,
+        nonce: Date.now(),
+      });
+    }
+  }, [selectedCoop]);
 
   const handlePickCorridor = useCallback(
     (cor: SelectedMapCorridor | null) => {
@@ -868,11 +1039,51 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
       });
     }
 
+    for (const coop of TEXAS_COOP_DIRECTORY) {
+      const famId = resolveCoopGtFamilyId(coop);
+      const meta = getGtFamilyMeta(famId);
+      const isGt = coop.coopType === 'G&T';
+      const isStatewide = coop.coopType === 'Statewide Association';
+      out.push({
+        id: coop.id,
+        kind: 'coop_profile',
+        name: coop.name,
+        subtitle: `${coop.coopType} · ${coop.hqCity}, TX · ${coop.countiesServed.slice(0, 3).join(', ')}`,
+        operator: `${coop.ceoGm} · ${coop.upstreamGt}`,
+        ercotZone: coop.ercotZone,
+        lat: coop.lat,
+        lng: coop.lon,
+        color: isStatewide ? '#ffffff' : meta.color,
+        badge: isStatewide ? 'TEC' : isGt ? 'G&T' : 'COOP',
+        priority: isStatewide ? 965 : isGt ? 955 : Math.min(840, 735 + Math.round(coop.metersTotal / 5000)),
+        capacityLabel:
+          coop.metersTotal > 0
+            ? `${coop.metersTotal.toLocaleString()} meters`
+            : `${coop.peakLoadMw.toLocaleString()} MW G&T`,
+        gtFamilyId: famId,
+        rawCoop: coop,
+      });
+    }
+
     return out;
   }, [fixedAssets, distributionZones, derAndLoads]);
 
   const filteredPoints = useMemo(() => {
     return allPoints.filter((p) => {
+      if (p.kind === 'coop_profile') {
+        if (!layers.showCoopTerritories && !layers.showCoopsMunis) return false;
+        if (
+          layers.gtFamilyFilter !== 'ALL' &&
+          p.gtFamilyId !== layers.gtFamilyFilter &&
+          p.id !== layers.gtFamilyFilter
+        ) {
+          return false;
+        }
+        if (layers.zoneFilter !== 'ALL' && p.ercotZone !== layers.zoneFilter && !p.ercotZone.includes(layers.zoneFilter)) {
+          return false;
+        }
+        return true;
+      }
       if (layers.zoneFilter !== 'ALL' && p.ercotZone !== layers.zoneFilter) return false;
       if (p.kind === 'plant' && !layers.showPlants) return false;
       if (p.kind === 'substation' && !layers.showSubstations) return false;
@@ -885,11 +1096,24 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
   }, [allPoints, layers]);
 
   const activePoint = useMemo(() => {
+    if (selectedCoop) return allPoints.find((p) => p.id === selectedCoop.id) || null;
     if (selectedAsset) return allPoints.find((p) => p.id === selectedAsset.id) || null;
     if (selectedDistZone) return allPoints.find((p) => p.id === selectedDistZone.id) || null;
     if (selectedLoad) return allPoints.find((p) => p.id === selectedLoad.id) || null;
     return null;
-  }, [allPoints, selectedAsset, selectedDistZone, selectedLoad]);
+  }, [allPoints, selectedCoop, selectedAsset, selectedDistZone, selectedLoad]);
+
+  const handlePickCoop = useCallback(
+    (coop: TexasCoopProfile | null) => {
+      onSelectCoop?.(coop);
+      if (coop) {
+        onSelectAsset(null);
+        onSelectLoad(null);
+        onSelectDistZone(null);
+      }
+    },
+    [onSelectCoop, onSelectAsset, onSelectLoad, onSelectDistZone]
+  );
 
   const handlePickPoint = useCallback(
     (pt: UnifiedMapPoint | null) => {
@@ -897,23 +1121,29 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
         onSelectAsset(null);
         onSelectLoad(null);
         onSelectDistZone(null);
+        onSelectCoop?.(null);
         return;
       }
-      if (pt.rawAsset) {
+      if (pt.rawCoop) {
+        handlePickCoop(pt.rawCoop);
+      } else if (pt.rawAsset) {
+        onSelectCoop?.(null);
         onSelectAsset(pt.rawAsset);
         onSelectLoad(null);
         onSelectDistZone(null);
       } else if (pt.rawDistZone) {
+        onSelectCoop?.(null);
         onSelectDistZone(pt.rawDistZone);
         onSelectAsset(null);
         onSelectLoad(null);
       } else if (pt.rawLoad) {
+        onSelectCoop?.(null);
         onSelectLoad(pt.rawLoad);
         onSelectAsset(null);
         onSelectDistZone(null);
       }
     },
-    [onSelectAsset, onSelectLoad, onSelectDistZone]
+    [handlePickCoop, onSelectCoop, onSelectAsset, onSelectLoad, onSelectDistZone]
   );
 
   const searchResults = useMemo(() => {
@@ -1062,12 +1292,14 @@ export const GoogleMaps2DExplorer: React.FC<GoogleMaps2DExplorerProps> = ({
               layers={layers}
               dependencyArcs={dependencyArcs}
               focusedCorridor={focusedCorridor}
+              selectedCoop={selectedCoop}
               corridorById={corridorById}
               mapType={mapType}
               flyToTarget={flyToTarget}
               activePoint={activePoint}
               selectedCorridor={selectedCorridor}
               onPickPoint={handlePickPoint}
+              onPickCoop={handlePickCoop}
               onPickCorridor={handlePickCorridor}
               onCorridorCountLoaded={setLoadedCorridorCount}
             />

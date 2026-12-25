@@ -183,6 +183,8 @@ export const CorpusAndSchema: React.FC<CorpusAndSchemaProps> = ({
         <TexasOrgAndOsintView
           orgEntities={corpus.orgEntities}
           branches={corpus.branches}
+          fixedAssets={corpus.fixedAssets}
+          corridors={corpus.corridors}
           onOpenDossier={handleOpenDossier}
         />
       )}

@@ -1,3 +1,10 @@
+import { TEXAS_COOP_DIRECTORY, type TexasCoopProfile } from './texasCoopDirectory.ts';
+import {
+  buildCoopIssuesAndChallenges,
+  getGtFamilyMeta,
+  resolveCoopGtFamilyId,
+} from './texasCoopHierarchy.ts';
+
 export type EpistemicTag = 'VERIFIED' | 'INFERRED VIA OSINT';
 
 export interface TexasOrgNode {
@@ -17,6 +24,22 @@ export interface TexasOrgNode {
   nonPublicBoundary: string;
   branchIds: string[];
   signalIds: string[];
+  website?: string;
+  coopId?: string;
+  coopProfile?: TexasCoopProfile;
+  gtFamilyId?: string;
+  gtFamilyLabel?: string;
+  gtFamilyColor?: string;
+  region?: string;
+  householdsServed?: number;
+  metersTotal?: number;
+  lineMiles?: number;
+  substationsOwned?: number;
+  communitiesServed?: string[];
+  issuesAndChallenges?: string[];
+  sharedResources?: string[];
+  lat?: number;
+  lon?: number;
 }
 
 export interface TexasOsintSignal {
@@ -702,6 +725,150 @@ export const TEXAS_ORG_TREE: TexasOrgNode[] = [
     branchIds: ['b21_1', 'b21_2', 'b21_3', 'b21_4'],
     signalIds: ['sig-water-ports-telemetry', 'sig-ercot-rtcb'],
   },
+  // -------------------------------------------------------------------------
+  // COMPLETE TEXAS ELECTRIC COOPERATIVE & G&T COMMAND HIERARCHY (ALL 102 ORGS)
+  // TEC Statewide -> 10 G&T Cooperatives + Independent Group -> 91 Distribution Co-ops
+  // -------------------------------------------------------------------------
+  ...(() => {
+    const nodes: TexasOrgNode[] = [];
+
+    // Independent / Border / WECC grouping node under TEC Statewide
+    const indepCoops = TEXAS_COOP_DIRECTORY.filter(
+      (c) => c.coopType === 'Distribution' && resolveCoopGtFamilyId(c) === 'coop-gt-independent'
+    );
+
+    for (const coop of TEXAS_COOP_DIRECTORY) {
+      const gtFamilyId = resolveCoopGtFamilyId(coop);
+      const gtMeta = getGtFamilyMeta(gtFamilyId);
+
+      let parentId: string = 'org-tx-coops-lpnl';
+      let roleBadge = 'coop_distribution';
+
+      if (coop.coopType === 'Statewide Association') {
+        parentId = 'org-muni-coop';
+        roleBadge = 'coop_statewide';
+      } else if (coop.coopType === 'G&T') {
+        parentId = 'coop-tec-statewide';
+        roleBadge = 'coop_gt';
+      } else {
+        parentId = gtFamilyId === 'coop-gt-independent' ? 'coop-gt-independent' : gtFamilyId;
+        roleBadge = 'coop_distribution';
+      }
+
+      const memberCountUnderGt =
+        coop.coopType === 'G&T'
+          ? TEXAS_COOP_DIRECTORY.filter((d) => d.coopType === 'Distribution' && resolveCoopGtFamilyId(d) === coop.id).length
+          : 0;
+
+      const communities = Array.from(
+        new Set([
+          coop.hqCity,
+          ...coop.branchOffices.map((b) => b.city),
+          ...coop.countiesServed.map((c) => `${c} County`),
+        ])
+      ).filter(Boolean);
+
+      const sharedResources = [
+        `Upstream G&T / Wholesale: ${coop.upstreamGt}`,
+        `Wholesale Suppliers & QSEs: ${coop.wholesaleSuppliers.join(', ')}`,
+        `Contract Structure: ${coop.wholesaleContractType}`,
+        coop.broadbandFiberPartner ? `Broadband / Fiber Infrastructure: ${coop.broadbandFiberPartner}` : '',
+        coop.bessMicrogridMw > 0 ? `Shared BESS / Microgrid Capacity: ${coop.bessMicrogridMw} MW` : '',
+      ].filter(Boolean);
+
+      const ownedAssets = [
+        `${coop.substationsOwned.toLocaleString()} Owned Substations · ${coop.distributionLineMiles.toLocaleString()} Miles of Lines`,
+        `HQ: ${coop.hqAddress} (${coop.hqCounty} County)`,
+        ...coop.branchOffices.map((b) => `${b.officeType}: ${b.name} (${b.city}, ${b.county} Co.)`),
+      ];
+
+      nodes.push({
+        id: coop.id,
+        name:
+          coop.coopType === 'G&T'
+            ? `${coop.name} (${memberCountUnderGt} TX Member Co-ops)`
+            : coop.name,
+        roleBadge,
+        parentId,
+        location: `${coop.hqCity}, TX (${coop.hqCounty} County) · ${coop.region} / ${coop.ercotZone}`,
+        leadership: `${coop.ceoGm} · ${coop.boardSeats}-Member Elected Board (${coop.boardDistrictStructure})`,
+        epistemic: 'VERIFIED',
+        mandate:
+          coop.coopType === 'G&T'
+            ? `Generation & Transmission cooperative providing wholesale power, QSE scheduling, and high-voltage transmission to ${memberCountUnderGt} Texas member distribution cooperatives (${coop.peakLoadMw.toLocaleString()} MW peak, ${coop.substationsOwned} substations, ${coop.distributionLineMiles.toLocaleString()} transmission miles).`
+            : coop.coopType === 'Statewide Association'
+              ? `Statewide trade, legislative, mutual-aid storm response, and engineering services association representing all 75+ Texas electric distribution and G&T cooperatives across 245+ Texas counties.`
+              : `Member-owned Texas electric cooperative (${coop.territoryProfile}) serving ${coop.householdsServed.toLocaleString()} households (${coop.metersTotal.toLocaleString()} total meters) across ${coop.countiesServed.join(', ')} counties. ${coop.memberVotingRule}. Capital credits: ${coop.capitalCreditsPolicy}.`,
+        escalationRole:
+          coop.coopType === 'G&T'
+            ? `24/7 G&T System Control, ERCOT/SPP/MISO QSE emergency dispatch, transmission switching, and member co-op EEA/storm restoration coordination.`
+            : `Local distribution outage restoration, TEC Statewide mutual-aid crew deployment, ${coop.upstreamGt} emergency load-shed coordination, and ${coop.boardMeetingCadence} member board governance (Annual Meeting: ${coop.annualMeetingMonth}).`,
+        scaleNote:
+          coop.coopType === 'G&T'
+            ? `${coop.peakLoadMw.toLocaleString()} MW peak · ${coop.substationsOwned} subs · ${coop.distributionLineMiles.toLocaleString()} tx miles · ${coop.employeesFte} FTE · $${coop.annualRevenueUsdM}M rev`
+            : `${coop.householdsServed.toLocaleString()} households · ${coop.metersTotal.toLocaleString()} meters · ${coop.distributionLineMiles.toLocaleString()} mi lines · ${coop.substationsOwned} subs · ${coop.peakLoadMw.toLocaleString()} MW peak · ${coop.serviceAreaSqKm.toLocaleString()} km²`,
+        ownedAssets,
+        licensesStandards: [
+          ...coop.governingStatutes,
+          `Retail Choice Opt-In (PURA Ch. 41): ${coop.retailChoiceOptIn ? 'OPTED IN (Competitive Retail)' : 'Opted Out (Member-Owned Exclusive Territory)'}`,
+        ],
+        techStack: [
+          `AMI Smart Meters: ${coop.amiVendor} (${coop.amiPenetrationPct}% deployed) · Portal: ${coop.smartMeterPortal}`,
+          `DERMS (${coop.dermsStatus}): ${coop.dermsPlatform}`,
+          `ADMS / SCADA / OMS: ${coop.admsScadaPlatform}`,
+          `Fiber / Broadband: ${coop.broadbandFiberPartner}`,
+        ],
+        nonPublicBoundary:
+          'Member-level billing/interval ESIID data, private bilateral wholesale PPA pricing terms, and NERC CIP substation relay settings.',
+        branchIds: ['b23_1', 'b23_2', 'b24_1', 'b25_1'],
+        signalIds: ['sig-adms-flisr', 'sig-ader-vpp'],
+        website: coop.website,
+        coopId: coop.id,
+        coopProfile: coop,
+        gtFamilyId,
+        gtFamilyLabel: gtMeta.shortLabel,
+        gtFamilyColor: gtMeta.color,
+        region: coop.region,
+        householdsServed: coop.householdsServed,
+        metersTotal: coop.metersTotal,
+        lineMiles: coop.distributionLineMiles,
+        substationsOwned: coop.substationsOwned,
+        communitiesServed: communities,
+        issuesAndChallenges: buildCoopIssuesAndChallenges(coop),
+        sharedResources,
+        lat: coop.lat,
+        lon: coop.lon,
+      });
+    }
+
+    if (indepCoops.length > 0) {
+      nodes.push({
+        id: 'coop-gt-independent',
+        name: `Independent, WECC & Bilateral TX Cooperatives (${indepCoops.length} Co-ops)`,
+        roleBadge: 'coop_gt',
+        parentId: 'coop-tec-statewide',
+        location: 'West Texas · Far West WECC · Multi-RTO Seams',
+        leadership: 'Independent Elected Co-op Boards & Bilateral QSE Desks',
+        epistemic: 'VERIFIED',
+        mandate: 'Texas electric cooperatives operating outside a single Texas G&T via Tri-State G&T (WECC), El Paso Electric, or direct ERCOT bilateral/seam agreements.',
+        escalationRole: 'Coordinates cross-interconnect WECC/ERCOT/SPP reliability seams and independent QSE emergency procurement.',
+        scaleNote: `${indepCoops.length} independent/border Texas cooperative systems`,
+        ownedAssets: indepCoops.map((c) => `${c.shortName} (${c.hqCity}, ${c.metersTotal.toLocaleString()} meters)`),
+        licensesStandards: ['Tex. Util. Code Ch. 161 & Ch. 41', 'WECC / ERCOT / SPP Seam Agreements'],
+        techStack: ['Independent SCADA/OMS', 'Bilateral QSE Telemetry'],
+        nonPublicBoundary: 'Private bilateral wholesale PPA terms.',
+        branchIds: ['b23_5', 'b25_3'],
+        signalIds: ['sig-adms-flisr'],
+        website: 'https://texas-ec.org',
+        gtFamilyId: 'coop-gt-independent',
+        gtFamilyLabel: 'Independent / WECC',
+        gtFamilyColor: '#94a3b8',
+        region: 'Multi-RTO',
+      });
+    }
+
+    return nodes;
+  })(),
 ];
 
 export const TEXAS_OSINT_SIGNALS: TexasOsintSignal[] = [

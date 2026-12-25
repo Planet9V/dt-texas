@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Activity,
+  AlertTriangle,
   Box,
   Building2,
   Compass,
@@ -8,11 +9,15 @@ import {
   ExternalLink,
   Eye,
   GitBranch,
+  Globe,
   Globe2,
   Layers,
   Map as MapIcon,
   MapPin,
+  Network,
+  Users,
   X,
+  Zap,
 } from 'lucide-react';
 import type {
   DerAndLoad,
@@ -33,6 +38,23 @@ import {
   type VoltageFilter,
 } from './GoogleMaps2DExplorer.tsx';
 import { CorridorThermalHeatmaps } from './CorridorThermalHeatmaps.tsx';
+import {
+  TEXAS_COOP_DIRECTORY,
+  TEXAS_COOP_SUMMARY,
+  type TexasCoopProfile,
+} from '../data/texasCoopDirectory.ts';
+import {
+  GT_FAMILY_META,
+  TEXAS_COOP_GT_LINKS,
+  buildCoopIssuesAndChallenges,
+  computeCoopFootprintRadiusMeters,
+  getCoopMeetings,
+  getCoopRfps,
+  getGtFamilyMeta,
+  getGtMemberCoops,
+  matchCoopInfrastructure,
+  resolveCoopGtFamilyId,
+} from '../data/texasCoopHierarchy.ts';
 
 interface DigitalTwinMapProps {
   fixedAssets: FixedAsset[];
@@ -124,6 +146,9 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   const [showPlants, setShowPlants] = useState(true);
   const [showSubstations, setShowSubstations] = useState(true);
   const [showCoopsMunis, setShowCoopsMunis] = useState(true);
+  const [showCoopTerritories, setShowCoopTerritories] = useState(true);
+  const [showGtSupplyLinks, setShowGtSupplyLinks] = useState(true);
+  const [gtFamilyFilter, setGtFamilyFilter] = useState<string>('ALL');
   const [showGtShared, setShowGtShared] = useState(true);
   const [showCrossSector, setShowCrossSector] = useState(true);
   const [showDataCenters, setShowDataCenters] = useState(true);
@@ -134,10 +159,70 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
   const [selectedAsset, setSelectedAsset] = useState<FixedAsset | null>(fixedAssets[0] || null);
   const [selectedLoad, setSelectedLoad] = useState<DerAndLoad | null>(null);
   const [selectedDistZone, setSelectedDistZone] = useState<DistributionZone | null>(null);
+  const [selectedCoop, setSelectedCoop] = useState<TexasCoopProfile | null>(null);
   const [selectedCorridor, setSelectedCorridor] = useState<TransmissionCorridor | null>(null);
   const [activeConstraintId, setActiveConstraintId] = useState<string | null>(null);
   const [runtimeConfig, setRuntimeConfig] = useState<RuntimeMapsConfig | null>(null);
   const [configResolved, setConfigResolved] = useState(false);
+
+  const selectCoopExclusive = (coop: TexasCoopProfile | null) => {
+    setActiveConstraintId(null);
+    setSelectedCoop(coop);
+    if (coop) {
+      setSelectedAsset(null);
+      setSelectedLoad(null);
+      setSelectedDistZone(null);
+    }
+  };
+
+  const coopById = useMemo(() => {
+    const m = new globalThis.Map<string, TexasCoopProfile>();
+    for (const c of TEXAS_COOP_DIRECTORY) m.set(c.id, c);
+    return m;
+  }, []);
+
+  const visibleCoopsForMap = useMemo(() => {
+    return TEXAS_COOP_DIRECTORY.filter((coop) => {
+      const famId = resolveCoopGtFamilyId(coop);
+      if (gtFamilyFilter !== 'ALL' && famId !== gtFamilyFilter && coop.id !== gtFamilyFilter) {
+        return false;
+      }
+      if (zoneFilter !== 'ALL' && coop.ercotZone !== zoneFilter && !coop.ercotZone.includes(zoneFilter)) {
+        return false;
+      }
+      return true;
+    });
+  }, [gtFamilyFilter, zoneFilter]);
+
+  const visibleGtLinksForMap = useMemo(() => {
+    if (!showGtSupplyLinks) return [];
+    return TEXAS_COOP_GT_LINKS.filter(
+      (link) => gtFamilyFilter === 'ALL' || link.gtId === gtFamilyFilter
+    );
+  }, [showGtSupplyLinks, gtFamilyFilter]);
+
+  const selectedCoopInfra = useMemo(() => {
+    if (!selectedCoop) return null;
+    return matchCoopInfrastructure(selectedCoop, fixedAssets, corridors);
+  }, [selectedCoop, fixedAssets, corridors]);
+
+  const selectedCoopMembers = useMemo(() => {
+    if (!selectedCoop) return [];
+    if (selectedCoop.coopType === 'G&T' || selectedCoop.coopType === 'Statewide Association') {
+      return getGtMemberCoops(selectedCoop.id);
+    }
+    return [];
+  }, [selectedCoop]);
+
+  const selectedCoopRfps = useMemo(() => {
+    if (!selectedCoop) return [];
+    return getCoopRfps(selectedCoop.id, resolveCoopGtFamilyId(selectedCoop));
+  }, [selectedCoop]);
+
+  const selectedCoopMeetings = useMemo(() => {
+    if (!selectedCoop) return [];
+    return getCoopMeetings(selectedCoop.id, resolveCoopGtFamilyId(selectedCoop));
+  }, [selectedCoop]);
 
   useEffect(() => {
     let cancelled = false;
@@ -469,6 +554,62 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
           );
         })}
 
+        {/* Electric Cooperative Geographic Territory Spread Footprints */}
+        {showCoopTerritories &&
+          visibleCoopsForMap
+            .filter((c) => c.coopType !== 'Statewide Association')
+            .map((coop) => {
+              const [cx, cy] = project(coop.lat, coop.lon);
+              const famId = resolveCoopGtFamilyId(coop);
+              const meta = getGtFamilyMeta(famId);
+              const isSelected = selectedCoop?.id === coop.id;
+              const isMemberOfSelectedGt = selectedCoop?.coopType === 'G&T' && famId === selectedCoop.id;
+              const pxRadius = Math.max(
+                8,
+                Math.min(54, (computeCoopFootprintRadiusMeters(coop) / 1000) * 0.62)
+              );
+              return (
+                <circle
+                  key={`coop-spread-${coop.id}`}
+                  cx={cx}
+                  cy={cy}
+                  r={pxRadius}
+                  fill={meta.color}
+                  fillOpacity={isSelected ? 0.30 : isMemberOfSelectedGt ? 0.22 : coop.coopType === 'G&T' ? 0.08 : 0.11}
+                  stroke={isSelected ? '#ffffff' : meta.color}
+                  strokeOpacity={isSelected ? 0.95 : isMemberOfSelectedGt ? 0.85 : 0.42}
+                  strokeWidth={isSelected ? 2 : 0.9}
+                  onClick={() => selectCoopExclusive(coop)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <title>{`${coop.name} (${meta.shortLabel}) — ${coop.metersTotal.toLocaleString()} meters`}</title>
+                </circle>
+              );
+            })}
+
+        {/* G&T-to-Member Wholesale Supply & Shared-Resource Network Arcs */}
+        {visibleGtLinksForMap.map((link) => {
+          const [x1, y1] = project(link.fromLat, link.fromLon);
+          const [x2, y2] = project(link.toLat, link.toLon);
+          const isFocused =
+            selectedCoop != null &&
+            (selectedCoop.id === link.gtId || selectedCoop.id === link.memberId);
+          return (
+            <line
+              key={link.id}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={isFocused ? '#ffffff' : link.color}
+              strokeWidth={isFocused ? 2.1 : 1.0}
+              strokeDasharray="4 3"
+              strokeOpacity={isFocused ? 0.95 : selectedCoop ? 0.18 : 0.50}
+              pointerEvents="none"
+            />
+          );
+        })}
+
         {/* Transmission & Cross-Sector Corridors */}
         {visibleCorridorsForSvg.map((c) => {
           const [x1, y1] = project(c.fromLat, c.fromLon);
@@ -614,6 +755,50 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
             </g>
           );
         })}
+
+        {/* Clickable Electric Cooperative & G&T HQ Markers (102) */}
+        {(showCoopTerritories || showCoopsMunis) &&
+          visibleCoopsForMap.map((coop) => {
+            const [cx, cy] = project(coop.lat, coop.lon);
+            const famId = resolveCoopGtFamilyId(coop);
+            const meta = getGtFamilyMeta(famId);
+            const isGt = coop.coopType === 'G&T';
+            const isSelected = selectedCoop?.id === coop.id;
+            return (
+              <g
+                key={`coop-hq-${coop.id}`}
+                onClick={() => selectCoopExclusive(coop)}
+                style={{ cursor: 'pointer' }}
+              >
+                <title>{`${coop.name} — ${coop.hqCity} (${coop.ceoGm})`}</title>
+                {isSelected && (
+                  <circle cx={cx} cy={cy} r={isGt ? 11 : 8} fill="none" stroke="#ffffff" strokeWidth="1.8" />
+                )}
+                {isGt ? (
+                  <rect
+                    x={cx - 5.5}
+                    y={cy - 5.5}
+                    width={11}
+                    height={11}
+                    fill={meta.color}
+                    stroke="#09090b"
+                    strokeWidth="1.4"
+                    transform={`rotate(45 ${cx} ${cy})`}
+                  />
+                ) : (
+                  <circle
+                    cx={cx}
+                    cy={cy}
+                    r={isSelected ? 5 : 3.4}
+                    fill={meta.color}
+                    stroke="#09090b"
+                    strokeWidth="1"
+                  />
+                )}
+              </g>
+            );
+          })}
+
         {/* Active Cross-Sector Dependency & Cascade Arcs Overlay */}
         {activeDependencyArcs.map((arc) => {
           const [x1, y1] = project(arc.fromLat, arc.fromLon);
@@ -665,7 +850,7 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
               {counts.plants.toLocaleString()} EIA-860 power plants ·{' '}
               {counts.substations.toLocaleString()} HIFLD substations ·{' '}
               {corridors.length.toLocaleString()} power lines &amp; feeders ·{' '}
-              {distributionZones.length} co-ops/munis/TDSPs · {counts.gtOrgs} G&amp;Ts &amp; shared hubs
+              {TEXAS_COOP_SUMMARY.totalOrgs} Texas electric co-ops &amp; G&amp;Ts ({TEXAS_COOP_GT_LINKS.length} G&amp;T supply links)
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -821,6 +1006,84 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
           </div>
         </div>
 
+        {/* Dedicated Electric Cooperatives Geographic Spread & G&T Network Toolbar */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-3 p-2 rounded-lg bg-zinc-950/80 border border-white/10 text-xs">
+          <button
+            type="button"
+            onClick={() => setShowCoopTerritories((v) => !v)}
+            className={`px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 ${
+              showCoopTerritories ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <Globe className="w-3 h-3" />
+            Co-op Geographic Spread ({visibleCoopsForMap.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowGtSupplyLinks((v) => !v)}
+            className={`px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 ${
+              showGtSupplyLinks ? 'tx-pill-active' : 'tx-pill-idle'
+            }`}
+          >
+            <Network className="w-3 h-3" />
+            G&amp;T Supply Network ({visibleGtLinksForMap.length})
+          </button>
+
+          <select
+            value={gtFamilyFilter}
+            onChange={(e) => {
+              const val = e.target.value;
+              setGtFamilyFilter(val);
+              if (val !== 'ALL') {
+                const gt = coopById.get(val);
+                if (gt) selectCoopExclusive(gt);
+              }
+            }}
+            aria-label="Filter by G&T Cooperative Family"
+            className="px-2 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 text-xs"
+          >
+            <option value="ALL">All 11 G&amp;T Families (102 TX Co-ops)</option>
+            {Object.values(GT_FAMILY_META).map((fam) => (
+              <option key={fam.id} value={fam.id}>
+                {fam.shortLabel} ({fam.region})
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={selectedCoop?.id || ''}
+            onChange={(e) => {
+              const found = coopById.get(e.target.value) || null;
+              if (found) {
+                setShowCoopTerritories(true);
+                selectCoopExclusive(found);
+              } else {
+                selectCoopExclusive(null);
+              }
+            }}
+            aria-label="Jump to any Texas Electric Cooperative or G&T"
+            className="ml-auto max-w-[260px] px-2 py-1 rounded-md bg-zinc-900 border border-white/10 text-zinc-200 text-xs"
+          >
+            <option value="">Jump to any TX Co-op / G&amp;T ({TEXAS_COOP_DIRECTORY.length})...</option>
+            <optgroup label="Statewide &amp; G&amp;T Cooperatives (11)">
+              {TEXAS_COOP_DIRECTORY.filter((c) => c.coopType !== 'Distribution').map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.shortName} — {c.hqCity}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Distribution Electric Cooperatives (91)">
+              {[...TEXAS_COOP_DIRECTORY.filter((c) => c.coopType === 'Distribution')]
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.shortName} ({c.hqCity} · {c.metersTotal.toLocaleString()} mtrs)
+                  </option>
+                ))}
+            </optgroup>
+          </select>
+        </div>
+
         {/* Geospatial Viewport */}
         {mapMode === 'google-maps' ? (
           !configResolved ? (
@@ -839,6 +1102,9 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
                 showPlants,
                 showSubstations,
                 showCoopsMunis,
+                showCoopTerritories,
+                showGtSupplyLinks,
+                gtFamilyFilter,
                 showGtShared,
                 showCrossSector,
                 showDataCenters,
@@ -850,18 +1116,23 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
               selectedAsset={selectedAsset}
               selectedLoad={selectedLoad}
               selectedDistZone={selectedDistZone}
+              selectedCoop={selectedCoop}
               onSelectAsset={(a) => {
                 setActiveConstraintId(null);
                 setSelectedAsset(a);
+                if (a) setSelectedCoop(null);
               }}
               onSelectLoad={(l) => {
                 setActiveConstraintId(null);
                 setSelectedLoad(l);
+                if (l) setSelectedCoop(null);
               }}
               onSelectDistZone={(z) => {
                 setActiveConstraintId(null);
                 setSelectedDistZone(z);
+                if (z) setSelectedCoop(null);
               }}
+              onSelectCoop={selectCoopExclusive}
               onSelectCorridorId={(id) => {
                 setSelectedCorridor(id ? corridors.find((c) => c.id === id) || null : null);
               }}
@@ -902,12 +1173,290 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
       {/* Right: Asset / Cooperative / Data Center Inspector */}
       <div className="xl:col-span-4 space-y-4">
         <div className="tx-card p-5">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase text-orange-400 mb-2">
-            <MapPin className="w-3.5 h-3.5" />
-            Geospatial Facility &amp; Utility Inspector
+          <div className="flex items-center justify-between gap-2 text-xs font-mono uppercase text-orange-400 mb-2">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" />
+              Geospatial Facility &amp; Cooperative Inspector
+            </span>
+            {selectedCoop && (
+              <button
+                type="button"
+                onClick={() => selectCoopExclusive(null)}
+                className="text-[10px] text-zinc-400 hover:text-white inline-flex items-center gap-0.5"
+              >
+                <X className="w-3 h-3" /> Clear
+              </button>
+            )}
           </div>
 
-          {selectedAsset ? (
+          {selectedCoop ? (() => {
+            const famId = resolveCoopGtFamilyId(selectedCoop);
+            const famMeta = getGtFamilyMeta(famId);
+            const issues = buildCoopIssuesAndChallenges(selectedCoop);
+            const upstreamGtProfile =
+              selectedCoop.coopType === 'Distribution' ? coopById.get(famId) || null : null;
+            return (
+              <div className="space-y-3.5 max-h-[680px] overflow-y-auto pr-1">
+                <div>
+                  <div className="text-[10px] font-mono uppercase flex flex-wrap items-center gap-1.5">
+                    <span style={{ color: famMeta.color }} className="font-semibold">
+                      {selectedCoop.coopType}
+                    </span>
+                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-300">{famMeta.shortLabel}</span>
+                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-400">{selectedCoop.region}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-white mt-1 leading-snug">{selectedCoop.name}</h3>
+                  <div className="text-xs text-zinc-400 mt-0.5">
+                    HQ: {selectedCoop.hqCity}, TX ({selectedCoop.hqCounty} Co.) · {selectedCoop.territoryProfile}
+                  </div>
+                </div>
+
+                {/* Official Website + Earth 3D + Street View */}
+                <div className="grid grid-cols-3 gap-1.5">
+                  {selectedCoop.website && (
+                    <a
+                      href={selectedCoop.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-[#ff6b00] hover:bg-orange-500 text-[11px] font-semibold text-white"
+                    >
+                      <Globe className="w-3 h-3" />
+                      Website
+                    </a>
+                  )}
+                  <a
+                    href={`https://earth.google.com/web/@${selectedCoop.lat},${selectedCoop.lon},400a,8000d,35y,0h,40t,0r`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 border border-white/15 hover:border-orange-500/40 text-[11px] font-medium text-zinc-200"
+                  >
+                    <Compass className="w-3 h-3 text-orange-400" />
+                    Earth 3D
+                  </a>
+                  <a
+                    href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${selectedCoop.lat},${selectedCoop.lon}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 border border-white/15 hover:border-orange-500/40 text-[11px] font-medium text-zinc-200"
+                  >
+                    <Eye className="w-3 h-3 text-zinc-400" />
+                    Street
+                  </a>
+                </div>
+
+                {/* Scale Grid */}
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="p-2 rounded-lg bg-zinc-950 border border-white/5">
+                    <div className="text-zinc-500 text-[10px]">Households / Meters</div>
+                    <div className="font-mono font-bold tabular-nums text-white">
+                      {selectedCoop.householdsServed > 0
+                        ? `${selectedCoop.householdsServed.toLocaleString()} HH`
+                        : 'Wholesale G&T'}
+                    </div>
+                    {selectedCoop.metersTotal > 0 && (
+                      <div className="text-[10px] font-mono tabular-nums text-zinc-400">
+                        {selectedCoop.metersTotal.toLocaleString()} total ·{' '}
+                        {selectedCoop.commercialIndustrialMeters.toLocaleString()} C&amp;I
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-2 rounded-lg bg-zinc-950 border border-white/5">
+                    <div className="text-zinc-500 text-[10px]">Peak Load / Footprint</div>
+                    <div className="font-mono font-bold tabular-nums text-orange-400">
+                      {selectedCoop.peakLoadMw.toLocaleString()} MW
+                    </div>
+                    <div className="text-[10px] font-mono tabular-nums text-zinc-400">
+                      {selectedCoop.serviceAreaSqKm.toLocaleString()} km²
+                    </div>
+                  </div>
+                  <div className="p-2 rounded-lg bg-zinc-950 border border-white/5">
+                    <div className="text-zinc-500 text-[10px]">Lines &amp; Substations</div>
+                    <div className="font-mono font-bold tabular-nums text-white">
+                      {selectedCoop.distributionLineMiles.toLocaleString()} mi
+                    </div>
+                    <div className="text-[10px] font-mono tabular-nums text-zinc-400">
+                      {selectedCoop.substationsOwned} substations owned
+                    </div>
+                  </div>
+                  <div className="p-2 rounded-lg bg-zinc-950 border border-white/5">
+                    <div className="text-zinc-500 text-[10px]">Staff &amp; Revenue</div>
+                    <div className="font-mono font-bold tabular-nums text-white">
+                      {selectedCoop.employeesFte} FTE
+                    </div>
+                    <div className="text-[10px] font-mono tabular-nums text-zinc-400">
+                      ${selectedCoop.annualRevenueUsdM.toLocaleString()}M/yr
+                    </div>
+                  </div>
+                </div>
+
+                {/* Key People & Governance */}
+                <div className="p-2.5 rounded-lg bg-zinc-950 border border-white/10 space-y-1 text-[11px]">
+                  <div className="text-[10px] font-mono uppercase text-orange-400 flex items-center gap-1">
+                    <Users className="w-3 h-3" /> Leadership &amp; Governance
+                  </div>
+                  <div className="text-zinc-200">
+                    <span className="text-zinc-500">CEO/GM:</span> <strong>{selectedCoop.ceoGm}</strong>
+                  </div>
+                  <div className="text-zinc-300">
+                    <span className="text-zinc-500">Board:</span> {selectedCoop.boardSeats} directors ·{' '}
+                    {selectedCoop.boardDistrictStructure}
+                  </div>
+                  <div className="text-zinc-400">
+                    {selectedCoop.boardMeetingCadence} · Annual Meeting: {selectedCoop.annualMeetingMonth}
+                  </div>
+                  <div className="text-zinc-500 font-mono text-[10px]">{selectedCoop.hqAddress}</div>
+                </div>
+
+                {/* Communities & Branch Offices */}
+                <div className="space-y-1 text-[11px]">
+                  <div className="text-[10px] font-mono uppercase text-zinc-400">
+                    Counties &amp; Communities ({selectedCoop.countiesServed.length})
+                  </div>
+                  <div className="text-zinc-300 leading-snug">{selectedCoop.countiesServed.join(', ')}</div>
+                  {selectedCoop.branchOffices.length > 0 && (
+                    <div className="pt-1 space-y-0.5 text-[10px] text-zinc-400">
+                      <span className="font-mono uppercase text-zinc-500">
+                        Branch Hubs ({selectedCoop.branchOffices.length}):{' '}
+                      </span>
+                      {selectedCoop.branchOffices.map((b) => `${b.city} (${b.officeType})`).join(' · ')}
+                    </div>
+                  )}
+                </div>
+
+                {/* Shared Resources / Upstream G&T or Member Co-ops */}
+                <div className="p-2.5 rounded-lg bg-zinc-950 border border-white/10 space-y-1.5 text-[11px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono uppercase text-orange-400 flex items-center gap-1">
+                      <Network className="w-3 h-3" /> G&amp;T &amp; Shared Resources
+                    </span>
+                    {upstreamGtProfile && (
+                      <button
+                        type="button"
+                        onClick={() => selectCoopExclusive(upstreamGtProfile)}
+                        className="text-[10px] font-mono text-orange-400 hover:underline"
+                      >
+                        Fly to {upstreamGtProfile.shortName} ↗
+                      </button>
+                    )}
+                  </div>
+                  <div className="text-zinc-200">{selectedCoop.upstreamGt}</div>
+                  <div className="text-zinc-400 text-[10px]">
+                    {selectedCoop.wholesaleContractType} · Fiber: {selectedCoop.broadbandFiberPartner} ·{' '}
+                    {selectedCoop.bessMicrogridMw} MW BESS
+                  </div>
+                  {selectedCoopMembers.length > 0 && (
+                    <div className="pt-1 space-y-1">
+                      <div className="text-[10px] font-mono text-zinc-400">
+                        Member Co-ops ({selectedCoopMembers.length}):
+                      </div>
+                      <div className="max-h-[120px] overflow-y-auto space-y-1">
+                        {selectedCoopMembers.map((mc) => (
+                          <button
+                            key={mc.id}
+                            type="button"
+                            onClick={() => selectCoopExclusive(mc)}
+                            className="w-full px-2 py-1 rounded bg-zinc-900 hover:bg-zinc-800 border border-white/5 flex items-center justify-between text-[10px] text-left"
+                          >
+                            <span className="text-zinc-100 truncate">{mc.shortName}</span>
+                            <span className="font-mono text-orange-400 shrink-0">
+                              {mc.metersTotal.toLocaleString()} m
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Live Matched SQLite Substations & Power Lines in Territory */}
+                {selectedCoopInfra && (
+                  <div className="space-y-1.5 text-[11px]">
+                    <div className="text-[10px] font-mono uppercase text-orange-400 flex items-center gap-1">
+                      <Zap className="w-3 h-3" /> Matched SQLite Substations ({selectedCoopInfra.substations.length}) &amp;
+                      Lines ({selectedCoopInfra.corridors.length})
+                    </div>
+                    {selectedCoopInfra.substations.slice(0, 6).map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-zinc-950 border border-white/5"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedCoop(null);
+                            setSelectedAsset(sub);
+                          }}
+                          className="text-left min-w-0 flex-1 hover:text-orange-300"
+                        >
+                          <div className="text-zinc-100 truncate font-medium">{sub.name}</div>
+                          <div className="text-[10px] text-zinc-500 truncate">
+                            {sub.county} Co. · {sub.voltageKv ? `${sub.voltageKv} kV` : 'Substation'}
+                          </div>
+                        </button>
+                        {onMonitorSubstation && (
+                          <button
+                            type="button"
+                            onClick={() => onMonitorSubstation(sub.id)}
+                            className="text-[10px] font-mono text-emerald-400 hover:underline shrink-0"
+                          >
+                            Live ↗
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                    {selectedCoopInfra.corridors.slice(0, 4).map((line) => (
+                      <button
+                        key={line.id}
+                        type="button"
+                        onClick={() => {
+                          setShowCorridors(true);
+                          setSelectedCorridor(line);
+                        }}
+                        className="w-full flex items-center justify-between gap-2 px-2 py-1 rounded bg-zinc-950 border border-white/5 hover:border-sky-500/40 text-left"
+                      >
+                        <span className="text-zinc-200 truncate text-[10px]">{line.name}</span>
+                        <span className="font-mono text-[10px] text-sky-400 shrink-0">
+                          {line.voltageKv ? `${line.voltageKv} kV` : line.corridorType}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Issues, Modernization & Active RFPs/Meetings */}
+                <div className="space-y-1.5 text-[11px] pt-1 border-t border-white/10">
+                  <div className="text-[10px] font-mono uppercase text-orange-400 flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3" /> Issues, Challenges &amp; Modernization
+                  </div>
+                  <div className="text-[10px] text-zinc-400">
+                    AMI: {selectedCoop.amiVendor} ({selectedCoop.amiPenetrationPct}%) · DERMS: {selectedCoop.dermsStatus}{' '}
+                    ({selectedCoop.dermsPlatform})
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5 text-zinc-300 marker:text-orange-500">
+                    {issues.slice(0, 4).map((iss, idx) => (
+                      <li key={idx} className="leading-snug">
+                        {iss}
+                      </li>
+                    ))}
+                  </ul>
+                  {selectedCoopRfps.length > 0 && (
+                    <div className="pt-1 text-[10px] text-zinc-400">
+                      <span className="font-mono uppercase text-zinc-500">RFPs/PPAs: </span>
+                      {selectedCoopRfps.slice(0, 2).map((r) => `${r.title} (${r.status})`).join(' · ')}
+                    </div>
+                  )}
+                  {selectedCoopMeetings.length > 0 && (
+                    <div className="text-[10px] text-zinc-400">
+                      <span className="font-mono uppercase text-zinc-500">Latest Advisory: </span>
+                      {selectedCoopMeetings[0].title} ({selectedCoopMeetings[0].date})
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })() : selectedAsset ? (
             <div className="space-y-3">
               <div>
                 <span className="px-2 py-0.5 rounded bg-orange-500/15 text-orange-300 font-mono text-[10px] uppercase">
@@ -1087,40 +1636,62 @@ export const DigitalTwinMap: React.FC<DigitalTwinMapProps> = ({
           )}
         </div>
 
-        {/* Texas G&T Cooperatives & Shared Hubs Quick Jump */}
+        {/* Texas G&T Cooperatives (10) & Shared Supply Families Quick Jump */}
         <div className="tx-card p-5">
-          <h3 className="text-xs font-mono uppercase text-teal-400 flex items-center gap-1.5 mb-2.5">
-            <Building2 className="w-3.5 h-3.5" />
-            G&amp;T Cooperatives &amp; Shared Hubs ({counts.gtShared})
-          </h3>
-          <div className="space-y-1.5 max-h-[210px] overflow-y-auto pr-1">
-            {fixedAssets
-              .filter((a) => isGtOrSharedAsset(a))
-              .slice(0, 30)
-              .map((hub) => (
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <h3 className="text-xs font-mono uppercase text-orange-400 flex items-center gap-1.5">
+              <Network className="w-3.5 h-3.5" />
+              G&amp;T Families &amp; Territory Spread (10 G&amp;Ts · 102 Co-ops)
+            </h3>
+            {gtFamilyFilter !== 'ALL' && (
+              <button
+                type="button"
+                onClick={() => setGtFamilyFilter('ALL')}
+                className="text-[10px] font-mono text-zinc-400 hover:text-white"
+              >
+                Show All
+              </button>
+            )}
+          </div>
+          <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-1">
+            {TEXAS_COOP_DIRECTORY.filter((c) => c.coopType === 'G&T').map((gt) => {
+              const meta = getGtFamilyMeta(gt.id);
+              const membersCount = getGtMemberCoops(gt.id).length;
+              const isSelected = selectedCoop?.id === gt.id || gtFamilyFilter === gt.id;
+              return (
                 <button
-                  key={hub.id}
+                  key={gt.id}
                   type="button"
                   onClick={() => {
-                    setSelectedAsset(hub);
-                    setSelectedDistZone(null);
-                    setSelectedLoad(null);
+                    setShowCoopTerritories(true);
+                    setShowGtSupplyLinks(true);
+                    setGtFamilyFilter(gtFamilyFilter === gt.id ? 'ALL' : gt.id);
+                    selectCoopExclusive(gt);
                   }}
                   className={`w-full text-left p-2 rounded-lg border text-xs transition-colors ${
-                    selectedAsset?.id === hub.id
-                      ? 'bg-orange-500/15 border-orange-500/40 text-white'
+                    isSelected
+                      ? 'bg-orange-500/15 border-orange-500/45 text-white'
                       : 'bg-zinc-950 border-white/5 text-zinc-300 hover:border-white/20'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold truncate">{hub.name}</span>
-                    <span className="font-mono text-[10px] text-teal-300 shrink-0">
-                      {hub.id.startsWith('tx-gt-') ? 'G&T' : hub.category === 'dc_tie' ? 'HVDC' : 'SHARED'}
+                    <span className="inline-flex items-center gap-1.5 min-w-0">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: meta.color }}
+                      />
+                      <span className="font-semibold truncate">{gt.shortName}</span>
+                    </span>
+                    <span className="font-mono text-[10px] tabular-nums text-zinc-400 shrink-0">
+                      {membersCount} co-ops · {gt.peakLoadMw.toLocaleString()} MW
                     </span>
                   </div>
-                  <div className="text-[10px] text-zinc-500 truncate mt-0.5">{hub.operator}</div>
+                  <div className="text-[10px] text-zinc-500 truncate mt-0.5">
+                    {gt.hqCity} · {gt.ceoGm}
+                  </div>
                 </button>
-              ))}
+              );
+            })}
           </div>
         </div>
 
